@@ -1,0 +1,11 @@
+{
+  "name": "cabdesign",
+  "version": "0.1.0",
+  "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, and price the job in CabDesign. Every change waits for your Yes in CabDesign.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "cabdesign": {
+      "httpUrl": "https://studio.cabdesign.app/v1"
+    }
+  }
+}

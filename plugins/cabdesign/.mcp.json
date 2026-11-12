@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cabdesign": {
+      "type": "http",
+      "url": "https://studio.cabdesign.app/v1",
+      "description": "CabDesign connects your AI to your CabDesign account: read your designs, your material library and your cut lists, and ask for changes that wait for your Yes in CabDesign."
+    }
+  }
+}

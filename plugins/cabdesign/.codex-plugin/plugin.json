@@ -1,0 +1,44 @@
+{
+  "name": "cabdesign",
+  "version": "0.1.0",
+  "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, and price the job in CabDesign. Every change waits for your Yes in CabDesign.",
+  "author": {
+    "name": "CabDesign",
+    "email": "support@cabdesign.app",
+    "url": "https://cabdesign.app"
+  },
+  "homepage": "https://cabdesign.app",
+  "repository": "https://github.com/BespokeWoodcraftStudio/cabdesign-plugins",
+  "license": "MIT",
+  "keywords": [
+    "cabdesign",
+    "cabinets",
+    "woodworking",
+    "cut-list",
+    "cnc",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "CabDesign",
+    "shortDescription": "Design cabinets, set materials, and build the cut list in CabDesign.",
+    "longDescription": "Design cabinets from pictures and words, set materials by role, add a supplier quote to your material library, build the cut list and the CNC shop pack, and read the job estimate in CabDesign. Every change your AI asks for waits for your Yes in CabDesign.",
+    "developerName": "CabDesign",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://cabdesign.app",
+    "privacyPolicyURL": "https://cabdesign.app/privacy",
+    "termsOfServiceURL": "https://cabdesign.app/terms",
+    "defaultPrompt": [
+      "List my CabDesign projects.",
+      "Read my kitchen in CabDesign and tell me the wall lengths.",
+      "Add the panels on this supplier quote to my CabDesign materials."
+    ],
+    "brandColor": "#3F5A6B",
+    "logo": "./assets/logo.png"
+  }
+}

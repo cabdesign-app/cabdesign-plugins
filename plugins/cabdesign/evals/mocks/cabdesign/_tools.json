@@ -1,0 +1,3870 @@
+{
+ "tools": [
+  {
+   "name": "list_projects",
+   "title": "List saved designs",
+   "description": "List the saved designs of the person who connected you, CabDesign projects and StackDesign jobs, newest first. Each row gives the design's id, title, which tool it belongs to and when it last changed, and never the design itself. While next_offset is not null, call again with that offset for the next page.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50,
+      "description": "How many designs to return, 1 to 200."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 0,
+      "description": "How many designs to skip. Use next_offset from the last answer."
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_project",
+   "title": "Open a saved design",
+   "description": "Open one saved design by the id that list_projects gave. The answer holds the design's details and one page of its parts, each part being a path and a value. While next_cursor is not null, call again with that cursor for the next page. If the person saved the design again in between, the call says so and you start again from the first page.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The design's id, as list_projects gave it."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The next_cursor from the last answer. Leave it out for the first page."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_accept_proposal",
+   "description": "Accept the pending sketch proposal and add it to the design as real walls, with any windows or doors it read placed on them. Where the picture also marked a run of cabinets, that span is kept as a note on its wall for now - no cabinets are invented, since only the customer knows how many, how wide, and what kind each one really is. This only succeeds once every question the sketch raised has been answered - use answer_open_question for each one first, or discard_sketch to throw the proposal away instead. This changes the design, so the app asks the customer to confirm first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_add_cabinet",
+   "description": "Add a cabinet to a wall, or to one side of an island. Choose the type: base (floor cabinet), wall (upper cabinet), tall (pantry, oven or wardrobe cabinet), shelving (open shelves), filler (a single board that closes a gap, at a wall end or between cabinets) or endPanel (a single finished side board standing at the end of a run). Pass wall_id to say where it goes, or leave it out to put it on the first wall. wall_id takes two kinds of place: the id of a wall, or the ref of one island side. An upper or corner cabinet never goes on an island lane. An island has a front side and a back side and holds cabinets on both, exactly as its own panel shows; read the current design first and each island lists its two sides with the exact ref to pass here. To put the new cabinet directly above or below one that is already there, pass above_cabinet_id with that cabinet's id and leave wall_id out: the new cabinet goes on the same wall, lined up on the middle of the one you named. That is how \"an upper over the sink base\" is done, and it reads both ways round, so naming an upper from a base puts the base underneath it. It only works between the two runs a wall carries, the floor units and the ones hung above them, because two cabinets standing side by side on the floor cannot share a spot. Without it a new cabinet goes at the end of the run, so add a wall's cabinets in order from its left end. If there are no walls yet, this also adds the first wall for the cabinet to sit on. You may give its size at once in millimeters: width_mm, height_mm and depth_mm (a filler or end panel is one board, so its width may be as low as 3 mm). For an upper (type wall), mount_height_mm is the height of its bottom from the floor; give it whenever the upper hangs anywhere but the usual height, such as a top box over a tall cabinet or an upper above a window head, because the box is checked against windows and doors where it will really hang. For a base, base_top full gives it a full top panel instead of the usual front and back rails: a window seat or bench needs one. For a filler, scribe_mm cuts it that much wider than drawn so the installer can trim it to an uneven wall. For a sink base (a base that carries the sink), pass sink_base true: it is built as the catalog's \"+ Sink base\" builds it, named Sink base, with open top rails and a sink and faucet placed on it (none when the box is too narrow for the starting sink, which the answer says). The other cabinets a person picks by hand are add_cabinet too (a drawer base is front drawers with drawer_count; open shelving is type shelving), add_corner_cabinet for a corner, add_island for an island and add_appliance for an appliance. height_mm of a box standing on the floor is its whole height from the floor to its top, the toe kick (plinth) included: a 100 mm plinth under a 790 mm box is height_mm 890. Build each box in this one call: front (doors, drawers, open, door-over-drawer or drawer-over-door) with door_count 1 or 2 only when the person asked for that count: left out, the box gets the Designer's own count for its width, one door up to 610 mm wide and a pair when it is wider, so the same width always gets the same doors (one door on a box wider than 610 mm is refused unless the person accepted that one wide door in writing, and then you pass door_count 1 with wide_door_accepted true in this same call), drawer_count for a drawer bank, shelves_adjustable and shelves_fixed, closet_rod true for a hanging section (with closet_rod_heights_mm, 1 to 3 heights from the floor to each rod's center, to hang the rods where the person said, as set_closet_rod takes them), exposed_sides (none, left, right, both) for a seen end (or applied_panels, the faces set_applied_panels takes, for a seen end built from boards glued together, with its core board and edgebanding; give the ends one of the two ways), applied_panels top and bottom for an applied panel on its top or bottom, each with its joint, and gap_mm for the space before it in its row (from the left end of the wall for the first). A corner reserve is not a gap: where one wall's run meets the run of the wall it turns from, the Designer itself starts the run leaving that corner past the arriving run's depth and a clearance (the corner reserve). It is drawn as a hatched strip marked \"corner\" at that end of the wall on the elevation, and layout_run gives where the run starts (run_start). A run the person says starts at, or runs from, the corner takes no gap_mm on its first box (or 0): the Designer places it at the reserve's edge. A gap there is open wall the person asked for; never copy a hatched corner's width into gap_mm. One box built in stacked sections (drawers below and doors above in ONE carcass, a fixed divider shelf between them) takes zones instead of front: the sections from the bottom up, 2 to 4, each with front (open, doors or drawers), door_count, drawer_count, drawer_heights_mm (top first), shelves_adjustable and shelves_fixed, and top_mm, the height from the floor of the center line of the divider over that section, which is where its fronts meet the fronts above (what a person means by \"the drawers go up to\" a height); the top section has no top_mm. A section's drawer fronts must add up to the face they share, which the answer gives; leave drawer_heights_mm out and the fronts are even. Sections go in a frameless base or tall only (not on a face-frame cabinet in this version), never with a partition; with zones, leave the box-wide front, door_count, drawer_count and shelf counts out. An upper named over a tall cabinet is a top box: it sits on the tall (its mount height is the tall's height unless you give a higher one), takes the tall's width and depth unless you give others, and needs its own height_mm. Never hang an upper lower than the top of a tall it is over. The answer gives the new cabinet's id and how much of the wall's row is still free, so you can check the widths add up to the wall. An applied panel is a finished panel fixed to the outside of the box (people also call it a subside panel or a finished end; in this product the Subside Panel is the hidden inner side under it, so ask when the person's words could mean either). The stated size includes the panels: width_mm includes the side panels, and height_mm includes a top and a bottom panel and never changes for them, so the box between them is shorter by the two stacks. A top panel meets the side panels over them (joint over) or between them (joint between); a bottom panel between them or under them (joint under); left out, the project's joint is used. A bottom panel over a toe kick shows only its front edge, and a top panel under a countertop is hidden by the counter. A size comes from the person, from their drawing, or from a standard size you offered with its basis and they said yes to.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "base",
+       "wall",
+       "tall",
+       "shelving",
+       "filler",
+       "endPanel"
+      ]
+     },
+     "wall_id": {
+      "type": "string"
+     },
+     "above_cabinet_id": {
+      "type": "string"
+     },
+     "width_mm": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10000
+     },
+     "height_mm": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10000
+     },
+     "depth_mm": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10000
+     },
+     "mount_height_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4200
+     },
+     "base_top": {
+      "type": "string",
+      "enum": [
+       "full",
+       "stretchers"
+      ]
+     },
+     "scribe_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50
+     },
+     "sink_base": {
+      "type": "boolean"
+     },
+     "gap_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30000
+     },
+     "front": {
+      "type": "string",
+      "enum": [
+       "doors",
+       "drawers",
+       "open",
+       "door-over-drawer",
+       "drawer-over-door"
+      ]
+     },
+     "door_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+     },
+     "wide_door_accepted": {
+      "type": "boolean"
+     },
+     "drawer_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     },
+     "shelves_adjustable": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "shelves_fixed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+     },
+     "closet_rod": {
+      "type": "boolean"
+     },
+     "closet_rod_heights_mm": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 10000
+      }
+     },
+     "exposed_sides": {
+      "type": "string",
+      "enum": [
+       "none",
+       "left",
+       "right",
+       "both"
+      ]
+     },
+     "applied_panels": {
+      "type": "object",
+      "properties": {
+       "left": {
+        "type": "object",
+        "properties": {
+         "on": {
+          "type": "boolean"
+         },
+         "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+         },
+         "core_material_id": {
+          "type": "string"
+         },
+         "edgebanding_material_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "on"
+        ],
+        "additionalProperties": false
+       },
+       "right": {
+        "type": "object",
+        "properties": {
+         "on": {
+          "type": "boolean"
+         },
+         "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+         },
+         "core_material_id": {
+          "type": "string"
+         },
+         "edgebanding_material_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "on"
+        ],
+        "additionalProperties": false
+       },
+       "top": {
+        "type": "object",
+        "properties": {
+         "on": {
+          "type": "boolean"
+         },
+         "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+         },
+         "core_material_id": {
+          "type": "string"
+         },
+         "edgebanding_material_id": {
+          "type": "string"
+         },
+         "joint": {
+          "type": "string",
+          "enum": [
+           "over",
+           "between"
+          ]
+         }
+        },
+        "required": [
+         "on"
+        ],
+        "additionalProperties": false
+       },
+       "bottom": {
+        "type": "object",
+        "properties": {
+         "on": {
+          "type": "boolean"
+         },
+         "layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+         },
+         "core_material_id": {
+          "type": "string"
+         },
+         "edgebanding_material_id": {
+          "type": "string"
+         },
+         "joint": {
+          "type": "string",
+          "enum": [
+           "between",
+           "under"
+          ]
+         }
+        },
+        "required": [
+         "on"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "additionalProperties": false
+     },
+     "zones": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "properties": {
+        "top_mm": {
+         "type": "number",
+         "minimum": 50,
+         "maximum": 10000
+        },
+        "front": {
+         "type": "string",
+         "enum": [
+          "open",
+          "doors",
+          "drawers"
+         ]
+        },
+        "door_count": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 2
+        },
+        "drawer_count": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
+        },
+        "drawer_heights_mm": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 8,
+         "items": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 3000
+         }
+        },
+        "shelves_adjustable": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 12
+        },
+        "shelves_fixed": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 6
+        }
+       },
+       "required": [
+        "front"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_add_cabinet_to_each_wall",
+   "description": "Add one cabinet of the same type to every wall that has no cabinets yet - a fast way to start a room. Choose the type: base (floor cabinet), wall (an upper cabinet), tall (a pantry or oven cabinet), or shelving (open shelves). Walls that already have a cabinet are left alone, so it never piles cabinets up. A wall holding only a filler, an end panel or an appliance still counts as empty, because none of those is a cabinet. Set each cabinet's size next. This only adds cabinets, so it does not ask to confirm.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "base",
+       "wall",
+       "tall",
+       "shelving"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_add_island",
+   "description": "Add a kitchen island to the floor plan. It starts at a standard 1800 mm by 900 mm; set its size next.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_add_wall",
+   "description": "Add another wall to the room. A new wall starts with no length set and runs the full height of the room (the project's ceiling height); set its length next so the drawing is right.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_answer_open_question",
+   "description": "Answer one thing the sketch could not read - a wall length, a corner angle, or exactly where an opening or a run of cabinets sits on its wall. Give the question_id exactly as it was asked (read the current design or the sketch's own open questions first to get it), plus whichever of value_mm, value_deg, or x0_mm/x1_mm together answers that one question; free-text answers to a question with no matching field go in answer_text. This does not change the design by itself - it only clears the question - and it never needs a confirm turn.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "question_id": {
+      "type": "string"
+     },
+     "value_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 30000
+     },
+     "value_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "x0_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30000
+     },
+     "x1_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30000
+     },
+     "answer_text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "question_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_apply_room_preset",
+   "description": "Point the room's corners into a common shape: straight (one wall), l (an L shape), u (a U shape), or g (a G shape). Wall lengths stay as they are. If the design already has cabinets this is a big change, so the app asks the customer to confirm first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "shape": {
+      "type": "string",
+      "enum": [
+       "straight",
+       "l",
+       "u",
+       "g"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "shape"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_assign_all_material",
+   "description": "Stamp a material for one part of the box onto every EXISTING cabinet - a deliberate per-cabinet exception, NOT the way to set the job's material. A stamped value permanently opts each cabinet out of following the job: change the job's material later and these cabinets will not move, and the next cabinet added will not match them. For \"make every carcass birch plywood\" or \"use the same door material on all cabinets\", call set_project_default_material instead - it sets the default every cabinet follows, including cabinets added later. Use this stamp for example to give just the uppers a contrasting door material. Choose the part (role): carcass (the box), door, back, applied (visible end panels), drawerbox, drawerbottom, or faceframe. Cabinet boxes and backs are built from sheet goods, so a hardwood is refused for carcass and back; face frames are built from hardwood, so a sheet good is refused for faceframe; a refused pick comes back with the reason, so tell the customer the reason. material_id is the id of a material already in the project (read the current design first: the `materials` list gives each project material's id, name and type). Optionally limit it to one cabinet type with scope: all, base, wall (upper), tall, or shelving. Every scope covers cabinets only: a filler, an end panel and an appliance are never given a cabinet part material by this, whatever the scope, because none of them is a cabinet. Set a filler's or an end panel's own board material on that piece itself. One undo restores the previous materials.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "carcass",
+       "back",
+       "applied",
+       "drawerbox",
+       "drawerbottom",
+       "door",
+       "faceframe"
+      ]
+     },
+     "material_id": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "all",
+       "base",
+       "wall",
+       "tall",
+       "shelving"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "role",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_band_all_edges",
+   "description": "Stamp a specific edgebanding choice onto every EXISTING cabinet's zone - a deliberate per-cabinet exception, NOT the way to set the job's edgebanding. A stamped value permanently opts each cabinet out of following the project edgebanding: change the job's edgebanding later and these cabinets will not move. For \"use this edgebanding for the whole job\", call set_project_banding_default instead - it sets the default every unset cabinet inherits, including cabinets added later. Use this stamp for example to \"edgeband all the door edges\" with a contrasting edgebanding, or to state a deliberate raw edge. Zones: sides (the box sides, top and bottom), doors (door and drawer-front edges), applied (visible end-panel edges), shelves (shelf front edges), drawerbox (the drawer boxes themselves), exposed (the visible edges: sides, doors and applied together), or all (every zone). material_id is the id of an edgebanding material already in the project (read the current design first: the `materials` list gives each project material's id, name and type). There are THREE answers, not two, and they mean different things: an id edgebands that zone with that material; the exact string \"none\" means DELIBERATELY no edgebanding, a bare edge the user wants, which the project default will never overwrite; and a blank \"\" CLEARS the zone so it follows its neighbor zone and then the project default. Only use \"none\" when the user actually asks for no edgebanding - never as a way to clear a zone. Optionally limit it to one cabinet type with scope: all, base, wall (upper), tall, or shelving. Every scope covers cabinets only: a filler, an end panel and an appliance are never edgebanded by this, whatever the scope, because none of them is a cabinet. One undo restores the previous edgebanding.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "zone": {
+      "type": "string",
+      "enum": [
+       "sides",
+       "doors",
+       "applied",
+       "shelves",
+       "drawerbox",
+       "exposed",
+       "all"
+      ]
+     },
+     "material_id": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "all",
+       "base",
+       "wall",
+       "tall",
+       "shelving"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "zone",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_clear_wall_anchor",
+   "description": "Put a free standing wall back into the room's run, so it starts where the wall before it ends and turns off it by its corner angle again. Give the wall's id. The wall MOVES when this happens, because it goes back to the end of the wall before it. This is the opposite of set_wall_anchor. A wall that is already part of the run is left alone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "wall_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_delete_cabinet",
+   "description": "Remove a cabinet from the design. This cannot be undone, so the app asks the customer to confirm before it is removed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "cabinet_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "cabinet_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_discard_sketch",
+   "description": "Throw away the pending sketch proposal. Nothing on the job changes. Use this when the customer does not want to keep answering its questions and would rather start over or design by hand instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_get_design_state",
+   "description": "Read the customer's current cabinet design: the walls (with lengths and heights), the cabinets on each wall (displayName, type, width_mm, height_mm, depth_mm, front style, shelves, plus their current materials and bandingMaterials assignments as material ids), any kitchen islands, the project's materials list (each material's id, name and type - sheet, banding, or hardwood; use these ids for assign_all_material and band_all_edges; a material the job follows by default for a part names those parts in defaultFor, such as carcass, door or applied), the shop's library beyond the project (library: each material's id, name and type; set_project_default_material takes one of these ids too and adds it to the project), and the construction defaults. It also lists every other thing a change names by id or by name, so read the id here and never send a name where an id is asked: cabinetGroups (each group's id and name, for set_cabinet_group), countertops (each countertop material's id and name: set_countertop and set_backsplash take only these ids), edgebanding (the shop's edgebanding beyond the project, for set_project_banding_default only, which puts the one it sets on the job; band_all_edges takes only an edgebanding of the materials list), rooms (the job's rooms by name when it has more than one, the one you are in marked active, for switch_room, rename_room and delete_room), constructionMethods (the shop's saved methods by name, for use_construction_method), hardwareFinishes and hardwareSets (each hardware finish material's id and name, and the shop's saved hardware sets by name, for set_project_surfaces), and sketchQuestions while a sketch is waiting (each question_id answer_open_question takes, with why it is asked). Each island reports where it stands as x_mm and y_mm, the point in the middle of it, measured from the room's own starting corner with x to the right and y down the page; that is the same pair move_island takes, so a move can be worked out from where the island is now. Each island also carries a `sides` list with its front side and its back side, exactly the two sides the island's own panel offers; each side gives its `ref`, which is the string to pass as add_cabinet's wall_id to put a cabinet on that side, and how many cabinets are on it already. A cabinet that already sits on an island carries `islandId` and `islandSide` (front or back) instead of standing on a wall, so say which side it is on rather than reading its wallId out loud. Every length this returns is in millimeters: each wall length_mm and height_mm, each cabinet width_mm/height_mm/depth_mm, each island w_mm/d_mm, and every length inside the construction defaults block. Alongside most of those _mm fields is a matching _display field (length_display, width_display, and so on) - the SAME size already formatted in the customer's own unit; when you say a size out loud, use that _display string exactly as given rather than converting the _mm number yourself. summary.cabinets counts only real cabinets (base/wall/tall/shelving/corner/island units); fillers, end panels, and freestanding appliances (a fridge, range, or hood drawn as a cabinet) are counted separately under summary.parts - never add them into \"how many cabinets\". summary.appliances is a different thing again: HOSTED appliances (a sink, faucet, or cooktop that rides on top of a cabinet), not the freestandingAppliances in summary.parts. Each cabinet also reads back every field the cabinet writes take, under the write's own name and in its units, so what you wrote is what you read: wall_id, door_count, drawer_count, drawer_heights_mm (top first), shelves_adjustable, shelves_fixed, closet_rod, exposed_sides, gap_mm, mount_height_mm, base_top, scribe_mm, zones, run_position (its place along its run, 1 at the start), and, where the cabinet holds them, back and nailers (its box), construction_settings (its own construction settings), sink and faucet (on a base), corner_type, door_wall, blind_width_mm, filler_mm, back_chamfer_mm and lazy_susan (a corner cabinet), and grain_group with grain_group_sides. Each cabinet's displayName is the exact name the customer sees on screen (for example \"Base, 2 doors\" or \"Sink base\", with \"(2)\" marking a true duplicate) - refer to cabinets by that name and never invent size-code identifiers. This is the ONLY trustworthy source of the current dimensions and counts - always read it before answering anything about the current design, and never guess a measurement or re-total the cabinets array yourself. Read-only: it changes nothing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_move_island",
+   "description": "Move an island to a place on the floor plan. Give the island's id and where its middle goes, in millimeters. The point is measured from the room's own starting corner, the same way a free standing wall is placed: x goes to the right, y goes down the page, and either may be negative for a spot to the left of or above that corner. Read the current design first: every island reports where it is now as x_mm and y_mm, so you can move it by a distance from where it stands rather than guessing. The point is the middle of the island, so changing its size later keeps it on the same spot. This moves the island and everything on both of its sides; it changes no cabinet size and no cut. It can be put anywhere, including somewhere that leaves too little room to walk, so say what you are doing and check the aisle with the customer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "island_id": {
+      "type": "string"
+     },
+     "x_mm": {
+      "type": "number",
+      "minimum": -1000000,
+      "maximum": 1000000
+     },
+     "y_mm": {
+      "type": "number",
+      "minimum": -1000000,
+      "maximum": 1000000
+     }
+    },
+    "required": [
+     "id",
+     "island_id",
+     "x_mm",
+     "y_mm"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_send_to_cut_list",
+   "description": "Send the finished design to the Cut List Optimizer to produce the shop-ready cut list. The app checks the design first and tells you plainly if a piece cannot be used. This is a big step, so the app asks the customer to confirm before sending.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_all_handle_type",
+   "description": "Set the handle style on every cabinet at once - for example \"make the whole kitchen Gola\" or \"put bar pulls on everything\". Handle types: gola (handleless C-profile), bar-pull, cup-pull, knob, j-pull, edge-pull, push-to-open, touch-latch, or inherit (follow the project default). Some handles (gola, j-pull, edge-pull) shorten the door face at the grip edge (top on base/tall cabinets, bottom on uppers for Gola), and the drawing updates to match. Optionally limit it to one cabinet type with scope: all, base, wall (upper), tall, or shelving. Every scope covers cabinets only: a filler, an end panel and an appliance never get a handle from this, whatever the scope, because none of them has a door or a drawer to open. One undo restores the previous handles.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "handle_type": {
+      "type": "string",
+      "enum": [
+       "gola",
+       "bar-pull",
+       "cup-pull",
+       "knob",
+       "j-pull",
+       "edge-pull",
+       "push-to-open",
+       "touch-latch",
+       "inherit"
+      ]
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "all",
+       "base",
+       "wall",
+       "tall",
+       "shelving"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "handle_type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_drawer_count",
+   "description": "Set how many drawers a cabinet's front has, from 1 to 8. The app spaces them to fill the cabinet face. If the cabinet's front is not already a drawer bank, this switches the front to a drawer bank. This works on cabinets only: a filler, an end panel and an appliance are single boards or bought units with no front to build, so asking for drawers on one is refused.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "cabinet_id": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     }
+    },
+    "required": [
+     "id",
+     "cabinet_id",
+     "count"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_grain_direction",
+   "description": "Set which way the wood grain runs on the parts of a cabinet, and put it on the cut list - for example \"run the grain up and down on the uppers\", \"make the drawer fronts run left to right\" or \"run the shelves front to back\". part says which parts: fronts (doors, drawer fronts, end panels and fillers, which is what you get when you leave it out), all, or one kind of part: side, partition, end_panel, back, top, bottom, shelf, toe_face, door, drawer_front, filler, drawer_box_bottom, tray_bottom, drawer_box_wall, tray_wall, hinge_cleat, stretcher, nailer, toe_base, gusset. direction: up (up and down), across (left to right), deep (front to back), length or width (along the long side or across the short side of a strip), none (free to turn, for melamine or a painted slab; solid wood always has a grain, so it cannot be free to turn), or default (back to the default; inherit means the same). The older words vertical (up and down) and horizontal (sideways) still work. Each kind of part has only its own two directions plus free to turn: a top, a bottom and a shelf have across and deep, a side has up and deep, a door has up and across. A kind that does not have the direction you ask for is left as it was, and the reply names it; so is a part that cannot take it (solid wood cannot be free to turn), and the reply says how many. Optionally limit it to one cabinet type with scope: all, base, wall (upper), tall, or shelving - so \"grain up and down on the uppers\" uses scope wall. Every scope covers cabinets only: a filler, an end panel and an appliance are never included, whatever the scope, because none of them is a cabinet. Set apply_to_project to true to make it the whole project's default instead: every cabinet then follows it (a cabinet that had its own choice for that part gives it up, unless a part of that kind cannot take it), cabinets added later start from it, and scope does not apply. A part the person set one by one on its part card keeps its own direction, and the reply says how many. Frame pieces (the stiles and rails of a face frame or a five-piece door) always run along their length, and so does a drawer or tray wall cut from solid wood, so no direction moves them. You can read what is chosen: each cabinet lists grainChoice (a direction per kind of part) and grainPieces (a direction for one part), and defaults.grainChoice holds the project's. The cut list carries the direction; the 3D view shows it on fronts only. One undo restores the previous grain.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "up",
+       "across",
+       "deep",
+       "length",
+       "width",
+       "none",
+       "default",
+       "vertical",
+       "horizontal",
+       "inherit"
+      ]
+     },
+     "part": {
+      "type": "string",
+      "enum": [
+       "fronts",
+       "all",
+       "side",
+       "partition",
+       "end_panel",
+       "back",
+       "top",
+       "bottom",
+       "shelf",
+       "toe_face",
+       "door",
+       "drawer_front",
+       "filler",
+       "drawer_box_bottom",
+       "tray_bottom",
+       "drawer_box_wall",
+       "tray_wall",
+       "hinge_cleat",
+       "stretcher",
+       "nailer",
+       "toe_base",
+       "gusset"
+      ]
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "all",
+       "base",
+       "wall",
+       "tall",
+       "shelving"
+      ]
+     },
+     "apply_to_project": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "direction"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_island_dim",
+   "description": "Change an island's size. Give the island's id, the key (w_mm for width or d_mm for depth), and the new size in millimeters. Allowed ranges: w_mm (width) 300 to 6000 mm; d_mm (depth) 300 to 2500 mm.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "island_id": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string",
+      "enum": [
+       "w_mm",
+       "d_mm"
+      ]
+     },
+     "value_mm": {
+      "type": "number",
+      "minimum": 300,
+      "maximum": 6000
+     }
+    },
+    "required": [
+     "id",
+     "island_id",
+     "key",
+     "value_mm"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_project_banding_default",
+   "description": "Set the edgebanding for the WHOLE JOB - the project default every cabinet inherits. Use this when the customer says things like \"use walnut edgebanding for this job\", \"edgeband everything with white PVC\", or \"change the job's edgebanding\": every cabinet that has not stated its own edgebanding follows it, and so does every cabinet added later. Cabinets that stated their own edgebanding keep it. material_id is the id of an edgebanding material already in the project (read the current design first: the `materials` list gives each id, name and type); an empty string \"\" clears the default. This is almost always the right edgebanding verb - reach for band_all_edges only when the customer genuinely wants a per-cabinet exception stamped on, because a stamped value permanently stops those cabinets following the job edgebanding. One undo restores the previous default.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_project_default_material",
+   "description": "Set the material for one part of the box for the WHOLE JOB - the project default every cabinet follows. Use this when the customer says things like \"use birch ply for all the boxes\", \"make the doors walnut\", or \"change the job's door material\": every cabinet that has not had that part picked by hand follows it, and so does every cabinet added later. Cabinets with a material somebody chose by hand keep it. role is the part: carcass (the box), door, back, applied (visible end panels), drawerbox, drawerbottom, or faceframe - a job has its own answer for every one of them, and the box answer is what shelves, nailers, stretchers and toe kicks are cut from. To put one board on several parts at once (the whole job in white melamine), pass roles, the list of parts, instead of role: it is one step on the plan card and one done line. A part with no board of its own follows another part's board: the doors, the back, the applied end panels and the drawer boxes follow the box (carcass) board, and the drawer bottoms follow the back board, then the box board; the answer names every part the board now sets on the job, so read it rather than guess. A part you do not list keeps the board it has now: when the board you set would also move a part that follows it, that part is set back to the board it was cut from, and the answer says which; list a part in roles to move it too, so list every part the person asked for. Cabinet boxes and backs are built from sheet goods, so a hardwood is refused for carcass and back; face frames are built from hardwood, so a sheet good is refused for faceframe; doors, drawer fronts, drawer boxes, drawer bottoms and applied end panels take either. A refused pick comes back with the reason, so tell the customer the reason and offer a board that fits. material_id is the id of a material already in the project (read the current design first: the `materials` list gives each id, name and type); edgebanding, countertops and hardware finishes are not cut stock and are refused. This is almost always the right material verb - reach for assign_all_material only when the customer genuinely wants a per-cabinet exception stamped on, because a stamped value permanently stops those cabinets following the job. One undo restores the previous default.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "carcass",
+       "back",
+       "applied",
+       "drawerbox",
+       "drawerbottom",
+       "door",
+       "faceframe"
+      ]
+     },
+     "roles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+       "type": "string",
+       "enum": [
+        "carcass",
+        "back",
+        "applied",
+        "drawerbox",
+        "drawerbottom",
+        "door",
+        "faceframe"
+       ]
+      }
+     },
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_project_defaults",
+   "description": "Change the project's construction defaults (the customer's own project settings for THIS project): the settings a new cabinet starts from, and that every cabinet which has not been given its own value follows. Pass `defaults` as an object mapping setting names to new values, for example { \"carcassThickness\": 19, \"handleType\": \"bar-pull\", \"nailerPosition\": \"outside\" }. The setting names are exactly the keys you can see in the `defaults` block from get_design_state, so read that first. Every length is in millimeters. Only known project settings can be changed: an unknown name is refused, and nothing outside the known list is ever written. If a number is outside its safe range it is clamped into range and the change is reported back so you can tell the customer plainly. This updates the current project only; it never changes the customer's company standards (saving those is a separate step the customer confirms on the setup review).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "defaults": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "defaults"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_project_front_style",
+   "description": "Point this project at one of the shop's saved front styles - the named door and drawer-front construction every cabinet follows unless somebody picked a style on that cabinet by hand. Read the current design first: the `frontStyles` list gives each saved style's id, name and how its front is built (slab, shaker, raised-panel, 5-piece or glass), and front_style_id must be an id from that list. Use applies_to to say which half of the kitchen you mean: \"project\" (the default) sets the style the whole job follows, and \"uppers\" sets a separate style for the wall cabinets only - that is how \"give me glass uppers over slab bases\" is done, two calls, and neither one disturbs the other. Pass an empty string for front_style_id to stop following a style: on the project that puts the job back to answering its own front questions, and on the uppers it puts the wall cabinets back on whatever the rest of the project follows. A front style decides real cut sizes (the frame stile and rail widths, the panel gaps, the glass clearance), so the drawing and the cut list change with it. Cabinets somebody gave their own front style keep it. One undo puts the previous style back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "front_style_id": {
+      "type": "string"
+     },
+     "applies_to": {
+      "type": "string",
+      "enum": [
+       "project",
+       "uppers"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "front_style_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_view_mode",
+   "description": "Switch which view the customer sees: elevation (the flat, straight-on wall view), plan (the floor plan from above), or three (the 3D view).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "elevation",
+       "plan",
+       "three"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "mode"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_wall_anchor",
+   "description": "Make a wall free standing and say exactly where it goes. Give the wall's id, where it starts as a point on the floor plan in millimeters, and the direction it runs in degrees. The point is measured from the room's own starting corner: x goes to the right, y goes down the page, and either may be negative for a spot to the left of or above that corner. The heading is 0 for a wall running to the right, 90 for one running down the page, -90 for one running up. Its cabinets stand on its room side, which is to the right of the way it runs as the plan is drawn (y down): a wall running at 0 degrees has its cabinets below it, toward larger y; at 180 degrees, above it, toward smaller y; at 90, to its left on the page; at -90, to its right. So two runs that face each other across a room (a galley) run in opposite directions, the far one starting at the far end, for example the first wall from (0, 0) at 0 degrees and the facing wall from (its length, the gap) at 180 degrees. The first wall starts the room at its own corner and needs no anchor; walls after it carry on from it unless anchored. Use this for a peninsula, an island wall, or a back-to-back run: the wall no longer meets the wall before it, so it has no corner there and its corner angle stops mattering. Walls listed after it carry on from its far end, so a free standing run can turn and become an L. To put it back in the room's run, use clear_wall_anchor.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     },
+     "x_mm": {
+      "type": "number",
+      "minimum": -1000000,
+      "maximum": 1000000
+     },
+     "y_mm": {
+      "type": "number",
+      "minimum": -1000000,
+      "maximum": 1000000
+     },
+     "heading_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     }
+    },
+    "required": [
+     "id",
+     "wall_id",
+     "x_mm",
+     "y_mm",
+     "heading_deg"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_wall_dim",
+   "description": "Set a wall's length, height or thickness. Give the wall's id, the key to change (length_mm for how wide the wall is, height_mm for how tall that wall is, or thickness_mm for how thick that wall is drawn on the floor plan), and the new size in millimeters. Allowed ranges: length_mm 300 to 30000 mm; height_mm 600 to 4200 mm; thickness_mm 1 to 500 mm. A wall's height is only needed when that wall does NOT reach the ceiling - a half wall, a pony wall, or a wall stopping under a soffit. Every wall runs to the ceiling unless it is given its own height, and the room's ceiling height is a project parameter, not a wall size, so do not set a wall height just to change the ceiling. A wall's thickness is only needed when that ONE wall is not the usual thickness for the plan - a wall with plumbing or ducting furred out behind it, or a light partition. Use it for that wall alone; to put a wall back on the plan's usual thickness, use set_wall_to_plan_thickness. Wall thickness changes where the wall sits on the drawing and cuts nothing. The drawing updates right away.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string",
+      "enum": [
+       "length_mm",
+       "height_mm",
+       "thickness_mm"
+      ]
+     },
+     "value_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 30000
+     }
+    },
+    "required": [
+     "id",
+     "wall_id",
+     "key",
+     "value_mm"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_wall_to_ceiling",
+   "description": "Make a wall run the full height of the room again, removing any height set on that wall. Give the wall's id. Use this to undo a half wall, a pony wall, or a wall that was set to stop under a soffit. A wall handled this way follows the project's ceiling height from then on, so if the ceiling height changes later, that wall changes with it. This is the opposite of giving the wall its own height with set_wall_dim.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "wall_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_wall_to_plan_thickness",
+   "description": "Put a wall back to the usual wall thickness for this plan, removing any thickness set on that wall alone. Give the wall's id. Use this to undo a furred-out plumbing wall or a light partition that was given its own thickness. A wall handled this way follows the plan's usual thickness from then on. This is the opposite of giving the wall its own thickness with set_wall_dim. Wall thickness changes where the wall sits on the drawing and cuts nothing. A wall that is already on the plan's usual thickness is left alone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "wall_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_set_wall_turn",
+   "description": "Set the corner angle where a wall meets the wall before it, for the floor plan. Give the wall's id and the turn in degrees: 90 turns one way, -90 the other, 0 keeps it in line, and any angle in between works too (45 for a corner cut across, 30 for a shallow bay). This applies only to walls after the first one, and only to walls that are joined to the run: a free standing wall is pointed with set_wall_anchor instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "wall_id": {
+      "type": "string"
+     },
+     "deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     }
+    },
+    "required": [
+     "id",
+     "wall_id",
+     "deg"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "designer_update_cabinet_dim",
+   "description": "Change one cabinet's size. Give the cabinet's id, the key (width, height, or depth), and the new size in millimeters. Usual ranges for a cabinet box: width 100 to 3000 mm; height 100 to 3000 mm; depth 75 to 1200 mm. A box size under the bottom of its range is refused. A box size above the top of its range, up to 10000 mm, is made as drawn, and the answer carries a note to check it: tell the customer that note. A filler or end panel is a single board, so each of its dimensions may go as low as 3 mm (e.g. a 75 mm filler width, an 18 mm end-panel thickness). A box sitting on a tall or a base moves with that cabinet's height, and the answer says where it went; a height that would push it through the ceiling is refused.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The saved design's id, as list_projects gave it."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Which project inside the design. Leave it out for the one the person last had open."
+     },
+     "cabinet_id": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string",
+      "enum": [
+       "width",
+       "height",
+       "depth"
+      ]
+     },
+     "value_mm": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10000
+     }
+    },
+    "required": [
+     "id",
+     "cabinet_id",
+     "key",
+     "value_mm"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_add_part",
+   "description": "Add one part, exactly as the Add a part dialog does (its Add part button runs). width and length are the finished sizes as text. It is read the way the page reads its own box: a bare number is in the page's unit, and a suffix (mm, cm, in, \") or a fraction like 3/4 says its own. material_id must be one of the materials get_cutlist_state lists (add the sheet with add_stock first if it is not stocked). qty defaults to 1, type to panel, and grain to the type's usual direction (length = runs along the length, width = runs along the width, none = no grain). cabinet groups the part in the Cut List \"By cabinet\" view. The layout is not re-nested; call generate_layout after. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "width": {
+      "type": "string"
+     },
+     "length": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "material_id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "panel",
+       "door",
+       "drawer",
+       "shelf",
+       "back",
+       "other"
+      ]
+     },
+     "grain": {
+      "type": "string",
+      "enum": [
+       "length",
+       "width",
+       "none"
+      ]
+     },
+     "cabinet": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "width",
+     "length",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_add_parts",
+   "description": "Add many parts at once, exactly as Bulk add does: rows is the text the person would paste, one part per line, columns Label, Width, Length, Qty, Type, Grain, separated by commas or tabs (a header line is skipped; Qty, Type and Grain may be left blank). It is read the way the page reads its own box: a bare number is in the page's unit, and a suffix (mm, cm, in, \") or a fraction like 3/4 says its own. material_id, when given, sets every new part's material the way the material box does; without it the parts arrive with no material, as Bulk add leaves them. Lines the page cannot read are skipped and named. Always asks first, saying how many parts it adds.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rows": {
+      "type": "string"
+     },
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rows"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_add_remnant",
+   "description": "Add an offcut to the remnant rack, exactly as Sheet Stock's \"Add a remnant\" does: the material, thickness and grain are the library sheet's (library_material_id from get_stock), the size is the offcut's own. length and width are text. It is read the way the page reads its own box: a bare number is in the page's unit, and a suffix (mm, cm, in, \") or a fraction like 3/4 says its own. qty defaults to 1; cost is optional text. Two offcuts of the same sheet at the same size are one rack row with a higher count. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "library_material_id": {
+      "type": "string"
+     },
+     "length": {
+      "type": "string"
+     },
+     "width": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "cost": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "library_material_id",
+     "length",
+     "width"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_add_stock",
+   "description": "Add a full sheet to Sheet Stock from the person's Materials Library, exactly as \"Add from your Materials Library\" does: the material, thickness, sheet size and grain are the library's. library_material_id comes from get_stock's library_sheets. If that sheet is already stocked, its row is brought up to date from the library instead of being added twice. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "library_material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "library_material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_assign_material",
+   "description": "Set the sheet material for a group of parts - every door, every part on one cabinet, or every part in the project - exactly the way the Parts tab's \"Bulk edit -> Set the material\" control does; it runs the SAME write, never a second copy of it. group_id must be one of the assign_scopes get_cutlist_state lists right now, and material_id must be one of the materials it lists - both come from the project's own Sheet Stock and current parts, never invented. This always asks for confirmation before anything changes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "group_id": {
+      "type": "string"
+     },
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "group_id",
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_delete_part",
+   "description": "Delete one part from this project, exactly as a row's Delete button does after its own confirm. part_id comes from get_parts. It cannot be undone from chat. Always asks first, naming the part.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "part_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "part_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_download_cnc_pack",
+   "description": "Save the CNC shop pack for the current layout to the person's computer, exactly as the Download CNC shop pack button does: one zip with a layered DXF for every sheet and every part, the parts list (CSV), the hole list (holes.csv) and a README, for the shop that owns the CNC machine to bring into its own CAM software. Every part is drawn from the face that is drilled, and that face goes up: sides from the inside, doors from the back, a left and a right part already the right way round. The 32 mm holes, the hinge cups and the hinge plate screws are drawn; a hole with no depth set is on its own _ZNOTSET layer, never guessed. It changes nothing in the project. The layout must be current (generate_layout first when needs_regenerate is true). Always asks first, and the file is saved when the person says yes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_edit_part",
+   "description": "Change one part, exactly as a row's Edit dialog and its Save changes button do. part_id comes from get_parts; give only the fields that change (the others stay exactly as saved, to the millimeter). It is read the way the page reads its own box: a bare number is in the page's unit, and a suffix (mm, cm, in, \") or a fraction like 3/4 says its own. A material change the page refuses for this kind of part comes back as the page's own reason. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "part_id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "width": {
+      "type": "string"
+     },
+     "length": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "material_id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "panel",
+       "door",
+       "drawer",
+       "shelf",
+       "back",
+       "other"
+      ]
+     },
+     "grain": {
+      "type": "string",
+      "enum": [
+       "length",
+       "width",
+       "none"
+      ]
+     },
+     "cabinet": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "part_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_generate_layout",
+   "description": "Generate the layout again from the project's parts, Sheet Stock and Layout Options, exactly as the Generate layout button does (the page's own nesting engine places every part; nothing here works out a sheet). Use it when get_cutlist_state says needs_regenerate, or after changing parts, stock or options. If the sheets carry hand moves, the new layout replaces them, and the confirm card says so. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_get_cost_report",
+   "description": "Read what this layout costs and what to buy, exactly as the Layout tab's \"Buy this\" card and Project cost card show it: the one-sentence buy headline, the total (partial is true when some material has no price yet), one cost row per material with the note that says why a row is unpriced, and the buy list (sheets by size, edgebanding length, boards, bought hardware). Every number is the page's own; when needs_regenerate is true there is no report until the layout is generated again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_get_cutlist_state",
+   "description": "Look at this project's cut list as it stands right now: the material groups in the current layout, how many sheets each needs and its yield, any parts that did not place, which materials this project stocks (for assign_material), and which part groups a material can be set for (for assign_material). It also carries the problems the page's stop sign shows right now (each in the sign's own words), the Layout Options as the form shows them, how many parts and stock rows there are, and whether the sheets carry hand moves. Call this before answering any question about sheets, yield or materials, and before calling assign_material or mark_sheet_nested - it is the only reliable source, and every number in it comes from the page's own nesting engine, never worked out here.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_get_parts",
+   "description": "List every part in this project the way the Parts tab lists it: its part_id (for edit_part and delete_part), label, cabinet, type, finished width and length (already written in the page's unit), quantity, material and grain. Read this before changing or deleting a part, and after adding parts to see them as the page saved them.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_get_stock",
+   "description": "List the Sheet Stock tab: every stocked sheet and remnant (material, thickness, size, how many, whether it is an offcut), and the sheet materials in the person's Materials Library that add_stock and add_remnant can add, each with its library_material_id. Read this before add_stock or add_remnant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_mark_sheet_nested",
+   "description": "Mark a sheet from the current cut layout as cut and update the offcut rack for the WHOLE current layout - the same \"I cut this job: update my rack\" action the Layout tab offers, not a partial per-sheet update (the rack update always applies to every sheet in the current nest together, since that is what the underlying action does). sheet_id must be one of the sheets get_cutlist_state lists right now. nested must be true; this cannot be undone from chat.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet_id": {
+      "type": "string"
+     },
+     "nested": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "sheet_id",
+     "nested"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cutlist_set_layout_options",
+   "description": "Change the Layout Options form, each field set the way a person sets it on the page: kerf, edge_trim and min_offcut (the smallest offcut worth keeping) are lengths written as text. It is read the way the page reads its own box: a bare number is in the page's unit, and a suffix (mm, cm, in, \") or a fraction like 3/4 says its own. strategy, cut_method, first_cut and cutting_passes pick one of the form's own choices; allow_rotate is the CNC rotate box. A new cut method, first cut or number of passes generates the layout again at once, the way the page does; the others take effect when the layout is next generated (get_cutlist_state then says needs_regenerate). Give only the fields that change. Always asks first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kerf": {
+      "type": "string"
+     },
+     "edge_trim": {
+      "type": "string"
+     },
+     "min_offcut": {
+      "type": "string"
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "remnants",
+       "yield"
+      ]
+     },
+     "cut_method": {
+      "type": "string",
+      "enum": [
+       "table",
+       "track",
+       "panel",
+       "cnc"
+      ]
+     },
+     "first_cut": {
+      "type": "string",
+      "enum": [
+       "rip",
+       "cross"
+      ]
+     },
+     "cutting_passes": {
+      "type": "string",
+      "enum": [
+       "2",
+       "3"
+      ]
+     },
+     "allow_rotate": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_add_hardware",
+   "description": "Add a new item to your hardware library, the same as the Add hardware button: a drawer slide, hinge, hinge plate, pull, knob, leg, shelf pin, connector, channel profile or channel cap. name and hardware_type are needed; give the maker, the SKU, the price and the product link only as the person said them, never a number or a code you supplied. unit_price is the price of one piece in dollars. A new slide starts with the page's usual slide specs, which the person sets on the page. The person is always asked to confirm first. The item saves to the account in the background: the result says saving, and get_hardware_state's lastChange says when it saved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "hardware_type": {
+      "type": "string",
+      "enum": [
+       "slide",
+       "hinge",
+       "hinge_plate",
+       "pull",
+       "knob",
+       "leg",
+       "shelf_pin",
+       "connector",
+       "channel_profile",
+       "channel_cap"
+      ]
+     },
+     "manufacturer": {
+      "type": "string"
+     },
+     "sku": {
+      "type": "string"
+     },
+     "unit_price": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "product_url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "hardware_type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_delete_hardware",
+   "description": "Delete an item from your hardware library, the same as the Delete button in its drawer: it no longer appears when hardware is picked for a project. A built-in item cannot be deleted. Read get_hardware_state or search_hardware first so hardware_id is a real id, and name the item. The person is always asked to confirm first, every time. The delete saves to the account in the background: the result says saving, and get_hardware_state's lastChange says when it is done.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "hardware_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hardware_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_get_hardware_state",
+   "description": "Look at your hardware library exactly as this page currently shows it: name, type, maker, SKU, price and specs for every slide, hinge, pull, knob, leg and other item in view, plus how many more items exist beyond whatever type or source filter is active right now (libraryTotal versus shownCount in the result, and a filters block naming what is narrowing the view). Call this before answering anything about what hardware exists, what something costs, or what its specs are - it is the only reliable source. If libraryTotal is bigger than shownCount, a filter is hiding some of the library; say so instead of telling someone an item does not exist.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_search_hardware",
+   "description": "Find hardware by name, maker or SKU - literally the same search this page's own search box runs, over whatever the page's own type and source filters currently show. Use it to turn what a person said - \"the soft-close slide\", \"the Blum hinge\" - into the real saved item before answering. The result's filters block names what is narrowing the search right now; if it returns nothing and a filter is active, say so and suggest widening it before concluding the item is not in the library. Never guess which item someone meant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_set_hardware_hidden",
+   "description": "Hide an item in your hardware library, or show it again, the same as its Hide and Unhide button. hidden true hides it, false shows it. A hidden item is left out when hardware is picked for a project, and still works on any job already using it. A built-in item cannot be hidden. The person is always asked to confirm first. The change saves to the account in the background: the result says saving, and get_hardware_state's lastChange says when it saved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "hardware_id": {
+      "type": "string"
+     },
+     "hidden": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "hardware_id",
+     "hidden"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "hardware_update_hardware",
+   "description": "Change an item already in your hardware library, the same as typing in its drawer: its name, type, maker, SKU, price (unit_price, one piece in dollars) or product link. Give only the fields that change, each exactly as the person said it. Read get_hardware_state or search_hardware first so hardware_id is a real id. A built-in item cannot be changed; it has to be duplicated as the shop's own on the page first. Changing the type of a slide clears its slide specs, as it does on the page. The person is always asked to confirm first. The change saves to the account in the background: the result says saving, and get_hardware_state's lastChange says when it saved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "hardware_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "hardware_type": {
+      "type": "string",
+      "enum": [
+       "slide",
+       "hinge",
+       "hinge_plate",
+       "pull",
+       "knob",
+       "leg",
+       "shelf_pin",
+       "connector",
+       "channel_profile",
+       "channel_cap"
+      ]
+     },
+     "manufacturer": {
+      "type": "string"
+     },
+     "sku": {
+      "type": "string"
+     },
+     "unit_price": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "product_url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hardware_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_add_matching_edgebanding",
+   "description": "Add one edgebanding line to the attached price sheet or quote for each panel (sheet good) on it, named after the panel, of the kind, thickness and width the person says, each written with its unit (for example PVC, 1mm and 15/16\"). Use it only when the person asks for edgebanding to match. The price stays blank unless the person gives one: never make a price up. rows picks the panels by their row numbers from get_price_sheet; left out, every panel gets one. A panel with a swatch picture gives its edgebanding the same picture. Each new line is named after its panel, so check that name against how this person names their own edgebanding rows (naming in get_materials_state) before the person says yes. Changes only the price sheet held in this chat; nothing is added to the shop's library until the person says yes to add_materials_from_price_sheet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rows": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "kind": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "What the edgebanding is made of, as the person says it, for example PVC, ABS or wood veneer."
+     },
+     "thickness": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "The edgebanding thickness with its unit, as the person says it, for example 1mm."
+     },
+     "width": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "The edgebanding width with its unit, as the person says it, for example 15/16\" or 24mm."
+     },
+     "price": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Only a price the person gave, exactly as given. Left out, the price is blank."
+     }
+    },
+    "required": [
+     "thickness",
+     "width"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_add_material",
+   "description": "Add a new row to the shop's material library - a sheet good, a roll of edgebanding, a hardwood, a countertop look or a hardware finish. This creates a library entry every project can later choose, not anything on one project's design. Only \"name\" is required; thickness defaults the way it would if the person pressed \"Add material\" and left it blank. Give a size or a cost only when the person told you the number - if they described a board loosely (\"some 3/4 birch ply\") without a price, add it without a cost field and say the price still needs filling in, rather than guessing one. cost_per_sheet only applies to a sheet good; cost_per_piece, cost_per_lf and cost_per_bf only apply to hardwood, and a hardwood is priced exactly ONE of those three ways at a time - give only the one that matches how the person buys it, never more than one in the same call. Every new row asks the person to confirm before it is saved: the card shows its name, its thickness or width and its SKU, and a price, even a brand-new material's first one, is always on that card. An edgebanding row's edgebanding_type and pre_glued, and a sheet good's core_name (what the supplier calls its core, for example ProCore), are set only when the person said them, and always ask the person to confirm first, showing the value. NAMING: name a new row the way this person names theirs, not the way a supplier's sheet or you would. get_materials_state lists their own rows kind by kind under naming, each with its thickness or width: match where the thickness goes and how it is written, how long a name runs, and how faces are written (for example 1S or 2S). The maker's or product code goes in sku, never in the name; get_materials_state's fields lists where every other fact goes. With no rows of that kind to learn from, put the thickness first, written the way the person's units write it, then a short product and color, then the faces as 1S or 2S when the board is faced on one side or on both, and the maker's codes in sku. The answer's nearest_rows shows the 3 rows of the same type closest in thickness: compare the name you gave with theirs, and if yours does not read like theirs, say so and offer to rename it with update_material.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "What the person picks this row by. Name it the way their own rows are named (see naming in get_materials_state): the thickness where theirs go, a short product and color, faces as they write them. Maker and product codes go in sku, never here."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "sheet",
+       "banding",
+       "hardwood",
+       "countertop",
+       "hardware"
+      ],
+      "description": "A material's type decides which parts the page tags it for: a hardwood for face frames, doors and drawer fronts, end panels, drawer boxes and drawer bottoms, because cabinet boxes and backs are built from sheet goods; a sheet good for doors and drawer fronts, end panels, drawer boxes, drawer bottoms, the cabinet box and backs, because face frames are built from hardwood; edgebanding, a countertop and a hardware finish for none."
+     },
+     "thickness_mm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 300
+     },
+     "sheet_w_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 4000
+     },
+     "sheet_l_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 4000
+     },
+     "species": {
+      "type": "string"
+     },
+     "finish": {
+      "type": "string",
+      "enum": [
+       "finished",
+       "unfinished"
+      ]
+     },
+     "qty_on_hand": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "cost_per_sheet": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "cost_per_bf": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "cost_per_lf": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "cost_per_piece": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "waste_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "manufacturer": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string",
+      "description": "The color the row is drawn in where it has no picture, written #rrggbb. Leave it out when swatch_url is given: the color is then measured from the swatch picture."
+     },
+     "swatch_url": {
+      "type": "string",
+      "maxLength": 2048,
+      "description": "The address of the maker's own swatch picture for this material (a JPG, PNG or WebP file, http or https), found on the maker's product page. Leave it out when you have not found the picture itself."
+     },
+     "source_page": {
+      "type": "string",
+      "maxLength": 2048,
+      "description": "The maker's product page the swatch picture came from (http or https)."
+     },
+     "finish_sides": {
+      "type": "string",
+      "enum": [
+       "none",
+       "one",
+       "both"
+      ],
+      "description": "How many faces of the sheet come factory finished: none, one or both."
+     },
+     "core_type": {
+      "type": "string",
+      "description": "What the sheet is made on, for example MDF, particleboard, birch plywood or Baltic birch."
+     },
+     "panel_grade": {
+      "type": "string",
+      "enum": [
+       "G1S",
+       "G2S"
+      ],
+      "description": "Good one side (G1S) or good two sides (G2S)."
+     },
+     "thickness_nominal": {
+      "type": "string",
+      "description": "The thickness as it is printed or called, for example 3/4\" or 18mm. The actual thickness is thickness_mm."
+     },
+     "rough_thickness_mm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 300,
+      "description": "The rough (before milling) thickness of a hardwood, in millimeters."
+     },
+     "supplier": {
+      "type": "string",
+      "description": "Where the shop buys it."
+     },
+     "sku": {
+      "type": "string",
+      "description": "The maker's or supplier's product code or item number, for example J0748. A code goes here and never in the name."
+     },
+     "edgebanding_width_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 300,
+      "description": "How wide the edgebanding is, in millimeters. Its thickness is thickness_mm."
+     },
+     "roll_length_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2000000,
+      "description": "How long one roll of edgebanding is, in millimeters."
+     },
+     "stock_length_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 12000,
+      "description": "The length a hardwood piece is sold at, in millimeters. A piece price is quoted against it."
+     },
+     "board_width_mm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "The width a hardwood board is sold at, in millimeters."
+     },
+     "quote_ref": {
+      "type": "string",
+      "description": "The reference or number on the supplier's quote this price came from."
+     },
+     "quote_date": {
+      "type": "string",
+      "description": "The day of that quote, written YYYY-MM-DD."
+     },
+     "note": {
+      "type": "string",
+      "description": "A free note about this material, for example that a one-sided panel has a phenolic backer."
+     },
+     "veneer_grade": {
+      "type": "string",
+      "enum": [
+       "AA",
+       "A",
+       "B",
+       "C",
+       "D",
+       "Baltic Birch B/BB",
+       "Baltic Birch BB/BB",
+       "Baltic Birch BB/CP",
+       "Baltic Birch CP/CP",
+       "Not applicable"
+      ],
+      "description": "The veneer grade of the face, from the library's own grading ladder."
+     },
+     "thickness_unit": {
+      "type": "string",
+      "enum": [
+       "mm",
+       "in_frac",
+       "in"
+      ],
+      "description": "How the nominal thickness is written: in_frac for fractions of an inch, in for decimal inches, mm for millimeters."
+     },
+     "back_look_id": {
+      "type": "string",
+      "description": "The look on the back face of a one-sided sheet (a phenolic or melamine backer): the look id another material in the library carries, or empty for the same as the face. Only the 3D view reads it."
+     },
+     "edgebanding_width_unit": {
+      "type": "string",
+      "enum": [
+       "mm",
+       "cm",
+       "in",
+       "in_frac"
+      ],
+      "description": "The unit the edgebanding width was sold in: mm, cm, in or in_frac."
+     },
+     "cost_per_roll": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000,
+      "description": "The price of one whole roll of edgebanding. Only for an edgebanding row. Asks the person to confirm like any price."
+     },
+     "edgebanding_type": {
+      "type": "string",
+      "description": "What the edgebanding strip is made of. The listed types are Wood Veneer, ABS and PVC. A type that is not listed is the person's own and is kept as they give it. Set it only when the person said what it is, never from the name or the color. An empty string puts it back to Not Set."
+     },
+     "pre_glued": {
+      "type": "boolean",
+      "description": "true when the roll has hot-melt glue on the back, for an iron or a no-glue edgebander; false when it does not. Set it only when the person said so, never assume it. It cannot be put back to Not Set from chat: the person does that on the page, with Clear beside Pre-Glued."
+     },
+     "core_name": {
+      "type": "string",
+      "description": "What the supplier calls the sheet's core, for example ProCore: it is what the person tells the vendor when they reorder. The core itself (core_type) is unchanged. An empty string clears it."
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_add_materials_from_csv",
+   "description": "Add the rows of a CSV the person gave you to the shop's library, read by the page's own Import CSV reader. csv_text is the whole text, header row first, exactly as the person pasted or attached it; never write or change a cell yourself. The header needs a Name column; the other columns are the ones the library's own Export CSV writes (Type, Thickness (mm), Price Unit, Price and the rest). A row whose name is already in the library is skipped, a row the reader cannot use is left out and named with its line and reason, and nothing already in the library changes. Every price on a row goes in exactly as written, so the person is always asked to confirm first. For a supplier's price list with columns of its own, use the price sheet verbs instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "csv_text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "csv_text"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_add_materials_from_json",
+   "description": "Add the materials in a library file the person gave you (the JSON that the library's own Export JSON writes) to the shop's library, the same as choosing \"Add new\" after Import JSON. json_text is the whole file text exactly as the person gave it. A material whose name or id is already in the library is skipped, and nothing already in the library is changed or removed. Every price in the file goes in exactly as written, so the person is always asked to confirm first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "json_text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "json_text"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_add_materials_from_price_sheet",
+   "description": "Add the ready lines of the attached price sheet to the shop's material library in one step. A new line becomes a new material; a line that matches a material already in the library changes its price only, never its size. Lines still waiting on an answer stay in the sheet, and lines that are not materials are skipped. The person is asked to confirm once for the whole sheet before anything is written, and a saved version of the library is made first so the whole import can be taken back out. Call it only after get_price_sheet shows no question the person still has to answer, and first tell the person what will be added, changed, held and skipped. Afterwards read get_price_sheet and report what saved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_answer_price_sheet_question",
+   "description": "Record the person's answer to one open question from get_price_sheet. question_id is the question's id; choice is one of that question's own choice ids; value is the number or words the person said, in their own units, for a question that asks for one; except_rows lists row numbers the answer should not cover. Record only what the person actually said, and never choose for them. Changes only the price sheet held in this chat; nothing is added to the shop's library.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "question_id": {
+      "type": "string"
+     },
+     "choice": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "except_rows": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    },
+    "required": [
+     "question_id",
+     "choice"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_delete_material",
+   "description": "Delete one material from the shop's library, the same as its Delete button. It leaves the library for every project in the account: a project that used it falls back to the next material available to it. Read get_materials_state first so material_id is a real id, and say which material it is by name. The person is always asked to confirm first, every time.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_duplicate_material",
+   "description": "Add a copy of a material already in the shop's library, the same as its Duplicate button: the copy keeps every size, price and setting and is named after it with \" (copy)\" on the end. Use it as the start of a new material that is like one already there, then change what differs with update_material. Read get_materials_state first so material_id is a real id. The person is always asked to confirm first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "material_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_export_materials_csv",
+   "description": "Save the shop's whole library to the person's computer as a CSV file, the same as the Export CSV button, so they can open it in a spreadsheet or bring it into another account. It changes nothing in the library. The person is always asked to confirm first, and the file is saved when they say yes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_export_materials_json",
+   "description": "Save the shop's whole library to the person's computer as a JSON file, the same as the Export JSON button: the backup that keeps every field and that add_materials_from_json or the page's Import JSON reads back. It changes nothing in the library. The person is always asked to confirm first, and the file is saved when they say yes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_get_materials_state",
+   "description": "Look at the shop's material library as it stands right now - every sheet good, edgebanding roll, hardwood, countertop look and hardware finish on file, with its size and stock/cost fields exactly as the library shows them. This is the shop's shared library, not any one project's picks - it is the same list every project in the account chooses materials from. Call this before answering any question about what materials exist, their sizes, or their cost - it is the only reliable source. It also lists how this person names their own rows (naming: their names kind by kind, each with its thickness or width) and every field a row has (fields), so read it before you name a new row.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Optional: the id of one of the person's saved designs (list_projects); the library of its workspace is read. Leave it out for the person's own."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_get_price_sheet",
+   "description": "Look at the price sheet the person attached for the shop's material library: which files and tabs were read, which column is which and where each came from, how many lines are ready, waiting on an answer, skipped or missing a price, every open question with its choices, which lines match a material already in the library with the old and new price side by side, the note about a material that would be the first of its kind in the library, and whether a saved version of the library is made first. Lines come 50 at a time; rows_from and rows_to pick which row numbers to see. Adds nothing to the library. Call it first whenever a spreadsheet or a picture of a price list has been attached, and again after every answer and after the materials are added. Every size and price in it is already written the way the person reads it, so repeat those strings and never build your own. Each line that would become a new material carries nearest: the 3 rows of the same kind already in the library closest in thickness, so you can compare the name it would get, and the code it carries, with how this person names their own rows (naming in get_materials_state). Each line the yes would write also carries card: the words the one card will show for it, its name, thickness, SKU and price. Give a line its name, SKU or thickness with set_price_sheet_lines.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rows_from": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "rows_to": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_map_price_sheet_columns",
+   "description": "Tell the library import what a column is, for a column get_price_sheet shows with no role. sheet is the tab number from get_price_sheet (0 is the first tab); columns lists each column by its index with one role from the list. Decide a role from the sample values get_price_sheet shows for that column, and use ignore for a column that is not material data. Changes only the price sheet held in this chat; nothing is added to the shop's library.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "columns": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "properties": {
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "role": {
+         "type": "string",
+         "enum": [
+          "name",
+          "description",
+          "species",
+          "product",
+          "thickness",
+          "nominal_thickness",
+          "width",
+          "length",
+          "size",
+          "core",
+          "face_grade",
+          "faces",
+          "finish",
+          "supplier",
+          "sku",
+          "manufacturer",
+          "price",
+          "price_unit",
+          "roll_length",
+          "edgebanding_width",
+          "quantity_break",
+          "ignore"
+         ]
+        }
+       },
+       "required": [
+        "index",
+        "role"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "columns"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_set_price_sheet_lines",
+   "description": "Give lines of the attached price sheet the name, SKU and thickness they go into the shop's library with, before the person is asked. Each entry names one line by its row number from get_price_sheet. name: name the line the way this person names their own rows, not the way the sheet prints it: get_materials_state lists their names kind by kind under naming, and each line of get_price_sheet carries nearest, the 3 rows of the same kind closest in thickness, so match where the thickness goes and how it is written, how long a name runs and how faces are written (for example 1S or 2S). With no rows of that kind to learn from, put the thickness first, written the way the person's units write it, then a short product and color, then the faces as 1S or 2S when the board is faced on one side or on both, and the maker's codes in sku. sku: the maker's or product code goes here, never in the name; an empty sku takes the code off. thickness: only to give a line its actual thickness, with its unit, as the person said it or the sheet prints it (for example 3/4\" or 18mm); never a number you worked out. Changes only the price sheet held in this chat: nothing is added to the shop's library until the person says yes to add_materials_from_price_sheet, whose one card lists every line with its name, thickness and SKU. The answer gives each line as it now stands, with card, the words the card will show for it: read them before you tell the person what the card says.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "properties": {
+        "line": {
+         "type": "integer",
+         "minimum": 1,
+         "description": "The line's row number, as get_price_sheet gives it."
+        },
+        "name": {
+         "type": "string",
+         "maxLength": 160,
+         "description": "What the person picks this row by. Name it the way their own rows are named (see naming in get_materials_state): the thickness where theirs go, a short product and color, faces as they write them. Maker and product codes go in sku, never here."
+        },
+        "sku": {
+         "type": "string",
+         "maxLength": 80,
+         "description": "The maker's or supplier's product code or item number, for example J0748. A code goes here and never in the name."
+        },
+        "thickness": {
+         "type": "string",
+         "maxLength": 40,
+         "description": "The line's actual thickness with its unit, for example 3/4\" or 18mm."
+        }
+       },
+       "required": [
+        "line"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "lines"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_transcribe_price_sheet_rows",
+   "description": "Copy the lines of a picture or a PDF of a printed price list or a supplier's quote into the import for the shop's material library, exactly as printed. Every cell is the text you can see (a size like 4x8 or 3/4, a price like $62.50), never a number you worked out. Send headers once, then the lines 25 at a time; line is the line on the page; a heading is a section line that applies to the lines under it. A cell you cannot read goes in unreadable by its position (the first cell is 0) with its text left empty: never guess it. For a QUOTE, send quote once with the supplier, the maker and the quote date as printed. A line that prices several named colors at one shared price goes in once with colors, one entry per color with its own product code: the import makes one material per color. A line that quotes versions of one product at their own prices (1-sided and 2-sided, two grades) goes in once with variants, each with its label and its printed price: the import makes one material per version. A price unit is copied only when it is printed; never add one. Changes only the price sheet held in this chat; nothing is added to the shop's library.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "headers": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+       "type": "string"
+      }
+     },
+     "quote": {
+      "type": "object",
+      "description": "A supplier's quote: its facts as printed, once, for every line on it.",
+      "properties": {
+       "supplier": {
+        "type": "string",
+        "maxLength": 120,
+        "description": "Who the quote is from, as printed."
+       },
+       "maker": {
+        "type": "string",
+        "maxLength": 120,
+        "description": "The maker of the products, when the quote names one for all of them."
+       },
+       "date": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "The quote date as printed, for example 11/10/2026."
+       },
+       "number": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "The quote number, when printed."
+       }
+      },
+      "additionalProperties": false
+     },
+     "rows": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+       "type": "object",
+       "properties": {
+        "line": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "cells": {
+         "type": "array",
+         "maxItems": 60,
+         "items": {
+          "type": "string"
+         }
+        },
+        "heading": {
+         "type": "string"
+        },
+        "unreadable": {
+         "type": "array",
+         "maxItems": 60,
+         "items": {
+          "type": "integer",
+          "minimum": 0
+         }
+        },
+        "colors": {
+         "type": "array",
+         "maxItems": 60,
+         "description": "The named colors this line prices at its one shared price; one material is made for each.",
+         "items": {
+          "type": "object",
+          "properties": {
+           "color": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The color or decor name as printed, for example Green."
+           },
+           "name": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "The material name to give it, when the person or the quote words it, for example Master Oak Green. Left out, the line's name and the color are used. Name it the way this person names their own rows (see naming in get_materials_state); the product code goes in code or sku, never in the name."
+           },
+           "code": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "This color's own product code as printed."
+           },
+           "swatch_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The address of the maker's own swatch picture for this material (a JPG, PNG or WebP file, http or https), found on the maker's product page. Leave it out when you have not found the picture itself."
+           },
+           "source_page": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The maker's product page the swatch picture came from (http or https)."
+           }
+          },
+          "required": [
+           "color"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "variants": {
+         "type": "array",
+         "maxItems": 20,
+         "description": "The versions of this line's product, each at its own printed price; one material is made for each.",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The version as printed, for example 1-sided or 2-sided."
+           },
+           "name": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "The material name to give it, when the person or the quote words it. Name it the way this person names their own rows (see naming in get_materials_state); the product code goes in code or sku, never in the name."
+           },
+           "price": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "This version's price exactly as printed, for example $310.00 or $9.75/sf."
+           },
+           "code": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "This version's own product code as printed."
+           },
+           "swatch_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The address of the maker's own swatch picture for this material (a JPG, PNG or WebP file, http or https), found on the maker's product page. Leave it out when you have not found the picture itself."
+           },
+           "source_page": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The maker's product page the swatch picture came from (http or https)."
+           }
+          },
+          "required": [
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "swatch_url": {
+         "type": "string",
+         "maxLength": 2048,
+         "description": "The address of the maker's own swatch picture for this material (a JPG, PNG or WebP file, http or https), found on the maker's product page. Leave it out when you have not found the picture itself."
+        },
+        "source_page": {
+         "type": "string",
+         "maxLength": 2048,
+         "description": "The maker's product page the swatch picture came from (http or https)."
+        }
+       },
+       "required": [
+        "cells"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "rows"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_update_material",
+   "description": "Change one or more fields on a material already in the shop's library - never a project's own picks, only the shared library entry itself, so a change here can affect every project that uses this material. Read get_materials_state first so material_id is a real id. fields is an object of field name to new value, using the same field names add_material takes (name, type, thickness_mm, sheet_w_mm, sheet_l_mm, species, finish, qty_on_hand, cost_per_sheet, cost_per_bf, cost_per_lf, cost_per_piece, waste_pct, manufacturer, sku, edgebanding_type, pre_glued, core_name). cost_per_sheet only applies to a sheet good; cost_per_piece, cost_per_lf and cost_per_bf only apply to hardwood, and only one of those three at a time - give the one that matches how this hardwood is priced right now (get_materials_state's cost_per_* field tells you which). Every change asks the person to confirm first, every time, on a card that says what would change: setting or changing ANY price, every time, even filling in a price that was blank; replacing a value the material already has; and filling in a blank field for the first time. Setting edgebanding_type, pre_glued or core_name also always asks, every time, and shows the person the value; set one only when the person said it. Never set a cost field unless the person told you the number directly. When you rename a row or change its thickness or type, the answer's nearest_rows shows the 3 rows of the same type closest in thickness; a name follows how this person names their own rows (naming in get_materials_state), and a product code goes in sku, never in the name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "material_id": {
+      "type": "string"
+     },
+     "fields": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "material_id",
+     "fields"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "outputs_get_job_estimate",
+   "description": "Read the job estimate the Outputs page shows for the open project, exactly as its Job estimate box shows it: the estimated price, each line of the breakdown (materials, hardware, markup, labor, overhead, the job minimum) with where its rate comes from (this project or the shop default), how many parts have no price, and the notes that say what is not in the total. When there is no price it says why (no pricing set, or nothing priced yet). Call it before saying anything about what this job costs, and repeat its money text as it is; never add up or work out a figure yourself. It changes nothing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "outputs_get_quote",
+   "description": "Read the customer quote the Outputs page shows for the open project, exactly as its Your quote box shows it: each line (the project subtotal, design charge, tariff, discount, taxable subtotal, sales tax, shipping, installation), the total, whether any charges are set, what the quote says it includes, and the shop name and customer it is made out to. The quote covers the whole job and shows only when the job estimate has a price; otherwise it says why. Repeat its money text as it is; never work out a figure yourself. It changes nothing: the charges are set in the Designer's Pricing panel.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "shop_get_shop_state",
+   "description": "Read this shop's saved standards exactly as Shop Details shows them right now: its name and contact, the four pricing defaults (labor rate, material markup, overhead, job minimum), the default cabinet elevation for uppers, and the countertop kept around a sink or cooktop cutout. Call this if you need a fresher read than the page context sent with this turn - for example, right after the person says they just changed a field. Of the values here, the pricing defaults and the shop's name, contact, address and logo can also be changed from chat with set_shop_rates and set_company_identity, which ask first; the cabinet elevation and the countertop number are changed on this page. If the shop's document has not finished loading in this browser tab yet, the state says so plainly instead of reporting a guess.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "shop_set_company_identity",
+   "description": "Change the shop's company details on Shop Details: the company name, the contact line, the address and the logo image link, which print on every quote and drawing. Give only the ones that change, exactly as the person said them; an empty text clears one. The person is always asked to confirm first, and the card says each one from what to what.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "contact": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "logo": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "shop_set_shop_rates",
+   "description": "Change the shop's pricing defaults on Shop Details: the labor rate per hour, the material markup percent, the overhead (a percent of cost with overhead_pct, or a flat amount per job with overhead_per_job, never both) and the job minimum, in the shop's dollars. Give only the ones that change, each exactly as the person said it, never a number you suggested or worked out; clear lists any to empty instead. Every new estimate and quote uses these, and a project that set its own pricing keeps its own. The person is always asked to confirm first, and the card says each value from what to what. Read get_shop_state first; if its pricing is still loading, wait and read it again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "labor_rate_per_hour": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "material_markup_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "overhead_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "overhead_per_job": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000
+     },
+     "job_minimum": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000
+     },
+     "clear": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "enum": [
+        "labor_rate_per_hour",
+        "material_markup_pct",
+        "overhead",
+        "job_minimum"
+       ]
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_accept_proposal",
+   "description": "Apply a suggestion to the real job, once the person has said yes. This is the only way anything you proposed becomes real.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "proposal_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "proposal_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_add_boxes_to_cabinet",
+   "description": "Put cataloged systainers into a cabinet. Give the codes and how many of each; the engine works out the cabinet height, the tray positions and whether the stack fits. You never send a dimension here - the catalog holds every box height and the engine does the rest.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cabinet_id": {
+      "type": "string"
+     },
+     "boxes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 40
+        }
+       },
+       "required": [
+        "code"
+       ]
+      }
+     }
+    },
+    "required": [
+     "cabinet_id",
+     "boxes"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_add_cabinet",
+   "description": "Add an empty cabinet to the job. It has no size of its own: a cabinet is sized by what goes in it, and the engine works that out. Put boxes in it with add_boxes_to_cabinet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "band": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "upper"
+      ]
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_discard_proposal",
+   "description": "Throw away a suggestion the person does not want. Nothing on the job changes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "proposal_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "proposal_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_get_stack_state",
+   "description": "Look at the job as it stands right now: the cabinets, which systainers are in each one, how many of each box the shop owns, anything the assistant has proposed that the person has not accepted yet, and whether the cut list is currently blocked. Call this before answering any question about current sizes or contents - it is the only reliable source, and every dimension in it comes from the catalog or the engine.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_place_systainers",
+   "description": "Run the planner's own fill: take the systainers the shop owns and lay them into cabinets using the same rules the Place button uses. This is the page's logic, not yours - it decides the arrangement, and you report what it did.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "band": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "upper"
+      ]
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_propose_cabinet",
+   "description": "Suggest a cabinet: which systainers go in it, in what order. The engine sizes it from the catalog, exactly as it would for a cabinet built by hand - you are choosing the configuration, not the dimensions. It lands as a suggestion the person can accept or throw away, and it does not touch the job until they do.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "band": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "upper"
+      ]
+     },
+     "boxes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 40
+        }
+       },
+       "required": [
+        "code"
+       ]
+      }
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "boxes"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_propose_inventory",
+   "description": "File what you read in a photograph as a SUGGESTED inventory, for the person to look over. It does not change what the shop owns - nothing does until they accept it. Only include boxes whose label you actually read. Anything you could not read belongs in your message to them as a question, not in this list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 999
+        }
+       },
+       "required": [
+        "code",
+        "qty"
+       ]
+      }
+     },
+     "unreadable": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "what",
+        "why"
+       ]
+      }
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rows"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_remove_cabinet",
+   "description": "Delete a cabinet and everything in it. The call puts a card in front of the person and nothing is deleted until they say yes on it; this cannot be undone from chat.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cabinet_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "cabinet_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_run_setup_guide_action",
+   "description": "Press one of the setup guide's own buttons - \"Place my Systainers\", \"Add an upper cabinet\", \"Full extension\" and the like - exactly the way clicking it would. Read the guide first (get_stack_state's setup_guide) so you only ever name an action it actually offers right now, for the step you are on. Every press asks the person first, and one that clears an answer someone already gave (changing what the wall is made of, turning off edgebanding that was already assigned) says what is lost.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_search_catalog",
+   "description": "Find systainers in the catalog by name, code, tool or footprint. This is the closed list of every box the product knows about. Use it to turn what a person said - \"the tall one\", \"my track saw case\" - into a real catalog code before doing anything with it. Never guess a code; if nothing here matches, say so.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "footprint": {
+      "type": "string",
+      "enum": [
+       "S",
+       "M",
+       "L",
+       "XXL"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_send_to_cut_list",
+   "description": "Send the job to the Cut List Optimizer. This REFUSES while anything you suggested is still waiting to be accepted - a cut list is never built from a guess. If it refuses, tell the person exactly what it said and help them clear the suggestions first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_set_inventory_qty",
+   "description": "Set how many of one cataloged systainer the shop owns. Use this when the person tells you a number directly. A reading taken from a photograph does NOT come through here - that is propose_inventory, which waits for them to accept it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999
+     }
+    },
+    "required": [
+     "code",
+     "qty"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_set_setup_guide_field",
+   "description": "Set one field of the setup guide - the wizard that walks a person through name, parameters, wall, stock, place, uppers and the cut list - to a value, exactly the way typing it into that field and pressing its own Save button would. Read the guide first (get_stack_state's setup_guide, or the guide sent with this turn) so you only ever set a field_id it actually lists right now - a field the guide is not currently showing is refused, never silently ignored. A length or width goes through exactly like a person typing it - \"8 ft\", \"96 in\" and \"2438 mm\" all set the same wall width - never a millimeter you computed yourself. A select field's value must be one of the choices the guide lists for it; a refused value comes back in the wizard's own words, never a silent no-op. Every call asks the person first, on a card that says what the field holds now and what it would hold (a change of units included), and nothing changes until they say yes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "field_id": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "field_id",
+     "value"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "stack_inventory_get_stack_inventory_state",
+   "description": "Look at this inventory report exactly as it is showing right now: every Systainer model the shop owns (brand, model, catalog code, size, height), how many are owned, how many are already on a wall across every saved project, how many are still free, and the totals across every model. This report never writes to the inventory - use this only to answer a question, never to imply a change was made.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cabdesign_proposal_status",
+   "description": "Read what happened to a change you asked for: whether the person has answered it in CabDesign yet, and once they said yes, what each step did (for new materials, their ids, and beside each one nearest_rows: the 3 rows of the same type in the library closest in thickness, so you can compare the name you gave with how this person names their own). Give the proposal_id the change was answered with.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "proposal_id": {
+      "type": "string",
+      "description": "The proposal_id your change was answered with."
+     }
+    },
+    "required": [
+     "proposal_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "materials_propose_batch",
+   "description": "Ask to add a whole set of materials to the shop's material library in ONE request the person approves in CabDesign: for example every panel of a supplier's quote (one row per color or variant the quote names), the matching edgebanding (type banding), and each one's look from the maker's picture. Each row takes the same fields as materials_add_material. Name each row the way this person names their own rows, not the way the quote prints it: materials_get_materials_state lists their names kind by kind under naming, each with its thickness or width, so match where the thickness goes and how it is written, how long a name runs and how faces are written (for example 1S or 2S). The maker's or product code goes in sku, never in the name, and its fields lists where every other fact goes. Give a price only as the quote states it, and leave it out when the person said to leave it blank. Nothing is added until the person says yes; the answer is a proposal_id for cabdesign_proposal_status, and materials_get_materials_state reads the library afterwards. The answer also lists each row (rows) with nearest_rows: the 3 rows of the same type already in the library closest in thickness, so you can compare the name you gave with how this person names their own.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "One line the person reads on the request, in your words: what this set is and where it came from."
+     },
+     "materials": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "What the person picks this row by. Name it the way their own rows are named (see naming in get_materials_state): the thickness where theirs go, a short product and color, faces as they write them. Maker and product codes go in sku, never here."
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "sheet",
+          "banding",
+          "hardwood",
+          "countertop",
+          "hardware"
+         ],
+         "description": "A material's type decides which parts the page tags it for: a hardwood for face frames, doors and drawer fronts, end panels, drawer boxes and drawer bottoms, because cabinet boxes and backs are built from sheet goods; a sheet good for doors and drawer fronts, end panels, drawer boxes, drawer bottoms, the cabinet box and backs, because face frames are built from hardwood; edgebanding, a countertop and a hardware finish for none."
+        },
+        "thickness_mm": {
+         "type": "number",
+         "minimum": 0.1,
+         "maximum": 300
+        },
+        "sheet_w_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 4000
+        },
+        "sheet_l_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 4000
+        },
+        "species": {
+         "type": "string"
+        },
+        "finish": {
+         "type": "string",
+         "enum": [
+          "finished",
+          "unfinished"
+         ]
+        },
+        "qty_on_hand": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000
+        },
+        "cost_per_sheet": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000
+        },
+        "cost_per_bf": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000
+        },
+        "cost_per_lf": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000
+        },
+        "cost_per_piece": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000
+        },
+        "waste_pct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 80
+        },
+        "manufacturer": {
+         "type": "string"
+        },
+        "color": {
+         "type": "string",
+         "description": "The color the row is drawn in where it has no picture, written #rrggbb. Leave it out when swatch_url is given: the color is then measured from the swatch picture."
+        },
+        "finish_sides": {
+         "type": "string",
+         "enum": [
+          "none",
+          "one",
+          "both"
+         ],
+         "description": "How many faces of the sheet come factory finished: none, one or both."
+        },
+        "core_type": {
+         "type": "string",
+         "description": "What the sheet is made on, for example MDF, particleboard, birch plywood or Baltic birch."
+        },
+        "panel_grade": {
+         "type": "string",
+         "enum": [
+          "G1S",
+          "G2S"
+         ],
+         "description": "Good one side (G1S) or good two sides (G2S)."
+        },
+        "thickness_nominal": {
+         "type": "string",
+         "description": "The thickness as it is printed or called, for example 3/4\" or 18mm. The actual thickness is thickness_mm."
+        },
+        "rough_thickness_mm": {
+         "type": "number",
+         "minimum": 0.1,
+         "maximum": 300,
+         "description": "The rough (before milling) thickness of a hardwood, in millimeters."
+        },
+        "supplier": {
+         "type": "string",
+         "description": "Where the shop buys it."
+        },
+        "sku": {
+         "type": "string",
+         "description": "The maker's or supplier's product code or item number, for example J0748. A code goes here and never in the name."
+        },
+        "edgebanding_width_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 300,
+         "description": "How wide the edgebanding is, in millimeters. Its thickness is thickness_mm."
+        },
+        "roll_length_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 2000000,
+         "description": "How long one roll of edgebanding is, in millimeters."
+        },
+        "stock_length_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 12000,
+         "description": "The length a hardwood piece is sold at, in millimeters. A piece price is quoted against it."
+        },
+        "board_width_mm": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 1000,
+         "description": "The width a hardwood board is sold at, in millimeters."
+        },
+        "quote_ref": {
+         "type": "string",
+         "description": "The reference or number on the supplier's quote this price came from."
+        },
+        "quote_date": {
+         "type": "string",
+         "description": "The day of that quote, written YYYY-MM-DD."
+        },
+        "note": {
+         "type": "string",
+         "description": "A free note about this material, for example that a one-sided panel has a phenolic backer."
+        },
+        "veneer_grade": {
+         "type": "string",
+         "enum": [
+          "AA",
+          "A",
+          "B",
+          "C",
+          "D",
+          "Baltic Birch B/BB",
+          "Baltic Birch BB/BB",
+          "Baltic Birch BB/CP",
+          "Baltic Birch CP/CP",
+          "Not applicable"
+         ],
+         "description": "The veneer grade of the face, from the library's own grading ladder."
+        },
+        "thickness_unit": {
+         "type": "string",
+         "enum": [
+          "mm",
+          "in_frac",
+          "in"
+         ],
+         "description": "How the nominal thickness is written: in_frac for fractions of an inch, in for decimal inches, mm for millimeters."
+        },
+        "back_look_id": {
+         "type": "string",
+         "description": "The look on the back face of a one-sided sheet (a phenolic or melamine backer): the look id another material in the library carries, or empty for the same as the face. Only the 3D view reads it."
+        },
+        "edgebanding_width_unit": {
+         "type": "string",
+         "enum": [
+          "mm",
+          "cm",
+          "in",
+          "in_frac"
+         ],
+         "description": "The unit the edgebanding width was sold in: mm, cm, in or in_frac."
+        },
+        "cost_per_roll": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100000,
+         "description": "The price of one whole roll of edgebanding. Only for an edgebanding row. Asks the person to confirm like any price."
+        },
+        "edgebanding_type": {
+         "type": "string",
+         "description": "What the edgebanding strip is made of. The listed types are Wood Veneer, ABS and PVC. A type that is not listed is the person's own and is kept as they give it. Set it only when the person said what it is, never from the name or the color. An empty string puts it back to Not Set."
+        },
+        "pre_glued": {
+         "type": "boolean",
+         "description": "true when the roll has hot-melt glue on the back, for an iron or a no-glue edgebander; false when it does not. Set it only when the person said so, never assume it. It cannot be put back to Not Set from chat: the person does that on the page, with Clear beside Pre-Glued."
+        },
+        "core_name": {
+         "type": "string",
+         "description": "What the supplier calls the sheet's core, for example ProCore: it is what the person tells the vendor when they reorder. The core itself (core_type) is unchanged. An empty string clears it."
+        },
+        "ref": {
+         "type": "string",
+         "description": "A short name for this row (letters, digits, - or _), so the answer and the person can tell the rows apart. Defaults to m1, m2 and so on."
+        },
+        "look": {
+         "type": "object",
+         "description": "The maker's picture of this material (a swatch), tied to it on the person's yes so the 3D view shows it.",
+         "properties": {
+          "image_url": {
+           "type": "string",
+           "description": "The http or https address of the picture itself (a JPEG, PNG or WebP file), such as a maker's swatch. CabDesign fetches it."
+          },
+          "image_base64": {
+           "type": "string",
+           "description": "Or the picture's own bytes in base64 (a JPEG, PNG or WebP of at most 3 MB). Give image_url or image_base64, not both."
+          },
+          "media_type": {
+           "type": "string",
+           "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+           ],
+           "description": "The type of image_base64's bytes, when you know it."
+          },
+          "source_page": {
+           "type": "string",
+           "description": "The address of the maker's page the picture came from, kept with the look as its source."
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "materials"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "materials_attach_material_look",
+   "description": "Ask to tie a picture to a material already in the shop's library, as its look, so the 3D view shows it: the maker's swatch by its address, or the picture's own bytes. Only a JPEG, PNG or WebP picture is taken. Nothing changes until the person says yes in CabDesign.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "material_id": {
+      "type": "string",
+      "description": "The material's id, as materials_get_materials_state gives it."
+     },
+     "image_url": {
+      "type": "string",
+      "description": "The http or https address of the picture itself (a JPEG, PNG or WebP file), such as a maker's swatch. CabDesign fetches it."
+     },
+     "image_base64": {
+      "type": "string",
+      "description": "Or the picture's own bytes in base64 (a JPEG, PNG or WebP of at most 3 MB). Give image_url or image_base64, not both."
+     },
+     "media_type": {
+      "type": "string",
+      "enum": [
+       "image/jpeg",
+       "image/png",
+       "image/webp"
+      ],
+      "description": "The type of image_base64's bytes, when you know it."
+     },
+     "source_page": {
+      "type": "string",
+      "description": "The address of the maker's page the picture came from, kept with the look as its source."
+     }
+    },
+    "required": [
+     "material_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}

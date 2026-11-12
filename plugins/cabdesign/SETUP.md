@@ -1,0 +1,76 @@
+# CabDesign setup guide
+
+CabDesign is a skills plugin. It bundles no local server and no credentials: every tool comes from the hosted CabDesign connector at `https://studio.cabdesign.app/v1`, declared in the plugin's `.mcp.json`, and you sign in with your CabDesign account.
+
+The guided jobs come only with the plugin. Connecting the CabDesign connector on its own gives your AI the CabDesign tools but none of these skills.
+
+## What you need
+
+- A CabDesign account with at least one saved project. No tool creates a project from outside CabDesign yet, so create and save one in CabDesign first.
+- An AI app that can add an MCP server: Claude (claude.ai, the desktop app, Cowork), Claude Code, Codex, or the Gemini CLI.
+
+## Install the plugin
+
+### Claude Code
+
+```
+/plugin marketplace add BespokeWoodcraftStudio/cabdesign-plugins
+/plugin install cabdesign@cabdesign
+```
+
+Or from your shell:
+
+```bash
+claude plugin marketplace add BespokeWoodcraftStudio/cabdesign-plugins
+claude plugin install cabdesign@cabdesign
+```
+
+Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your browser opens the CabDesign sign-in page.
+
+### Claude (claude.ai, the desktop app and Cowork)
+
+1. Open **Customize > Plugins**.
+2. Choose **Add > Add marketplace** and enter `BespokeWoodcraftStudio/cabdesign-plugins`, then enable **CabDesign**.
+3. Start a **new** chat or Cowork task. A conversation that is already open keeps the skills it started with.
+4. Type `/` and check that the `/cabdesign:` commands are listed.
+
+### Codex
+
+1. Clone this repository and open it in Codex, so Codex finds `.agents/plugins/marketplace.json`.
+2. Restart Codex, open the plugin directory, choose the **CabDesign** marketplace and install **cabdesign**.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/BespokeWoodcraftStudio/cabdesign-plugins
+```
+
+Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/onboard`, `/design-room`, `/set-materials`, `/cut-list`, `/cnc-pack`, `/quote`, `/stack-cabinet`, `/check-approvals` and `/feedback`.
+
+## Connect CabDesign once
+
+If CabDesign is already connected as a connector in your AI app (for example under **Customize > Connectors** in Claude), leave the plugin's own CabDesign connector off: the plugin still supplies the skills. Two connections to the same CabDesign account show every tool twice.
+
+## Signing in and the permissions
+
+When you sign in, CabDesign lists what the AI may do. Reading lets it read your designs and your material library. "Change a saved design one named step at a time" lets it ask for changes. Without it, your AI can look but cannot even ask.
+
+Every read is written to your account's log, and you can withdraw an AI's access at any time in your CabDesign account settings.
+
+## How approvals work
+
+1. Your AI asks for a change. CabDesign checks it first; a request it cannot make is refused straight back to the AI, and nothing reaches you.
+2. The request shows in CabDesign as a card saying who asked and what, on the page that makes the change: a Designer change on the Designer, a materials change on the Materials page, a cut list change on the Cut List page.
+3. **Yes, do it** makes the change exactly the way CabDesign's own chat would, as one step you can undo. **No** changes nothing.
+4. Your AI reads the outcome: waiting, declined, made, or stopped partway.
+
+## What works from outside CabDesign today
+
+- Reading your designs (`list_projects`, `get_project`), a single-room Designer project the way CabDesign reads it, and your material library.
+- Asking for any change, which waits for your Yes.
+- A few reads look at something that lives only in a page open in CabDesign: the cut list, the job estimate and quote, the hardware library, Shop Details, and the open StackDesign job. From outside they answer with where to read it instead, and the skills follow that answer.
+- A project with more than one room is read a page at a time with `get_project`.
+
+## Tested with
+
+The skills are tested with `claude plugin eval` on Claude Sonnet. A smaller model may skip steps, so choose Sonnet or Opus.

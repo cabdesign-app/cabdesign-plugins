@@ -1,0 +1,21 @@
+{
+  "name": "cabdesign",
+  "description": "The official CabDesign plugin for Codex.",
+  "interface": {
+    "displayName": "CabDesign"
+  },
+  "plugins": [
+    {
+      "name": "cabdesign",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cabdesign"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"proposal_id":"{{input.proposal_id}}","status":"waiting","asked":"Claude Code asked to add cabinet","steps":1,"outcome":null,"says":"Still waiting for the person to answer in CabDesign. Nothing has changed.","created_at":"2026-11-11T17:02:10Z","answered_at":null,"finished_at":null}

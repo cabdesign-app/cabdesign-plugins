@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "cabdesign",
+  "displayName": "CabDesign",
+  "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, and price the job in CabDesign. Every change waits for your Yes in CabDesign.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CabDesign",
+    "email": "support@cabdesign.app",
+    "url": "https://cabdesign.app"
+  },
+  "homepage": "https://cabdesign.app",
+  "repository": "https://github.com/BespokeWoodcraftStudio/cabdesign-plugins",
+  "license": "MIT",
+  "keywords": [
+    "cabdesign",
+    "cabinets",
+    "woodworking",
+    "cut-list",
+    "cnc",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://cabdesign.app/privacy",
+  "supportUrl": "https://cabdesign.app/contact",
+  "documentationUrl": "https://cabdesign.app/help/connect-your-ai.html",
+  "termsOfServiceUrl": "https://cabdesign.app/terms"
+}
