@@ -105,7 +105,7 @@ const gemini = [
   '',
   ...parsed.map((s) => '- `/' + s.name + '`: ' + firstSentence(s.meta.description || '').replace(/\\"/g, '"')),
   '',
-  designerFacts.replace(/^# /m, '## '),
+  designerFacts.replace(/^## /gm, '### ').replace(/^# /m, '## '),
   ''
 ].join('\n');
 outputs.set(join(ROOT, 'GEMINI.md'), gemini);

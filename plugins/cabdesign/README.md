@@ -42,7 +42,7 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 
 ## Tested with
 
-Measured with `claude plugin eval` (see `evals/`) on Claude Sonnet. The skills are written for Claude Sonnet or Opus; a smaller model may skip steps.
+Measured with `claude plugin eval` (see `evals/`) on Claude Sonnet, 11/11/2026, Claude Code 2.1.322: 5 of 5 cases pass with the plugin (overall score 1.0), answered from mocks of the CabDesign tools with no account connected. The cases check that a change is reported as waiting for your Yes, that sizes go out in millimeters and come back in your unit, that a missing size is asked for, that a request's status is read once, and that the job's material uses the job default. The skills are written for Claude Sonnet or Opus; a smaller model may skip steps.
 
 ## Support
 

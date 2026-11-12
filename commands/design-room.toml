@@ -84,7 +84,7 @@ These are facts about the product, true for every shop. Where the person's own p
 
 ## Sizes
 
-- Every Designer tool takes lengths as whole numbers of millimeters (`width_mm`, `height_mm`, `depth_mm`, `value_mm`, `gap_mm`, `mount_height_mm`). An inch is exactly 25.4 mm. Say lengths back to the person with the `_display` text the read gives, never your own millimeters.
+- Every Designer tool takes lengths as numbers of millimeters (`width_mm`, `height_mm`, `depth_mm`, `value_mm`, `gap_mm`, `mount_height_mm`). An inch is exactly 25.4 mm. Say lengths back to the person with the `_display` text the read gives, never your own millimeters.
 - The height of a box standing on the floor is its whole height from the floor to its top, the toe kick (plinth) included. A 100 mm toe kick under a 1900 mm box is `height_mm` 2000, with the toe kick in the project settings.
 - An upper's `mount_height_mm` is the height of its bottom from the floor. Give it whenever the upper hangs anywhere but the usual height, such as over a window or on a tall cabinet.
 - A size comes from the person, from their drawing, or from a standard you offered with its basis and they said yes to.
