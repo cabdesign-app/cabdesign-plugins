@@ -22,7 +22,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "CabDesign",
-    "shortDescription": "Design cabinets, set materials, and build the cut list in CabDesign.",
+    "shortDescription": "Cabinet design and cut lists",
     "longDescription": "Design cabinets from pictures and words, set materials by role, add a supplier quote to your material library, build the cut list and the CNC shop pack, and read the job estimate in CabDesign. Every change your AI asks for waits for your Yes in CabDesign.",
     "developerName": "CabDesign",
     "category": "Productivity",
@@ -31,6 +31,7 @@
       "Write"
     ],
     "websiteURL": "https://cabdesign.app",
+    "supportURL": "https://cabdesign.app/contact",
     "privacyPolicyURL": "https://cabdesign.app/privacy",
     "termsOfServiceURL": "https://cabdesign.app/terms",
     "defaultPrompt": [
