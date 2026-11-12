@@ -13,6 +13,7 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 | `onboard` | First run: check the connection, explain approvals, open a project, offer one next job | 5 |
 | `design-room` | Walls and cabinets from your pictures and words: read the pictures, ask once for what is missing, show the plan, send the requests, read the design back | 20 |
 | `set-materials` | The job's board for each part and its edgebanding, or a supplier quote into your material library as one request | 12 |
+| `import-supplier-pricing` | A whole supplier price list (any maker, priced by collection, group or tier) into your material library: one row per product and version at its printed price, named your way, duplicates left out, maker swatches by code, laminate sheets kept out of cut stock | 6 |
 | `cut-list` | Send the design to the cut list, lay out the sheets, report parts, sheets and cost as CabDesign shows them | 10 |
 | `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 6 |
 | `quote` | The job estimate and customer quote as CabDesign shows them, and your shop rates on your word | 6 |

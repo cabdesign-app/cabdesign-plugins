@@ -8,7 +8,7 @@ The connector is one hosted address, `https://studio.cabdesign.app/v1`. The plug
 
 | Plugin | What it does |
 | --- | --- |
-| [**cabdesign**](plugins/cabdesign) | Nine guided jobs over the CabDesign connector: onboard, design-room, set-materials, cut-list, cnc-pack, quote, stack-cabinet, check-approvals and feedback |
+| [**cabdesign**](plugins/cabdesign) | Ten guided jobs over the CabDesign connector: onboard, design-room, set-materials, import-supplier-pricing, cut-list, cnc-pack, quote, stack-cabinet, check-approvals and feedback |
 
 See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the jobs and [plugins/cabdesign/SETUP.md](plugins/cabdesign/SETUP.md) for setup in each app.
 
@@ -38,7 +38,7 @@ plugins/cabdesign/
   .claude-plugin/plugin.json        Claude manifest
   .codex-plugin/plugin.json         Codex manifest
   .mcp.json                         the CabDesign connector, https://studio.cabdesign.app/v1
-  skills/<job>/SKILL.md             the nine jobs
+  skills/<job>/SKILL.md             the ten jobs
   evals/                            claude plugin eval cases, with mocks of the CabDesign tools
 scripts/build.mjs                   checks every tool name against the real tool list, and writes the Gemini files
 scripts/house-rules.md              the rules every skill carries word for word

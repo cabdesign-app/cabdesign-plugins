@@ -45,7 +45,7 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 gemini extensions install https://github.com/BespokeWoodcraftStudio/cabdesign-plugins
 ```
 
-Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/onboard`, `/design-room`, `/set-materials`, `/cut-list`, `/cnc-pack`, `/quote`, `/stack-cabinet`, `/check-approvals` and `/feedback`.
+Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/onboard`, `/design-room`, `/set-materials`, `/import-supplier-pricing`, `/cut-list`, `/cnc-pack`, `/quote`, `/stack-cabinet`, `/check-approvals` and `/feedback`.
 
 ## Connect CabDesign once
 

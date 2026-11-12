@@ -47,6 +47,8 @@ Call only these CabDesign tools:
 
 ## Job: a supplier's quote into the library
 
+A whole price list, several quotes, prices that depend on the collection, group or tier, or laminate (HPL) sheets: use `import-supplier-pricing` instead.
+
 1. Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this person names their own rows, kind by kind, with each one's thickness or width) and its `fields` (where every fact goes).
 2. Read the quote yourself: one material per color, and one per version (1-sided and 2-sided, two grades), each with the price exactly as printed. A cell you cannot read is asked about, never guessed. The price sheet tools in CabDesign read only a sheet attached inside CabDesign; from here you read the quote and send the rows.
 3. Name each row the way this person names theirs: where the thickness goes and how it is written, how long a name runs, how faces are written (for example 1S or 2S). The maker's or product code goes in `sku`, never in the name. Only when they have no rows of that kind to learn from: thickness first in their unit, then a short product and color, then the faces.
