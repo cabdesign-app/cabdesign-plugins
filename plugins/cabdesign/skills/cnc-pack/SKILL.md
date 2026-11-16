@@ -11,7 +11,7 @@ Have CabDesign save the shop pack for the current layout to the person's compute
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `get_project`, `cutlist_get_cutlist_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `get_project`, `cabdesign_proposal_status`
 - Changing: `cutlist_generate_layout`, `cutlist_download_cnc_pack`
 
 ## House rules
@@ -40,7 +40,7 @@ The pack is made from a cut list's current layout. If this conversation has not 
 
 ### 2. Make sure the layout is current
 
-Try `cutlist_get_cutlist_state` once. If it says `needs_regenerate`, or it answers that the page cannot be seen from here and the person is not sure the layout is current, send `cutlist_generate_layout` first and wait for their Yes.
+The layout is on the Cut List page and cannot be read from outside CabDesign. Ask the person once whether the layout there is current: generated after the last change to the design, its parts, Sheet Stock or Layout Options. When they say no or are not sure, send `cutlist_generate_layout` first, say "waiting for your Yes in CabDesign" and end the turn. When they say they answered, `cabdesign_proposal_status` once, and go on when it reads `applied`.
 
 ### 3. Ask for the pack
 
@@ -52,4 +52,4 @@ When they say they answered, `cabdesign_proposal_status` once. On `applied`, say
 
 ## Done
 
-Offer one next job: the job's price (`quote`).
+Offer one next job: the Designer's estimate (`quote`).

@@ -1,17 +1,17 @@
 ---
 name: quote
-description: "Read the job estimate and the customer quote for a CabDesign project exactly as CabDesign shows them, and change the shop's pricing defaults or company details on the person's word. Use when the person invokes /quote or asks what a job costs, for an estimate or a quote, or to change their labor rate, markup, overhead, job minimum, or the company name, contact, address or logo on their quotes."
+description: "Read the Designer's estimate for a CabDesign project exactly as CabDesign gives it, and change the shop's pricing defaults or company details on the person's word. Use when the person invokes /quote or asks what a job costs, for an estimate or a quote, or to change their labor rate, markup, overhead, job minimum, or the company name, contact, address or logo on their quotes."
 ---
 
 # Estimate and quote
 
-Report the price CabDesign works out, never a price of your own, and change the shop's rates only with numbers the person says.
+Report the estimate CabDesign works out, never a price of your own, and change the shop's rates only with numbers the person says.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `outputs_get_job_estimate`, `outputs_get_quote`, `shop_get_shop_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `cabdesign_proposal_status`
 - Changing: `shop_set_shop_rates`, `shop_set_company_identity`
 
 ## House rules
@@ -29,18 +29,25 @@ Call only these CabDesign tools:
 - Repeat CabDesign's money text exactly as it gives it. Never add up, round or work out a figure yourself, and never estimate a price from the design.
 - When the estimate has no price, say why in CabDesign's words (no pricing set, or nothing priced yet).
 - The quote's own charges (design charge, tariff, discount, sales tax, shipping, installation) are set in the Designer's Pricing panel in CabDesign; no tool sets them.
+- The customer quote and the job estimate lines on the Outputs page cannot be read from outside CabDesign. For them, send the person to the project's Outputs page in CabDesign.
 
 ## Steps
 
 ### 1. Read the estimate
 
-Call `outputs_get_job_estimate` once, then `outputs_get_quote` if the person asked for the customer quote. These read the Outputs page in CabDesign. From outside CabDesign they may answer that they cannot be read from here: then say the estimate and the quote are on the project's Outputs page in CabDesign, and stop.
+Find the project with `list_projects` and confirm which one. Call `designer_get_estimate` once with its `id`: it reads the estimate the Designer's cost chip shows. On a project of more than one room, the answer names the rooms: ask which one and give its `room_id`.
 
-Otherwise give the estimated price and, in one more sentence, the lines that decide it (materials, labor, markup, overhead, the job minimum) and how many parts have no price, all in CabDesign's own text.
+The answer is one of three, by its `state`. Say it in the person's terms and in CabDesign's own words:
+
+- **No pricing set** (`unconfigured`): there is no price yet. Pass on CabDesign's note, which says where they set pricing.
+- **Pricing set, but nothing priced yet** (`no-basis`): say why, in the note's words, and anything it lists as left out.
+- **Priced** (`priced`): give the total exactly as CabDesign writes it. If they ask what decides it, add in one more sentence the materials and hardware amounts in its currency and its notes on what has no price.
+
+If they ask for the customer quote, or the estimate's lines on the Outputs page, send them to the project's Outputs page in CabDesign.
 
 ### 2. Change the shop's rates, on their word only
 
-When the person names a new rate: try `shop_get_shop_state` once for the current values (from outside it may answer that the page cannot be read yet; then go on without it), then `shop_set_shop_rates` with only the values they said, exactly as they said them: `labor_rate_per_hour`, `material_markup_pct`, `overhead_pct` or `overhead_per_job` (never both), `job_minimum`. Never a number you suggested. A project with its own pricing keeps it.
+When the person names a new rate: call `shop_get_shop_state` once for the current values, then `shop_set_shop_rates` with only the values they said, exactly as they said them: `labor_rate_per_hour`, `material_markup_pct`, `overhead_pct` or `overhead_per_job` (never both), `job_minimum`. Never a number you suggested. A project with its own pricing keeps it.
 
 Company details on quotes and drawings: `shop_set_company_identity` with only what they said.
 
@@ -48,4 +55,4 @@ Say "waiting for your Yes in CabDesign" and end the turn. When they say they ans
 
 ## Done
 
-One sentence: the price as CabDesign gives it, or which rate now waits for their Yes. Offer one next job.
+One sentence: the estimate as CabDesign gives it, or which rate now waits for their Yes. Offer one next job.

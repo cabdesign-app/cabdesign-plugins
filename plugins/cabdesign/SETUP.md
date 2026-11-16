@@ -66,10 +66,10 @@ Every read is written to your account's log, and you can withdraw an AI's access
 
 ## What works from outside CabDesign today
 
-- Reading your designs (`list_projects`, `get_project`), a single-room Designer project the way CabDesign reads it, and your material library.
+- Reading your designs (`list_projects`, `get_project`), a Designer project the way CabDesign reads it, its parts list and cut list totals (before nesting), the Designer's estimate, Shop Details, and your material library.
 - Asking for any change, which waits for your Yes.
-- A few reads look at something that lives only in a page open in CabDesign: the cut list, the job estimate and quote, the hardware library, Shop Details, and the open StackDesign job. From outside they answer with where to read it instead, and the skills follow that answer.
-- A project with more than one room is read a page at a time with `get_project`.
+- Some things are read only on a page in CabDesign: the sheet layout and its cost on the Cut List page, the customer quote on the Outputs page, the hardware library on the Hardware page, and the StackDesign job as it stands open on the StackDesign page (your AI reads the saved job). Your AI sends you to that page for them.
+- A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
 
 ## Tested with
 

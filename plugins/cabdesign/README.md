@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: about 90 of them, the same ones CabDesign's own assistant uses. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
+The connector gives an AI app CabDesign's tools: more than 170 of them, the same ones CabDesign's own assistant uses. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
 
 ## What you get
 
@@ -14,10 +14,10 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 | `design-room` | Walls and cabinets from your pictures and words: read the pictures, ask once for what is missing, show the plan, send the requests, read the design back | 20 |
 | `set-materials` | The job's board for each part and its edgebanding, or a supplier quote into your material library as one request | 12 |
 | `import-supplier-pricing` | A whole supplier price list (any maker, priced by collection, group or tier) into your material library: one row per product and version at its printed price, named your way, duplicates left out, maker swatches by code, laminate sheets kept out of cut stock | 6 |
-| `cut-list` | Send the design to the cut list, lay out the sheets, report parts, sheets and cost as CabDesign shows them | 10 |
-| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 6 |
-| `quote` | The job estimate and customer quote as CabDesign shows them, and your shop rates on your word | 6 |
-| `stack-cabinet` | A StackDesign Systainer cabinet: boxes by catalog code, your inventory, the cut list | 15 |
+| `cut-list` | Send the design to the cut list, lay out the sheets, and report the parts list and the cut list totals as CabDesign gives them; the sheet layout and its cost stay on the Cut List page | 9 |
+| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 5 |
+| `quote` | The Designer's estimate as CabDesign gives it, and your shop rates and company details on your word; the customer quote stays on the Outputs page | 6 |
+| `stack-cabinet` | A StackDesign Systainer cabinet: boxes by catalog code, your inventory, the cut list | 13 |
 | `check-approvals` | What happened to a request: waiting, declined, made, or stopped partway | 3 |
 | `feedback` | A short report for the CabDesign team, for you to send to support@cabdesign.app | 0 |
 

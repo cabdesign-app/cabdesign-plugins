@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "cabdesign",
-  "description": "The official CabDesign plugin: skills that teach an AI app how to design cabinets, set materials, build the cut list and the CNC shop pack, and price a job in CabDesign through its MCP connector.",
+  "description": "The official CabDesign plugin: skills that teach an AI app how to design cabinets, set materials, build the cut list and the CNC shop pack, read the parts list and the Designer's estimate, and set shop rates in CabDesign through its MCP connector.",
   "owner": {
     "name": "CabDesign",
     "email": "support@cabdesign.app"
@@ -10,7 +10,7 @@
     {
       "name": "cabdesign",
       "source": "./plugins/cabdesign",
-      "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, and price the job in CabDesign. Every change waits for your Yes in CabDesign.",
+      "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Every change waits for your Yes in CabDesign.",
       "version": "0.1.0",
       "author": {
         "name": "CabDesign",

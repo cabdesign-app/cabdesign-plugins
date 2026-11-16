@@ -11,7 +11,7 @@ StackDesign sizes every cabinet from what goes in it. You choose the boxes and t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `get_project`, `stack_get_stack_state`, `stack_search_catalog`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `get_project`, `cabdesign_proposal_status`
 - Cabinets: `stack_propose_cabinet`, `stack_add_cabinet`, `stack_add_boxes_to_cabinet`, `stack_remove_cabinet`, `stack_place_systainers`
 - Suggestions on the StackDesign page: `stack_accept_proposal`, `stack_discard_proposal`
 - Inventory: `stack_set_inventory_qty`, `stack_propose_inventory`
@@ -29,7 +29,7 @@ Call only these CabDesign tools:
 
 ## What StackDesign enforces
 
-- A box is named by its catalog code. Never guess a code: it comes from the catalog, the saved job, the box's own label, or the person.
+- A box is named by its catalog code. Never guess a code: it comes from the saved job, the box's own label, or the person.
 - A cabinet has no size of its own; the engine sizes it from the boxes in it.
 - A reading taken from a photo is a suggested inventory (`stack_propose_inventory`), with only the boxes whose label you actually read; anything you could not read is a question to the person. A number the person tells you directly is `stack_set_inventory_qty`.
 - `stack_send_to_cut_list` refuses while any suggestion is still waiting to be accepted; a cut list is never built from a guess. Pass its words on.
@@ -38,11 +38,11 @@ Call only these CabDesign tools:
 
 ### 1. Read the job
 
-Find the StackDesign job with `list_projects` and confirm which one. Try `stack_get_stack_state` once. From outside CabDesign it may answer that the open job cannot be seen and to read the saved job with `get_project`: do that, following `next_cursor`, and keep the cabinets, the boxes in each (by code) and the shop's counts.
+Find the StackDesign job with `list_projects` and confirm which one. Read the saved job with `get_project`, calling again with `next_cursor` until it is null, and keep the cabinets, the boxes in each (by code) and the shop's counts.
 
 ### 2. Turn the person's words into codes
 
-Try `stack_search_catalog` once with their words ("my track saw case"). If it answers that it cannot be read from here, use the codes already in the saved job, or ask the person for the code printed on the box's label. Two codes that could fit: ask which.
+There is no catalog search from outside CabDesign. Take each code from the codes already in the saved job, the code printed on the box's own label, or the person. When their words ("my track saw case") match no code in the saved job, ask for the code on the box's label. Two codes that could fit: ask which.
 
 ### 3. Ask for the change
 
