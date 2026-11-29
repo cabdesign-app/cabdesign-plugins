@@ -38,7 +38,7 @@ plugins/cabdesign/
   .claude-plugin/plugin.json        Claude manifest
   .codex-plugin/plugin.json         Codex manifest
   .mcp.json                         the CabDesign connector, https://studio.cabdesign.app/v1
-  skills/<job>/SKILL.md             the ten jobs
+  skills/<job>/SKILL.md             one folder per job
   evals/                            claude plugin eval cases, with mocks of the CabDesign tools
 scripts/build.mjs                   checks every tool name against the real tool list, and writes the Gemini files
 scripts/house-rules.md              the rules every skill carries word for word

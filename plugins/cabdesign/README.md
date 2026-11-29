@@ -10,16 +10,43 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 
 | Skill | The job | CabDesign tools it uses |
 | --- | --- | --- |
-| `onboard` | First run: check the connection, explain approvals, open a project, offer one next job | 5 |
-| `design-room` | Walls and cabinets from your pictures and words: read the pictures, ask once for what is missing, show the plan, send the requests, read the design back | 20 |
-| `set-materials` | The job's board for each part and its edgebanding, or a supplier quote into your material library as one request | 12 |
-| `import-supplier-pricing` | A whole supplier price list (any maker, priced by collection, group or tier) into your material library: one row per product and version at its printed price, named your way, duplicates left out, maker swatches by code, laminate sheets kept out of cut stock | 6 |
-| `cut-list` | Send the design to the cut list, lay out the sheets, and report the parts list and the cut list totals as CabDesign gives them; the sheet layout and its cost stay on the Cut List page | 9 |
-| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 5 |
-| `quote` | The Designer's estimate as CabDesign gives it, and your shop rates and company details on your word; the customer quote stays on the Outputs page | 6 |
-| `stack-cabinet` | A StackDesign Systainer cabinet: boxes by catalog code, your inventory, the cut list | 13 |
+| `onboard` | First run: check the connection, explain approvals, open a project, offer one next job | 6 |
+| `manage-projects` | Start, rename, copy, open or delete a Designer project or a StackDesign job | 10 |
+| `design-room` | Walls and cabinets from your pictures and words: read the pictures, ask once for what is missing, show the plan, send the requests, read the design back | 45 |
+| `job-rooms` | Add, switch, rename or delete the rooms of a job, or copy a room | 7 |
+| `room-items` | Windows, doors, appliances and the sink and faucet on a room's walls | 8 |
+| `edit-cabinet` | Change a cabinet already in the design: front, drawers, shelves, finished ends, handles, hinges, slides, sink base, box build | 16 |
+| `cabinet-hardware` | Put a real part from the Hardware Library (hinge, slide, pull, knob, leg, lift) on a job's cabinets | 8 |
+| `gola-profiles` | Make a job's cabinets handleless with the Gola channel, or take it off; where to read profile lengths and the sticks to buy | 5 |
+| `countertop-and-hardware` | A job's countertop (job, one wall or island), backsplash, hardware finish and hardware set | 6 |
+| `designer-show` | What the Designer shows: view, 3D room look, and measurements on a wall elevation | 8 |
+| `designer-catalog` | The Designer's Catalog: read an appliance, sink or hood from the shared catalog, put a sink on a base cabinet, say where to save a cabinet | 7 |
+| `styles-and-sets` | Put a job on the shop's saved construction methods, front styles and hardware sets | 6 |
+| `check-design` | Check a design before anyone calls it done, and take a change back (undo, redo) | 8 |
 | `check-approvals` | What happened to a request: waiting, declined, made, or stopped partway | 3 |
-| `feedback` | A short report for the CabDesign team, for you to send to support@cabdesign.app | 0 |
+| `set-materials` | The job's board for each part, its edgebanding, grain, a board the library lacks, or a supplier quote into your material library | 20 |
+| `import-supplier-pricing` | A whole supplier price list (any maker, priced by collection, group or tier) into your material library: one row per product at its printed price | 6 |
+| `manage-library` | Tidy the material library: delete or copy a material, delete a swatch picture, save or restore a backup | 8 |
+| `laminated-panel` | Laminated panels: a face, a core and a back as one sheet | 6 |
+| `shared-catalog` | The shared CabDesign catalog: find a maker's product, copy it into your library, offer one, suggest a correction | 10 |
+| `hardware-library` | The shop's Hardware Library: find, add, price, rename, hide or delete a hinge, slide, pull, knob, leg or other part | 7 |
+| `set-joinery` | Read a job's joinery and say where to change it; one cabinet's drawer box joints | 8 |
+| `joinery-library` | Read the shop's Joinery Library and say where to make or change a type or joint | 8 |
+| `setup-construction` | How a job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a construction method, one cabinet's box | 7 |
+| `setup-from-earlier` | Set a project up the way your earlier projects were set up, as one request | 4 |
+| `cut-list` | Send the design to the cut list, lay out the sheets, report the parts and totals, and say what to buy | 10 |
+| `cut-list-parts` | Add, change and delete cut list parts by hand, and set the board for a group of parts | 8 |
+| `sheet-stock` | Shop Sheet Stock: full sheets and remnants the cut list cuts from | 5 |
+| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 4 |
+| `spec-photo` | Photos or sketches of door and drawer fronts with sizes into cut list parts, as one request | 3 |
+| `quote` | The Designer's estimate as CabDesign gives it, a project's own rates and charges, and the shop rates and company details | 7 |
+| `company-standards` | Read and explain the Company Standards on Shop Details and say where each one is changed | 2 |
+| `stack-walls-setup` | The walls of a StackDesign job: add, rename, switch, delete, size, and what the cabinets work around | 12 |
+| `stack-cabinet` | A StackDesign cabinet: boxes by catalog code, copy, rename, delete, auto-place, your inventory, the cut list | 19 |
+| `stack-elevation` | Print or download the elevation drawing of a StackDesign wall | 6 |
+| `stack-inventory-report` | Which Systainers the shop owns, how many are in cabinets and how many are free, across every job | 2 |
+| `unit-converter` | Exact length math through CabDesign: add, take away, split, and convert between units | 3 |
+| `feedback` | A short report for the CabDesign team, ready for you to send | 1 |
 
 ## Quick start
 

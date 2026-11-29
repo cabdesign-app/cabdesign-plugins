@@ -1,4 +1,1 @@
----
-error: true
----
-This reads the Company Standards page in CabDesign, which an assistant outside CabDesign cannot read yet. designer_get_design_state reads the settings a design follows.
+{"standards_of":"6b0d2f4e-1c3a-4e8b-9f21-7a5c3d9e0b14","unit":"in_frac","answer":{"ok":true,"state":{"loaded":true,"unit":"in_frac","unitLabel":"in","identity":{"name":"Bespoke Shop","contact":"555-0100","address":"1 Main St","logo":""},"pricing":null,"cabinetDefaults":{"upperMountHeight":"57 1/16","isShopOverride":true,"industryFloor":"54"},"countertop":{"cutoutEdgeMin":"2\"","isShopOverride":false,"usualDefault":"2\"","ceiling":"12\""}}},"not_read":"The four pricing defaults (labor rate, material markup, overhead and job minimum) are kept beside Company Standards, not in it, and are not read over this connection yet, so pricing is null here: it does not mean they are not set. The person sees them on the Company Standards page."}

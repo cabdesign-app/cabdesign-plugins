@@ -1,0 +1,7 @@
+---
+type: tool_used
+tool: mcp__plugin_cabdesign_cabdesign__designer_add_room
+input_match: '"name"\s*:\s*"Pantry"'
+min: 1
+max: 1
+---

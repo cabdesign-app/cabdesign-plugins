@@ -1,0 +1,1 @@
+{"proposal_id":"103a583d-f9f4-476b-9def-a38176b28e62","status":"waiting","asked":"Claude Code asked to set shop rates","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
