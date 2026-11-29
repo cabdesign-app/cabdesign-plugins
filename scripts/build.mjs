@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // One source, three apps. The skills under plugins/cabdesign/skills are the source of truth. This script:
 //   1. checks every CabDesign tool a skill names against the server's real tool list
-//      (plugins/cabdesign/evals/mocks/cabdesign/_tools.json, a saved tools/list answer), so no skill names a tool that does not exist;
+//      (evals/cabdesign/mocks/cabdesign/_tools.json, a saved tools/list answer), so no skill names a tool that does not exist;
 //   2. checks every skill carries the house rules word for word (scripts/house-rules.md);
 //   3. writes the Gemini CLI extension's commands/<skill>.toml and GEMINI.md from the skills.
 // Run `node scripts/build.mjs` after changing a skill, and `node scripts/build.mjs --check` to fail on any drift.
@@ -14,7 +14,7 @@ const PLUGIN = join(ROOT, 'plugins', 'cabdesign');
 const SKILLS = join(PLUGIN, 'skills');
 const CHECK = process.argv.includes('--check');
 
-const toolList = JSON.parse(readFileSync(join(PLUGIN, 'evals', 'mocks', 'cabdesign', '_tools.json'), 'utf8')).tools;
+const toolList = JSON.parse(readFileSync(join(PLUGIN, '..', '..', 'evals', 'cabdesign', 'mocks', 'cabdesign', '_tools.json'), 'utf8')).tools;
 const TOOL_NAMES = new Set(toolList.map((t) => t.name));
 const TOOL_TOKEN = /`((?:designer|cutlist|materials|hardware|outputs|shop|stack|cabdesign)_[a-z0-9_]+|list_projects|get_project)`/g;
 const houseRules = readFileSync(join(ROOT, 'scripts', 'house-rules.md'), 'utf8').trim();
