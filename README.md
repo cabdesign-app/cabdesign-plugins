@@ -39,7 +39,7 @@ plugins/cabdesign/
   .codex-plugin/plugin.json         Codex manifest
   .mcp.json                         the CabDesign connector, https://studio.cabdesign.app/v1
   skills/<job>/SKILL.md             one folder per job
-  evals/                            claude plugin eval cases, with mocks of the CabDesign tools
+evals/cabdesign/                    claude plugin eval cases and mocks (outside the plugin folder, so the submitted plugin stays small); run with scripts/run-evals.sh
 scripts/build.mjs                   checks every tool name against the real tool list, and writes the Gemini files
 scripts/house-rules.md              the rules every skill carries word for word
 ```
@@ -47,7 +47,7 @@ scripts/house-rules.md              the rules every skill carries word for word
 ## Working on it
 
 - The skills are the source. After changing one, run `node scripts/build.mjs`. `node scripts/build.mjs --check` fails when a skill names a tool the server does not offer, a skill's house rules differ from `scripts/house-rules.md`, or the Gemini files are out of date.
-- `plugins/cabdesign/evals/mocks/cabdesign/_tools.json` is the server's real `tools/list` answer. Refresh it when the server's tools change.
+- `evals/cabdesign/mocks/cabdesign/_tools.json` is the server's real `tools/list` answer. Refresh it when the server's tools change.
 - Check the manifests: `claude plugin validate .` and `claude plugin validate plugins/cabdesign --profile directory`.
 - Measure the skills: `claude plugin eval plugins/cabdesign --runs 1 --no-publish`. The cases answer from mocks and never connect to a CabDesign account.
 
