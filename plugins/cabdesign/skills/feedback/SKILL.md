@@ -1,15 +1,15 @@
 ---
 name: feedback
-description: "Write up feedback about the CabDesign connection or this plugin (a tool that failed, a wrong result, something it cannot do yet, or what worked well) as a short message for the CabDesign team at support@cabdesign.app, for the person to send. Use when the person invokes /feedback, wants to report a problem with CabDesign from their AI, asks for something CabDesign cannot do, or wants to say what worked."
+description: "Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands, since no tool here sends a report or reads that list yet. Use when the person invokes /feedback, says something in CabDesign or this AI connection is wrong or broken, wants to report a bug, wants to send an idea, a wish, something confusing or praise to the CabDesign team, asks whether the team saw a report, what its status is or whether it was fixed, wants to take back or change a report they sent, or wants to change how they hear back about one."
 ---
 
-# Feedback for the CabDesign team
+# Feedback and bug reports
 
-Collect one report, show it, and hand it to the person to send. No CabDesign tool sends feedback yet, so the person sends it by email to support@cabdesign.app.
+Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. No CabDesign tool here sends a report or reads the list yet, so you write it and the person sends it in CabDesign. Nothing is filed as a request and nothing in CabDesign changes.
 
 ## Tools
 
-None. This skill calls no CabDesign tool and changes nothing in CabDesign.
+None. This skill calls no CabDesign tool, files no request and changes nothing in CabDesign.
 
 ## House rules
 
@@ -21,14 +21,68 @@ None. This skill calls no CabDesign tool and changes nothing in CabDesign.
 - **No timers.** Never call a tool on a timer or in a loop to wait. Read a request's status once when the person says they answered it, or when they ask.
 - **Short replies.** Reply in one or two sentences and offer one next job at a time.
 
-## Steps
+## Where these are in CabDesign
 
-1. If the conversation already shows what went wrong, do not ask again. Otherwise ask one question: what were you trying to do, and what happened instead?
-2. Write the message yourself from the conversation; do not quiz the person on it:
-   - **Subject:** `CabDesign AI connection: <kind>`, where the kind is one of: a tool failed, a wrong result, cannot do it yet, confusing, worked well.
-   - **Body**, a few short paragraphs: what the person wanted, what happened instead, the CabDesign tools you called and what they answered (their own words, and the `proposal_id` when a request was involved), which AI app this is, and your best guess at the cause, marked as a guess. Write as yourself ("I asked CabDesign to add a base cabinet").
-   - Leave out anything not needed to understand the problem, such as their customers' names and prices.
-3. Show the subject and body in one short block, with a link the person can click to send it: `mailto:support@cabdesign.app?subject=<the subject, URL-encoded>`. Ask them to paste the body into the email.
-4. If they want changes, revise and show it again. Then stop.
+- **Report a bug**: the small bug icon on every CabDesign page while signed in (on the Designer it sits in the black bar on the left). Its box asks three things: What is the bug, in one line? (3 to 140 characters), What happened? (10 to 4000 characters) and What did you expect to happen? (optional). It asks how they want updates (Email Me Updates, or Updates On cabdesign.app Only), then Send the report.
+- **Send Feedback**: the button at the top of the Feedback page. Its box takes one note of at most 2000 characters and asks how they want to hear back (the same two choices), then Send.
+- **The Feedback page**: the account menu, Feedback (https://cabdesign.app/feedback.html; in StackDesign, https://stackdesign.app/feedback.html). Under What You Sent it lists every bug report and feedback they sent from CabDesign, newest first, each with its status, the steps it has been through and How should we update you?.
+- **CabDesign's own AI chat** can send a bug report or feedback and read that list too, with a card to say Yes to first, on pages such as the Materials page and the Cut List page and in StackDesign. The Designer's chat cannot yet.
+- **Email**: support@cabdesign.app (StackDesign: support@stackdesign.app), for a person who cannot sign in or would rather email.
 
-This reaches the team that builds CabDesign. It does not change anything in CabDesign or fix the problem; say so if the person expects that.
+The person picks how they hear back in those boxes. Never pick it for them.
+
+## Job: a bug report
+
+Something in CabDesign, or in this AI connection, that does not work as it should.
+
+1. If the conversation already shows what went wrong, do not ask again. Otherwise ask one question: what were you doing, and what did CabDesign do instead?
+2. Write the report yourself from the conversation, in the three boxes Report a bug asks for. Use the person's own words and numbers where they gave them; never quiz them on it.
+   - **What is the bug, in one line?** Short and plain, under 140 characters, like "Cut list prints the wrong door height".
+   - **What happened?** A few short sentences: what they did and what they saw, with the page and the project when known. When the problem came through this AI connection, add which AI app this is, the CabDesign tools you called, what they answered in their own words, and the `proposal_id` when a request was involved. Mark a guess at the cause as a guess.
+   - **What did you expect to happen?** Only when the person said it or it is plain from what they said; otherwise leave it blank.
+   - Leave out what the team does not need to understand the problem, such as their customers' names and prices. Never add a size, a number or a step the person did not give.
+3. Show the three boxes in one short block, then say: nothing has been sent, because no tool here sends a bug report yet. They send it in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report. It then shows on their Feedback page.
+4. When they cannot sign in or would rather email, give this link and ask them to paste the report into the email: `mailto:support@cabdesign.app?subject=<CabDesign bug: the one-line title, URL-encoded>`.
+5. When they want changes, revise and show it again. Then stop.
+
+A free month for a bug that leads to a fix is the team's to mark, and it shows on the Feedback page when it is earned. Never promise one.
+
+## Job: feedback
+
+An idea, a wish, something confusing, or what worked well: anything that is not a fault. A fault is a bug report (above).
+
+1. If the conversation already shows what they want to say, do not ask again. Otherwise ask one question: what is the one thing that would make CabDesign better for you?
+2. Write one note in the person's own words, a few short sentences, under 2000 characters. Leave out their customers' names and prices. Never say a feature exists, is coming or is planned.
+3. Show the note, then say: nothing has been sent yet. They send it on the Feedback page in CabDesign: press Send Feedback at the top, paste the note, pick how they want to hear back, and press Send. It then shows on that page under What You Sent.
+4. When they cannot sign in or would rather email, give `mailto:support@cabdesign.app?subject=CabDesign%20feedback` and ask them to paste the note into the email.
+5. When they want changes, revise and show it again. Then stop.
+
+## Job: where each one stands
+
+No tool here reads their reports yet. Never say or guess a status.
+
+1. Say you cannot see their reports from here, and send them to the Feedback page in CabDesign (the account menu, Feedback): under What You Sent, each bug report and feedback they sent shows its status and the steps so far, newest first.
+2. When they ask what a status means, use these words:
+
+| Status | What it means |
+| --- | --- |
+| Received | CabDesign has it; nobody has read it yet. |
+| Acknowledged | The team read it. |
+| Queued | It is lined up for work. |
+| Being Worked On | Someone is on it now. |
+| Fixed | It is done and live. |
+| Not Planned | The team decided not to do it, or it repeats another report. |
+
+3. Stop.
+
+## Not done from here
+
+No tool does these. Say so in one sentence and name the place:
+
+- **Change or take back a report already sent**: a sent report stays as it was sent. Offer to write a new bug report or feedback that says what changed; the team reads both.
+- **How they hear back about a report already sent**: on the Feedback page, under that report, How should we update you?: Email Me Updates, or Updates On cabdesign.app Only.
+- **Acknowledge a report, make a task from it or mark it fixed**: the CabDesign team does that, and each step shows on the Feedback page as it happens.
+
+## Done
+
+One sentence: what you wrote and where the person sends it, or where they see it. This reaches the team that builds CabDesign; it does not change anything in CabDesign or fix the problem, so say so if the person expects that. Then stop.

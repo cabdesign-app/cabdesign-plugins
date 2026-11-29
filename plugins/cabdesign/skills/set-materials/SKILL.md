@@ -1,19 +1,24 @@
 ---
 name: set-materials
-description: "Set the materials of a CabDesign job by part (carcass, doors, back, end panels, drawer boxes, face frame) and its edgebanding, or add a supplier's quote or price list (a picture or a PDF) to the shop's material library as one request, with matching edgebanding and the maker's swatch pictures. Use when the person invokes /set-materials, names a material for the boxes or doors, asks to change the job's material or edgebanding, or hands over a supplier quote, price sheet or material list to add."
+description: "Set what a CabDesign job is made of: the board for each part (carcass, doors, back, end panels, drawer boxes, drawer bottoms, face frame), the job's edgebanding and which edges get it, which way the grain runs and which cabinets match grain, and a board or a matching edgebanding the library does not have yet, with the maker's swatch picture; or add a supplier's quote or price list (a picture or a PDF) to the shop's material library as one request. Use when the person invokes /set-materials, names a material for the boxes or doors, asks to change the job's material or edgebanding, asks which edges are banded, which way the grain runs or which cabinets match grain, asks to add, correct or picture a board, or hands over a supplier quote, price sheet or material list to add."
 ---
 
 # Set materials
 
-Two jobs: put the right board on each part of the job, and bring a supplier's materials into the shop's library.
+Five jobs: put the right board on each part of the job, band the right edges, run the grain the right way, add a board the job needs that the library does not have, and bring a supplier's materials into the shop's library.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `designer_get_design_state`, `materials_get_materials_state`, `cabdesign_proposal_status`
-- The job's materials: `designer_set_project_default_material`, `designer_assign_all_material`, `designer_set_project_banding_default`, `designer_band_all_edges`, `designer_set_grain_direction`
-- The shop's library: `materials_propose_batch`, `materials_add_material`, `materials_update_material`, `materials_attach_material_look`
+- Reading: `list_projects`, `designer_get_design_state`, `designer_find_material`, `materials_get_materials_state`, `cabdesign_proposal_status`
+- The job's boards: `designer_set_project_default_material`, `designer_assign_all_material`
+- The job's edgebanding: `designer_set_project_banding_default`, `designer_set_project_banded_edges`, `designer_band_all_edges`
+- The grain: `designer_set_grain_direction`, `designer_set_grain_group`
+- A board for this job, answered on the Designer: `designer_add_material`, `designer_update_material`, `designer_add_matching_edgebanding`, `designer_attach_material_look`
+- The shop's library, answered on the Materials page: `materials_propose_batch`, `materials_add_material`, `materials_update_material`, `materials_attach_material_look`
+
+Every Designer tool takes `id`, the saved design's id from `list_projects`.
 
 ## House rules
 
@@ -32,18 +37,69 @@ Call only these CabDesign tools:
 - Doors, drawer fronts, drawer boxes, drawer bottoms and applied end panels take either.
 - A refused pick comes back with its reason: tell the person the reason and offer a board that fits.
 - Edgebanding, countertops and hardware finishes are not cut stock and are never a part's board.
+- A new edgebanding is added with `designer_add_matching_edgebanding`. `designer_add_material` adds only sheet goods and hardwood.
+- Solid wood always has a grain, so it can never be set free to turn.
 
-## Job: the job's materials
+## A request that needs another one's answer
 
-1. Call `designer_get_design_state`. Its `materials` list gives each project material's `id`, name and type, and which parts it is already the job's default for (`defaultFor`). Its `library` lists the shop's materials beyond the project.
-2. Match the person's words to a real material by name. Two that could fit, or none: ask which, naming the real ones. Never guess an id.
+Some tool descriptions name `"$step:N"` for a board an earlier step adds. That works only inside CabDesign's own chat, never from here. Send the first request (the new board or edgebanding) on its own and end the turn. When the person says they answered, read `cabdesign_proposal_status` once, take the new id from its outcome or from `designer_find_material`, and only then send the request that uses it.
+
+## Job: the job's boards
+
+1. Call `designer_get_design_state`. Keep its `materials` (each project material's `id`, name, type, and the parts it is the job's default for in `defaultFor`), its `library` (the shop's materials beyond the project), its `edgebanding`, and each cabinet's id, `displayName` and `materials`.
+2. Find the board the person named with `designer_find_material`: their words in `words` with no size in them, the size in `thickness` (`"16 mm"` finds a 5/8" board), and the kind in `type`. Matches that differ only in core, faces or maker are different boards: ask which, naming them. When nothing matches, say so, offer the closest it lists, and never use another board without their Yes. When neither the project nor the library has it, go to "Job: a board the library does not have".
 3. Pick the right tool:
-   - **The whole job** ("all the boxes in white melamine", "make the doors walnut"): `designer_set_project_default_material` with `role`, or `roles` for several parts at once. Every cabinet that has no hand-picked board follows it, and so does every cabinet added later. It also takes a `library` id and adds that material to the project. Its answer names every part the board now sets; read it rather than guess.
-   - **An exception on existing cabinets only** ("just the uppers in a contrasting door"): `designer_assign_all_material` with `role` and `scope`. Say once that a stamped cabinet stops following the job's material from then on.
-   - **The job's edgebanding**: `designer_set_project_banding_default` with an edgebanding id; `""` clears it.
-   - **Edgebanding stamped on existing cabinets**: `designer_band_all_edges` with a `zone`. An id bands that zone; `"none"` means a bare edge the person asked for on purpose; `""` clears the zone so it follows the job. Use `"none"` only when the person asks for no edgebanding.
-   - **Grain direction** is the designer's choice: `designer_set_grain_direction` only when the person asks for a direction, with the parts and scope they named.
+   - **The whole job** ("all the boxes in white melamine", "make the doors walnut"): `designer_set_project_default_material` with `role`, or `roles` for several parts at once. Every cabinet that has no hand-picked board follows it, and so does every cabinet added later. It also takes a `library` id and adds that material to the project. List every part the person named: a part that follows this board and is not listed is set back to the board it was cut from. Its answer names every part the board now sets; read it rather than guess.
+   - **When they said all and a cabinet has its own board for that part** (its `materials` in the read): ask once whether to keep that cabinet's board or stamp the new one on it too.
+   - **An exception on existing cabinets only** ("just the uppers in a contrasting door"): `designer_assign_all_material` with `role` and `scope` (all, base, wall for the uppers, tall or shelving). It covers cabinets only, never a filler, an end panel or an appliance. Say once that a stamped cabinet stops following the job's material from then on.
 4. Send the request, say "waiting for your Yes in CabDesign" on the Designer, and end the turn. When they say they answered, `cabdesign_proposal_status` once, then `designer_get_design_state` to confirm the parts now follow the board.
+
+## Job: the job's edgebanding
+
+Find the edgebanding the person named with `designer_find_material` (`type` banding) or in the read's `materials` and `edgebanding`, then:
+
+- **The edgebanding for the whole job**: `designer_set_project_banding_default` with an edgebanding's id from `materials` or `edgebanding`; `""` clears it. A cabinet that has its own keeps it.
+- **Which edges get banded, for the whole job**: `designer_set_project_banded_edges` with `parts` and `edges` (each edge key `true` or `false`). Send only the edges the person named; an edge left out keeps what it has. A cabinet that has its own keeps it.
+
+  | The parts | `parts` | Edge keys |
+  | --- | --- | --- |
+  | Doors and drawer fronts | `front` | top, bottom, left, right |
+  | Applied sides and finished ends | `appliedEnd` | front, back, ends |
+  | Shelves | `shelf` | front, back, ends |
+  | Cabinet box parts | `carcass` | front, back, ends |
+  | Drawer and roll-out box sides | `drawerBoxSide` | top, bottom, front, back |
+  | Drawer and roll-out box fronts and backs | `drawerBoxFrontBack` | top, bottom |
+  | Face frame pieces | `faceFrame` | opening |
+
+  "The top of the drawer box" is `drawerBoxSide` and `drawerBoxFrontBack`, edge `top`. A drawer bottom is never banded. `tape_id` is the edgebanding on those edges: an edgebanding's id, `""` for the job's, `"none"` for a bare edge on purpose; left out, those edges keep their own. When the person names no edgebanding, the one that matches those parts' board is meant: find it with `designer_find_material`. When there is none, offer to add one first (below). Never pick another color, the job's own included, without asking.
+- **An exception stamped on existing cabinets**: `designer_band_all_edges` with a `zone` (sides, doors, applied, shelves, drawerbox, exposed or all) and an optional `scope`. An edgebanding id from the read's `materials` bands that zone; `"none"` means a bare edge, only when the person asks for no edgebanding; `""` clears the zone so it follows the job. Say once that a stamped cabinet stops following the job's edgebanding.
+- **No edgebanding matches the board**: `designer_add_matching_edgebanding` with `board_id` (the board's id), `kind` (PVC, ABS or Wood Veneer, as the person says it), `thickness_mm` and `width_mm`. Use the person's sizes; when they gave none, use the job's own edgebanding's sizes and say that is your assumption; when neither is known, ask once. Name it the way they name their edgebanding (`name`). It carries no price: never make one up; the person adds it on the Materials page, or gives you the number for `designer_update_material` (`cost_per_roll`). After the Yes, take its id and send the request that uses it.
+
+Send, say "waiting for your Yes in CabDesign" on the Designer, and end the turn.
+
+## Job: the grain
+
+- **Which way the grain runs**: `designer_set_grain_direction`, only when the person asks for a direction; it is their choice, never yours. Give `direction` (up, across, deep, length, width, none for free to turn, or default), `part` (left out, the fronts: doors, drawer fronts, end panels and fillers; or all; or one kind such as door or drawer_front), `scope` for one cabinet type, and `apply_to_project` true for the whole job and every cabinet added later. Each kind of part takes only its own two directions plus free to turn: a door up or across, a side up or deep, a top, a bottom or a shelf across or deep. `bank` is for drawer fronts only: the grain runs across and each bank's fronts are cut in order from one panel, top first, so the figure carries on from front to front. The answer names any part left as it was and any part set by hand that kept its own: say so.
+- **Grain groups** (the doors and drawer fronts of a group are cut from one sheet so the grain flows across them): `designer_set_grain_group`, one request per cabinet, with `cabinet_id` from the read, `group` (a name the room already has joins that group; a new name makes a new group; `""` takes the cabinet out), and `left_side` or `right_side` true to cut a seen end panel from the same sheet. Send the requests for a whole run together in one reply. They take only when the project's Grain Matching is My own labels: when CabDesign answers that it is Automatic or Off, nothing changed, so tell the person to switch it on Project Setup, Grain Matching, then send again.
+
+Send, say "waiting for your Yes in CabDesign" on the Designer, and end the turn.
+
+## Job: a board the library does not have
+
+For a board this job needs. The person answers on the Designer.
+
+1. Call `designer_find_material` first. When the project or the library has it, use it ("Job: the job's boards"). When it is there with a wrong fact (its name, thickness, core, faces or code), correct it with `designer_update_material`: a second add makes a second row.
+2. Read how the person names their boards of that kind (the names `designer_find_material` and `materials_get_materials_state` return), then call `designer_add_material` with:
+   - `name` in their style, and `type` sheet or hardwood.
+   - `thickness_mm`, the board's own real thickness from the person or the maker, never the thickness of another board in the job. `thickness_nominal` only when it is called another size (an 18 mm board called 3/4").
+   - The maker's or product code in `sku`, never in the name.
+   - `finish_sides`, `core_type`, the sheet size and every other fact only when the person or the maker's page gave it. A price only when the person gave it.
+   - `color` (#rrggbb) only when you know it. With no color and no picture, the board shows as oak tan until its color is set on the Materials page: say so.
+   - For a maker's decor: `swatch_url`, the address of the swatch picture file itself (a JPEG, PNG or WebP at display size, never a web page, a print download or a TIF), with `source_page`, the maker's product page. Leave `color` out then.
+3. Say "waiting for your Yes in CabDesign" on the Designer and end the turn. After the Yes, take the new id and send the request that puts it on the parts the person named.
+
+- **A correction to a board or edgebanding already in the library**: `designer_update_material` with `material_id` and `fields`, giving only the fields the person corrected, by the names `designer_add_material` takes (an edgebanding's price is `cost_per_roll`). Every project that uses the board follows it, and a new thickness changes the cut sizes of every part cut from it: say so before you send. A price is always the person's own number.
+- **A maker's swatch picture for a board or edgebanding already in the library**: `designer_attach_material_look` with `material_id`, `image_url` (the picture file itself), `source_page`, `surface` (tfl for melamine, TFL, laminate or acrylic; veneer; or wood) and `grain` (v, h or none) only when the person or the maker states it. It replaces any look the board has (`has_look` in `designer_find_material`): say so first.
 
 ## Job: a supplier's quote into the library
 
@@ -59,6 +115,15 @@ A whole price list, several quotes, prices that depend on the collection, group 
 
 One material only: `materials_add_material`. A change to a row already in the library: `materials_update_material` (every price change asks the person, every time). A picture for a row already in the library: `materials_attach_material_look`.
 
+## Not done from here yet
+
+No tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:
+
+- **Grain Matching set to Off, My own labels or Automatic**: Project Setup, Grain Matching.
+- **Which parts a material may be used for, or a material's own markup or tax**: that material's drawer on the Materials page.
+- **A photo from their computer as a material's look**: upload it in that material's drawer on the Materials page.
+- **The finish or paint color the client sees in 3D**: Project Setup, Finishes or Paint Colors. A finish changes no material and no cut.
+
 ## Done
 
-One sentence: what now follows which board, or what was added. Offer one next job, usually the cut list (`cut-list`).
+One sentence: what now follows which board, which edges are banded, which way the grain runs, or what was added. Offer one next job, usually the cut list (`cut-list`).

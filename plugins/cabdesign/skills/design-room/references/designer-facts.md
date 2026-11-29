@@ -15,6 +15,7 @@ These are facts about the product, true for every shop. Where the person's own p
 - A new wall starts with no length set and runs to the room's ceiling. Set its length next. Give a wall its own height only when it does not reach the ceiling (a half wall, a soffit); the ceiling is a project setting, not a wall size.
 - `designer_set_wall_turn` sets the corner angle where a wall meets the wall before it. A free standing wall (a peninsula, a back-to-back run) is placed with `designer_set_wall_anchor`.
 - A wall carries two runs: the floor units, and the uppers and top boxes hung above them. A cabinet added without `above_cabinet_id` goes at the end of its run, with `gap_mm` the space before it (from the wall's left end for the first one). So add each run's boxes in order from the wall's left end.
+- A gap counts from the box before it, so a bigger or smaller `gap_mm` on one cabinet moves every cabinet after it in that run by the same amount.
 - A door's or window's place counts from the left end of its wall, seen from inside the room facing that wall.
 - A hatched strip marked "corner" at the end of a wall on an elevation is the corner reserve: the depth the neighboring run takes where the two runs meet, which the Designer holds by itself. It is not open wall and never a gap. A run that starts at the corner takes no `gap_mm` on its first box.
 - The cabinets and fillers on a wall add up to the wall's length exactly; never leave the difference at one end.
@@ -27,6 +28,7 @@ These are facts about the product, true for every shop. Where the person's own p
 - Left out, `door_count` follows the Designer's own rule: one door up to 610 mm wide, a pair when wider. One door on a box wider than 610 mm is refused unless the person accepted that wide door in writing; then pass `door_count` 1 with `wide_door_accepted` true in the same call, and name the risk (a door that wide sags and strains its hinges) once.
 - A sink base is `sink_base` true on a base: it is built the way the catalog's sink base is, with a sink and faucet placed on it.
 - An upper named over a tall cabinet is a top box: add it with `above_cabinet_id` naming the tall. It sits on the tall's top. Never hang an upper lower than the top of a tall it is over. An upper over a base ("an upper over the sink base") is also `above_cabinet_id`.
+- A corner cabinet (`designer_add_corner_cabinet`) is anchored to the corner where its wall meets the wall before it, so it goes in before the other cabinets of the two runs it joins. It takes no size; set its sizes once it is there.
 - A box that stands on the floor has to tip up into place: the diagonal of its height and depth stays under the ceiling height.
 - A filler at a wall end is as tall as the run it closes: the top of the highest box at that end, a top box over it included, or the ceiling when the person says floor to ceiling.
 - Refer to cabinets by their `displayName`, the name the person sees on screen. Never make up size codes.
@@ -34,9 +36,13 @@ These are facts about the product, true for every shop. Where the person's own p
 
 ## Islands
 
-- `designer_add_island` starts an island at 1800 mm by 900 mm; set its size next with `designer_set_island_dim`.
-- An island has a front side and a back side. The read lists each side's `ref`; pass that `ref` as `wall_id` to put a cabinet on that side. An upper or corner cabinet never goes on an island.
-- `designer_move_island` places the island's middle, measured from the room's starting corner (x to the right, y down the page). Say what you are doing and check the aisle with the person.
+- `designer_add_island` takes no size. A new island is 1800 mm by 900 mm at angle 0, stands on the open floor nearest the middle of the room, and is named "Island 1", "Island 2" and so on. Set its size next with `designer_set_island_dim`. A plan holds at most 20 islands.
+- `designer_set_island_dim` sets one size per request: `w_mm` (the width, 300 to 6000 mm) or `d_mm` (the depth, 300 to 2500 mm). A size outside its range is refused; say the range in the project's unit.
+- An island has a front side and a back side. The read lists each side's `ref`; pass that `ref` as `wall_id` to put a cabinet on that side. An upper or corner cabinet never goes on an island. On an island, cabinets sit in the order they were added, from one end, with no gap before the first.
+- `designer_move_island` places the island's middle, measured from the room's starting corner (x to the right, y down the page, either may be negative). Everything on both sides moves with it, and no cabinet size changes. It goes wherever it is sent, even where too little room is left to walk, so say what you are doing and check the aisle with the person.
+- `designer_rotate_island` sets the angle, 0 to 359 degrees, to a tenth of a degree. At 0 the width runs left to right on the floor plan and the front side faces down the page. Each 90 turns it a quarter clockwise as the plan is drawn, the way the island's Quarter turn button does. Everything on both sides turns with it.
+- `designer_rename_island` takes a name of 1 to 80 characters. A name changes no size.
+- `designer_delete_island` removes the island and every cabinet on both of its sides, and those cabinets leave the cut list with it.
 
 ## Shop advice versus the Designer's findings
 
