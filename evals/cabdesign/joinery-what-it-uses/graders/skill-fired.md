@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?set-joinery"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?edit-cabinets"'
 ---
