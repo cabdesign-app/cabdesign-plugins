@@ -15,6 +15,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
 | `designer_rename_room` | `find_tools` with `designer_rename_room`, then `run_add` |
 | `designer_delete_room` | `find_tools` with `designer_delete_room`, then `run_change` |
+| `designer_rename_project` | `find_tools` with `designer_rename_project`, then `run_add` |
 
 One CabDesign job can hold several rooms, as the Designer's Rooms list (Rooms in this job) does. Each room has its own walls, cabinets, islands and room items. The job's materials, project settings and pricing are shared by every room.
 
@@ -24,6 +25,7 @@ Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
 - Rooms: `designer_add_room`, `designer_switch_room`, `designer_rename_room`, `designer_delete_room`
+- The project's name: `designer_rename_project`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
 
@@ -41,6 +43,7 @@ The house rules in SKILL.md apply.
 - **Undo.** Adding, switching or deleting a room clears Undo in CabDesign.
 - **No preview.** A room request's card in CabDesign says "CabDesign works this out when you say yes".
 - **Which room is open.** From here you cannot tell which room is open in CabDesign. A change for a job of several rooms is made in the room open in CabDesign when the person says Yes.
+- **Walls and cabinets inside a room.** `design-room` builds in a job of several rooms too. Send `designer_switch_room` for the room first and wait for that Yes, read the room with `designer_get_design_state` and its `room_id`, then send the changes. A room just added is already the open one after its Yes.
 
 ## Steps
 
@@ -55,7 +58,7 @@ Use the project the person named. When they named none, call `list_projects` and
 
 Switch, rename and delete take a room's name exactly as the list gives it. Match the person's words to that list. Two rooms that could fit, or none: ask which, naming the real rooms. Never guess a name.
 
-On a job of one room, a rename, switch or delete has nothing to work on. Send nothing. Say the job has one room, which is named by the project, and that nothing was sent or changed. Then offer what fits: add a room, or rename the project in CabDesign (below).
+On a job of one room, a rename, switch or delete has nothing to work on. Send nothing. Say the job has one room, which is named by the project, and that nothing was sent or changed. Then offer what fits: add a room, or rename the project (`designer_rename_project`, below).
 
 ### 3. Send the request
 
@@ -63,6 +66,7 @@ On a job of one room, a rename, switch or delete has nothing to work on. Send no
 - **Work in another room** ("switch to the laundry"): `designer_switch_room` with `name`. CabDesign then opens that room, and the changes the person approves after it are made there.
 - **Rename a room**: `designer_rename_room` with `name` (its name now) and `new_name`.
 - **Delete a room**: `designer_delete_room` with `name`. In the same reply, say that their Yes takes out that room's walls and cabinets for good.
+- **Rename the project, and so the room of a job of one room**: `designer_rename_project` with `name`, the project's new name. The room of a job of one room is named by the project, so its name follows.
 
 Requests that do not depend on each other go out together in one reply. One that does waits for the one before it to read `applied`: on a job of one room, renaming the first room ("call the first one Kitchen") waits for the added room, because the first room is "Main room" only from then.
 
@@ -81,10 +85,8 @@ When they say they answered, call `cabdesign_proposal_status` once for each `pro
 
 Say in one sentence that it cannot be done from here yet and where to do it in CabDesign, then stop. Send nothing in its place.
 
-- **Rename the room of a job of one room**: it is named by the project, and no tool renames a project yet. In the Designer, click the project's name at the top to open the project menu, then **Rename this project**.
 - **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.
-- **The walls and cabinets inside a room of a job of several rooms**: `design-room` does not build in a job of several rooms from here yet, so the person draws them on the Designer in CabDesign, with that room open.
 
 ## Done
 
-One sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the person draws the new room's walls and cabinets on the Designer with that room open (above).
+One sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the new room's walls and cabinets too (`design-room`; the room just added is the one open after its Yes, and another is opened first with `designer_switch_room`).

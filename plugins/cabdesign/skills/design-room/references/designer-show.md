@@ -16,6 +16,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_move_dimension` | `find_tools` with `designer_move_dimension`, then `run_add` |
 | `designer_remove_dimension` | `find_tools` with `designer_remove_dimension`, then `run_change` |
+| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
 
 Change how the design is drawn, never what is built. Every tool here is look only: no size, part, cut list, price or buy list changes.
 
@@ -27,6 +28,7 @@ Call only these CabDesign tools:
 - The view: `designer_set_view_mode`
 - The room's look in 3D: `designer_set_room_look`
 - Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`
+- A job of several rooms, to open the room the request is for: `designer_switch_room`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
 
@@ -40,7 +42,7 @@ The house rules in SKILL.md apply.
 
 Call `list_projects` for the design's `id` if you do not have it, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, `length_display` and `height_display`, each wall's `openings` (a door's or window's `x0_mm`, `width_mm`, `height_mm` and `sill_mm`), the cabinets' sizes, and `room_look` (the 3D look set now; `all` is every room in the job, each color with its menu name).
 
-If it answers that the project has more than one room, say these tools can only work on a single-room project from outside CabDesign yet, tell the person where to do it on the Designer (the Views switch at the top, the 3D view's Room Look menu, or Add measurement in a wall tag's + Add cabinet menu), and stop.
+If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. A request here is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the request.
 
 ### 2. Switch the view
 

@@ -16,6 +16,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_delete_opening` | `find_tools` with `designer_delete_opening`, then `run_change` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
 
 Windows, doors, appliances and sinks are what the cabinets fit around. Put them on the walls first, then build the cabinets (`design-room`).
 
@@ -27,6 +28,7 @@ Call only these CabDesign tools:
 - Windows and doors: `designer_add_opening`, `designer_update_opening`, `designer_delete_opening`
 - Appliances: `designer_add_appliance`
 - Sinks and faucets: `designer_set_sink_base`
+- A job of several rooms, to open the room the items are for: `designer_switch_room`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
 
@@ -72,13 +74,14 @@ Say it plainly, name the place in CabDesign, and never stand in for the item wit
 - What is already there can still be read: `designer_get_design_state` lists columns, posts and decorative items under `roomObjects`, each with its kind, wall, place and size. Read them before planning cabinets on that wall.
 - **A placed appliance** is resized, moved, removed or changed to another kind on the Designer: select it and use its panel (its Appliance type for the kind).
 - **A sink or a faucet** is resized or moved on the Designer, from the cabinet's own panel (its Sink and faucet section).
-- **A project of more than one room**: a read without `room_id` names the rooms; read again with the one the person means. A change on such a project is refused from here for now: say the person makes it in CabDesign on that room's Designer (Room Items), and stop.
 
 ## Steps
 
 ### 1. Read the design first
 
 Call `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, length and height, each wall's `openings`, the cabinets with their `displayName` and type, `roomObjects` and `appliances`.
+
+On a project of more than one room, a read without `room_id` names the rooms (each with its name and id): read again with the one the person means. A change on such a project is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the requests.
 
 ### 2. Match the words to real things
 

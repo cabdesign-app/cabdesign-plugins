@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_delete_stock` | `find_tools` with `cutlist_delete_stock`, then `run_change` |
 | `cutlist_add_banding` | `find_tools` with `cutlist_add_banding`, then `run_change` |
 | `cutlist_delete_banding` | `find_tools` with `cutlist_delete_banding`, then `run_change` |
+| `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 
 Keep the sheets and offcuts the shop has on hand in the Shop Sheet Stock, and the edgebanding it orders in Shop Edgebanding, so the cut list cuts from them. The person answers each request on the Cut List page.
 
@@ -28,6 +29,7 @@ Call only these CabDesign tools:
 - Reading: `list_projects`, `cutlist_get_stock`, `materials_get_materials_state`, `cabdesign_proposal_status`
 - Changing the sheet stock: `cutlist_add_stock`, `cutlist_add_remnant`, `cutlist_update_stock`, `cutlist_delete_stock`
 - Changing the edgebanding: `cutlist_add_banding`, `cutlist_delete_banding`
+- Changing a library row's thickness or size: `materials_update_material`
 
 ## House rules
 
@@ -66,14 +68,15 @@ To add a sheet or a remnant, call `materials_get_materials_state` with the cut l
 
 - **Several rows fit** and differ in thickness, core, faces or maker: ask which, naming them.
 - **None fits**: say the library has no such sheet and that stock comes only from the library. Offer to add it to the library first (`set-materials`), then stock it after that Yes. Never stock another board in its place.
-- **The row has no thickness**: CabDesign refuses to stock it. Do not send; tell the person to set its thickness in that material's drawer on the Materials page first.
-- **A full sheet and the row has no sheet size** (no `sheet_l_mm` and `sheet_w_mm`): CabDesign refuses a full sheet with no sheet size. Do not send; tell the person to set its sheet size in that material's drawer on the Materials page first, or offer `set-materials`. A remnant needs no sheet size, since its size is its own.
+- **The row has no thickness**: CabDesign refuses to stock it. Do not send the stock request. Ask for the thickness, then send `materials_update_material` as step 4 says, and stock the sheet after that Yes.
+- **A full sheet and the row has no sheet size** (no `sheet_l_mm` and `sheet_w_mm`): CabDesign refuses a full sheet with no sheet size. Do not send the stock request. Ask for the sheet size, then send `materials_update_material` as step 4 says, and stock the sheet after that Yes. A remnant needs no sheet size, since its size is its own.
 
 ### 4. Send the request
 
 - **A full sheet**: `cutlist_add_stock` with `id` (the cut list project) and `library_material_id` (the library row's `id`). The row comes in with the library's thickness, sheet size and grain, ready to buy more as the job needs. If that sheet is already stocked, its row is brought up to date from the library instead of being added twice: that is also how a stocked sheet takes a new size or name after it changed in the library. One request per material; send several together in one reply.
 - **A remnant**: `cutlist_add_remnant` with `id`, `library_material_id`, `length` and `width`. Write each size as text with its unit on it, the way the person said it (`30 in`, `24 1/2"`, `762 mm`), never a bare number: a bare number is read in the Cut List page's own unit, which cannot be read from here. The length is the side the grain runs along; when the person gave two sizes and did not say, take the first as the length and say so. `qty` only when there is more than one of that size. `cost` only when the person gave a price, their number as text. One request per size; send several together in one reply.
 - **How many are on hand, what was paid, or a remnant's size** on a row already stocked: `cutlist_update_stock` with `id`, the row's `stock_id` from the read, and only the fields that change. `qty` is how many are on hand, a whole number of 1 or more; `cost` is what was paid, the person's own number as text; `buy_more` (a full sheet only) is true to let the layout count more sheets to buy and false when none are coming; a remnant's `length` and `width` are text with their unit, as above. A full sheet's own size is the library's and is not changed here. Say each change from what to what, using the row as read. To have none left, offer to remove the row.
+- **A library row's own thickness or sheet size, or an edgebanding's thickness or width**: these are the library's, so `cutlist_update_stock` never changes them. Send `materials_update_material` with `material_id` (the library row's `id`) and `fields`: `thickness_mm`, `sheet_w_mm` and `sheet_l_mm` for a sheet, `thickness_mm` and `edgebanding_width_mm` for an edgebanding, each in millimeters (inches times 25.4). Only the numbers the person gave. Say once that the row is the shop's, so every project using it follows. When that sheet is already stocked, send `cutlist_add_stock` for it after the Yes: its row is brought up to date from the library.
 - **A count with a new full sheet** ("I've got 6 sheets of maple ply"): read `cutlist_get_stock` first. When the sheet already has a `stock` row, send `cutlist_update_stock` for it. When it has none, send `cutlist_add_stock` on its own and end the turn, and say the 6 follows once the row is in. The count cannot go with the add: the row has no `stock_id` until the person says Yes. When they say they answered, `cabdesign_proposal_status` once, read `cutlist_get_stock` again, and send `cutlist_update_stock` with the new row's `stock_id` and `qty`.
 - **Remove a row**: `cutlist_delete_stock` with `id` and `stock_id`. Name the row (material, size and how many) in your reply: it cannot be undone from here. Removing it from the stock leaves the material in the Materials Library.
 - **An edgebanding in**: `cutlist_add_banding` with `id` and `library_material_id`, taken from `library_banding` in the read. Its name, type, thickness and width are the library's. When the person's edgebanding is not in `library_banding`, the library does not hold it: offer `set-materials` first, and never add another one in its place.
@@ -92,7 +95,7 @@ The layout does not change by itself: the new stock is used the next time the sh
 No tool does these. Say so in one sentence and name the place in CabDesign where the person does it:
 
 - **A sheet typed in by hand**: every row comes from the Materials Library. Add the material to the library first (`set-materials`, or Manage library on the Shop Sheet Stock tab), then stock it here.
-- **A full sheet's own size, thickness or grain, or an edgebanding's size**: the library's. Change it in that material's drawer on the Materials page.
+- **A full sheet's own grain**: the library's. Change it in that material's drawer on the Materials page.
 
 ## Done
 

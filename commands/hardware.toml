@@ -20,6 +20,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
 | `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
+| `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
 | `outputs_get_gola_profiles` | `find_tools` with `outputs_get_gola_profiles`, then `run_read` |
@@ -43,7 +44,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | A real part (hinge, slide, pull, knob, leg, lift) from the Hardware Library on every cabinet, some cabinets, one door or one side; take a pick off; which part a cabinet takes now | references/cabinet-hardware.md (below) | `designer_get_design_state`, `hardware_search_hardware`, `designer_apply_hardware` |
-| The shop's Hardware Library: find a part and its price, add, change, hide, show or delete one | references/hardware-library.md (below) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_add_hardware`, `hardware_update_hardware` |
+| The shop's Hardware Library: find a part and its price, add, change, hide, show or delete one; where to drill for a hinge (the Hinge Calculator) | references/hardware-library.md (below) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_add_hardware`, `hardware_update_hardware`, `hardware_hinge_calculator` |
 | Gola, handleless, the channel, C, L or top profiles: put it on or take it off; the profile lengths and what to buy | references/gola-profiles.md (below) | `designer_set_all_handle_type`, `designer_set_cabinet_field`, `outputs_get_gola_profiles` |
 | The job's countertop, one run's or the island's top, a backsplash, the hardware finish, the hardware set the job follows | references/countertop-and-hardware.md (below) | `designer_set_project_surfaces`, `designer_set_countertop`, `designer_set_backsplash` |
 
@@ -71,11 +72,14 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_proposal_status` | directly (on your list) |
+| `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
 | `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
+| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
 
 Put real parts from the shop's Hardware Library on the cabinets, the way the Cabinet Editor's hardware pickers do in CabDesign, and set what those parts need: the handle style a pull or knob goes on, and the slide length or hinge side the person names with the part.
 
@@ -84,12 +88,15 @@ Put real parts from the shop's Hardware Library on the cabinets, the way the Cab
 Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- The hardware the job buys, with prices: `outputs_get_buy_list`
 - The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`
-- A part on cabinets: `designer_apply_hardware`
+- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`
+- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`
 - The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet
 - One cabinet's hinges and slides: `designer_set_cabinet_field`
+- The room the Designer is in, on a job of several rooms: `designer_switch_room`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Give the two Hardware Library reads the same `id`, so they read the library of that design's account.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room. Give the two Hardware Library reads the same `id`, so they read the library of that design's account.
 
 ## House rules
 
@@ -99,7 +106,7 @@ The house rules in SKILL.md apply.
 
 - **Where a cabinet's part comes from, first answer wins:** a door's own pick, then the cabinet's own (or one side's, on a split cabinet), then the hardware set its group, room or job follows, then the construction method's part. A pick made here is the cabinet's own. A door that has its own hinge keeps it.
 - **What each part changes.** A hinge sets the hinge and plate that are bought and the boring of each door, and never changes a part size. A drawer slide sets the runner that is bought, and the maker's numbers size each drawer box, so the drawer box parts on the cut list can change. A pull, a knob and a leg go on the buy list. Each part is priced as the library holds it.
-- **Which cabinets take which part.** Side-hinged doors take hinges. Drawers and roll-outs take slides. A lift-up door takes a lift-up mechanism and no hinges. Only a cabinet that stands on legs takes legs. A bought pull goes only on a cabinet whose handle style is bar pull or cup pull, and a knob only on one whose handle style is knob. Gola, J-pull, edge pull, push to open and touch latch take no pull.
+- **Which cabinets take which part.** Side-hinged doors take hinges. Drawers and roll-outs take slides. A lift-up door takes a lift-up mechanism and no hinges. Only a cabinet that stands on legs takes legs (step 3 puts one on legs). A bought pull goes only on a cabinet whose handle style is bar pull or cup pull, and a knob only on one whose handle style is knob. Gola, J-pull, edge pull, push to open and touch latch take no pull.
 - **The handle style comes first.** CabDesign checks each request against the design as it is saved now, so a knob does not go on cabinets that still have bar pulls until the handle style change is approved: named cabinets are refused, and with every cabinet they are left out. Gola, J-pull and edge pull shorten the door at its grip edge, so the door sizes change.
 - **A cabinet added later** takes the job's hardware set, not a pick made here.
 - **A refused request files nothing.** CabDesign works each request out on the saved design before it asks the person. A part that is not in the library, a part of the wrong kind, a cabinet that takes no such part or a door the cabinet does not have comes back at once with the reason, and nothing waits in CabDesign. Say the reason and offer the fix.
@@ -112,7 +119,7 @@ The house rules in SKILL.md apply.
 
 The read does not say which part a cabinet takes from its hardware set or its construction method. When the person asks, see What has no tool yet.
 
-If it answers that the project has more than one room, say the Designer tools can only work on a single-room project from outside CabDesign yet, and stop.
+If it answers that the project has more than one room, the answer names the rooms: ask which one the person means when they did not say, and read again with that `room_id`. A change is filed as usual and CabDesign works it out on their Yes. Say which room when you send, so they answer with that room open in the Designer. `designer_switch_room` with `name`, exactly as the read lists it, opens another room first, and what depends on it waits for it to read `applied`.
 
 ### 2. Find the real part
 
@@ -126,13 +133,15 @@ To list what the shop has of one kind ("what hinges do I have?"), call `hardware
 
 ### 3. Send the change
 
-**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:
+**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate` (the buy list orders it), `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:
 
 - **Every cabinet that takes that part:** `every_cabinet` true. The cabinets that take none are left as they are and named on the request.
 - **Some cabinets** ("the uppers", "the drawer bases"): `cabinet_ids` from the read, matched by `displayName` and `type` (the uppers are type `wall`).
 - **One door's hinge:** `door` (1 is the leftmost) with that one cabinet in `cabinet_ids`. Only a hinge is picked door by door.
 - **One side of a split cabinet's hinges or slides:** `compartment` (`left` or `right`) with that one cabinet. A pull, a lift-up mechanism and legs go on the whole cabinet.
 - **Taking a pick off,** so the cabinet follows its hardware set or construction method again: `item_id` `""`. A lift-up mechanism is never taken off: name another lift.
+- **A cabinet on legs, or its leg height:** `slot` `leg` with the cabinets named as above, `base` (`legs` or `toe-kick-legs`) and `leg_height_mm` in millimeters, only what the person gave. `own_leg` is the Legs And Feet picker's Add Your Own Leg form, an object of its fields: send it instead of `item_id`, never with it. CabDesign judges the numbers: pass a refusal's reason on.
+- **A cabinet's hardware markup:** `markup_pct` (0 to 1000; `null` clears it) with the slot and the cabinet in `cabinet_ids`. With `door`, it is that door's hinge. `item_id` can be left out. Send it in a call of its own, never with `base`, `leg_height_mm` or `own_leg`.
 
 **The handle style:** for every cabinet or one type of cabinet, `designer_set_all_handle_type` with `handle_type` and `scope` (`all`, `base`, `wall` for the uppers, `tall`, `shelving`). For one cabinet, `designer_set_cabinet_field` with `cabinet_id` and `handle_type`. `inherit` puts a cabinet back on the job's handle style. A new handle style and the pull or knob for it are two rounds: send the handle style, and pick the part only after the person's Yes.
 
@@ -143,18 +152,24 @@ To list what the shop has of one kind ("what hinges do I have?"), call `hardware
 - `slide_length_mm`, only a length the person gave (0 for the automatic length, the longest the box depth fits), on a cabinet with drawers.
 - `compartment` (`left` or `right`) for one side of a split cabinet.
 
+**The part one row of a saved hardware set holds:** `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` (found as in step 2, or `""` for the Shop Standard) and the hardware_set field, the set's name as the read's `hardwareSets` lists it (left out, this project's). It changes the set's row, so every cabinet that follows the set takes the new part; a cabinet or a door with its own pick keeps it. Making a new set, copying one or adding a row is not here (see What has no tool yet).
+
 Requests that do not need each other's answers go out together in one reply. Say in one line what each one asks for (the part by its maker and part number, and which cabinets), say "waiting for your Yes in CabDesign" on the Designer, and end the turn.
 
 ### 4. Read it back
 
 When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`.
 
-- `applied`: `designer_get_design_state` once, and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part.
+- `applied`: `designer_get_design_state` once, and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the outcome says.
 - `declined`: nothing changed. Ask what to change.
 - `failed`: say which step stopped and why.
 - An answer that the design changed after the request: read the design again and send the request again on the version it is at now.
 
 A new slide or slide family can change the drawer box parts, so offer the cut list next (`cut-list`).
+
+## What the job buys
+
+For "what hardware does this job buy" or "what does the hardware cost": `outputs_get_buy_list` with `id`, and `room_id` on a project of more than one room (left out, all rooms; the answer names them). Answer from its hardware lines as given: quantity, size or part number, supplier and cost where the shop's library holds a price. Repeat each quantity and money text as given and never add up. A line with no price is never 0: say it has no price. It changes nothing, so nothing waits for a Yes.
 
 ## What has no tool yet
 
@@ -163,10 +178,7 @@ Say in one sentence that it cannot be done from here yet, name the place in CabD
 | What the person wants | Where in CabDesign |
 | --- | --- |
 | Which hinge, slide or pull each cabinet takes now from its hardware set or construction method | On the Designer, select the cabinet and press Open editor (or double-click it) to open the Cabinet Editor: its Hinge, Drawer Guide and Pull pickers each show the part it takes now and where that comes from. |
-| The hardware this job buys, with prices | The Outputs page, Buy List (Hardware to buy). |
-| A hinge plate, or a cabinet's own hardware markup | The Cabinet Editor: Hinge Plate, Hardware Markup. |
-| Put a cabinet on legs, change its leg height, or add the shop's own leg | The Cabinet Editor: Cabinet Legs, Change. Once the cabinet stands on legs, a leg from the library can be picked from here. |
-| Make or change a saved hardware set | Project Setup, Hardware Sets. To point the whole job at a saved set, use `countertop-and-hardware`. |
+| Make or copy a saved hardware set, add a row to one, or change a set other than the part one of its rows holds | Project Setup, Hardware Sets. To point the whole job at a saved set, use `countertop-and-hardware`. |
 | A part the Hardware Library does not hold, or a hidden one | Add or change it with `hardware-library`; a hidden part is shown again on the Hardware Library page. |
 
 ## Done
@@ -191,6 +203,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_set_countertop` | `find_tools` with `designer_set_countertop`, then `run_add` |
 | `designer_set_backsplash` | `find_tools` with `designer_set_backsplash`, then `run_add` |
+| `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
+| `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
+| `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 
 Put the countertop, the backsplash and the hardware look on a job, the way Project Setup, Countertop And Hardware and each wall's and island's Countertop and Backsplash sections do in CabDesign.
 
@@ -202,8 +218,10 @@ Call only these CabDesign tools:
 - The whole job: `designer_set_project_surfaces`
 - One wall's run or one island: `designer_set_countertop`
 - One wall's backsplash: `designer_set_backsplash`
+- How much countertop the shop keeps around a sink or cooktop cutout: `shop_get_shop_state`, `shop_set_countertop_standards`
+- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`, with `hardware_search_hardware` to find the part
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design. `shop_set_countertop_standards` takes only `cutout_edge_min`, and `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -251,6 +269,8 @@ If the read says the project has more than one room, read it again with `room_id
   - what it is made of: `material_id` from `countertops`, or `""` to match the countertop
 
   One request per wall. "Every wall": one request for each wall that has cabinets.
+- **How much countertop stays around a sink or cooktop cutout:** read `shop_get_shop_state` first, then `shop_set_countertop_standards` with `cutout_edge_min`, the length exactly as the person said it ("1 1/2 in", "38"). Empty text clears the shop's own standard, so designs use the usual one. Never a number you suggested or worked out. A number past the ceiling is refused in the page's own words: pass it on. This is the shop's standard on Shop Details, not this job's alone: say so once.
+- **The part one row of a saved hardware set holds:** `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number from `hardware_search_hardware` (search one word or one part number at a time; references/cabinet-hardware.md, step 2, has the steps), or `""` for the Shop Standard. Never name a part the search did not return.
 
 When the person gave every value, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. A refusal comes back in the tool's own words (no such countertop, no such set): say it and name the real choices it lists.
 
@@ -260,7 +280,7 @@ Say "waiting for your Yes in CabDesign" on the Designer, pass on any link the an
 
 When they say they answered, `cabdesign_proposal_status` once for each `proposal_id`.
 
-- `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back.
+- `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back. The shop's cutout standard reads back from `shop_get_shop_state`; a saved set's row part is not in the design read, so the step's note is the read-back.
 - `declined`: nothing changed; ask what to change.
 - `failed`: say which step stopped and why.
 - An answer that the design changed after the request: read the design again and send that step again.
@@ -269,8 +289,7 @@ When they say they answered, `cabdesign_proposal_status` once for each `proposal
 
 Say plainly that it is done in CabDesign, on the page named:
 
-- **Make or change a saved hardware set** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.
-- **How much countertop stays around a sink or cooktop cutout:** the Shop Details page, Countertops.
+- **Make a saved hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.
 - **Charge for a countertop:** CabDesign never prices one. A shop that charges for the top adds it as an extra item in Project Setup, Extra Items And Services.
 - **A backsplash on an island, or the slab's height, thickness, overhang or edge:** CabDesign has no setting for these.
 
@@ -296,6 +315,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_proposal_status` | directly (on your list) |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 
 The Gola channel is the aluminum grip on a handleless cabinet: a recessed lip the person hooks their fingers into, so the door or drawer needs no pull. In CabDesign it is a handle style, `gola`, set on the cabinets the way the handle setting in the Cabinet Editor sets it. The profile lengths the job takes are worked out by CabDesign's Gola engine, shown on the Buy List and read here with `outputs_get_gola_profiles`.
 
@@ -306,8 +326,9 @@ Call only these CabDesign tools:
 - Reading: `list_projects`, `designer_get_design_state`, `outputs_get_gola_profiles`, `cabdesign_proposal_status`
 - Gola on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - Gola on one cabinet: `designer_set_cabinet_field`
+- Gola on every cabinet added to the job later: `designer_set_project_defaults`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `outputs_get_gola_profiles` takes `id` too, and an optional `room_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`. `outputs_get_gola_profiles` takes `id` too, and an optional `room_id`.
 
 ## House rules
 
@@ -319,7 +340,7 @@ The house rules in SKILL.md apply.
 - **The channel shortens the fronts.** It takes the grip edge of the door face: the top on base and tall cabinets, the bottom on uppers. The doors come out shorter and the drawing follows. On a drawer bank, the fronts nobody sized by hand share what is left of the face; a front sized by hand keeps its height.
 - **Only a cabinet takes a handle.** A filler, an end panel and an appliance have none. `designer_set_all_handle_type` changes cabinets only, whatever the scope, and `designer_set_cabinet_field` refuses a handle on one of the others. Say so instead of sending a request.
 - **Gola takes no pull or knob.** A bought pull goes only on a cabinet whose handle style is a bar pull or a cup pull, and a knob only on one whose handle style is a knob (`cabinet-hardware`).
-- **Each cabinet keeps its own handle.** `designer_set_all_handle_type` writes the handle onto every cabinet in its scope as that cabinet's own. It does not change the job's Default Handle Type, so a cabinet added later starts from the job's handle, not from Gola. `inherit` puts a cabinet back on the job's handle.
+- **Each cabinet keeps its own handle.** `designer_set_all_handle_type` writes the handle onto every cabinet in its scope as that cabinet's own. It does not change the job's Default Handle Type, so a cabinet added later starts from the job's handle, not from Gola. To start cabinets added later from Gola, set the job's own default (see step 2). `inherit` puts a cabinet back on the job's handle.
 - **A refused request comes back at once.** CabDesign works most changes out on the saved design before it files them. A change it refuses comes back right away in its own words, and nothing is filed: pass the reason on.
 - **The lengths are CabDesign's.** `outputs_get_gola_profiles` reads the job's Gola profile runs, its sticks, end caps, connectors and brackets, and their part numbers, from the same Gola engine the Buy List uses. Never work one out yourself from the cabinet sizes, and never quote a stick length or a part number the read did not give. The engine shows no Gola lines until at least one cabinet has the Gola handle.
 
@@ -340,6 +361,7 @@ When every cabinet the person named already reads `handle_type` `gola`, say so a
 | Gola on every cabinet ("make the whole kitchen Gola", "go handleless") | `designer_set_all_handle_type` with `handle_type` `gola` and `scope` `all` |
 | Gola on every base, every upper, every tall or every shelving unit | `designer_set_all_handle_type` with `handle_type` `gola` and `scope` `base`, `wall` (the uppers), `tall` or `shelving` |
 | Gola on one cabinet, on a few, or on all of a kind but some ("every base but the sink base") | `designer_set_cabinet_field` with `cabinet_id` and `handle_type` `gola`, one request for each cabinet that gets the channel, all sent together in one reply. Never one request for the kind and a second one taking a cabinet back out |
+| Gola on every cabinet added to the job later ("make Gola the default") | `designer_set_project_defaults` with `defaults` `{ "handleType": "gola" }`. Every cabinet that follows the job's handle gets the channel too, not only the ones added later. Say the setting as the job's Default Handle Type, never by its key. When `defaults` in the read already has `handleType` `gola`, say so and send nothing |
 | The Gola off, back to the job's handle | `handle_type` `inherit`: `designer_set_cabinet_field` for one cabinet, `designer_set_all_handle_type` with the `scope` for a kind or for all |
 | The Gola off and another handle style on | The same tools with that `handle_type`: `bar-pull`, `cup-pull`, `knob`, `j-pull`, `edge-pull`, `push-to-open` or `touch-latch`. A maker's pull or knob for it waits for the Yes, then `cabinet-hardware` |
 
@@ -373,7 +395,7 @@ For "what Gola profiles does this job take", "how long is each run", "how many s
 1. Find the design with `list_projects` and call `outputs_get_gola_profiles` with its `id`. A project of more than one room is read for all its rooms together, and the answer names the rooms: when the person asked about one room, call again with its `room_id`.
 2. Look at the answer's `state`:
    - `no_gola`: no cabinet in the `scope` has the Gola channel, so there is nothing to cut or buy. Say so in its words and offer to put the channel on (steps 1 and 2).
-   - `no_project` or `not_loaded`: pass its `says` on once and send the person to the Buy List's Gola Profiles table (below).
+   - `no_project` or `not_loaded`: pass its `says` on once and send the person to the Buy List: the **Gola Profiles (Richelieu)** table below the list (Profile run, Profile, Cut length, How to cut).
    - `gola`: `line` is the Gola line the project picks; `runs` and `buy` hold the rest.
 3. Say it in CabDesign's own words. Each run in `runs`: its `run`, `profile`, `cut_length` and `how_to_cut`, and its `pieces` and `inline_connectors` when it is cut in more than one piece. Each row in `buy`: its `item`, `sku`, `finish`, `quantity` and, for a stick, its `stick_length`. Every length is already in the person's own unit: repeat it as it is. A `sku` that is null is a part with no Richelieu match for this line and finish yet, confirmed at order: say so, as the answer's `says` does, and never invent a part number. Pass on any `notes`.
 
@@ -386,10 +408,8 @@ No tool here sets these. Say so in one sentence and tell the person where to fin
 | The person asks for | Where in CabDesign |
 | --- | --- |
 | The Gola line (Classic, Zero-Radius or LED), or the profile finish to order | **Buy List**, **Hardware**: the **Gola line** and **Finish** pickers above the Gola rows. Until a finish is picked there, the order follows the job's channel color. The read gives the line the project picks |
-| The Gola Profiles table as the Buy List draws it | **Buy List**: the **Gola Profiles (Richelieu)** table below the list (Profile run, Profile, Cut length, How to cut) |
 | A price for a Gola stick or part | **Set Price** on that Gola row of the Buy List |
 | The channel color the client sees in 3D (silver, black or gold) | **Project Setup**, **Construction Method**, Fronts: **Gola Channel Color** |
-| Gola on every cabinet added to the job later | **Project Setup**, **Construction Method**, Fronts: **Default Handle Type** |
 | A Gola run planned with no job, or one run checked by hand | **Tools**, **Gola Profile Configurator**: set the cabinet type, the sizes, the cabinets and their drawers, the end panels, the corner, the Gola line and the finish, then **Generate Parts List** |
 
 When the person pastes what the Gola Profile Configurator gave them (its **Copy Config for Claude**, **Copy as Text** or **Copy as CSV**), read the lengths from it exactly as written. It is that run as typed into the tool, not the job: never redo its arithmetic or change a number.
@@ -417,6 +437,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
 | `hardware_set_hardware_hidden` | `find_tools` with `hardware_set_hardware_hidden`, then `run_change` |
 | `hardware_delete_hardware` | `find_tools` with `hardware_delete_hardware`, then `run_change` |
+| `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 
 The Hardware Library in CabDesign holds every part the shop buys, each with its name, type, maker, SKU, price and specs. Hardware sets and the Cabinet Editor pick parts from it. This job finds parts and adds, changes, hides and deletes them.
 
@@ -429,6 +451,8 @@ Call only these CabDesign tools:
 - Changing a part: `hardware_update_hardware`
 - Hiding a part or showing it again: `hardware_set_hardware_hidden`
 - Deleting a part: `hardware_delete_hardware`
+- Where to drill for a hinge: `hardware_hinge_calculator`
+- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`
 
 The two reads read the person's own library when `id` is left out; leave it out. The four changes take the part's hardware_id from a read, never a name.
 
@@ -486,6 +510,15 @@ When they say they answered, `cabdesign_proposal_status` once for each `proposal
 - `declined`: nothing changed; ask what to change.
 - `failed`: say which step stopped and why, in its own words (a built-in part, a part already hidden, an id the library does not hold).
 
+## Where to drill for a hinge
+
+For "where do I drill for a Blum hinge" or "which hinge and plate does this door take": `hardware_hinge_calculator` works out the Hinge Calculator (Salice or Blum). It reads and changes nothing, so nothing waits for a Yes. Send only what the person gave:
+
+- `brand` (`salice` or `blum`; left out, Salice), `overlay` (`full`, `half` or `inset`), `doors` (1 or 2), `hinge_side` and `hinges`.
+- `measure` `carcass` with `carcass_width_mm` and `carcass_height_mm`, or `measure` `door` with `door_width_mm` and `door_height_mm`. The reveals and the side panel, partition and door thicknesses go in millimeters too.
+
+What is left out takes the page's starting values, and `inputs_used` lists every value it used: tell the person which were the page's own. Say the answer as given: the hinge and plate part numbers, the plate height and boring distance, how many hinges, and where to drill each cup on the door and each plate on the cabinet. Never work one out yourself. A pick the maker does not publish for the door is refused with the ones it does: pass those on. `page` links the calculator, for the drawing.
+
 ## What no tool does yet
 
 Say in one sentence that it cannot be done from here yet, and name the place in CabDesign below. Never send another change in its place.
@@ -496,10 +529,9 @@ Say in one sentence that it cannot be done from here yet, and name the place in 
 - **Delete a built-in part from this shop's library**: open it on the Hardware Library page; a built-in starter part has Delete there. Any other built-in part can only be hidden.
 - **Add a Lift-Up Mechanism, a Drawer Box System, a Closet Rod or a Rod Support**: Add Hardware on the Hardware Library page.
 - **Import a list of parts from a CSV file**: Import CSV on the Hardware Library page. Its template download lists the columns for each kind of hardware.
-- **Make or change a hardware set**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). Pointing a job at a saved set is the `countertop-and-hardware` job.
+- **Make a hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). The part one row of a saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.
 - **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).
 - **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.
-- **Where to drill for a hinge**: the Hinge Calculator button on the Hardware Library page.
 
 ## Other jobs
 

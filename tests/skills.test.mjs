@@ -188,7 +188,13 @@ check(lost.length === 0, 'every old skill\'s body survives in its reference: ' +
 // ---- a job a description names is reached by the tool that does it ----
 // [the words of the job in a description, the tool that does it]. A skill whose description names the job names the tool in its SKILL.md.
 const JOB_TOOLS = [
-  [/\bbuy list\b|\bwhat to buy\b/i, 'outputs_get_buy_list']
+  [/\bbuy list\b|\bwhat to buy\b/i, 'outputs_get_buy_list'],
+  [/\bbug report\b/i, 'feedback_submit_bug_report'],
+  [/\bfeedback\b/i, 'feedback_submit_feedback'],
+  [/\bjoinery\b/i, 'designer_set_cabinet_joinery_type'],
+  [/\bversions?\b/i, 'designer_save_version'],
+  [/\brename\b[^.]*\bproject\b/i, 'designer_rename_project'],
+  [/\breports\b(?! a bug)/i, 'outputs_get_report']
 ];
 const unreached = [];
 let pairs = 0;

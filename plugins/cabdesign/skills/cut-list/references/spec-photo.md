@@ -11,6 +11,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `cabdesign_proposal_status` | directly (on your list) |
 | `cutlist_add_parts` | `find_tools` with `cutlist_add_parts`, then `run_change` |
+| `cutlist_edit_part` | `find_tools` with `cutlist_edit_part`, then `run_change` |
+| `cutlist_assign_material` | `find_tools` with `cutlist_assign_material`, then `run_change` |
+| `cutlist_bulk_edit_parts` | `find_tools` with `cutlist_bulk_edit_parts`, then `run_change` |
+| `cutlist_get_parts` | `find_tools` with `cutlist_get_parts`, then `run_read` |
 
 Read the door and drawer front sizes written on the person's photos and add each front as a part of a saved cut list project, the way Tools, Spec Photo to Cut List does in CabDesign. You read the photos yourself: CabDesign never sees them. All the fronts go to CabDesign as one request, and the person says yes on the Cut List page. Nothing is measured off a photo: only the numbers written on it and what the person says are sizes.
 
@@ -20,6 +24,7 @@ Call only these CabDesign tools:
 
 - Reading: `list_projects`, `cabdesign_proposal_status`
 - Adding the fronts: `cutlist_add_parts`
+- After the Yes, the new fronts' board and edges, and the parts as they now read: `cutlist_edit_part`, `cutlist_assign_material`, `cutlist_bulk_edit_parts`, `cutlist_get_parts` (the steps are in `cut-list-parts`)
 
 `cutlist_add_parts` takes `id`: the saved cut list project's id from `list_projects`, the row whose `module` is `cut-list-project`. Never send a Designer design's id there.
 
@@ -48,7 +53,7 @@ A size written on a photo or a sheet is the person's own number: read it exactly
 Two things a front may show that a row cannot carry:
 
 - **The board.** Spec Photo to Cut List leaves the board off, and so do you: send no `material_id`, even when the person names one, because the exact board name is not read here. The new parts arrive with no board. After the Yes, the person picks it in the Material box on the Parts tab, or `cut-list-parts` puts the new fronts on it.
-- **Edgebanding.** Which edges are banded is not part of a row. After the Yes, the person sets it on the Parts tab: the Edgebanding box on a part's row, or for many parts the Parts tab's command bar (choose the group, then Edgebanding, then Apply).
+- **Edgebanding.** Which edges are banded is not part of a row. After the Yes, `cut-list-parts` sets it with `cutlist_bulk_edit_parts`, or the person sets it on the Parts tab: the Edgebanding box on a part's row, or for many parts the Parts tab's command bar (choose the group, then Edgebanding, then Apply).
 
 ## Steps
 
@@ -98,12 +103,15 @@ The new fronts have no board and no edgebanding yet, and the sheets are not laid
 
 ## Not done from here yet
 
+Not on this list, because they are tools now, each its own request after the Yes (`cut-list-parts` has the steps):
+
+- **The board for the new fronts**: `cutlist_edit_part` with `id`, `part_id` and `material_id` for one front, or `cutlist_assign_material` with `id`, `group_id` and `material_id` when a group of parts is exactly the new fronts.
+- **Which edges are banded**: `cutlist_bulk_edit_parts` with `id`, `part_ids` and `edgebanding` (`edges` and `banding_id`).
+- **The parts as they now read**: `cutlist_get_parts` with `id`.
+
 No tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:
 
 - **A new cut list project**: + New project in the Projects dialog on the Cut List page.
-- **The board for the new fronts**: the Material box on the Parts tab, or `cut-list-parts` after the Yes.
-- **Which edges are banded**: the Edgebanding box on a part's row, or the Parts tab's command bar for many parts.
-- **The parts as they now read**: the Parts tab, or `cut-list-parts`, which reads them.
 - **A size measured off a photo**: never, here or in CabDesign. A size is written on the photo or said by the person.
 
 ## Done

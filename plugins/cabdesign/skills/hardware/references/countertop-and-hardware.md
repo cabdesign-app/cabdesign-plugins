@@ -14,6 +14,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_set_countertop` | `find_tools` with `designer_set_countertop`, then `run_add` |
 | `designer_set_backsplash` | `find_tools` with `designer_set_backsplash`, then `run_add` |
+| `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
+| `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
+| `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 
 Put the countertop, the backsplash and the hardware look on a job, the way Project Setup, Countertop And Hardware and each wall's and island's Countertop and Backsplash sections do in CabDesign.
 
@@ -25,8 +29,10 @@ Call only these CabDesign tools:
 - The whole job: `designer_set_project_surfaces`
 - One wall's run or one island: `designer_set_countertop`
 - One wall's backsplash: `designer_set_backsplash`
+- How much countertop the shop keeps around a sink or cooktop cutout: `shop_get_shop_state`, `shop_set_countertop_standards`
+- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`, with `hardware_search_hardware` to find the part
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design. `shop_set_countertop_standards` takes only `cutout_edge_min`, and `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -74,6 +80,8 @@ If the read says the project has more than one room, read it again with `room_id
   - what it is made of: `material_id` from `countertops`, or `""` to match the countertop
 
   One request per wall. "Every wall": one request for each wall that has cabinets.
+- **How much countertop stays around a sink or cooktop cutout:** read `shop_get_shop_state` first, then `shop_set_countertop_standards` with `cutout_edge_min`, the length exactly as the person said it ("1 1/2 in", "38"). Empty text clears the shop's own standard, so designs use the usual one. Never a number you suggested or worked out. A number past the ceiling is refused in the page's own words: pass it on. This is the shop's standard on Shop Details, not this job's alone: say so once.
+- **The part one row of a saved hardware set holds:** `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number from `hardware_search_hardware` (search one word or one part number at a time; references/cabinet-hardware.md, step 2, has the steps), or `""` for the Shop Standard. Never name a part the search did not return.
 
 When the person gave every value, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. A refusal comes back in the tool's own words (no such countertop, no such set): say it and name the real choices it lists.
 
@@ -83,7 +91,7 @@ Say "waiting for your Yes in CabDesign" on the Designer, pass on any link the an
 
 When they say they answered, `cabdesign_proposal_status` once for each `proposal_id`.
 
-- `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back.
+- `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back. The shop's cutout standard reads back from `shop_get_shop_state`; a saved set's row part is not in the design read, so the step's note is the read-back.
 - `declined`: nothing changed; ask what to change.
 - `failed`: say which step stopped and why.
 - An answer that the design changed after the request: read the design again and send that step again.
@@ -92,8 +100,7 @@ When they say they answered, `cabdesign_proposal_status` once for each `proposal
 
 Say plainly that it is done in CabDesign, on the page named:
 
-- **Make or change a saved hardware set** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.
-- **How much countertop stays around a sink or cooktop cutout:** the Shop Details page, Countertops.
+- **Make a saved hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.
 - **Charge for a countertop:** CabDesign never prices one. A shop that charges for the top adds it as an extra item in Project Setup, Extra Items And Services.
 - **A backsplash on an island, or the slab's height, thickness, overhang or edge:** CabDesign has no setting for these.
 

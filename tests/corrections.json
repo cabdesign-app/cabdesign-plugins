@@ -2,10 +2,28 @@
   "about": "Claims of the 37 old skills that a served tool has since made wrong, corrected on purpose (card P4548). tests/skills.test.mjs applies each to its old skill before it counts the words, so only a correction recorded here may drop a word.",
   "corrections": [
     {
+      "old": "cut-list-parts",
+      "why": "cutlist_add_stock and cutlist_add_banding are served",
+      "was": "`list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`), `cabdesign_proposal_status`\n- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`",
+      "now": "`list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`, or the `library_material_id` of a board or edgebanding to stock), `cabdesign_proposal_status`\n- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`\n- Stocking a board or an edgebanding first, when the person's is not in the project's stock: `cutlist_add_stock`, `cutlist_add_banding` (both take the same `id`; the steps are in `sheet-stock`)"
+    },
+    {
+      "old": "cut-list-parts",
+      "why": "cutlist_add_stock and cutlist_add_banding are served",
+      "was": "say so and send them to the Shop Edgebanding tab to add it from their library first.",
+      "now": "say so and offer `cutlist_add_banding` with `id` and `library_material_id` from the `library_banding` rows of `cutlist_get_stock`, as its own request. Send the edgebanding after that Yes."
+    },
+    {
+      "old": "cut-list-parts",
+      "why": "cutlist_add_stock and cutlist_add_banding are served",
+      "was": "No tool does these. Say so in one sentence and name the place on the Cut List page where the person does it:\n\n- **A new sheet in stock, or an edgebanding added to Shop Edgebanding**: the Shop Sheet Stock tab and the Shop Edgebanding tab.",
+      "now": "A new sheet in stock, or an edgebanding added to Shop Edgebanding, is not on this list: `cutlist_add_stock` and `cutlist_add_banding` do it, each with `id` and a `library_material_id` from `cutlist_get_stock` (`library_sheets` or `library_banding`). `sheet-stock` has the steps.\n\nNo tool does these. Say so in one sentence and name the place on the Cut List page where the person does it:\n"
+    },
+    {
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
-      "was": "No tool reads that list yet;",
-      "now": "`outputs_get_buy_list` reads that list as the page shows it;"
+      "was": "No tool reads that list yet; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.",
+      "now": "`outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes); no tool prints it yet."
     },
     {
       "old": "cut-list",
@@ -24,6 +42,372 @@
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "### Not done from here yet\n\nNo tool reads the Buy List page yet. Say so in one sentence and name the place in CabDesign:",
       "now": "### Where the person sees it\n\n`outputs_get_buy_list` reads the Buy List page. To point the person at it:"
+    },
+    {
+      "old": "cut-list",
+      "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
+      "was": "No tool reads the report as the Reports page lays it out, or prints it, yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). No read gives edgebanding lengths.",
+      "now": "No tool prints the report or changes how it is laid out yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use."
+    },
+    {
+      "old": "spec-photo",
+      "why": "cutlist_edit_part, cutlist_assign_material, cutlist_bulk_edit_parts and cutlist_get_parts are served",
+      "was": "After the Yes, the person sets it on the Parts tab:",
+      "now": "After the Yes, `cut-list-parts` sets it with `cutlist_bulk_edit_parts`, or the person sets it on the Parts tab:"
+    },
+    {
+      "old": "spec-photo",
+      "why": "cutlist_edit_part, cutlist_assign_material, cutlist_bulk_edit_parts and cutlist_get_parts are served",
+      "was": "No tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:\n\n- **A new cut list project**: + New project in the Projects dialog on the Cut List page.\n- **The board for the new fronts**: the Material box on the Parts tab, or `cut-list-parts` after the Yes.\n- **Which edges are banded**: the Edgebanding box on a part's row, or the Parts tab's command bar for many parts.\n- **The parts as they now read**: the Parts tab, or `cut-list-parts`, which reads them.",
+      "now": "Not on this list, because they are tools now, each its own request after the Yes (`cut-list-parts` has the steps):\n\n- **The board for the new fronts**: `cutlist_edit_part` with `id`, `part_id` and `material_id` for one front, or `cutlist_assign_material` with `id`, `group_id` and `material_id` when a group of parts is exactly the new fronts.\n- **Which edges are banded**: `cutlist_bulk_edit_parts` with `id`, `part_ids` and `edgebanding` (`edges` and `banding_id`).\n- **The parts as they now read**: `cutlist_get_parts` with `id`.\n\nNo tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:\n\n- **A new cut list project**: + New project in the Projects dialog on the Cut List page."
+    },
+    {
+      "old": "design-room",
+      "why": "a project of several rooms is read with room_id and changed on the Yes; designer_switch_room is served",
+      "was": "If it answers that the project has more than one room, say the Designer tools can only work on a single-room project from outside CabDesign yet, and stop.",
+      "now": "If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. A change on such a project is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the changes."
+    },
+    {
+      "old": "designer-show",
+      "why": "a project of several rooms is read with room_id and changed on the Yes; designer_switch_room is served",
+      "was": "If it answers that the project has more than one room, say these tools can only work on a single-room project from outside CabDesign yet, tell the person where to do it on the Designer (the Views switch at the top, the 3D view's Room Look menu, or Add measurement in a wall tag's + Add cabinet menu), and stop.",
+      "now": "If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. A request here is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the request."
+    },
+    {
+      "old": "job-rooms",
+      "why": "designer_rename_project is served, and design-room builds in a job of several rooms",
+      "was": "add a room, or rename the project in CabDesign (below).",
+      "now": "add a room, or rename the project (`designer_rename_project`, below)."
+    },
+    {
+      "old": "job-rooms",
+      "why": "designer_rename_project is served, and design-room builds in a job of several rooms",
+      "was": "- **Rename the room of a job of one room**: it is named by the project, and no tool renames a project yet. In the Designer, click the project's name at the top to open the project menu, then **Rename this project**.\n- **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.\n- **The walls and cabinets inside a room of a job of several rooms**: `design-room` does not build in a job of several rooms from here yet, so the person draws them on the Designer in CabDesign, with that room open.\n\n## Done\n\nOne sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the person draws the new room's walls and cabinets on the Designer with that room open (above).",
+      "now": "- **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.\n\n## Done\n\nOne sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the new room's walls and cabinets too (`design-room`; the room just added is the one open after its Yes, and another is opened first with `designer_switch_room`)."
+    },
+    {
+      "old": "room-items",
+      "why": "a project of several rooms is read with room_id and changed on the Yes; designer_switch_room is served",
+      "was": "- **A project of more than one room**: a read without `room_id` names the rooms; read again with the one the person means. A change on such a project is refused from here for now: say the person makes it in CabDesign on that room's Designer (Room Items), and stop.",
+      "now": ""
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "designer_apply_hardware (a maker's part, hinge plate, leg, markup), designer_set_sink_base (their own sink or faucet), designer_set_cabinet_joint and designer_set_project_defaults are served",
+      "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type` also takes `cabinet_id`, the cabinet's `id` from the read.",
+      "now": "- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part\n- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`\n- What every new cabinet of the job starts from: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`."
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "designer_apply_hardware (a maker's part, hinge plate, leg, markup), designer_set_sink_base (their own sink or faucet), designer_set_cabinet_joint and designer_set_project_defaults are served",
+      "was": "| A particular maker's hinge, slide, pull or leg on this cabinet | The Cabinet Editor's hardware pickers |\n| Moving or resizing the sink or faucet, or choosing a particular sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |\n| Drawer box joints | **Open Joinery** on the cabinet's panel |\n| This cabinet's hardware markup | Cabinet Editor, **Hardware Markup** |\n| A setting every new cabinet of the job starts from (its construction, its 32 mm holes, its handle) | **Project Setup** |",
+      "now": "| Moving or resizing the sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |"
+    },
+    {
+      "old": "joinery-library",
+      "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
+      "was": "Every change to a type or a joint is made on the Joinery Library page for now:",
+      "now": "Every change to a type or a joint in the library is made on the Joinery Library page for now:"
+    },
+    {
+      "old": "joinery-library",
+      "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
+      "was": "Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes.",
+      "now": "Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` sends that as a request."
+    },
+    {
+      "old": "joinery-library",
+      "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
+      "was": "give those projects another type first (set-joinery says where), or hide it.",
+      "now": "give those projects another type first (`set-joinery` sends that), or hide it."
+    },
+    {
+      "old": "joinery-library",
+      "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
+      "was": "Say plainly it cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way.",
+      "now": "Say plainly a change to the library cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which sends it as a request."
+    },
+    {
+      "old": "set-joinery",
+      "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
+      "was": "Read the joinery of a CabDesign job and say where to change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. No tool changes a joinery type or a joint from outside CabDesign yet, so this skill reads first and then names the exact page and control in CabDesign.",
+      "now": "Read the joinery of a CabDesign job and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each as a request the person approves. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then sends the change or names that page."
+    },
+    {
+      "old": "set-joinery",
+      "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
+      "was": "Every change to a joinery type or a joint is made in CabDesign for now:",
+      "now": "A change to the type a job, a group or a cabinet uses, or to a drawer box joint, is sent with a tool below. Making a new joinery type is done in CabDesign:"
+    },
+    {
+      "old": "set-joinery",
+      "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
+      "was": "`list_projects`, `designer_get_design_state`, `designer_get_cabinet_joints`",
+      "now": "`list_projects`, `designer_get_design_state`, `designer_get_cabinet_joints`, `cabdesign_proposal_status`\n- The type the whole project uses: `designer_set_project_joinery_type`\n- The type one cabinet group uses: `designer_set_room_joinery_type`\n- The type one cabinet uses: `designer_set_cabinet_joinery_type`\n- One cabinet's drawer box joint and where its connectors go: `designer_set_cabinet_joint`"
+    },
+    {
+      "old": "set-joinery",
+      "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
+      "was": "## What has no tool yet\n\nNo tool changes joinery from outside CabDesign yet: not the project's type, a group's, a cabinet's, a drawer box joint, or a new type. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a joinery change was sent or is waiting for a Yes.\n\n- **The whole project's type.** \"I can't change the joinery type from here yet. In CabDesign, open Project Setup in the left menu, then Joinery Type (under How It Is Built), and choose it in Pick A Joinery Type.\" Name the type exactly as the library gives it. Follow The Method, in the same pick, hands the project back to its construction method's joints.\n- **One cabinet group's type.** Project Setup, then Cabinet Groups: that group's Change Joinery Type pick. Back To Project hands it back. Manage Groups, in the same section, puts cabinets in a group.\n- **One cabinet's type.** On the Designer, open the cabinet in the Cabinet Editor: its Joinery Type section, Change. Back To Project (or Back To Group) hands it back. A joint already set at one place of that cabinet stays as it is.\n- **A joint at one drawer box place, or where its connectors go and how many.** On the Designer, select the cabinet, then Project Setup, Saved Connections, Joints By Place: click that place's cell in the Cabinet column, pick the joint, and set the front, rear and middle connectors. In the Cabinet Editor, with Show Connectors on, a drawer box's Connector Hardware (or one connector's own card) has the same way in: Change In Joints By Place.\n- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet as above.\n\nCabDesign's own AI Designer chat, on the Designer, can make each of these changes too, after the person's Yes on its card. Offer it as the other way.",
+      "now": "## What each change takes\n\nEach of these files a request: nothing changes until the person says Yes in CabDesign. Name a type exactly as `joinery.library` gives it (a hidden type is not offered). `joinery_type` `\"\"` hands the level back to the one above it.\n\n- **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `\"\"` hands the project back to Shop Standard, the joints of its construction method.\n- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `\"\"` hands the group back to the project's type.\n- **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `\"\"` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.\n- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read) and only what they asked for:\n  - `joint_name`: a library joint by name, as `library` in the joints read gives it. `\"\"` hands the place back to the level above.\n  - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.\n  - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.\n  - `reset`: takes the fields it names back to the level above, or all of them.\n  - A number is kept as asked, with its Out Of Spec warning. The answer states the counts: pass the warning and the counts on as given.\n\nSay what each one asks for in one line, say \"waiting for your Yes in CabDesign\" on the Designer, and end the turn. A request CabDesign refuses comes back at once in its own words and nothing is filed: pass the reason on and offer the real names.\n\n## What has no tool yet\n\nNo tool makes a joinery type of the shop's own, or changes, renames, hides, shows or deletes a type or a joint in the Joinery Library, from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes.\n\n- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet with the tools above.\n\nCabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, after the person's Yes on its card. Offer it as the other way for a new type."
+    },
+    {
+      "old": "set-joinery",
+      "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
+      "was": "Say plainly that it cannot be changed from here yet, and give the exact place from **What has no tool yet**, or the AI Designer chat in CabDesign.\n4. When they say they changed it, call `designer_get_design_state` once and confirm the new type and its level. The read is of the saved design, so a change that is not saved yet does not show.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or where to change it.",
+      "now": "Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level (\"use Dowel in the kitchen\"): ask which, once, naming the real ones. Then send the request that level takes (**What each change takes**). Requests that do not need each other go out together in one reply.\n4. When they say they answered, call `cabdesign_proposal_status` once for each `proposal_id`.\n   - `applied`: call `designer_get_design_state` once and confirm the new type and its level, or `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.\n   - `declined`: nothing changed; ask what to change.\n   - `failed`: say which step stopped and why.\n5. A new type of the shop's own: say it is made on the Joinery Library page (**What has no tool yet**), and give it to the job with a request once it is there.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or what waits for the person's Yes, or where to make a new type."
+    },
+    {
+      "old": "setup-construction",
+      "why": "designer_add_cabinet_group is served",
+      "was": "Never stand in for one with another change (setting the whole job when they asked for a new group, for example).\n\n- **Make, rename or delete a cabinet group, or change a group's own settings**: Project Setup, Cabinet Groups, Manage Groups (+ New group). Once the group exists, you can put cabinets in it from here.",
+      "now": "Never stand in for one with another change (setting the whole job when they asked to change one group's settings, for example).\n\n- **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group."
+    },
+    {
+      "old": "setup-construction",
+      "why": "designer_add_cabinet_group is served",
+      "was": "A group that is not in the list has to be made first (see Not from here yet).",
+      "now": "A group that is not in the list is made first with `designer_add_cabinet_group`.\n- **A new group** (\"make a group for the uppers\"): `designer_add_cabinet_group`."
+    },
+    {
+      "old": "setup-construction",
+      "why": "designer_add_cabinet_group is served",
+      "was": "Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked.",
+      "now": "Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet.",
+      "now": "Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet, except the part one row of a saved hardware set holds."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "Saving, copying or changing one is done in CabDesign.",
+      "now": "Saving, copying or changing one is done in CabDesign, except the part one row of a saved hardware set holds, which is changed from here."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "`list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.",
+      "now": "`list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `hardware_search_hardware` takes `query`."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id.",
+      "now": "For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id. The read lists a hardware set by name only, so for a set's row part the outcome is the read-back."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "Never send another change in its place.",
+      "now": "Never send another change in its place. The one exception is the part one row of a saved hardware set holds: step 3 changes it."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "designer_set_hardware_set_part is served",
+      "was": "| Make, copy or change a hardware set | Project Setup, Hardware Sets: + New Hardware Set. CabDesign's own AI chat on the Designer can also change the part one row of a saved set holds.",
+      "now": "| Make, copy or change a hardware set, other than the part one of its rows holds | Project Setup, Hardware Sets: + New Hardware Set"
+    },
+    {
+      "old": "manage-projects",
+      "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
+      "was": "a new Designer project, or a StackDesign job started, renamed, copied, opened or deleted. For what has no tool yet (renaming, copying or deleting a Designer project, and saving or restoring a version) it says where in CabDesign to do it.",
+      "now": "a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied, opened or deleted. For what has no tool yet (opening another Designer project, and seeing or restoring a version) it says where in CabDesign to do it."
+    },
+    {
+      "old": "manage-projects",
+      "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
+      "was": "From here you can start a new Designer project, and start, rename, copy, open or delete a StackDesign job.",
+      "now": "From here you can start, rename, copy or delete a Designer project and save a version of it, and start, rename, copy, open or delete a StackDesign job."
+    },
+    {
+      "old": "manage-projects",
+      "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
+      "was": "Designer: `designer_new_project`",
+      "now": "Designer: `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_delete_project`, `designer_save_version`"
+    },
+    {
+      "old": "manage-projects",
+      "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
+      "was": "| Rename, copy or delete a Designer project | No tool yet. In the Designer, click the project's name at the top to open the project menu: **Rename this project** or **Duplicate** work on the project that is open; the trash can beside a project in the list deletes it. |\n| Open another Designer project in the Designer | No tool yet. Pick it in the same project menu. |\n| Save a version of a Designer project, see the saved ones, or restore one | No tool yet. The same project menu: **Save a version**, then **Version history** to restore one, as a new design or in place.",
+      "now": "| Open another Designer project in the Designer | No tool yet. In the Designer, click the project's name at the top to open the project menu, and pick it there. |\n| See the saved versions of a Designer project, or restore one | No tool yet. The same project menu: **Version history** restores one, as a new design or in place."
+    },
+    {
+      "old": "manage-projects",
+      "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
+      "was": "for a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`.",
+      "now": "for a Designer rename, copy, delete or version, say what `outcome` reports. For a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets: `designer_apply_hardware`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.",
+      "now": "- The hardware the job buys, with prices: `outputs_get_buy_list`\n- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n- The room the Designer is in, on a job of several rooms: `designer_switch_room`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "Only a cabinet that stands on legs takes legs.",
+      "now": "Only a cabinet that stands on legs takes legs (step 3 puts one on legs)."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "If it answers that the project has more than one room, say the Designer tools can only work on a single-room project from outside CabDesign yet, and stop.",
+      "now": "If it answers that the project has more than one room, the answer names the rooms: ask which one the person means when they did not say, and read again with that `room_id`. A change is filed as usual and CabDesign works it out on their Yes. Say which room when you send, so they answer with that room open in the Designer. `designer_switch_room` with `name`, exactly as the read lists it, opens another room first, and what depends on it waits for it to read `applied`."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:",
+      "now": "**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate` (the buy list orders it), `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:"
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "Say in one sentence what each cabinet takes now and which were left out because they take no such part.",
+      "now": "Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the outcome says."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "was": "| The hardware this job buys, with prices | The Outputs page, Buy List (Hardware to buy). |\n| A hinge plate, or a cabinet's own hardware markup | The Cabinet Editor: Hinge Plate, Hardware Markup. |\n| Put a cabinet on legs, change its leg height, or add the shop's own leg | The Cabinet Editor: Cabinet Legs, Change. Once the cabinet stands on legs, a leg from the library can be picked from here. |\n| Make or change a saved hardware set | Project Setup, Hardware Sets.",
+      "now": "| Make or copy a saved hardware set, add a row to one, or change a set other than the part one of its rows holds | Project Setup, Hardware Sets."
+    },
+    {
+      "old": "countertop-and-hardware",
+      "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served",
+      "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design.",
+      "now": "- How much countertop the shop keeps around a sink or cooktop cutout: `shop_get_shop_state`, `shop_set_countertop_standards`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`, with `hardware_search_hardware` to find the part\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design. `shop_set_countertop_standards` takes only `cutout_edge_min`, and `hardware_search_hardware` takes `query`."
+    },
+    {
+      "old": "countertop-and-hardware",
+      "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served",
+      "was": "a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back.",
+      "now": "a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back. The shop's cutout standard reads back from `shop_get_shop_state`; a saved set's row part is not in the design read, so the step's note is the read-back."
+    },
+    {
+      "old": "countertop-and-hardware",
+      "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served",
+      "was": "- **Make or change a saved hardware set** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.\n- **How much countertop stays around a sink or cooktop cutout:** the Shop Details page, Countertops.",
+      "now": "- **Make a saved hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set."
+    },
+    {
+      "old": "gola-profiles",
+      "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
+      "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read.",
+      "now": "- Gola on every cabinet added to the job later: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`."
+    },
+    {
+      "old": "gola-profiles",
+      "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
+      "was": "`inherit` puts a cabinet back on the job's handle.",
+      "now": "To start cabinets added later from Gola, set the job's own default (see step 2). `inherit` puts a cabinet back on the job's handle."
+    },
+    {
+      "old": "gola-profiles",
+      "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
+      "was": "pass its `says` on once and send the person to the Buy List's Gola Profiles table (below).",
+      "now": "pass its `says` on once and send the person to the Buy List: the **Gola Profiles (Richelieu)** table below the list (Profile run, Profile, Cut length, How to cut)."
+    },
+    {
+      "old": "gola-profiles",
+      "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
+      "was": "| The Gola Profiles table as the Buy List draws it | **Buy List**: the **Gola Profiles (Richelieu)** table below the list (Profile run, Profile, Cut length, How to cut) |\n| A price for a Gola stick or part | **Set Price** on that Gola row of the Buy List |\n| The channel color the client sees in 3D (silver, black or gold) | **Project Setup**, **Construction Method**, Fronts: **Gola Channel Color** |\n| Gola on every cabinet added to the job later | **Project Setup**, **Construction Method**, Fronts: **Default Handle Type** |",
+      "now": "| A price for a Gola stick or part | **Set Price** on that Gola row of the Buy List |\n| The channel color the client sees in 3D (silver, black or gold) | **Project Setup**, **Construction Method**, Fronts: **Gola Channel Color** |"
+    },
+    {
+      "old": "hardware-library",
+      "why": "hardware_hinge_calculator and designer_set_hardware_set_part are served",
+      "was": "- **Make or change a hardware set**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). Pointing a job at a saved set is the `countertop-and-hardware` job.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.\n- **Where to drill for a hinge**: the Hinge Calculator button on the Hardware Library page.",
+      "now": "- **Make a hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). The part one row of a saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning."
+    },
+    {
+      "old": "laminated-panel",
+      "why": "materials_update_material sets a library row's type",
+      "was": "say the builder offers only Laminate or Veneer Sheet rows as a face, and that its type is changed in that material's drawer on the Materials Library page.",
+      "now": "say the builder offers only Laminate or Veneer Sheet rows as a face, and offer to change its type: `materials_update_material` with `material_id` (the row's `id` from the read) and `fields` `type` `laminate`. Say once that the row is the shop's, so every project using it follows. Say \"waiting for your Yes in CabDesign\" on the Materials Library page and end the turn. After the Yes, call `materials_get_materials_state` once and say its type now."
+    },
+    {
+      "old": "laminated-panel",
+      "why": "materials_update_material sets a library row's type",
+      "was": "- **Change a material's type, for example a sheet to a Laminate or Veneer Sheet**: that material's drawer on the Materials Library page.",
+      "now": ""
+    },
+    {
+      "old": "sheet-stock",
+      "why": "materials_update_material sets a library row's thickness and sheet size",
+      "was": "Do not send; tell the person to set its thickness in that material's drawer on the Materials page first.\n- **A full sheet and the row has no sheet size** (no `sheet_l_mm` and `sheet_w_mm`): CabDesign refuses a full sheet with no sheet size. Do not send; tell the person to set its sheet size in that material's drawer on the Materials page first, or offer `set-materials`.",
+      "now": "Do not send the stock request. Ask for the thickness, then send `materials_update_material` as step 4 says, and stock the sheet after that Yes.\n- **A full sheet and the row has no sheet size** (no `sheet_l_mm` and `sheet_w_mm`): CabDesign refuses a full sheet with no sheet size. Do not send the stock request. Ask for the sheet size, then send `materials_update_material` as step 4 says, and stock the sheet after that Yes."
+    },
+    {
+      "old": "sheet-stock",
+      "why": "materials_update_material sets a library row's thickness and sheet size",
+      "was": "- **A full sheet's own size, thickness or grain, or an edgebanding's size**:",
+      "now": "- **A full sheet's own grain**:"
+    },
+    {
+      "old": "quote",
+      "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
+      "was": "For them, send the person to the project's Outputs page in CabDesign.",
+      "now": "For them, send the person to the project's Outputs page in CabDesign. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md)."
+    },
+    {
+      "old": "quote",
+      "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
+      "was": "**Not from here.** No tool sets these yet, so send the person to the Shop Details page in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.\n- Making or changing a pricing table: Pricing Tables.",
+      "now": "**Not from here.** No tool sets this yet, so send the person to the Shop Details page in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.\n\nMaking or changing a pricing table is the `shop-standards` job: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each send a request the person answers on Shop Details."
+    },
+    {
+      "old": "quote",
+      "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
+      "was": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.",
+      "now": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` for the shop's own labor, overhead and markup numbers. It is a request the person answers on the Designer."
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands, since no tool here sends a report or reads that list yet.",
+      "now": "Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands. `feedback_submit_bug_report` and `feedback_submit_feedback` send it, as a request the person says Yes to in CabDesign, and `feedback_list_my_submissions` reads that list."
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "No CabDesign tool here sends a report or reads the list yet, so you write it and the person sends it in CabDesign. Nothing is filed as a request and nothing in CabDesign changes.\n\n## Tools\n\nNone. This skill calls no CabDesign tool, files no request and changes nothing in CabDesign.",
+      "now": "You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it as a request the person answers on the Feedback page in CabDesign, whose card shows exactly what is sent; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.\n\n## Tools\n\nCall only these CabDesign tools:\n\n- Reading: `feedback_list_my_submissions`, `cabdesign_proposal_status`\n- Sending: `feedback_submit_bug_report`, `feedback_submit_feedback`"
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "Show the three boxes in one short block, then say: nothing has been sent, because no tool here sends a bug report yet. They send it in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report. It then shows on their Feedback page.",
+      "now": "Show the three boxes in one short block and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_bug_report` with `title`, `what_happened`, `expected` (only when step 2 has it) and `updates`. Say \"waiting for your Yes in CabDesign\" on the Feedback page, where the card shows exactly what is sent, and end the turn. When they say they answered, `cabdesign_proposal_status` once: on `applied` it shows on their Feedback page. They can also send it themselves in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report."
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "Show the note, then say: nothing has been sent yet. They send it on the Feedback page in CabDesign:",
+      "now": "Show the note and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_feedback` with `message` (the note) and `updates`. Say \"waiting for your Yes in CabDesign\" on the Feedback page and end the turn; when they say they answered, `cabdesign_proposal_status` once. They can also send it themselves on the Feedback page in CabDesign:"
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "No tool here reads their reports yet. Never say or guess a status.\n\n1. Say you cannot see their reports from here, and send them to the Feedback page in CabDesign (the account menu, Feedback):",
+      "now": "Read them with `feedback_list_my_submissions` (`kind` `bug` or `feedback` to narrow it). Never say or guess a status it does not give.\n\n1. Give each one they asked about: what it says, its `stage` in the words below, and when it got there (`stage_at`). Only their own come back. The Feedback page in CabDesign (the account menu, Feedback) shows the same list:"
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "| Received | CabDesign has it; nobody has read it yet. |\n| Acknowledged | The team read it. |\n| Queued | It is lined up for work. |\n| Being Worked On | Someone is on it now. |\n| Fixed | It is done and live. |\n| Not Planned | The team decided not to do it, or it repeats another report.",
+      "now": "| Received (`received`) | CabDesign has it; nobody has read it yet. |\n| Acknowledged (`acknowledged`, `task_requested`, `task_made`) | The team read it. |\n| Queued (`queued`) | It is lined up for work. |\n| Being Worked On (`working`) | Someone is on it now. |\n| Fixed (`fixed`) | It is done and live. |\n| Not Planned (`not_planned`) | The team decided not to do it, or it repeats another report."
+    },
+    {
+      "old": "feedback",
+      "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
+      "was": "what you wrote and where the person sends it, or where they see it.",
+      "now": "what you sent and that it waits for their Yes on the Feedback page, or where each one stands."
     }
   ]
 }

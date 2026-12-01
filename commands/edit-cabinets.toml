@@ -27,6 +27,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
+| `designer_set_project_joinery_type` | `find_tools` with `designer_set_project_joinery_type`, then `run_add` |
+| `designer_set_room_joinery_type` | `find_tools` with `designer_set_room_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joinery_type` | `find_tools` with `designer_set_cabinet_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `list_projects` | directly (on your list) |
 
 ## House rules
@@ -46,7 +50,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | One cabinet's front, drawers, drawer heights, shelves, closet rod, corner shape, finished ends, applied panels, 32 mm holes, handles, sink base or its own box | references/edit-cabinet.md (below) | `designer_set_cabinet_front`, `designer_set_drawer_count`, `designer_set_shelves`, `designer_set_cabinet_field`, `designer_set_all_handle_type`, `designer_set_cabinet_construction` |
 | How the whole job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a saved construction method, a cabinet's group | references/setup-construction.md (below) | `designer_set_project_defaults`, `designer_use_construction_method`, `designer_set_cabinet_group` |
 | The job on the shop's saved construction method, front style (slab, shaker, glass uppers) or hardware set; where to save or change one | references/styles-and-sets.md (below) | `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces` |
-| The joinery a job, group or cabinet uses; one cabinet's drawer box joints and connectors | references/set-joinery.md (below) | `designer_get_design_state`, `designer_get_cabinet_joints` |
+| The joinery a job, group or cabinet uses; one cabinet's drawer box joints and connectors | references/set-joinery.md (below) | `designer_get_design_state`, `designer_get_cabinet_joints`, `designer_set_project_joinery_type`, `designer_set_room_joinery_type`, `designer_set_cabinet_joinery_type`, `designer_set_cabinet_joint` |
 | The shop's Joinery Library: its types, joints, and which jobs use a type | references/joinery-library.md (below) | `designer_get_design_state`, `designer_get_cabinet_joints` |
 
 ## Every job
@@ -86,6 +90,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_field` | directly (on your list) |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
+| `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
+| `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 
 Change what a cabinet is and how it is built, the way the person would in CabDesign: select the cabinet on the Designer, then **Open editor** on its panel. Its size and its place on the wall belong to `design-room`.
 
@@ -99,8 +107,11 @@ Call only these CabDesign tools:
 - Ends and corners: `designer_set_exposed_sides`, `designer_set_applied_panels`, `designer_set_corner_shape`
 - Handles on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - One cabinet's own settings and build: `designer_set_cabinet_field`, `designer_set_cabinet_construction`, `designer_set_sink_base`
+- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part
+- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`
+- What every new cabinet of the job starts from: `designer_set_project_defaults`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type` also takes `cabinet_id`, the cabinet's `id` from the read.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -151,6 +162,11 @@ The person names a cabinet by its tag (B2) or by the name they see (its `display
 | One cabinet's handle, door style, hinges, slides, grain, the board of one part, a filler's scribe, its top | `designer_set_cabinet_field`, with every setting they asked for in one call: `handle_type` (`inherit` follows the job), `panel_style`, `hinge_side` and `hinge_count` (0 is the automatic count), `slide_type` and `slide_length_mm` (0 is the automatic length), `compartment` for one half of a box split by a partition, `grain_part` with `grain_direction`, `role` with `material_id` (an id from the read's materials or library), `scribe_mm`, `base_top`, `top_front` and `top_setback_mm`, `vent` for a range hood |
 | Frameless or face frame, the back, the nailers, one of the box's construction settings | `designer_set_cabinet_construction`: `construction` (`inherit` follows the job), `back` (full, applied so it comes off for the plumbing, or none), `nailers` (0, 1 for the top only, 2 for top and bottom), `settings` by the names in the read's `defaults` block with lengths in millimeters (`null` puts one back to the job's) |
 | The sink base, its sink, its faucet | `designer_set_sink_base` with `sink_base`, `sink` and `faucet`, each true or false |
+| The person's own sink or faucet | `designer_set_sink_base` with `sink_appliance_id` or `faucet_appliance_id`: a sink or faucet row's `library_id` in the person's own appliances. The answer gives the cutout and any fit note: pass it on. Any other id is refused with the ids held: say so and offer those |
+| A particular maker's hinge, hinge plate, drawer slide, pull, knob or leg on cabinets | `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate`, `slide`, `pull` for a pull or a knob, `leg`), `item_id` (the part's id, or its maker and part number, from `hardware_search_hardware`; `""` follows the hardware set again) and `cabinet_ids` or `every_cabinet` true. `door` (1 is the leftmost) picks one door's hinge on one cabinet; `compartment` (`left` or `right`) one side of a split cabinet. A leg also takes `base` (`legs` or `toe-kick-legs`), `leg_height_mm` and `own_leg`, the Add Your Own Leg form. The `hardware` skill (references/cabinet-hardware.md) has the rules and the steps |
+| A cabinet's hardware markup | `designer_apply_hardware` with `slot`, `cabinet_ids` and `markup_pct` (0 to 1000; `null` clears it); with `door`, it is that door's hinge. `item_id` can be left out. Never in the same call as `base`, `leg_height_mm` or `own_leg` |
+| A drawer box joint, or where its connectors go | `designer_set_cabinet_joint` with `cabinet_id`, `place`, `joint_name` and the connector fields. The joinery job (references/set-joinery.md) has the places, the fields and what to say |
+| A setting every new cabinet of the job starts from (its construction, its 32 mm holes, its handle) | `designer_set_project_defaults` with `defaults`, by the names in the read's `defaults` block: `construction`, `lineBoring` (`auto`, `on` or `off`), `lineBoreDepthMm`, `lineBorePattern` (`{ pitchMm, holeDiaMm, depthMm, frontMm, rearMm }`, or `{}` for the shop's own) and `handleType`, lengths in millimeters. A cabinet with its own value keeps it. references/setup-construction.md has the rules |
 
 ### 3. Ask once for what is missing
 
@@ -185,11 +201,7 @@ These Cabinet Editor settings have no tool here yet. Say this job cannot make th
 | --- | --- |
 | Roll-out shelves or trays | Cabinet Editor, **Shelves, roll-outs & top** |
 | A partition (a door on one side, drawers on the other) | Cabinet Editor, **Fronts**: Split into two compartments |
-| A particular maker's hinge, slide, pull or leg on this cabinet | The Cabinet Editor's hardware pickers |
-| Moving or resizing the sink or faucet, or choosing a particular sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |
-| Drawer box joints | **Open Joinery** on the cabinet's panel |
-| This cabinet's hardware markup | Cabinet Editor, **Hardware Markup** |
-| A setting every new cabinet of the job starts from (its construction, its 32 mm holes, its handle) | **Project Setup** |
+| Moving or resizing the sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |
 
 The cabinet's size, its place, a new cabinet or deleting one: `design-room`. The whole job's boards and edgebanding: `set-materials`.
 
@@ -217,7 +229,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
-The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 13 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint is made on the Joinery Library page for now: say exactly where.
+The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 13 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint in the library is made on the Joinery Library page for now: say exactly where.
 
 ## Tools
 
@@ -263,13 +275,13 @@ A joint's own numbers (its connector, where the connectors go, how far apart) ar
 
 ## What has no tool yet
 
-Nothing in this skill files a request. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes.
+Nothing in this skill files a request. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` sends that as a request.
 
 All of these are on the Joinery Library page (Joinery Library in the left menu), Joinery Types tab, unless it says the Joints tab:
 
 - **A new type.** New Type, then From Butt Joint, From Domino, or Copy This Type (a copy of the type that is open). To start from another starter, open it and click Copy To Edit. Name it in the name box (80 characters or fewer, and a name no other type has: starters and hidden types count), pick the joint at each place in the Joint column of the Case and Drawer Box tables, then Save.
 - **A type's joints.** Open the type, click the joint at that place in the Joint column, pick another, then Save. When projects use the type, Save names them first (Save And Update, with how many projects), and every one of them follows the change. A starter is locked: Copy To Edit first, then change the copy.
-- **Rename, Duplicate, Hide or Show, Delete.** Type Actions (the three-dot button beside the type's name). A hidden type is left out of the library list; Show Hidden, at the foot of the type list, shows it again. Delete is held while any project uses the type: give those projects another type first (set-joinery says where), or hide it. Undo, beside the tabs, brings a deleted type back.
+- **Rename, Duplicate, Hide or Show, Delete.** Type Actions (the three-dot button beside the type's name). A hidden type is left out of the library list; Show Hidden, at the foot of the type list, shows it again. Delete is held while any project uses the type: give those projects another type first (`set-joinery` sends that), or hide it. Undo, beside the tabs, brings a deleted type back.
 - **How many connectors a type takes.** The On A Sample Cabinet card counts them on a sample Base, 3 Drawers or Tower, 2 Shelves. For a real cabinet's drawer boxes, set-joinery reads the counts.
 - **A joint of the shop's own** (Joints tab). New Joint: name it, pick what it Starts From, then Create Joint. A starter joint is locked: open its card and click Copy To Edit. Open a joint's card to change its connector and where the connectors go in the drawer that opens, then Save: every type and place that uses it follows its last save. More (the three-dot button at the top of that drawer): Rename, Duplicate, Hide or Show, Delete; Delete says first what each construction method, type and project that uses the joint falls back to. Import Joints reads a joints file (.json).
 
@@ -300,7 +312,7 @@ For a job the person names, read it (step 1) and say whether the project, which 
 
 1. Read first (step 1), so you can say what the type has now and what it would become ("Side To Fixed Shelf goes from Butt Joint to Domino").
 2. Match the type and the joints they named to the library by name. A starter: say it is locked and the change goes on a copy (Copy To Edit). A delete of a type a job uses: name that job and say Delete is held until it has another type, or hide the type instead.
-3. Say plainly it cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way.
+3. Say plainly a change to the library cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which sends it as a request.
 4. When they say they made it, call `designer_get_design_state` once and confirm the type and its joints as the library now gives them. A type they hid is left out of that read, so say that is expected.
 
 ## Done
@@ -311,7 +323,7 @@ One sentence: what the type puts where, which jobs use it, or where to make the 
 
 # Joinery (reference of the `edit-cabinets` skill)
 
-Formerly the `set-joinery` skill; its command /set-joinery is now /edit-cabinets. When to read this file: Read the joinery of a CabDesign job and say where to change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. No tool changes a joinery type or a joint from outside CabDesign yet, so this skill reads first and then names the exact page and control in CabDesign. Use when the person invokes /set-joinery, asks what joinery a job, a group or a cabinet uses, asks to use a joinery type (Butt Joint, Domino, Dowel, Confirmat, Tongue And Groove or one of the shop's own) for the project, a group or a cabinet, asks how many connectors or dowels a cabinet's drawer boxes take, or asks to change a drawer box joint or where its connectors go. For the job's materials use set-materials; for the cut list use cut-list.
+Formerly the `set-joinery` skill; its command /set-joinery is now /edit-cabinets. When to read this file: Read the joinery of a CabDesign job and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each as a request the person approves. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then sends the change or names that page. Use when the person invokes /set-joinery, asks what joinery a job, a group or a cabinet uses, asks to use a joinery type (Butt Joint, Domino, Dowel, Confirmat, Tongue And Groove or one of the shop's own) for the project, a group or a cabinet, asks how many connectors or dowels a cabinet's drawer boxes take, or asks to change a drawer box joint or where its connectors go. For the job's materials use set-materials; for the cut list use cut-list.
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -322,18 +334,27 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
+| `cabdesign_proposal_status` | directly (on your list) |
+| `designer_set_project_joinery_type` | `find_tools` with `designer_set_project_joinery_type`, then `run_add` |
+| `designer_set_room_joinery_type` | `find_tools` with `designer_set_room_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joinery_type` | `find_tools` with `designer_set_cabinet_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
-A joinery type is the set of joints a job is built with: one joint at each place where two parts meet. Read what the job uses here, in plain words. Every change to a joinery type or a joint is made in CabDesign for now: say exactly where.
+A joinery type is the set of joints a job is built with: one joint at each place where two parts meet. Read what the job uses here, in plain words. A change to the type a job, a group or a cabinet uses, or to a drawer box joint, is sent with a tool below. Making a new joinery type is done in CabDesign: say exactly where.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `designer_get_cabinet_joints`
+- Reading: `list_projects`, `designer_get_design_state`, `designer_get_cabinet_joints`, `cabdesign_proposal_status`
+- The type the whole project uses: `designer_set_project_joinery_type`
+- The type one cabinet group uses: `designer_set_room_joinery_type`
+- The type one cabinet uses: `designer_set_cabinet_joinery_type`
+- One cabinet's drawer box joint and where its connectors go: `designer_set_cabinet_joint`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. A read also takes `room_id` on a project of more than one room.
 
@@ -368,17 +389,29 @@ A type sets a joint at 13 places: eight in the case (side-top, side-bottom, side
 
 A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. The case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
 
+## What each change takes
+
+Each of these files a request: nothing changes until the person says Yes in CabDesign. Name a type exactly as `joinery.library` gives it (a hidden type is not offered). `joinery_type` `""` hands the level back to the one above it.
+
+- **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `""` hands the project back to Shop Standard, the joints of its construction method.
+- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `""` hands the group back to the project's type.
+- **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `""` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.
+- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read) and only what they asked for:
+  - `joint_name`: a library joint by name, as `library` in the joints read gives it. `""` hands the place back to the level above.
+  - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.
+  - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.
+  - `reset`: takes the fields it names back to the level above, or all of them.
+  - A number is kept as asked, with its Out Of Spec warning. The answer states the counts: pass the warning and the counts on as given.
+
+Say what each one asks for in one line, say "waiting for your Yes in CabDesign" on the Designer, and end the turn. A request CabDesign refuses comes back at once in its own words and nothing is filed: pass the reason on and offer the real names.
+
 ## What has no tool yet
 
-No tool changes joinery from outside CabDesign yet: not the project's type, a group's, a cabinet's, a drawer box joint, or a new type. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a joinery change was sent or is waiting for a Yes.
+No tool makes a joinery type of the shop's own, or changes, renames, hides, shows or deletes a type or a joint in the Joinery Library, from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes.
 
-- **The whole project's type.** "I can't change the joinery type from here yet. In CabDesign, open Project Setup in the left menu, then Joinery Type (under How It Is Built), and choose it in Pick A Joinery Type." Name the type exactly as the library gives it. Follow The Method, in the same pick, hands the project back to its construction method's joints.
-- **One cabinet group's type.** Project Setup, then Cabinet Groups: that group's Change Joinery Type pick. Back To Project hands it back. Manage Groups, in the same section, puts cabinets in a group.
-- **One cabinet's type.** On the Designer, open the cabinet in the Cabinet Editor: its Joinery Type section, Change. Back To Project (or Back To Group) hands it back. A joint already set at one place of that cabinet stays as it is.
-- **A joint at one drawer box place, or where its connectors go and how many.** On the Designer, select the cabinet, then Project Setup, Saved Connections, Joints By Place: click that place's cell in the Cabinet column, pick the joint, and set the front, rear and middle connectors. In the Cabinet Editor, with Show Connectors on, a drawer box's Connector Hardware (or one connector's own card) has the same way in: Change In Joints By Place.
-- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet as above.
+- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet with the tools above.
 
-CabDesign's own AI Designer chat, on the Designer, can make each of these changes too, after the person's Yes on its card. Offer it as the other way.
+CabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, after the person's Yes on its card. Offer it as the other way for a new type.
 
 ## Steps
 
@@ -403,12 +436,16 @@ Find the cabinet's `id` by its tag or `displayName`, then call `designer_get_cab
 
 1. Read first (step 1), so you can say what it is now and what it would become ("from Shop Standard to Dowel").
 2. Match the type they named to `joinery.library` by name. Not there: say the shop has no type of that name, list the real ones, and offer a new type on the Joinery Library page. Hidden: say it is hidden in the library and is shown again on the Joinery Library page.
-3. Say plainly that it cannot be changed from here yet, and give the exact place from **What has no tool yet**, or the AI Designer chat in CabDesign.
-4. When they say they changed it, call `designer_get_design_state` once and confirm the new type and its level. The read is of the saved design, so a change that is not saved yet does not show.
+3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level ("use Dowel in the kitchen"): ask which, once, naming the real ones. Then send the request that level takes (**What each change takes**). Requests that do not need each other go out together in one reply.
+4. When they say they answered, call `cabdesign_proposal_status` once for each `proposal_id`.
+   - `applied`: call `designer_get_design_state` once and confirm the new type and its level, or `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.
+   - `declined`: nothing changed; ask what to change.
+   - `failed`: say which step stopped and why.
+5. A new type of the shop's own: say it is made on the Joinery Library page (**What has no tool yet**), and give it to the job with a request once it is there.
 
 ## Done
 
-One sentence: what the job, the group or the cabinet uses now, or where to change it. Offer one next job, usually the cut list (`cut-list`).
+One sentence: what the job, the group or the cabinet uses now, or what waits for the person's Yes, or where to make a new type. Offer one next job, usually the cut list (`cut-list`).
 
 # references/setup-construction.md
 
@@ -429,6 +466,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_group` | `find_tools` with `designer_set_cabinet_group`, then `run_add` |
+| `designer_add_cabinet_group` | `find_tools` with `designer_add_cabinet_group`, then `run_add` |
 
 The job's build rules, the way a shop sets them up: how tall the room is, how every cabinet is built, then the exceptions on one cabinet or one group.
 
@@ -439,6 +477,7 @@ Call only these CabDesign tools:
 - Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
 - The whole job: `designer_set_project_defaults`, `designer_use_construction_method`
 - One cabinet: `designer_set_cabinet_construction`, `designer_set_cabinet_group`
+- A new cabinet group: `designer_add_cabinet_group`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
 
@@ -469,9 +508,9 @@ The house rules in SKILL.md apply.
 
 ## Not from here yet
 
-No connector tool does these yet. Say so in one sentence and tell the person where in CabDesign to do it. Never stand in for one with another change (setting the whole job when they asked for a new group, for example).
+No connector tool does these yet. Say so in one sentence and tell the person where in CabDesign to do it. Never stand in for one with another change (setting the whole job when they asked to change one group's settings, for example).
 
-- **Make, rename or delete a cabinet group, or change a group's own settings**: Project Setup, Cabinet Groups, Manage Groups (+ New group). Once the group exists, you can put cabinets in it from here.
+- **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group.
 - **How high the upper cabinets hang, for the whole job**: Project Setup, Rooms And Heights, Default cabinet elevation for uppers.
 - **One room's heights in a job of several rooms**: Project Setup, Rooms And Heights, Every Room In This Job.
 - **Make a new construction method or change a saved one**: Project Setup, Saved Construction Methods (New method; Save this project as a method keeps this job's build for later jobs).
@@ -488,7 +527,8 @@ Call `list_projects` for the design's id when you do not have it, then `designer
 - **The whole job** ("a 3 1/2 inch toe kick", "the ceiling is 9 feet", "build it face frame"): `designer_set_project_defaults`. In a job of several rooms the ceiling height is each room's own, so it is set on the page (see Not from here yet).
 - **A saved method** ("use my frameless method"): `designer_use_construction_method`. Match the person's words to a name in `constructionMethods`. Two that could fit, or none: name the real ones and ask. An empty list: say the read names no saved method, and the person picks or makes one on Project Setup, Saved Construction Methods.
 - **One cabinet, or a few named ones** ("an applied back on the sink base", "no nailers on the pantry"): `designer_set_cabinet_construction`, one request per cabinet. Find each cabinet by its tag or `displayName` in the read. No cabinet matches: say what the read has and ask; never guess an id.
-- **A cabinet into a group**: `designer_set_cabinet_group` with a `group_id` from `cabinetGroups`, or `""` for the Default group. A group that is not in the list has to be made first (see Not from here yet).
+- **A cabinet into a group**: `designer_set_cabinet_group` with a `group_id` from `cabinetGroups`, or `""` for the Default group. A group that is not in the list is made first with `designer_add_cabinet_group`.
+- **A new group** ("make a group for the uppers"): `designer_add_cabinet_group`.
 
 When the words could mean the whole job or a few cabinets ("make the backs applied"), ask which, once.
 
@@ -504,12 +544,13 @@ When the person gave every value and asked you to send it, skip this step: their
 - **A method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job will follow it, that cut sizes can change across the job, and that what is set on one cabinet stays.
 - **One cabinet**: `designer_set_cabinet_construction` with `cabinet_id` and only the fields asked for. Several cabinets: one request each, all in one reply.
 - **A group**: `designer_set_cabinet_group` with `cabinet_id` and `group_id`.
+- **A new group**: `designer_add_cabinet_group` with `name` (80 characters or fewer, one the project does not have yet) and, only when the person gave them, `settings`: the construction values its cabinets share, by `designer_set_project_defaults`' names, lengths in millimeters, only what the group's editor offers. Putting a cabinet in the new group waits until the group reads `applied`, because `designer_set_cabinet_group` needs the new group's `group_id` from `cabinetGroups`. Say that it follows their Yes.
 
 Say "waiting for your Yes in CabDesign" on the Designer, with every length in the project's unit, and end the turn. A refused request comes back with its reason: say the reason and offer a change that fits.
 
 ### 5. Read it back
 
-When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`, then `designer_get_design_state`. Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked.
+When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`, then `designer_get_design_state`. Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group.
 
 `declined`: nothing changed; ask what to change. `failed`: say which change stopped and why. An answer that the design changed after the request: read the design again and send that change again on the design as it is now.
 
@@ -521,7 +562,7 @@ One sentence: how the job or the cabinet is built now. Offer one next job, usual
 
 # Styles and Sets (reference of the `edit-cabinets` skill)
 
-Formerly the `styles-and-sets` skill; its command /styles-and-sets is now /edit-cabinets. When to read this file: Put a CabDesign job on the shop's saved Styles and Sets, one request each: a construction method, a front style for the whole job or only the uppers (slab, shaker, raised panel, five-piece, glass), and a hardware set. Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet. Use when the person invokes /styles-and-sets, names a door or drawer front style, asks for glass uppers, asks to set a job up with their saved method, fronts or hardware set, or asks to save or change a method, front style, material assignment, hardware set or connection. For one part's board use set-materials.
+Formerly the `styles-and-sets` skill; its command /styles-and-sets is now /edit-cabinets. When to read this file: Put a CabDesign job on the shop's saved Styles and Sets, one request each: a construction method, a front style for the whole job or only the uppers (slab, shaker, raised panel, five-piece, glass), and a hardware set. Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet, except the part one row of a saved hardware set holds. Use when the person invokes /styles-and-sets, names a door or drawer front style, asks for glass uppers, asks to set a job up with their saved method, fronts or hardware set, or asks to save or change a method, front style, material assignment, hardware set or connection. For one part's board use set-materials.
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -532,20 +573,23 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_proposal_status` | directly (on your list) |
+| `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_front_style` | `find_tools` with `designer_set_project_front_style`, then `run_add` |
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 
-A shop names its building blocks once, on its CabDesign account, and points any job at them: construction methods, front styles, material assignments, hardware sets and saved connections. From here you can point a job at a saved construction method, front style or hardware set. Saving, copying or changing one is done in CabDesign.
+A shop names its building blocks once, on its CabDesign account, and points any job at them: construction methods, front styles, material assignments, hardware sets and saved connections. From here you can point a job at a saved construction method, front style or hardware set. Saving, copying or changing one is done in CabDesign, except the part one row of a saved hardware set holds, which is changed from here.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`, `hardware_search_hardware`
 - Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`
+- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -582,6 +626,7 @@ Match by name, and a front style also by its kind ("shaker doors" is the shop's 
 - **A front style for the uppers only**: the same with `applies_to` `"uppers"`. "Glass uppers over shaker bases" is two requests, the job's style and the uppers' style, and neither changes the other. When the job already follows the base style, the uppers' request alone does it.
 - **Stop following a front style**: `front_style_id` `""`. On the job, it goes back to its own front settings; on the uppers, they follow the rest of the job again.
 - **A hardware set**: `designer_set_project_surfaces` with only the hardware_set field: the set's name as the read lists it, or `""` to follow no set. Leave out the countertop and the hardware finish, so they stay as they are.
+- **The part one row of a saved hardware set holds** ("make the hinge in my Kitchen set a Blum CLIP top"): `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as the read's `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number, found with `hardware_search_hardware` (one word or one part number at a time; references/cabinet-hardware.md of the `hardware` skill has the steps), or `""` for the Shop Standard. Never name a part the search did not return. One request per row. Say once that its hinge bores the doors and its drawer guide sizes each drawer box, so the cut list can change.
 
 When the person named what they want, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. Say "waiting for your Yes in CabDesign" on the Designer, pass on any link the answer gives, and end the turn.
 
@@ -591,21 +636,21 @@ A name or an id that is not one of the shop's comes back refused with the real o
 
 When they say they answered: `cabdesign_proposal_status` once for each `proposal_id`.
 
-- `applied`: say what the outcome says each step did. For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id.
+- `applied`: say what the outcome says each step did. For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id. The read lists a hardware set by name only, so for a set's row part the outcome is the read-back.
 - `declined`: nothing changed; ask what to change.
 - `failed`: say which step stopped and why.
 - An answer that the design changed after the request: read the design again and send that step again.
 
 ### 5. Saving or changing a saved set: done in CabDesign
 
-No tool saves, copies or changes a construction method, front style, material assignment, hardware set or saved connection from outside CabDesign yet, and none puts a job on a material assignment. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. Never send another change in its place.
+No tool saves, copies or changes a construction method, front style, material assignment, hardware set or saved connection from outside CabDesign yet, and none puts a job on a material assignment. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. Never send another change in its place. The one exception is the part one row of a saved hardware set holds: step 3 changes it.
 
 | They want to | Where in CabDesign, on the Designer |
 | --- | --- |
 | Save this job's construction as a method, start a new one, or copy or change one | Project Setup, Saved Construction Methods: Save this project as a method, New method, or the method's own row |
 | Add or change a front style | Project Setup, Front Styles: New front style, or the style's own row |
 | Save which part gets which material as a set, change one, or put the job on one | Project Setup, Material Assignments: + New assignment, the set's own row, or Follow an assignment |
-| Make, copy or change a hardware set | Project Setup, Hardware Sets: + New Hardware Set. CabDesign's own AI chat on the Designer can also change the part one row of a saved set holds. |
+| Make, copy or change a hardware set, other than the part one of its rows holds | Project Setup, Hardware Sets: + New Hardware Set |
 | Add or change a saved connection | Project Setup, Saved Connections: New connection, or the connection's own row |
 
 Construction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this job's parts now, without a saved set, use `set-materials`.

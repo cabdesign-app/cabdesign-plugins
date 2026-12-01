@@ -15,6 +15,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
 | `hardware_set_hardware_hidden` | `find_tools` with `hardware_set_hardware_hidden`, then `run_change` |
 | `hardware_delete_hardware` | `find_tools` with `hardware_delete_hardware`, then `run_change` |
+| `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
+| `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 
 The Hardware Library in CabDesign holds every part the shop buys, each with its name, type, maker, SKU, price and specs. Hardware sets and the Cabinet Editor pick parts from it. This job finds parts and adds, changes, hides and deletes them.
 
@@ -27,6 +29,8 @@ Call only these CabDesign tools:
 - Changing a part: `hardware_update_hardware`
 - Hiding a part or showing it again: `hardware_set_hardware_hidden`
 - Deleting a part: `hardware_delete_hardware`
+- Where to drill for a hinge: `hardware_hinge_calculator`
+- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`
 
 The two reads read the person's own library when `id` is left out; leave it out. The four changes take the part's hardware_id from a read, never a name.
 
@@ -84,6 +88,15 @@ When they say they answered, `cabdesign_proposal_status` once for each `proposal
 - `declined`: nothing changed; ask what to change.
 - `failed`: say which step stopped and why, in its own words (a built-in part, a part already hidden, an id the library does not hold).
 
+## Where to drill for a hinge
+
+For "where do I drill for a Blum hinge" or "which hinge and plate does this door take": `hardware_hinge_calculator` works out the Hinge Calculator (Salice or Blum). It reads and changes nothing, so nothing waits for a Yes. Send only what the person gave:
+
+- `brand` (`salice` or `blum`; left out, Salice), `overlay` (`full`, `half` or `inset`), `doors` (1 or 2), `hinge_side` and `hinges`.
+- `measure` `carcass` with `carcass_width_mm` and `carcass_height_mm`, or `measure` `door` with `door_width_mm` and `door_height_mm`. The reveals and the side panel, partition and door thicknesses go in millimeters too.
+
+What is left out takes the page's starting values, and `inputs_used` lists every value it used: tell the person which were the page's own. Say the answer as given: the hinge and plate part numbers, the plate height and boring distance, how many hinges, and where to drill each cup on the door and each plate on the cabinet. Never work one out yourself. A pick the maker does not publish for the door is refused with the ones it does: pass those on. `page` links the calculator, for the drawing.
+
 ## What no tool does yet
 
 Say in one sentence that it cannot be done from here yet, and name the place in CabDesign below. Never send another change in its place.
@@ -94,10 +107,9 @@ Say in one sentence that it cannot be done from here yet, and name the place in 
 - **Delete a built-in part from this shop's library**: open it on the Hardware Library page; a built-in starter part has Delete there. Any other built-in part can only be hidden.
 - **Add a Lift-Up Mechanism, a Drawer Box System, a Closet Rod or a Rod Support**: Add Hardware on the Hardware Library page.
 - **Import a list of parts from a CSV file**: Import CSV on the Hardware Library page. Its template download lists the columns for each kind of hardware.
-- **Make or change a hardware set**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). Pointing a job at a saved set is the `countertop-and-hardware` job.
+- **Make a hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). The part one row of a saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.
 - **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).
 - **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.
-- **Where to drill for a hinge**: the Hinge Calculator button on the Hardware Library page.
 
 ## Other jobs
 

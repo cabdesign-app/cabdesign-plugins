@@ -24,6 +24,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_field` | directly (on your list) |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
+| `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
+| `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 
 Change what a cabinet is and how it is built, the way the person would in CabDesign: select the cabinet on the Designer, then **Open editor** on its panel. Its size and its place on the wall belong to `design-room`.
 
@@ -37,8 +41,11 @@ Call only these CabDesign tools:
 - Ends and corners: `designer_set_exposed_sides`, `designer_set_applied_panels`, `designer_set_corner_shape`
 - Handles on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - One cabinet's own settings and build: `designer_set_cabinet_field`, `designer_set_cabinet_construction`, `designer_set_sink_base`
+- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part
+- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`
+- What every new cabinet of the job starts from: `designer_set_project_defaults`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type` also takes `cabinet_id`, the cabinet's `id` from the read.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -89,6 +96,11 @@ The person names a cabinet by its tag (B2) or by the name they see (its `display
 | One cabinet's handle, door style, hinges, slides, grain, the board of one part, a filler's scribe, its top | `designer_set_cabinet_field`, with every setting they asked for in one call: `handle_type` (`inherit` follows the job), `panel_style`, `hinge_side` and `hinge_count` (0 is the automatic count), `slide_type` and `slide_length_mm` (0 is the automatic length), `compartment` for one half of a box split by a partition, `grain_part` with `grain_direction`, `role` with `material_id` (an id from the read's materials or library), `scribe_mm`, `base_top`, `top_front` and `top_setback_mm`, `vent` for a range hood |
 | Frameless or face frame, the back, the nailers, one of the box's construction settings | `designer_set_cabinet_construction`: `construction` (`inherit` follows the job), `back` (full, applied so it comes off for the plumbing, or none), `nailers` (0, 1 for the top only, 2 for top and bottom), `settings` by the names in the read's `defaults` block with lengths in millimeters (`null` puts one back to the job's) |
 | The sink base, its sink, its faucet | `designer_set_sink_base` with `sink_base`, `sink` and `faucet`, each true or false |
+| The person's own sink or faucet | `designer_set_sink_base` with `sink_appliance_id` or `faucet_appliance_id`: a sink or faucet row's `library_id` in the person's own appliances. The answer gives the cutout and any fit note: pass it on. Any other id is refused with the ids held: say so and offer those |
+| A particular maker's hinge, hinge plate, drawer slide, pull, knob or leg on cabinets | `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate`, `slide`, `pull` for a pull or a knob, `leg`), `item_id` (the part's id, or its maker and part number, from `hardware_search_hardware`; `""` follows the hardware set again) and `cabinet_ids` or `every_cabinet` true. `door` (1 is the leftmost) picks one door's hinge on one cabinet; `compartment` (`left` or `right`) one side of a split cabinet. A leg also takes `base` (`legs` or `toe-kick-legs`), `leg_height_mm` and `own_leg`, the Add Your Own Leg form. The `hardware` skill (references/cabinet-hardware.md) has the rules and the steps |
+| A cabinet's hardware markup | `designer_apply_hardware` with `slot`, `cabinet_ids` and `markup_pct` (0 to 1000; `null` clears it); with `door`, it is that door's hinge. `item_id` can be left out. Never in the same call as `base`, `leg_height_mm` or `own_leg` |
+| A drawer box joint, or where its connectors go | `designer_set_cabinet_joint` with `cabinet_id`, `place`, `joint_name` and the connector fields. The joinery job (references/set-joinery.md) has the places, the fields and what to say |
+| A setting every new cabinet of the job starts from (its construction, its 32 mm holes, its handle) | `designer_set_project_defaults` with `defaults`, by the names in the read's `defaults` block: `construction`, `lineBoring` (`auto`, `on` or `off`), `lineBoreDepthMm`, `lineBorePattern` (`{ pitchMm, holeDiaMm, depthMm, frontMm, rearMm }`, or `{}` for the shop's own) and `handleType`, lengths in millimeters. A cabinet with its own value keeps it. references/setup-construction.md has the rules |
 
 ### 3. Ask once for what is missing
 
@@ -123,11 +135,7 @@ These Cabinet Editor settings have no tool here yet. Say this job cannot make th
 | --- | --- |
 | Roll-out shelves or trays | Cabinet Editor, **Shelves, roll-outs & top** |
 | A partition (a door on one side, drawers on the other) | Cabinet Editor, **Fronts**: Split into two compartments |
-| A particular maker's hinge, slide, pull or leg on this cabinet | The Cabinet Editor's hardware pickers |
-| Moving or resizing the sink or faucet, or choosing a particular sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |
-| Drawer box joints | **Open Joinery** on the cabinet's panel |
-| This cabinet's hardware markup | Cabinet Editor, **Hardware Markup** |
-| A setting every new cabinet of the job starts from (its construction, its 32 mm holes, its handle) | **Project Setup** |
+| Moving or resizing the sink or faucet | The cabinet's panel on the Designer, **Sink and faucet** |
 
 The cabinet's size, its place, a new cabinet or deleting one: `design-room`. The whole job's boards and edgebanding: `set-materials`.
 

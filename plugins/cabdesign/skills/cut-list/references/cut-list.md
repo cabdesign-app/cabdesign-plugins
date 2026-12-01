@@ -21,6 +21,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_set_layout_options` | `find_tools` with `cutlist_set_layout_options`, then `run_change` |
 | `cutlist_mark_sheet_nested` | `find_tools` with `cutlist_mark_sheet_nested`, then `run_change` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
+| `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
 
 Get the design onto the cut list, have CabDesign lay out the sheets, report the parts and totals CabDesign reads back, and say what the job needs to buy. Every number here is CabDesign's own. Its nesting engine lays the parts out on the Cut List Optimizer, `cutlist_get_cutlist_state` and `cutlist_get_cost_report` read what it made, and the Buy List page lists what to buy and prices it. Never work out a sheet count, a yield, a roll count or a cost yourself.
 
@@ -40,7 +41,7 @@ The house rules in SKILL.md apply.
 - **You read, from the saved design, before nesting:** the parts list (`designer_get_parts`) and the cut list totals (`designer_get_cut_list_summary`). Both work on the design as last saved, with the person's own materials, Company Standards and unit.
 - **You read, from the saved cut list project, after nesting:** the laid-out sheets (`cutlist_get_cutlist_state`): the sheets and the yield of each material, the parts that did not place, the problems on the stop sign, the Layout Options and each sheet's id; and what the layout costs and needs to buy (`cutlist_get_cost_report`). CabDesign's nesting engine makes the layout again from the saved parts, Sheet Stock, offcut rack and options each time, so a part moved by hand in an open Cut List Optimizer tab is not in it: see "The laid-out sheets" below.
 - **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
-- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.
+- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes); no tool prints it yet.
 
 ## Steps
 
@@ -131,6 +132,8 @@ Call `designer_get_parts` with that `id`: the parts file the Outputs page export
 
 For the totals (how many parts, each board's area, the lumber, any part with no stock or a size problem), call `designer_get_cut_list_summary` with the same `id`. Its areas are before nesting: say so.
 
+For the report itself as the Reports page lays it out, in the shop's own columns, order and options, call `outputs_get_report` with the same `id` and `report` `cut-list` (`find_tools` with `outputs_get_report`, then `run_read`), and repeat its cells as it gives them.
+
 ### 2. Say it
 
 Answer what the person asked from those rows, in CabDesign's own words: the part, the material, the quantity, and the length and width from the CSV's columns in the project's unit (the inch columns for an inch project). Pass on a row's note when it tells the bench something, such as a notch or a mirrored pair. Give the rows in the order and the words they came in. Never regroup them by grain, sort them or add them up yourself: that is the report's job, on the page.
@@ -139,11 +142,11 @@ Then say the report itself, ready to print, is on Reports, Cut List in CabDesign
 
 ### Not done from here yet
 
-No tool reads the report as the Reports page lays it out, or prints it, yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:
+No tool prints the report or changes how it is laid out yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:
 
 - **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.
 - **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.
-- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). No read gives edgebanding lengths.
+- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use.
 - **The report as a file:** the Export button beside Print.
 - **The report set up the shop's way every time:** Saved settings in Choose columns names the setup to pick again on any job.
 

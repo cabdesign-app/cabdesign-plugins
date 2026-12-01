@@ -53,6 +53,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_answer_open_question` | `find_tools` with `designer_answer_open_question`, then `run_add` |
 | `designer_accept_proposal` | `find_tools` with `designer_accept_proposal`, then `run_change` |
 | `designer_discard_sketch` | `find_tools` with `designer_discard_sketch`, then `run_add` |
+| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
 
 Turn the person's pictures and words into walls and cabinets in their CabDesign project, the way a careful designer reads a client's drawings: read first, separate what is printed from what is worked out or missing, ask once, show the plan, build, then read it back and compare.
 
@@ -68,6 +69,7 @@ Call only these CabDesign tools:
 - Cabinets already on a wall: `designer_set_cabinet_gap`, `designer_move_cabinet`, `designer_center_cabinet`, `designer_expand_cabinet`, `designer_fill_gap`, `designer_duplicate_cabinet`, `designer_merge_cabinets`, `designer_rename_cabinet`, `designer_set_mount_height`
 - Islands: `designer_add_island`, `designer_set_island_dim`, `designer_move_island`, `designer_rotate_island`, `designer_rename_island`, `designer_delete_island`
 - A sketch already waiting in CabDesign (`sketchQuestions` in the read): `designer_answer_open_question`, `designer_accept_proposal`, `designer_discard_sketch`
+- A job of several rooms, to open the room the changes are for: `designer_switch_room`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
 
@@ -81,7 +83,7 @@ The house rules in SKILL.md apply.
 
 Call `designer_get_design_state`. Keep the `unit`, each wall's id and length, each cabinet's id, `displayName` and sizes, the islands and their `sides`, the `defaults` block (the project's own settings, such as the toe kick and heights) and any `sketchQuestions`. This read is the only trustworthy source of what is there now; never re-total the cabinets yourself.
 
-If it answers that the project has more than one room, say the Designer tools can only work on a single-room project from outside CabDesign yet, and stop.
+If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. A change on such a project is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the changes.
 
 ### 2. Read the pictures
 

@@ -27,6 +27,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
+| `designer_set_project_joinery_type` | `find_tools` with `designer_set_project_joinery_type`, then `run_add` |
+| `designer_set_room_joinery_type` | `find_tools` with `designer_set_room_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joinery_type` | `find_tools` with `designer_set_cabinet_joinery_type`, then `run_add` |
+| `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `list_projects` | directly (on your list) |
 
 ## House rules
@@ -46,7 +50,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | One cabinet's front, drawers, drawer heights, shelves, closet rod, corner shape, finished ends, applied panels, 32 mm holes, handles, sink base or its own box | [references/edit-cabinet.md](references/edit-cabinet.md) | `designer_set_cabinet_front`, `designer_set_drawer_count`, `designer_set_shelves`, `designer_set_cabinet_field`, `designer_set_all_handle_type`, `designer_set_cabinet_construction` |
 | How the whole job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a saved construction method, a cabinet's group | [references/setup-construction.md](references/setup-construction.md) | `designer_set_project_defaults`, `designer_use_construction_method`, `designer_set_cabinet_group` |
 | The job on the shop's saved construction method, front style (slab, shaker, glass uppers) or hardware set; where to save or change one | [references/styles-and-sets.md](references/styles-and-sets.md) | `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces` |
-| The joinery a job, group or cabinet uses; one cabinet's drawer box joints and connectors | [references/set-joinery.md](references/set-joinery.md) | `designer_get_design_state`, `designer_get_cabinet_joints` |
+| The joinery a job, group or cabinet uses; one cabinet's drawer box joints and connectors | [references/set-joinery.md](references/set-joinery.md) | `designer_get_design_state`, `designer_get_cabinet_joints`, `designer_set_project_joinery_type`, `designer_set_room_joinery_type`, `designer_set_cabinet_joinery_type`, `designer_set_cabinet_joint` |
 | The shop's Joinery Library: its types, joints, and which jobs use a type | [references/joinery-library.md](references/joinery-library.md) | `designer_get_design_state`, `designer_get_cabinet_joints` |
 
 ## Every job

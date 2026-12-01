@@ -20,6 +20,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
 | `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
+| `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
 | `outputs_get_gola_profiles` | `find_tools` with `outputs_get_gola_profiles`, then `run_read` |
@@ -43,7 +44,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | A real part (hinge, slide, pull, knob, leg, lift) from the Hardware Library on every cabinet, some cabinets, one door or one side; take a pick off; which part a cabinet takes now | [references/cabinet-hardware.md](references/cabinet-hardware.md) | `designer_get_design_state`, `hardware_search_hardware`, `designer_apply_hardware` |
-| The shop's Hardware Library: find a part and its price, add, change, hide, show or delete one | [references/hardware-library.md](references/hardware-library.md) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_add_hardware`, `hardware_update_hardware` |
+| The shop's Hardware Library: find a part and its price, add, change, hide, show or delete one; where to drill for a hinge (the Hinge Calculator) | [references/hardware-library.md](references/hardware-library.md) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_add_hardware`, `hardware_update_hardware`, `hardware_hinge_calculator` |
 | Gola, handleless, the channel, C, L or top profiles: put it on or take it off; the profile lengths and what to buy | [references/gola-profiles.md](references/gola-profiles.md) | `designer_set_all_handle_type`, `designer_set_cabinet_field`, `outputs_get_gola_profiles` |
 | The job's countertop, one run's or the island's top, a backsplash, the hardware finish, the hardware set the job follows | [references/countertop-and-hardware.md](references/countertop-and-hardware.md) | `designer_set_project_surfaces`, `designer_set_countertop`, `designer_set_backsplash` |
 

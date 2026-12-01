@@ -20,6 +20,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_duplicate_part` | `find_tools` with `cutlist_duplicate_part`, then `run_change` |
 | `cutlist_bulk_edit_parts` | `find_tools` with `cutlist_bulk_edit_parts`, then `run_change` |
 | `cutlist_assign_material` | `find_tools` with `cutlist_assign_material`, then `run_change` |
+| `cutlist_add_stock` | `find_tools` with `cutlist_add_stock`, then `run_change` |
+| `cutlist_add_banding` | `find_tools` with `cutlist_add_banding`, then `run_change` |
 
 Read the parts on a saved cut list project the way the Parts tab of the Cut List page lists them, and change them the way it does: add one part or many, change, copy or delete one part, set the grain or the edgebanding of several parts at once, and put a group of parts on another board. Every change goes to CabDesign as a request, and the person says yes on the Cut List page. The change is made to the cut list only: the Designer design it came from stays as it was.
 
@@ -27,8 +29,9 @@ Read the parts on a saved cut list project the way the Parts tab of the Cut List
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`), `cabdesign_proposal_status`
+- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`, or the `library_material_id` of a board or edgebanding to stock), `cabdesign_proposal_status`
 - Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`
+- Stocking a board or an edgebanding first, when the person's is not in the project's stock: `cutlist_add_stock`, `cutlist_add_banding` (both take the same `id`; the steps are in `sheet-stock`)
 
 Every one of the seven changes takes `id`: the saved cut list project's id from `list_projects`, the row whose `module` is `cut-list-project`. Never send a Designer design's id there. Send the same `id` on every read too: left out, a read answers for the person's newest cut list, which may not be the one they named.
 
@@ -90,7 +93,7 @@ Call `cutlist_get_parts` with that `id`. Find the part the person means by its l
 - **Grain or edgebanding of several parts.** `cutlist_bulk_edit_parts` takes `part_ids` (every part the person means, each `part_id` from the read), and at least one of:
   - `grain`: `length`, `width` or `none`.
   - `edgebanding`: `edges` and `banding_id`. `edges` lists `all` (all four edges), `front`, `ends` (both ends), or the four edges by their slot names `top`, `bottom`, `left`, `right`. `banding_id` is a `banding_id` from `cutlist_get_stock`, or `none` to take the edgebanding off. A part typed in by hand has no known front edge, so a `front` or `ends` pick leaves it alone and CabDesign says so: pass that on.
-  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and send them to the Shop Edgebanding tab to add it from their library first.
+  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and offer `cutlist_add_banding` with `id` and `library_material_id` from the `library_banding` rows of `cutlist_get_stock`, as its own request. Send the edgebanding after that Yes.
 - **A delete** takes the whole row, every copy of it. To take off one copy, lower `qty` with `cutlist_edit_part` instead. It cannot be undone from here, so name the part (label, cabinet, size and how many) in your reply. A deleted part can be added again with `cutlist_add_part`.
 - **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it asks the person, and refuses one the project does not have, naming it; nothing is sent then.
 - **A refusal that names a part, a group or a board id** means the parts may have changed: read `cutlist_get_parts` and `cutlist_get_cutlist_state` once more and use what they give.
@@ -105,9 +108,10 @@ The sheets are not laid out again on their own. Offer `cut-list` to lay out the 
 
 ## Not done from here yet
 
+A new sheet in stock, or an edgebanding added to Shop Edgebanding, is not on this list: `cutlist_add_stock` and `cutlist_add_banding` do it, each with `id` and a `library_material_id` from `cutlist_get_stock` (`library_sheets` or `library_banding`). `sheet-stock` has the steps.
+
 No tool does these. Say so in one sentence and name the place on the Cut List page where the person does it:
 
-- **A new sheet in stock, or an edgebanding added to Shop Edgebanding**: the Shop Sheet Stock tab and the Shop Edgebanding tab.
 - **Which edgebanding a part has on each edge now**: the Edgebanding box on its row, Parts tab.
 - **Undo, or bring back a deleted part as it was**: not from here; a deleted part can be added again with `cutlist_add_part`.
 

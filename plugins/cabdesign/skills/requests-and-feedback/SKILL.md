@@ -1,6 +1,6 @@
 ---
 name: requests-and-feedback
-description: "Follow up with CabDesign: read once what happened to a requested change (waiting, declined, made, stopped partway), write a bug report or feedback for the CabDesign team for the person to send, and exact length math and unit conversion. Use when the person says they answered in CabDesign, asks if a change went through, reports a bug, sends an idea or praise, or asks a length sum."
+description: "Follow up with CabDesign: read once what happened to a requested change (waiting, declined, made, stopped partway), send a bug report or feedback to the CabDesign team on their Yes, read where each stands, and exact length math and unit conversion. Use when the person says they answered in CabDesign, asks if a change went through, reports a bug, sends an idea or praise, or asks a length sum."
 ---
 
 # Requests, feedback and lengths
@@ -16,6 +16,9 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `cabdesign_proposal_status` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
+| `feedback_submit_bug_report` | `find_tools` with `feedback_submit_bug_report`, then `run_change` |
+| `feedback_submit_feedback` | `find_tools` with `feedback_submit_feedback`, then `run_change` |
+| `feedback_list_my_submissions` | `find_tools` with `feedback_list_my_submissions`, then `run_read` |
 | `list_projects` | directly (on your list) |
 | `designer_calc` | `find_tools` with `designer_calc`, then `run_read` |
 
@@ -34,7 +37,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | What happened to a change they answered or asked about: waiting, declined, made, stopped partway | [references/check-approvals.md](references/check-approvals.md) | `cabdesign_proposal_status`, then `designer_get_design_state` or `materials_get_materials_state` to read a made change back |
-| A bug report or feedback for the CabDesign team, ready for them to send; where they see what they sent | [references/feedback.md](references/feedback.md) | none: write it for the person to send, as the reference says |
+| A bug report or feedback for the CabDesign team, sent on their Yes; where each one they sent stands | [references/feedback.md](references/feedback.md) | `feedback_submit_bug_report`, `feedback_submit_feedback`, `feedback_list_my_submissions` |
 | A sum of lengths, what is left or over, splitting evenly, a length in another unit | [references/unit-converter.md](references/unit-converter.md) | `list_projects`, `designer_calc` |
 
 ## Every job

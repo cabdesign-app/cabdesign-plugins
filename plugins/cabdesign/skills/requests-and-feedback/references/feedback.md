@@ -1,17 +1,24 @@
 # Feedback and bug reports (reference of the `requests-and-feedback` skill)
 
-Formerly the `feedback` skill; its command /cabdesign:feedback is now /cabdesign:requests-and-feedback. When to read this file: Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands, since no tool here sends a report or reads that list yet. Use when the person invokes /feedback, says something in CabDesign or this AI connection is wrong or broken, wants to report a bug, wants to send an idea, a wish, something confusing or praise to the CabDesign team, asks whether the team saw a report, what its status is or whether it was fixed, wants to take back or change a report they sent, or wants to change how they hear back about one.
+Formerly the `feedback` skill; its command /cabdesign:feedback is now /cabdesign:requests-and-feedback. When to read this file: Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands. `feedback_submit_bug_report` and `feedback_submit_feedback` send it, as a request the person says Yes to in CabDesign, and `feedback_list_my_submissions` reads that list. Use when the person invokes /feedback, says something in CabDesign or this AI connection is wrong or broken, wants to report a bug, wants to send an idea, a wish, something confusing or praise to the CabDesign team, asks whether the team saw a report, what its status is or whether it was fixed, wants to take back or change a report they sent, or wants to change how they hear back about one.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
+| `feedback_submit_bug_report` | `find_tools` with `feedback_submit_bug_report`, then `run_change` |
+| `feedback_submit_feedback` | `find_tools` with `feedback_submit_feedback`, then `run_change` |
+| `feedback_list_my_submissions` | `find_tools` with `feedback_list_my_submissions`, then `run_read` |
+| `cabdesign_proposal_status` | directly (on your list) |
 
-Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. No CabDesign tool here sends a report or reads the list yet, so you write it and the person sends it in CabDesign. Nothing is filed as a request and nothing in CabDesign changes.
+Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it as a request the person answers on the Feedback page in CabDesign, whose card shows exactly what is sent; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.
 
 ## Tools
 
-None. This skill calls no CabDesign tool, files no request and changes nothing in CabDesign.
+Call only these CabDesign tools:
+
+- Reading: `feedback_list_my_submissions`, `cabdesign_proposal_status`
+- Sending: `feedback_submit_bug_report`, `feedback_submit_feedback`
 
 ## House rules
 
@@ -37,7 +44,7 @@ Something in CabDesign, or in this AI connection, that does not work as it shoul
    - **What happened?** A few short sentences: what they did and what they saw, with the page and the project when known. When the problem came through this AI connection, add which AI app this is, the CabDesign tools you called, what they answered in their own words, and the `proposal_id` when a request was involved. Mark a guess at the cause as a guess.
    - **What did you expect to happen?** Only when the person said it or it is plain from what they said; otherwise leave it blank.
    - Leave out what the team does not need to understand the problem, such as their customers' names and prices. Never add a size, a number or a step the person did not give.
-3. Show the three boxes in one short block, then say: nothing has been sent, because no tool here sends a bug report yet. They send it in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report. It then shows on their Feedback page.
+3. Show the three boxes in one short block and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_bug_report` with `title`, `what_happened`, `expected` (only when step 2 has it) and `updates`. Say "waiting for your Yes in CabDesign" on the Feedback page, where the card shows exactly what is sent, and end the turn. When they say they answered, `cabdesign_proposal_status` once: on `applied` it shows on their Feedback page. They can also send it themselves in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report.
 4. When they cannot sign in or would rather email, give this link and ask them to paste the report into the email: `mailto:support@cabdesign.app?subject=<CabDesign bug: the one-line title, URL-encoded>`.
 5. When they want changes, revise and show it again. Then stop.
 
@@ -49,25 +56,25 @@ An idea, a wish, something confusing, or what worked well: anything that is not 
 
 1. If the conversation already shows what they want to say, do not ask again. Otherwise ask one question: what is the one thing that would make CabDesign better for you?
 2. Write one note in the person's own words, a few short sentences, under 2000 characters. Leave out their customers' names and prices. Never say a feature exists, is coming or is planned.
-3. Show the note, then say: nothing has been sent yet. They send it on the Feedback page in CabDesign: press Send Feedback at the top, paste the note, pick how they want to hear back, and press Send. It then shows on that page under What You Sent.
+3. Show the note and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_feedback` with `message` (the note) and `updates`. Say "waiting for your Yes in CabDesign" on the Feedback page and end the turn; when they say they answered, `cabdesign_proposal_status` once. They can also send it themselves on the Feedback page in CabDesign: press Send Feedback at the top, paste the note, pick how they want to hear back, and press Send. It then shows on that page under What You Sent.
 4. When they cannot sign in or would rather email, give `mailto:support@cabdesign.app?subject=CabDesign%20feedback` and ask them to paste the note into the email.
 5. When they want changes, revise and show it again. Then stop.
 
 ## Job: where each one stands
 
-No tool here reads their reports yet. Never say or guess a status.
+Read them with `feedback_list_my_submissions` (`kind` `bug` or `feedback` to narrow it). Never say or guess a status it does not give.
 
-1. Say you cannot see their reports from here, and send them to the Feedback page in CabDesign (the account menu, Feedback): under What You Sent, each bug report and feedback they sent shows its status and the steps so far, newest first.
+1. Give each one they asked about: what it says, its `stage` in the words below, and when it got there (`stage_at`). Only their own come back. The Feedback page in CabDesign (the account menu, Feedback) shows the same list: under What You Sent, each bug report and feedback they sent shows its status and the steps so far, newest first.
 2. When they ask what a status means, use these words:
 
 | Status | What it means |
 | --- | --- |
-| Received | CabDesign has it; nobody has read it yet. |
-| Acknowledged | The team read it. |
-| Queued | It is lined up for work. |
-| Being Worked On | Someone is on it now. |
-| Fixed | It is done and live. |
-| Not Planned | The team decided not to do it, or it repeats another report. |
+| Received (`received`) | CabDesign has it; nobody has read it yet. |
+| Acknowledged (`acknowledged`, `task_requested`, `task_made`) | The team read it. |
+| Queued (`queued`) | It is lined up for work. |
+| Being Worked On (`working`) | Someone is on it now. |
+| Fixed (`fixed`) | It is done and live. |
+| Not Planned (`not_planned`) | The team decided not to do it, or it repeats another report. |
 
 3. Stop.
 
@@ -81,4 +88,4 @@ No tool does these. Say so in one sentence and name the place:
 
 ## Done
 
-One sentence: what you wrote and where the person sends it, or where they see it. This reaches the team that builds CabDesign; it does not change anything in CabDesign or fix the problem, so say so if the person expects that. Then stop.
+One sentence: what you sent and that it waits for their Yes on the Feedback page, or where each one stands. This reaches the team that builds CabDesign; it does not change anything in CabDesign or fix the problem, so say so if the person expects that. Then stop.

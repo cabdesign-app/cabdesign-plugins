@@ -13,6 +13,12 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
 | `shop_set_company_identity` | `find_tools` with `shop_set_company_identity`, then `run_change` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
+| `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
+| `shop_get_pricing_tables` | `find_tools` with `shop_get_pricing_tables`, then `run_read` |
+| `shop_add_pricing_table` | `find_tools` with `shop_add_pricing_table`, then `run_change` |
+| `shop_change_pricing_table` | `find_tools` with `shop_change_pricing_table`, then `run_change` |
+| `shop_remove_pricing_table` | `find_tools` with `shop_remove_pricing_table`, then `run_change` |
+| `designer_set_project_pricing_method` | `find_tools` with `designer_set_project_pricing_method`, then `run_add` |
 
 Report the estimate CabDesign works out, never a price of your own, and change the shop's rates, a project's rates and a project's quote charges only with numbers the person says.
 
@@ -33,7 +39,7 @@ The house rules in SKILL.md apply.
 - When the estimate has no price, say why in CabDesign's words (no pricing set, or nothing priced yet).
 - A project's own rates and its customer quote charges (design charge, discount, sales tax, tariff, shipping, installation) are set with `designer_set_project_pricing` (step 3).
 - Every rate and charge is the shop's own number. Never suggest one, never pick one for them, and never look up a tax rate.
-- The customer quote and the job estimate lines on the Outputs page cannot be read from outside CabDesign. For them, send the person to the project's Outputs page in CabDesign.
+- The customer quote and the job estimate lines on the Outputs page cannot be read from outside CabDesign. For them, send the person to the project's Outputs page in CabDesign. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md).
 
 ## Steps
 
@@ -72,10 +78,11 @@ Company details on quotes and drawings: `shop_set_company_identity` with only wh
 
 **After their Yes.** New estimates and quotes use the new numbers; a job with its own rates keeps them, and step 3 (`use_shop_defaults`) puts a job back on the shop's rates. The estimate read from here does not use the shop's pricing defaults yet, so `designer_get_estimate` will not show the change: the new estimate is on the Designer's cost chip in CabDesign.
 
-**Not from here.** No tool sets these yet, so send the person to the Shop Details page in CabDesign:
+**Not from here.** No tool sets this yet, so send the person to the Shop Details page in CabDesign:
 
 - The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.
-- Making or changing a pricing table: Pricing Tables.
+
+Making or changing a pricing table is the `shop-standards` job: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each send a request the person answers on Shop Details.
 
 ### 3. Set one project's own rates and quote charges, on their word only
 
@@ -93,7 +100,7 @@ If they ask: sales tax is charged on the cabinets, the design charge and the tar
 
 Say "waiting for your Yes in CabDesign" on the Designer and end the turn. When they say they answered, `cabdesign_proposal_status` once, and say in one sentence what it reports. After a rate change, `designer_get_estimate` once gives the new estimate. Quote charges are not part of the estimate: they go on the customer quote, which the person sees on the project's Outputs page in CabDesign.
 
-A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.
+A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is a request the person answers on the Designer.
 
 ## Done
 
