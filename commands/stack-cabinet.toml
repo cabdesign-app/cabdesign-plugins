@@ -11,7 +11,7 @@ StackDesign sizes every cabinet from what goes in it. You choose the boxes and t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `stack_get_stack_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `stack_get_stack_state`, `stack_search_catalog`, `cabdesign_proposal_status`
 - A new cabinet: `stack_propose_cabinet`, `stack_add_cabinet`, `stack_place_systainers`
 - What is in a cabinet: `stack_add_boxes_to_cabinet`, `stack_remove_box_from_cabinet`
 - One cabinet: `stack_duplicate_cabinet`, `stack_rename_cabinet`, `stack_remove_cabinet`
@@ -20,7 +20,7 @@ Call only these CabDesign tools:
 - The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`, `stack_propose_inventory`
 - The cut list: `stack_send_to_cut_list`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`). A change is refused without it; `stack_get_stack_state` without it reads the person's newest job.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`). A change is refused without it; `stack_get_stack_state` without it reads the person's newest job. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
 
 ## House rules
 
@@ -34,7 +34,7 @@ Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whos
 
 ## What StackDesign enforces
 
-- A box is named by its catalog code: the `code` beside each box's `model_name` in `stack_get_stack_state`. Never guess a code: take it from that read or from the person.
+- A box is named by its catalog code: the `code` beside each box's `model_name` in `stack_get_stack_state` or in a `stack_search_catalog` match. Never guess a code: take it from one of those reads or from the person.
 - A cabinet has no size of its own; the engine sizes it from the boxes in it, and no tool makes a cabinet taller, wider or deeper. Each cabinet in the read carries the engine's sizes in millimeters (`exact_height_mm`, `buildable_height_mm`, `exterior_width_mm`, `headroom_mm`) and `fits`: say them in the job's `unit`.
 - A locked cabinet (it has `locked_height_mm`) takes no box in or out until the person unlocks it on the StackDesign planner.
 - Taking a box out is refused when it would change the cabinet's built height or width. Pass the words on: the person takes it out on the StackDesign planner with the x on that Systainer.
@@ -49,9 +49,18 @@ Find the StackDesign job with `list_projects` and confirm which one. Call `stack
 
 ### 2. Turn the person's words into boxes and cabinets
 
-- **A box**: match their words to a `model_name` in the read and use that row's `code` ("the M 187" is `M187` when the read lists Systainer³ M 187). Two that could fit: ask which. When their words match nothing in the read ("my Domino case"), there is no catalog search from here: never guess a code. Ask for the box's catalog code, or tell them to find it with the search in the Inventory panel on the StackDesign planner (by tool name, model or Festool order number) and set how many they own there; then it shows in the read with its code.
+- **A box**: match their words to a `model_name` in the read and use that row's `code` ("the M 187" is `M187` when the read lists Systainer³ M 187). Two that could fit: ask which. When their words match nothing in the read ("my Domino case"), search the catalog ("Finding a box's code" below): never guess a code.
 - **A cabinet**: by its `label` in the read ("Lower 2", or a name the shop gave it). Its `id` is the `cabinet_id`. Two that could fit: ask which.
 - **Free copies**: a code's free copies are its `qty_owned` less the copies in the job's cabinets. Work them out before any change that puts boxes in.
+
+#### Finding a box's code
+
+Call `stack_search_catalog` with `query`, the distinctive part of the person's words (the tool name, model, Festool order number or brand: "DF 700", not "my Domino case"), and `footprint` (`S`, `M`, `L` or `XXL`) only when they gave a size. Leave `limit` out unless you need more than 15. The answer's `matches` each give `code`, `model_name`, `footprint`, `height_mm`, `brand` and `is_tool`; `total_in_catalog` is how many boxes the catalog holds.
+
+- **One match**: use its `code`, and say its `model_name` back so the person can see it is the box they meant.
+- **Several**: ask which, naming up to five by `model_name`, footprint and height in the job's `unit` ("the DF 700 EQ-Plus case, M, 437 mm, or an assortment"). Never pick one yourself.
+- **None**: try once with fewer words. When it still finds nothing, say the catalog has no such box, and never guess a code: StackDesign counts only the boxes in its catalog, so it cannot be added anywhere in StackDesign yet. Offer to ask for the box's catalog code if the person has it.
+- **A match is not what the shop owns.** Owned counts come from `stack_get_stack_state`'s `owned_systainers`; a box that is not listed there is owned 0 until a count is set.
 
 ### 3. Ask for the change
 
@@ -95,7 +104,7 @@ Find the job with `list_projects` and call `stack_get_stack_state` with its `id`
 
 ### 2. Turn their words into codes
 
-Match the person's words to a `model_name` in the read and use that row's `code` ("the M 137" is `M137` when the read lists Systainer³ M 137). There is no catalog search from outside CabDesign. When their words match nothing in the read, never guess a code: ask for the box's catalog code, or tell them to find the box with the search in the Inventory panel on the StackDesign planner (it searches by tool name, model or Festool order number) and set how many they own there. Two codes that could fit: ask which.
+Match the person's words to a `model_name` in the read and use that row's `code` ("the M 137" is `M137` when the read lists Systainer³ M 137). When their words match nothing in the read, search the catalog with `stack_search_catalog` as in "Finding a box's code" above; a box the shop owns none of is not in the read, but it is in the catalog, and its count can be set. Never guess a code. Two codes that could fit: ask which.
 
 ### 3. Send the counts
 
@@ -118,9 +127,8 @@ When a box goes into a cabinet and the shop has no free copy of it, StackDesign 
 
 No tool does these yet. Say so in one sentence and name the place in StackDesign where the person does it:
 
-- **Finding a Systainer's code** by its name, tool or Festool order number: the search in the Inventory panel on the StackDesign planner.
 - **A cabinet's own height, depth or footprint, or locking and unlocking it**: on that cabinet on the StackDesign planner. No tool changes a cut size.
-- **A case that is not in the catalog**: StackDesign counts only the boxes in its catalog, so say it cannot be added anywhere in StackDesign yet.
+- **A case that is not in the catalog** (`stack_search_catalog` finds nothing): StackDesign counts only the boxes in its catalog, so say it cannot be added anywhere in StackDesign yet.
 
 ## Done
 

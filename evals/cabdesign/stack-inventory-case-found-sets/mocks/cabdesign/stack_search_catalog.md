@@ -1,0 +1,1 @@
+{"catalog":"This is the Systainer catalog the StackDesign page carries, the same for every shop: it holds no account data.","answer":{"ok":true,"matches":[{"code":"DF700EQPLUS","model_name":"DF 700 EQ-Plus","footprint":"M","height_mm":437,"brand":"","is_tool":true}],"total_in_catalog":195}}

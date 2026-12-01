@@ -1,6 +1,6 @@
 ---
 name: stack-inventory-report
-description: "Say which Systainers the shop owns, how many sit in a cabinet on a wall and how many are free or left over, counted across every StackDesign job together, the way StackDesign's Inventory Report counts them. It only reads and changes nothing. Use when the person invokes /stack-inventory-report or, without naming a job, asks for their inventory report, how many Systainers they own in all, how many are on their walls, which are free, spare, unused or left over, or which are not on any wall yet; and when they ask to print, save or download that report. When they name one job, or want a count changed, use stack-cabinet."
+description: "Say which Systainers the shop owns, how many sit in a cabinet on a wall and how many are free or left over, counted across every StackDesign job together, as StackDesign's Inventory Report counts them. It only reads and changes nothing. Use when the person invokes /stack-inventory-report or, without naming a job, asks for their inventory report, how many Systainers they own in all, how many are on their walls, which are free, spare, unused or left over, or which are not on any wall yet; and when they ask to print, save or download that report. When they name one job, or want a count changed, use stack-cabinet."
 ---
 
 # The Systainer inventory report
@@ -11,7 +11,7 @@ What the shop owns of each Systainer, how many of them sit in a cabinet on a wal
 
 Call only this CabDesign tool:
 
-- Reading: `stack_get_stack_state`
+- Reading: `stack_inventory_get_stack_inventory_state`
 
 ## House rules
 
@@ -25,51 +25,39 @@ Call only this CabDesign tool:
 
 ## Where the numbers come from
 
-- **Owned** is `owned_systainers` in a job's read: each catalog `code` with its `qty_owned`, `model_name` and `footprint`. The shop owns its boxes once, not per job, so every job's read gives the same owned counts. Only boxes with a count above zero are listed, the same as on the report.
-- **On a wall** is every box in `lower_cabinets` and `upper_cabinets` of every StackDesign job. One job's read holds the cabinets of all its walls.
-- **Free** is owned less on a wall, and never below zero: when more are on walls than the shop owns, free is 0, as the report shows it. The free total is each model's free added up.
-- A read opens the job as it was last saved. A suggestion still waiting in an open StackDesign tab is not on a wall yet and is not counted, the same as on the report.
-- `footprint` is the size letter (M, L, XXL). A height comes as `height_mm`: say it in the job's `unit`.
+`stack_inventory_get_stack_inventory_state` answers the report as the Inventory Report page counts it, across every saved StackDesign job. Leave `id` out; it reads the shop's own report. Its answer holds `state.models` and `state.totals`, and `jobs_counted`, how many jobs the count covers.
+
+- Each model in `models`: `brand`, `model` (its name), `code`, `size` (the footprint letter, such as M, L or XXL), `height_mm`, `owned`, `on_walls` and `free`.
+- **Owned** is how many the shop owns of that model, once for the whole shop, not per job. Only models with a count above zero are listed, the same as on the report.
+- **On a wall** is every box in a cabinet of every job. **Free** is owned less on a wall, and never below zero: when more are on walls than the shop owns, free is 0, as the report shows it.
+- `totals`: `models`, `owned`, `on_walls` and `free` across every model.
+- A read opens each job as it was last saved. A suggestion still waiting in an open StackDesign tab is not on a wall yet and is not counted, the same as on the report.
+- `height_mm` is millimeters with no unit mark. Say a height only when asked, converted exactly (an inch is 25.4 mm), and until you know the shop's unit give inches and millimeters both.
 
 ## Steps
 
-### 1. Read the newest job
+### 1. Read the report
 
-Call `stack_get_stack_state` with no `id`; it reads the person's newest StackDesign job. Keep `owned_systainers`, the `code` of every box in every cabinet of `lower_cabinets` and `upper_cabinets`, the `unit`, and `page.projects`: every StackDesign job by `id` and `title`, with `open: true` on the one just read.
+Call `stack_inventory_get_stack_inventory_state` once. When `models` is empty and every total is 0, the shop owns no Systainer in the catalog yet: say so, and that the counts are set on the StackDesign planner (the `stack-cabinet` job sends them).
 
-If it answers that there is no saved StackDesign job yet, say so: nothing is on a wall, and what the shop owns is on the Inventory Report page (see below), because no tool reads the owned counts without a job.
+### 2. Say what they asked
 
-### 2. Read every other job
-
-For each job in `page.projects` that is not `open`, call `stack_get_stack_state` with its `id` and count its boxes the same way. Read each job once. A job that does not read after two tries: name it, and say its boxes are not in the count.
-
-### 3. Count
-
-For each code in `owned_systainers`:
-
-- Owned: its `qty_owned`.
-- On a wall: how many times that code is a box in a cabinet, across every job.
-- Free: owned less on a wall, or 0 when that would go below zero.
-
-Then the totals: how many models, owned, on a wall and free.
-
-When a code sits on walls more times than the shop owns it, or the shop owns none of a code that is on a wall, say it in one line ("2 M237 are on your walls and you own 1"). Changing the owned count is the `stack-cabinet` job.
-
-### 4. Answer what they asked
-
-Name each box the way StackDesign does, its model name and its code: "Systainer³ M 137 (M137): 6 owned, 3 on a wall, 3 free."
+Name each box the way StackDesign does, its model name and its code: "Systainer³ M 137 (M137): 6 owned, 3 on a wall, 3 free." Use only the numbers the read gave; never add jobs or boxes up yourself.
 
 - **How many do I own, or how many are free:** the totals in one sentence.
-- **Which are free, or not in any cabinet yet:** only the models whose free is above zero.
+- **Which are free, or not in any cabinet yet:** only the models whose `free` is above zero.
 - **One model:** its owned, on a wall and free.
 - **The whole report:** one line per model, in the order the read lists them, then the totals.
+- **Over the count:** when a model has more `on_walls` than `owned`, say it in one line ("2 M237 are on your walls and you own 1"). Changing the owned count is the `stack-cabinet` job.
+
+Say `jobs_counted` once when the person asks how many jobs it covers.
 
 ## Needs CabDesign: no tool yet
 
 - **Print it, save it as a PDF, or download it** to a spreadsheet or a text file: no tool does that from here. Tell the person to open Inventory Report in StackDesign (the left menu, under Library, or https://studio.stackdesign.app/inventory-report) and use Print Or Save As PDF, Download CSV or Download Text.
-- **The report as StackDesign counts it:** the page's own count is not read over this connection yet, so this job adds up each job's read. If a number here and the page disagree, the Inventory Report page is the one to trust.
 - **Change how many the shop owns:** this report never changes a count. Use the `stack-cabinet` job, which sends the change as a request the person says Yes to on the StackDesign planner, or change it in the Inventory panel on the StackDesign planner.
+- **One job's own cabinets and boxes:** `stack-cabinet` reads a single job.
 
 ## Done
 
-One sentence with what they asked for, as counted. Offer one next job: put the free boxes into cabinets with `stack-cabinet`, or print the report on the Inventory Report page.
+One sentence with what they asked for, as the read gave it. Offer one next job: put the free boxes into cabinets with `stack-cabinet`, or print the report on the Inventory Report page.

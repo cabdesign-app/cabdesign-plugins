@@ -17,7 +17,7 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 | `room-items` | Windows, doors, appliances and the sink and faucet on a room's walls | 8 |
 | `edit-cabinet` | Change a cabinet already in the design: front, drawers, shelves, finished ends, handles, hinges, slides, sink base, box build | 16 |
 | `cabinet-hardware` | Put a real part from the Hardware Library (hinge, slide, pull, knob, leg, lift) on a job's cabinets | 8 |
-| `gola-profiles` | Make a job's cabinets handleless with the Gola channel, or take it off; where to read profile lengths and the sticks to buy | 5 |
+| `gola-profiles` | Make a job's cabinets handleless with the Gola channel, or take it off; read the profile lengths and the sticks and parts to buy | 6 |
 | `countertop-and-hardware` | A job's countertop (job, one wall or island), backsplash, hardware finish and hardware set | 6 |
 | `designer-show` | What the Designer shows: view, 3D room look, and measurements on a wall elevation | 8 |
 | `designer-catalog` | The Designer's Catalog: read an appliance, sink or hood from the shared catalog, put a sink on a base cabinet, say where to save a cabinet | 7 |
@@ -36,15 +36,15 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 | `setup-from-earlier` | Set a project up the way your earlier projects were set up, as one request | 4 |
 | `cut-list` | Send the design to the cut list, lay out the sheets, read the sheets, the yield and the layout's cost, mark a job cut, report the parts and totals, and say what to buy | 12 |
 | `cut-list-parts` | Read, add, change, copy and delete cut list parts by hand, set the grain or edgebanding of several at once, and set the board for a group of parts | 12 |
-| `sheet-stock` | Shop Sheet Stock: full sheets and remnants the cut list cuts from | 5 |
-| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 4 |
+| `sheet-stock` | Shop Sheet Stock and Shop Edgebanding: read what is stocked, add sheets, remnants and edgebanding, change a row's count or price, remove a row | 10 |
+| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC, the cut list prints, and the DXF, SVG and CSV exports | 6 |
 | `spec-photo` | Photos or sketches of door and drawer fronts with sizes into cut list parts, as one request | 3 |
 | `quote` | The Designer's estimate as CabDesign gives it, a project's own rates and charges, and the shop rates and company details | 7 |
 | `company-standards` | Read the Company Standards on Shop Details and change them: the height for uppers, StackDesign defaults, rounding, the countertop around a cutout, the glue-up loss and label templates | 9 |
 | `stack-walls-setup` | The walls of a StackDesign job: add, rename, switch, delete, size, and what the cabinets work around | 12 |
-| `stack-cabinet` | A StackDesign cabinet: boxes by catalog code, copy, rename, delete, auto-place, your inventory, the cut list | 19 |
+| `stack-cabinet` | A StackDesign cabinet: boxes found by name in the catalog, copy, rename, delete, auto-place, your inventory, the cut list | 20 |
 | `stack-elevation` | Print or download the elevation drawing of a StackDesign wall | 6 |
-| `stack-inventory-report` | Which Systainers the shop owns, how many are in cabinets and how many are free, across every job | 2 |
+| `stack-inventory-report` | Which Systainers the shop owns, how many are in cabinets and how many are free, across every job, in one read | 1 |
 | `unit-converter` | Exact length math through CabDesign: add, take away, split, and convert between units | 3 |
 | `feedback` | A short report for the CabDesign team, ready for you to send | 1 |
 

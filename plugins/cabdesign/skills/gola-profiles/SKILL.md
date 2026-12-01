@@ -1,21 +1,21 @@
 ---
 name: gola-profiles
-description: "Make a CabDesign job's cabinets handleless with the Gola channel, or take the channel off: every cabinet, every base, upper, tall or shelving unit, or one cabinet, each a request the person approves; say what the channel does to the doors and drawer fronts; and send the person to the right CabDesign page for the job's C, L and top profile lengths, the sticks and parts to buy, the Gola line and finish, and the channel color. Use when the person invokes /gola-profiles, or says Gola, handleless, the channel, C profile, L profile or top profile about their cabinets, or asks what Gola profiles, lengths or sticks a job needs. For another handle style alone use edit-cabinet; for a maker's pull or knob use cabinet-hardware."
+description: "Make a CabDesign job's cabinets handleless with the Gola channel, or take the channel off: every cabinet, every base, upper, tall or shelving unit, or one cabinet, each a request the person approves; say what the channel does to the doors and drawer fronts; read the job's C, L and top profile lengths and the sticks and parts to buy, and send the person to the right CabDesign page for the Gola line and finish and the channel color. Use when the person invokes /gola-profiles, or says Gola, handleless, the channel, C profile, L profile or top profile about their cabinets, or asks what Gola profiles, lengths or sticks a job needs. For another handle style alone use edit-cabinet; for a maker's pull or knob use cabinet-hardware."
 ---
 
 # Gola profiles
 
-The Gola channel is the aluminum grip on a handleless cabinet: a recessed lip the person hooks their fingers into, so the door or drawer needs no pull. In CabDesign it is a handle style, `gola`, set on the cabinets the way the handle setting in the Cabinet Editor sets it. The profile lengths the job takes are worked out by CabDesign's Gola engine and shown on the Buy List.
+The Gola channel is the aluminum grip on a handleless cabinet: a recessed lip the person hooks their fingers into, so the door or drawer needs no pull. In CabDesign it is a handle style, `gola`, set on the cabinets the way the handle setting in the Cabinet Editor sets it. The profile lengths the job takes are worked out by CabDesign's Gola engine, shown on the Buy List and read here with `outputs_get_gola_profiles`.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`, `outputs_get_gola_profiles`, `cabdesign_proposal_status`
 - Gola on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - Gola on one cabinet: `designer_set_cabinet_field`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `outputs_get_gola_profiles` takes `id` too, and an optional `room_id`.
 
 ## House rules
 
@@ -35,7 +35,7 @@ Every Designer tool takes `id`, the saved design's id from `list_projects`, and 
 - **Gola takes no pull or knob.** A bought pull goes only on a cabinet whose handle style is a bar pull or a cup pull, and a knob only on one whose handle style is a knob (`cabinet-hardware`).
 - **Each cabinet keeps its own handle.** `designer_set_all_handle_type` writes the handle onto every cabinet in its scope as that cabinet's own. It does not change the job's Default Handle Type, so a cabinet added later starts from the job's handle, not from Gola. `inherit` puts a cabinet back on the job's handle.
 - **A refused request comes back at once.** CabDesign works most changes out on the saved design before it files them. A change it refuses comes back right away in its own words, and nothing is filed: pass the reason on.
-- **The lengths are CabDesign's.** No tool here reads the job's Gola profile lengths, its stick count, its end caps, connectors and brackets, or their part numbers yet. Never work one out yourself from the cabinet sizes, and never quote a stick length or a part number. The Gola engine on the Buy List works them out from the design as it is built, and shows no Gola lines until at least one cabinet has the Gola handle.
+- **The lengths are CabDesign's.** `outputs_get_gola_profiles` reads the job's Gola profile runs, its sticks, end caps, connectors and brackets, and their part numbers, from the same Gola engine the Buy List uses. Never work one out yourself from the cabinet sizes, and never quote a stick length or a part number the read did not give. The engine shows no Gola lines until at least one cabinet has the Gola handle.
 
 ## Steps
 
@@ -80,15 +80,27 @@ When they say they answered: `cabdesign_proposal_status` once for each `proposal
 
 Pass on every note an answer carried, word for word where it names a size.
 
-## The profiles and the rest: do it in CabDesign
+## The profile lengths and what to buy
 
-No tool here reads or sets these yet. Say so in one sentence and tell the person where to find it in CabDesign. Never fill the gap with your own figures.
+For "what Gola profiles does this job take", "how long is each run", "how many sticks do I buy". It reads the saved design and changes nothing, so nothing waits for a Yes. A cabinet whose Gola request is still waiting is not in it.
+
+1. Find the design with `list_projects` and call `outputs_get_gola_profiles` with its `id`. A project of more than one room is read for all its rooms together, and the answer names the rooms: when the person asked about one room, call again with its `room_id`.
+2. Look at the answer's `state`:
+   - `no_gola`: no cabinet in the `scope` has the Gola channel, so there is nothing to cut or buy. Say so in its words and offer to put the channel on (steps 1 and 2).
+   - `no_project` or `not_loaded`: pass its `says` on once and send the person to the Buy List's Gola Profiles table (below).
+   - `gola`: `line` is the Gola line the project picks; `runs` and `buy` hold the rest.
+3. Say it in CabDesign's own words. Each run in `runs`: its `run`, `profile`, `cut_length` and `how_to_cut`, and its `pieces` and `inline_connectors` when it is cut in more than one piece. Each row in `buy`: its `item`, `sku`, `finish`, `quantity` and, for a stick, its `stick_length`. Every length is already in the person's own unit: repeat it as it is. A `sku` that is null is a part with no Richelieu match for this line and finish yet, confirmed at order: say so, as the answer's `says` does, and never invent a part number. Pass on any `notes`.
+
+Answer only what was asked: one run, the sticks to buy, or the whole list in the order it came. Then say the price of a stick or a part is not in the read: it is the Set Price on that Gola row of the Buy List.
+
+## The rest: do it in CabDesign
+
+No tool here sets these. Say so in one sentence and tell the person where to find it in CabDesign. Never fill the gap with your own figures.
 
 | The person asks for | Where in CabDesign |
 | --- | --- |
-| The C, L and top profile lengths this job takes, each run's cut length, and how to cut it from the sticks | **Buy List**: the **Gola Profiles (Richelieu)** table of profile runs below the list (Profile run, Profile, Cut length, How to cut) |
-| How many profile sticks, end caps, inline connectors, mounting brackets, clips and screws to buy, with their part numbers | **Buy List**, **Hardware**: the Gola rows |
-| The Gola line (Classic, Zero-Radius or LED), or the profile finish to order | **Buy List**, **Hardware**: the **Gola line** and **Finish** pickers above the Gola rows. Until a finish is picked there, the order follows the job's channel color |
+| The Gola line (Classic, Zero-Radius or LED), or the profile finish to order | **Buy List**, **Hardware**: the **Gola line** and **Finish** pickers above the Gola rows. Until a finish is picked there, the order follows the job's channel color. The read gives the line the project picks |
+| The Gola Profiles table as the Buy List draws it | **Buy List**: the **Gola Profiles (Richelieu)** table below the list (Profile run, Profile, Cut length, How to cut) |
 | A price for a Gola stick or part | **Set Price** on that Gola row of the Buy List |
 | The channel color the client sees in 3D (silver, black or gold) | **Project Setup**, **Construction Method**, Fronts: **Gola Channel Color** |
 | Gola on every cabinet added to the job later | **Project Setup**, **Construction Method**, Fronts: **Default Handle Type** |
@@ -98,4 +110,4 @@ When the person pastes what the Gola Profile Configurator gave them (its **Copy 
 
 ## Done
 
-One sentence: which cabinets have the Gola channel now, as the design reads. Offer one next job, usually the profile lengths on the Buy List, or the cut list (`cut-list`), since the doors are shorter now.
+One sentence: which cabinets have the Gola channel now, as the design reads. Offer one next job, usually the profile lengths (read them here), or the cut list (`cut-list`), since the doors are shorter now.
