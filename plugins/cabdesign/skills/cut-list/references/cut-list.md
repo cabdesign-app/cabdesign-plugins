@@ -20,6 +20,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
 | `cutlist_set_layout_options` | `find_tools` with `cutlist_set_layout_options`, then `run_change` |
 | `cutlist_mark_sheet_nested` | `find_tools` with `cutlist_mark_sheet_nested`, then `run_change` |
+| `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 
 Get the design onto the cut list, have CabDesign lay out the sheets, report the parts and totals CabDesign reads back, and say what the job needs to buy. Every number here is CabDesign's own. Its nesting engine lays the parts out on the Cut List Optimizer, `cutlist_get_cutlist_state` and `cutlist_get_cost_report` read what it made, and the Buy List page lists what to buy and prices it. Never work out a sheet count, a yield, a roll count or a cost yourself.
 
@@ -38,7 +39,7 @@ The house rules in SKILL.md apply.
 
 - **You read, from the saved design, before nesting:** the parts list (`designer_get_parts`) and the cut list totals (`designer_get_cut_list_summary`). Both work on the design as last saved, with the person's own materials, Company Standards and unit.
 - **You read, from the saved cut list project, after nesting:** the laid-out sheets (`cutlist_get_cutlist_state`): the sheets and the yield of each material, the parts that did not place, the problems on the stop sign, the Layout Options and each sheet's id; and what the layout costs and needs to buy (`cutlist_get_cost_report`). CabDesign's nesting engine makes the layout again from the saved parts, Sheet Stock, offcut rack and options each time, so a part moved by hand in an open Cut List Optimizer tab is not in it: see "The laid-out sheets" below.
-- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. No tool reads that list yet; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
+- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
 - **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.
 
 ## Steps
@@ -80,7 +81,7 @@ For "what do I need to buy", "how many sheets", "how much lumber", "how many rol
 
 Take the design's `id` from `list_projects`. A StackDesign job (its `tool` is stackdesign) is not read here: offer `stack-cabinet`, which sends it to the cut list.
 
-Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.
+Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.
 
 - `available` false: the cut list is not open to this account. Pass on its `note` in its own words and stop.
 - A `note` that there are no pieces yet: there is nothing to buy yet. Offer `design-room`. When the note says every cabinet is left out of the cut list, say so, and that the Problems list on the Designer says why.
@@ -93,11 +94,11 @@ In one or two sentences, in CabDesign's own words and the project's unit:
 - **What stops a buy, first:** `pieces_with_no_stock` (pieces with no board yet: offer `set-materials`) and `pieces_with_a_size_problem`. These change what to buy.
 - **Sheet goods:** each `sheet_goods` row's material, pieces and area. The area is the parts' own area before nesting, never a sheet count: never divide it by a sheet size.
 - **Lumber:** each `lumber` row's material, pieces and board feet. These are the board feet the parts make. The Buy List's Board Feet To Buy adds rough thickness and waste, so never call the summary's figure what to buy.
-- **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). No read names the hinges, slides and pulls to buy.
-- **Edgebanding:** no read gives it.
+- **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). `outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts.
+- **Edgebanding:** `outputs_get_buy_list` gives the rolls.
 - **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.
 
-Then say the sheets to buy, the edgebanding rolls, the hardware lines and the costs are on the Buy List page.
+Then give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them.
 
 ### 3. One board's pieces
 
@@ -107,9 +108,9 @@ When the person asks what is cut from one board ("how many pieces of Baltic birc
 
 The Buy List's sheet rows say Estimated until the Cut List Optimizer has laid out the sheets for the design as it is now, and Nested after. When the person wants the count from the nest and the job has a cut list project (`list_projects`, a row whose `module` is `cut-list-project`), the sheets the layout needs are in `cutlist_get_cost_report` ("The laid-out sheets" below). When it has none, offer steps 2 and 3 above (send the design to the cut list, then lay out the sheets). Each is a request they answer in CabDesign.
 
-### Not done from here yet
+### Where the person sees it
 
-No tool reads the Buy List page yet. Say so in one sentence and name the place in CabDesign:
+`outputs_get_buy_list` reads the Buy List page. To point the person at it:
 
 - **The sheets to buy of each board:** the Buy List page, Sheet Goods (the Sheets To Buy tile under What This Job Needs). The sheets the laid-out layout needs are in `cutlist_get_cost_report`, when the job has a layout.
 - **How many rolls of edgebanding:** the Buy List page, Edgebanding (the Edgebanding Rolls tile). The layout's edgebanding comes as a length, never as rolls.

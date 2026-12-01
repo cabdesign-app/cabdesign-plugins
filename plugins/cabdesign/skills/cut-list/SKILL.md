@@ -14,6 +14,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Tool | How to call it |
 | --- | --- |
 | `cabdesign_proposal_status` | directly (on your list) |
+| `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 | `designer_get_cut_list_summary` | directly (on your list) |
 | `designer_get_parts` | directly (on your list) |
 | `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
@@ -44,7 +45,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| Send a design to the cut list, lay out the sheets, the parts list and totals, the yield and the layout's cost, the buy list and what to buy, mark a job cut, the Cut List report | [references/cut-list.md](references/cut-list.md) | `designer_get_cut_list_summary`, `designer_get_parts`, `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_get_cutlist_state`, `cutlist_get_cost_report` |
+| Send a design to the cut list, lay out the sheets, the parts list and totals, the yield and the layout's cost, the buy list and what to buy, mark a job cut, the Cut List report | [references/cut-list.md](references/cut-list.md) | `outputs_get_buy_list`, `designer_get_cut_list_summary`, `designer_get_parts`, `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_get_cutlist_state`, `cutlist_get_cost_report` |
 | Read, add, change, copy or delete cut list parts by hand; band or turn the grain of several; cut a group of parts from another board | [references/cut-list-parts.md](references/cut-list-parts.md) | `cutlist_get_parts`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material` |
 | The CNC shop pack, a print (cut list, labels, offcut labels, sheets), the DXF, SVG or CSV export | [references/cnc-pack.md](references/cnc-pack.md) | `cutlist_generate_layout`, `cutlist_download_cnc_pack`, `cutlist_print`, `cutlist_download_exports` |
 | Photos or sketches of door and drawer fronts with sizes into cut list parts | [references/spec-photo.md](references/spec-photo.md) | `cutlist_add_parts` |

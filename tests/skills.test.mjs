@@ -11,7 +11,10 @@
 //      "| Tool | How to call it |" table names each tool its file names, with the right route: directly for a tool the default address lists, otherwise
 //      find_tools and then the run tool of the tool's own tier; and the saved lists scripts/build.mjs checks against match the source;
 //   4. every one of the 37 skills of the base commit survives as references/<old>.md: its description word for word, and every word of its body as often
-//      as the body had it (the house rules, which every SKILL.md carries, aside), so no content is lost.
+//      as the body had it (the house rules, which every SKILL.md carries, aside), so no content is lost; an old claim a served tool has since made wrong
+//      ("No tool reads that list yet") is corrected only through tests/corrections.json, each correction proved real and applied before the count;
+//   5. a skill whose description names a job names the tool that does it (the A/B of 12/01: the cut-list skill promised the buy list and sent it round
+//      outputs_get_buy_list).
 // The CabDesign source is the cabinet-designer checkout beside this repository, read by its absolute path, or CABDESIGN_SOURCE.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -146,14 +149,29 @@ const git = (args) => execFileSync('git', ['-C', ROOT].concat(args), { encoding:
 const oldFiles = git(['ls-tree', '-r', '--name-only', BASE, 'plugins/cabdesign/skills']).split('\n').filter((f) => /^plugins\/cabdesign\/skills\/[^/]+\/SKILL\.md$/.test(f));
 check(oldFiles.length === 37, 'the base commit ' + BASE + ' has ' + oldFiles.length + ' skills');
 const refByOld = new Map(files.filter((f) => f.file.includes('/references/')).map((f) => [f.file.split('/references/')[1].replace(/\.md$/, ''), f]));
+// a correction: the old skill, its old words (in the old SKILL.md exactly once), the words now (in the reference, the old ones gone from it) and why
+const CORRECTIONS = JSON.parse(readFileSync(join(ROOT, 'tests', 'corrections.json'), 'utf8')).corrections;
+const oldNames = new Set(oldFiles.map((f) => f.split('/')[3]));
+check(CORRECTIONS.every((c) => oldNames.has(c.old) && c.why && c.was && typeof c.now === 'string'), 'every one of the ' + CORRECTIONS.length
+  + ' corrections in tests/corrections.json names an old skill, its old words, the words now and why', CORRECTIONS.filter((c) => !oldNames.has(c.old) || !c.why || !c.was).map((c) => c.old));
 const lost = [];
 let oldWords = 0;
 let refWords = 0;
+let corrected = 0;
 for (const of of oldFiles) {
   const old = of.split('/')[3];
   const ref = refByOld.get(old);
   if (!ref) { lost.push(old + ': no references/' + old + '.md under any skill'); continue; }
-  const fm = frontmatter(git(['show', BASE + ':' + of]));
+  let oldText = git(['show', BASE + ':' + of]);
+  for (const c of CORRECTIONS.filter((x) => x.old === old)) {
+    const at = oldText.split(c.was).length - 1;
+    if (at !== 1) { lost.push(old + ': a correction\'s old words are in the old skill ' + at + ' times, not once: ' + JSON.stringify(c.was.slice(0, 80))); continue; }
+    if (!ref.text.includes(c.now)) { lost.push(old + ': ' + ref.file + ' does not hold a correction\'s words now: ' + JSON.stringify(c.now.slice(0, 80))); continue; }
+    if (!c.now.includes(c.was) && ref.text.includes(c.was)) { lost.push(old + ': ' + ref.file + ' still holds a correction\'s old words: ' + JSON.stringify(c.was.slice(0, 80))); continue; }
+    oldText = oldText.replace(c.was, () => c.now);
+    corrected++;
+  }
+  const fm = frontmatter(oldText);
   if (!fm) { lost.push(old + ': the old frontmatter does not parse'); continue; }
   if (!ref.text.includes(fm.meta.description)) lost.push(old + ': ' + ref.file + ' does not hold the old description word for word');
   const before = words(fm.body.replace(HOUSE, ''));
@@ -164,8 +182,26 @@ for (const of of oldFiles) {
   oldWords += count(before);
   refWords += count(after);
 }
-check(lost.length === 0, 'every old skill\'s body survives in its reference: ' + oldWords + ' words in the 37 old bodies (house rules aside), '
-  + refWords + ' in their references, none short', lost);
+check(lost.length === 0, 'every old skill\'s body survives in its reference: ' + oldWords + ' words in the 37 old bodies (house rules aside, '
+  + corrected + ' recorded corrections applied), ' + refWords + ' in their references, none short', lost);
+
+// ---- a job a description names is reached by the tool that does it ----
+// [the words of the job in a description, the tool that does it]. A skill whose description names the job names the tool in its SKILL.md.
+const JOB_TOOLS = [
+  [/\bbuy list\b|\bwhat to buy\b/i, 'outputs_get_buy_list']
+];
+const unreached = [];
+let pairs = 0;
+for (const name of skillNames) {
+  const text = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8');
+  const fm = frontmatter(text);
+  for (const [job, tool] of JOB_TOOLS) {
+    if (!fm || !job.test(fm.meta.description)) continue;
+    pairs++;
+    if (!text.includes('`' + tool + '`')) unreached.push(name + ': its description names ' + job + ' and its SKILL.md never names `' + tool + '`');
+  }
+}
+check(unreached.length === 0, 'every job a description names is reached by the tool that does it (' + pairs + ' skill-and-job pairs)', unreached);
 
 console.log('# descriptions: ' + lengths.join(', '));
 console.log('# ' + passed + ' passed, ' + failed + ' failed');
