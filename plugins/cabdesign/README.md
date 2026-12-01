@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: more than 170 of them, the same ones CabDesign's own assistant uses. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
+The connector gives an AI app CabDesign's tools: nearly 200 of them, the same ones CabDesign's own assistant uses. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
 
 ## What you get
 
@@ -34,13 +34,13 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
 | `joinery-library` | Read the shop's Joinery Library and say where to make or change a type or joint | 8 |
 | `setup-construction` | How a job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a construction method, one cabinet's box | 7 |
 | `setup-from-earlier` | Set a project up the way your earlier projects were set up, as one request | 4 |
-| `cut-list` | Send the design to the cut list, lay out the sheets, report the parts and totals, and say what to buy | 10 |
-| `cut-list-parts` | Add, change and delete cut list parts by hand, and set the board for a group of parts | 8 |
+| `cut-list` | Send the design to the cut list, lay out the sheets, read the sheets, the yield and the layout's cost, mark a job cut, report the parts and totals, and say what to buy | 12 |
+| `cut-list-parts` | Read, add, change, copy and delete cut list parts by hand, set the grain or edgebanding of several at once, and set the board for a group of parts | 12 |
 | `sheet-stock` | Shop Sheet Stock: full sheets and remnants the cut list cuts from | 5 |
 | `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC | 4 |
 | `spec-photo` | Photos or sketches of door and drawer fronts with sizes into cut list parts, as one request | 3 |
 | `quote` | The Designer's estimate as CabDesign gives it, a project's own rates and charges, and the shop rates and company details | 7 |
-| `company-standards` | Read and explain the Company Standards on Shop Details and say where each one is changed | 2 |
+| `company-standards` | Read the Company Standards on Shop Details and change them: the height for uppers, StackDesign defaults, rounding, the countertop around a cutout, the glue-up loss and label templates | 9 |
 | `stack-walls-setup` | The walls of a StackDesign job: add, rename, switch, delete, size, and what the cabinets work around | 12 |
 | `stack-cabinet` | A StackDesign cabinet: boxes by catalog code, copy, rename, delete, auto-place, your inventory, the cut list | 19 |
 | `stack-elevation` | Print or download the elevation drawing of a StackDesign wall | 6 |

@@ -41,13 +41,14 @@ plugins/cabdesign/
   skills/<job>/SKILL.md             one folder per job
 evals/cabdesign/                    claude plugin eval cases and mocks (outside the plugin folder, so the submitted plugin stays small); run with scripts/run-evals.sh
 scripts/build.mjs                   checks every tool name against the real tool list, and writes the Gemini files
+scripts/refresh-tools.mjs            rewrites the saved tool list from a cabinet-designer checkout
 scripts/house-rules.md              the rules every skill carries word for word
 ```
 
 ## Working on it
 
 - The skills are the source. After changing one, run `node scripts/build.mjs`. `node scripts/build.mjs --check` fails when a skill names a tool the server does not offer, a skill's house rules differ from `scripts/house-rules.md`, or the Gemini files are out of date.
-- `evals/cabdesign/mocks/cabdesign/_tools.json` is the server's real `tools/list` answer. Refresh it when the server's tools change.
+- `evals/cabdesign/mocks/cabdesign/_tools.json` is the server's real `tools/list` answer. Refresh it when the server's tools change: with a cabinet-designer checkout at origin/main, run `node scripts/refresh-tools.mjs <path to that checkout>` (it reads the tools api/v1-mcp.js serves, in served order), and `--check` says whether the saved list still matches.
 - Check the manifests: `claude plugin validate .` and `claude plugin validate plugins/cabdesign --profile directory`.
 - Measure the skills: `claude plugin eval plugins/cabdesign --runs 1 --no-publish`. The cases answer from mocks and never connect to a CabDesign account.
 
