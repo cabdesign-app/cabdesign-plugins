@@ -2,51 +2,24 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: nearly 200 of them, the same ones CabDesign's own assistant uses. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
+The connector gives an AI app CabDesign's tools: 230 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
 
 ## What you get
 
-Start with `/cabdesign:onboard`. It checks the connection, opens one of your saved projects, and offers one next job:
+Ten skills, one per job a shop does. A skill's description is all an app loads at the start; its steps for each job are in its `references/` folder and load only when that job is asked for. Start with `/cabdesign:get-started`.
 
-| Skill | The job | CabDesign tools it uses |
+| Skill | The jobs | Its references |
 | --- | --- | --- |
-| `onboard` | First run: check the connection, explain approvals, open a project, offer one next job | 6 |
-| `manage-projects` | Start, rename, copy, open or delete a Designer project or a StackDesign job | 10 |
-| `design-room` | Walls and cabinets from your pictures and words: read the pictures, ask once for what is missing, show the plan, send the requests, read the design back | 45 |
-| `job-rooms` | Add, switch, rename or delete the rooms of a job, or copy a room | 7 |
-| `room-items` | Windows, doors, appliances and the sink and faucet on a room's walls | 8 |
-| `edit-cabinet` | Change a cabinet already in the design: front, drawers, shelves, finished ends, handles, hinges, slides, sink base, box build | 16 |
-| `cabinet-hardware` | Put a real part from the Hardware Library (hinge, slide, pull, knob, leg, lift) on a job's cabinets | 8 |
-| `gola-profiles` | Make a job's cabinets handleless with the Gola channel, or take it off; read the profile lengths and the sticks and parts to buy | 6 |
-| `countertop-and-hardware` | A job's countertop (job, one wall or island), backsplash, hardware finish and hardware set | 6 |
-| `designer-show` | What the Designer shows: view, 3D room look, and measurements on a wall elevation | 8 |
-| `designer-catalog` | The Designer's Catalog: read an appliance, sink or hood from the shared catalog, put a sink on a base cabinet, say where to save a cabinet | 7 |
-| `styles-and-sets` | Put a job on the shop's saved construction methods, front styles and hardware sets | 6 |
-| `check-design` | Check a design before anyone calls it done, and take a change back (undo, redo) | 8 |
-| `check-approvals` | What happened to a request: waiting, declined, made, or stopped partway | 3 |
-| `set-materials` | The job's board for each part, its edgebanding, grain, a board the library lacks, or a supplier quote into your material library | 20 |
-| `import-supplier-pricing` | A whole supplier price list (any maker, priced by collection, group or tier) into your material library: one row per product at its printed price | 6 |
-| `manage-library` | Tidy the material library: delete or copy a material, delete a swatch picture, save or restore a backup | 8 |
-| `laminated-panel` | Laminated panels: a face, a core and a back as one sheet | 6 |
-| `shared-catalog` | The shared CabDesign catalog: find a maker's product, copy it into your library, offer one, suggest a correction | 10 |
-| `hardware-library` | The shop's Hardware Library: find, add, price, rename, hide or delete a hinge, slide, pull, knob, leg or other part | 7 |
-| `set-joinery` | Read a job's joinery and say where to change it; one cabinet's drawer box joints | 8 |
-| `joinery-library` | Read the shop's Joinery Library and say where to make or change a type or joint | 8 |
-| `setup-construction` | How a job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a construction method, one cabinet's box | 7 |
-| `setup-from-earlier` | Set a project up the way your earlier projects were set up, as one request | 4 |
-| `cut-list` | Send the design to the cut list, lay out the sheets, read the sheets, the yield and the layout's cost, mark a job cut, report the parts and totals, and say what to buy | 12 |
-| `cut-list-parts` | Read, add, change, copy and delete cut list parts by hand, set the grain or edgebanding of several at once, and set the board for a group of parts | 12 |
-| `sheet-stock` | Shop Sheet Stock and Shop Edgebanding: read what is stocked, add sheets, remnants and edgebanding, change a row's count or price, remove a row | 10 |
-| `cnc-pack` | The CNC shop pack (DXF files, parts list, hole list) for the shop that runs the CNC, the cut list prints, and the DXF, SVG and CSV exports | 6 |
-| `spec-photo` | Photos or sketches of door and drawer fronts with sizes into cut list parts, as one request | 3 |
-| `quote` | The Designer's estimate as CabDesign gives it, a project's own rates and charges, and the shop rates and company details | 7 |
-| `company-standards` | Read the Company Standards on Shop Details and change them: the height for uppers, StackDesign defaults, rounding, the countertop around a cutout, the glue-up loss and label templates | 9 |
-| `stack-walls-setup` | The walls of a StackDesign job: add, rename, switch, delete, size, and what the cabinets work around | 12 |
-| `stack-cabinet` | A StackDesign cabinet: boxes found by name in the catalog, copy, rename, delete, auto-place, your inventory, the cut list | 20 |
-| `stack-elevation` | Print or download the elevation drawing of a StackDesign wall | 6 |
-| `stack-inventory-report` | Which Systainers the shop owns, how many are in cabinets and how many are free, across every job, in one read | 1 |
-| `unit-converter` | Exact length math through CabDesign: add, take away, split, and convert between units | 3 |
-| `feedback` | A short report for the CabDesign team, ready for you to send | 1 |
+| `get-started` | First run: check the connection, explain approvals, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; set a project up like earlier ones | onboard, manage-projects, setup-from-earlier |
+| `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, appliances and sinks; the rooms of a job; what the Designer shows; the Designer's Catalog; check a design, undo and redo | design-room, designer-facts, room-items, job-rooms, designer-show, designer-catalog, check-design |
+| `edit-cabinets` | A cabinet already in the design (fronts, drawers, shelves, finished ends, handles, sink base, its box); how the job is built; saved styles and sets; joinery and the Joinery Library | edit-cabinet, setup-construction, styles-and-sets, set-joinery, joinery-library |
+| `materials` | The job's boards, edgebanding and grain; a supplier price list into your library; tidy or back up the library; Shop Sheet Stock and offcuts; laminated panels; the shared CabDesign catalog | set-materials, import-supplier-pricing, manage-library, sheet-stock, laminated-panel, shared-catalog |
+| `hardware` | A maker's hinge, slide, pull, knob, leg or lift on cabinets; the Hardware Library; Gola; the countertop, backsplash, hardware finish and hardware set | cabinet-hardware, hardware-library, gola-profiles, countertop-and-hardware |
+| `cut-list` | Send the design to the cut list, lay out the sheets, the parts, totals, yield, cost and buy list; cut list parts by hand or from a photo of fronts; the CNC shop pack, prints and exports | cut-list, cut-list-parts, cnc-pack, spec-photo |
+| `quote-and-reports` | The Designer's estimate, a project's own rates and charges, the shop rates and company details; saved quotes; the Reports page | quote |
+| `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
+| `shop-standards` | The Company Standards on Shop Details, and the shop's pricing tables | company-standards |
+| `requests-and-feedback` | What happened to a request; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
 ## Quick start
 
@@ -57,7 +30,7 @@ Start with `/cabdesign:onboard`. It checks the connection, opens one of your sav
    ```
 
    [SETUP.md](SETUP.md) has the steps for Claude, Claude Code, Codex and the Gemini CLI.
-2. Start a new chat and run `/cabdesign:onboard`.
+2. Start a new chat and run `/cabdesign:get-started`.
 3. Sign in to CabDesign when your AI app asks, and allow the permissions you want. To let your AI ask for changes, allow "Change a saved design one named step at a time".
 4. Answer each request in CabDesign with **Yes, do it** or **No**.
 

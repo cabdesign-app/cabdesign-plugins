@@ -32,7 +32,7 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 1. Open **Customize > Plugins**.
 2. Choose **Add > Add marketplace** and enter `BespokeWoodcraftStudio/cabdesign-plugins`, then enable **CabDesign**.
 3. Start a **new** chat or Cowork task. A conversation that is already open keeps the skills it started with.
-4. Type `/` and check that the `/cabdesign:` commands are listed.
+4. Type `/` and check that the ten `/cabdesign:` commands are listed, `/cabdesign:get-started` first to try.
 
 ### Codex
 
@@ -45,7 +45,19 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 gemini extensions install https://github.com/BespokeWoodcraftStudio/cabdesign-plugins
 ```
 
-Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/onboard`, `/design-room`, `/set-materials`, `/import-supplier-pricing`, `/cut-list`, `/cnc-pack`, `/quote`, `/stack-cabinet`, `/check-approvals` and `/feedback`.
+Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/get-started`, `/design-room`, `/edit-cabinets`, `/materials`, `/hardware`, `/cut-list`, `/quote-and-reports`, `/stackdesign`, `/shop-standards` and `/requests-and-feedback`.
+
+## The tool list, and `?tools=all`
+
+The connector's address, `https://studio.cabdesign.app/v1`, lists 14 everyday tools and a small front door: `find_tools` finds any other CabDesign tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it. A session starts cheap and every tool stays reachable, and a change through the front door waits for your Yes exactly like any other.
+
+`https://studio.cabdesign.app/v1?tools=all` lists every tool instead. Use it for an app that searches tools itself, such as Claude Code, or when you want a permission rule for each tool:
+
+```bash
+claude mcp add --transport http cabdesign "https://studio.cabdesign.app/v1?tools=all"
+```
+
+The plugin's own `.mcp.json` stays on the default address. The skills work at either one.
 
 ## Connect CabDesign once
 
