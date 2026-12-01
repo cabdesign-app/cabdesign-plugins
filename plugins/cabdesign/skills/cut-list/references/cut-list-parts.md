@@ -1,0 +1,116 @@
+# Cut list parts (reference of the `cut-list` skill)
+
+Formerly the `cut-list-parts` skill; its command /cabdesign:cut-list-parts is now /cabdesign:cut-list. When to read this file: Read, add, change, copy and delete parts on a CabDesign cut list by hand, set the grain or the edgebanding of several parts at once, and set the board for a group of parts (every part, every door, every cabinet side), as requests the person approves on the Cut List page. Use when the person invokes /cut-list-parts, or asks what parts a cut list holds, to add a part or a list of parts to a cut list, change a part's size, quantity, name, type, grain or board, swap its width and length, copy a part, delete a part, band the edges of some parts or change their grain, or cut a group of parts from another board. To send a design to the cut list or lay out the sheets use cut-list; to change what a Designer design is made of use set-materials.
+
+Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md; `sheet-stock` is `materials`, references/sheet-stock.md.
+
+How to call each tool this file names (the rule is in SKILL.md, under Tools):
+
+| Tool | How to call it |
+| --- | --- |
+| `list_projects` | directly (on your list) |
+| `cutlist_get_parts` | `find_tools` with `cutlist_get_parts`, then `run_read` |
+| `cutlist_get_cutlist_state` | `find_tools` with `cutlist_get_cutlist_state`, then `run_read` |
+| `cutlist_get_stock` | `find_tools` with `cutlist_get_stock`, then `run_read` |
+| `cabdesign_proposal_status` | directly (on your list) |
+| `cutlist_add_part` | `find_tools` with `cutlist_add_part`, then `run_change` |
+| `cutlist_add_parts` | `find_tools` with `cutlist_add_parts`, then `run_change` |
+| `cutlist_edit_part` | `find_tools` with `cutlist_edit_part`, then `run_change` |
+| `cutlist_delete_part` | `find_tools` with `cutlist_delete_part`, then `run_change` |
+| `cutlist_duplicate_part` | `find_tools` with `cutlist_duplicate_part`, then `run_change` |
+| `cutlist_bulk_edit_parts` | `find_tools` with `cutlist_bulk_edit_parts`, then `run_change` |
+| `cutlist_assign_material` | `find_tools` with `cutlist_assign_material`, then `run_change` |
+
+Read the parts on a saved cut list project the way the Parts tab of the Cut List page lists them, and change them the way it does: add one part or many, change, copy or delete one part, set the grain or the edgebanding of several parts at once, and put a group of parts on another board. Every change goes to CabDesign as a request, and the person says yes on the Cut List page. The change is made to the cut list only: the Designer design it came from stays as it was.
+
+## Tools
+
+Call only these CabDesign tools:
+
+- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`), `cabdesign_proposal_status`
+- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`
+
+Every one of the seven changes takes `id`: the saved cut list project's id from `list_projects`, the row whose `module` is `cut-list-project`. Never send a Designer design's id there. Send the same `id` on every read too: left out, a read answers for the person's newest cut list, which may not be the one they named.
+
+## House rules
+
+The house rules in SKILL.md apply.
+
+## What you can read and what stays on the page
+
+`cutlist_get_parts` lists the parts the way the Parts tab does. The answer's `unit` is the page's unit, and every size in it is already written in that unit. Each part gives:
+
+| Field | What it is |
+| --- | --- |
+| `part_id` | The part's id: the `part_id` that `cutlist_edit_part`, `cutlist_delete_part` and `cutlist_duplicate_part` take, and the ones `cutlist_bulk_edit_parts` takes in its `part_ids` |
+| `label` | The part's name |
+| `type` | `panel`, `door`, `drawer`, `shelf`, `back` or `other` |
+| `width`, `length` | The finished width and the finished length, in the page's unit |
+| `qty` | How many of the part |
+| `material`, `material_id` | The board it is cut from, as its name and thickness, and the `material_id` to send |
+| `grain` | `length`, `width` or `none` |
+| `cabinet` | The cabinet it belongs to, when the part came from a design |
+
+A bought item (a hinge, a slide) is not a cut part and is not listed.
+
+`cutlist_get_cutlist_state` holds what a change needs besides the parts: `materials`, the boards the project is stocked with (each `material_id`, `material` and `thickness_display`), and `assign_scopes`, the groups of parts a board can be set for (each `group_id`, `label`, `part_count` and `current_material`). Its sheet counts and yield are for the `cut-list` job. `cutlist_get_stock` lists Shop Edgebanding in its `banding` rows (each `banding_id`, `name`, `type`, `thickness`, `width` and `roll`).
+
+The reads do not give which edgebanding a part has on which edge now: CabDesign's request says what changes, and the Edgebanding box on a part's row shows what it has.
+
+- **Sizes you say.** Say each size as the read gives it, in the page's unit.
+- **Sizes you send.** The changes take a length as text, read the way the page reads its own box: a bare number is in the page's unit. Always write the unit: `17 1/2"`, `17 1/2 in` or `445 mm`. When the person gave a size with no unit, ask once.
+
+## Steps
+
+### 1. Find the cut list project
+
+Call `list_projects` and take the row whose `module` is `cut-list-project` and whose `title` is the name the person gave. A Designer design and its cut list are two rows and often share a name: use the cut list's row. When two cut list rows fit, ask which, naming each with the day it last changed. When none fits, the design has not been sent to the cut list yet: offer `cut-list` to send it.
+
+### 2. Read the parts
+
+Call `cutlist_get_parts` with that `id`. Find the part the person means by its label, cabinet, type and size. When two parts fit, ask which, naming each with its cabinet and size. Never pick one yourself. When the person only asked what the parts are, say them in one or two sentences and stop: nothing is sent.
+
+### 3. Send the change
+
+| The job | The tool and what it takes |
+| --- | --- |
+| Change one part: its size, quantity, name, type, grain, board or cabinet | `cutlist_edit_part` with `id`, `part_id` and only the fields that change (`label`, `width`, `length`, `qty`, `material_id`, `type`, `grain`, `cabinet`). Every field left out stays exactly as saved. |
+| Swap a part's width and length | `cutlist_edit_part` with both: the old length as `width` and the old width as `length` |
+| Add one part | `cutlist_add_part` with `width`, `length` and `material_id` (all three needed), and `label`, `qty`, `type`, `cabinet` when the person gave them |
+| Add several parts | ONE `cutlist_add_parts` (below) |
+| Copy a part | `cutlist_duplicate_part` with `id` and `part_id` |
+| Delete a part | `cutlist_delete_part` with `id` and `part_id` |
+| The grain or the edgebanding of several parts at once, or the edgebanding of one part | `cutlist_bulk_edit_parts` (below) |
+| Put a group of parts on one board | `cutlist_assign_material` with `id`, `group_id` and `material_id` (below) |
+
+- **The board (`material_id`).** Copy a `material_id` exactly as `cutlist_get_cutlist_state` lists it under `materials`, the whole text (a part of the project carries the same text). A board that is not in that list is not stocked in this project: say so, and offer `sheet-stock` to add the sheet first. When CabDesign answers that a board is not in the project's Sheet Stock, pass that on in its words.
+- **The grain.** `length`, `width` or `none`, only when the person asks for it. On a new part it is left out, and the part takes its type's usual way.
+- **Several parts.** `rows` is the text the person would paste into Bulk add: one part per line, `Label, Width, Length, Qty, Type, Grain`, each size with its unit. Qty, Type and Grain may be left blank. `material_id` puts every new part on that board; without it they arrive with no board, and the person picks one on the Parts tab. Parts on two boards go as one `cutlist_add_parts` per board. One part with no board known goes this way too, as a single row. Lines the page cannot read are skipped and named: pass that on.
+- **A copy** has the same size, quantity, board, grain and edgebanding, and is named "<label> (copy)". Its own change comes after the person's Yes: read `cutlist_get_parts` again for the copy's `part_id`, then send `cutlist_edit_part`.
+- **Grain or edgebanding of several parts.** `cutlist_bulk_edit_parts` takes `part_ids` (every part the person means, each `part_id` from the read), and at least one of:
+  - `grain`: `length`, `width` or `none`.
+  - `edgebanding`: `edges` and `banding_id`. `edges` lists `all` (all four edges), `front`, `ends` (both ends), or the four edges by their slot names `top`, `bottom`, `left`, `right`. `banding_id` is a `banding_id` from `cutlist_get_stock`, or `none` to take the edgebanding off. A part typed in by hand has no known front edge, so a `front` or `ends` pick leaves it alone and CabDesign says so: pass that on.
+  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and send them to the Shop Edgebanding tab to add it from their library first.
+- **A delete** takes the whole row, every copy of it. To take off one copy, lower `qty` with `cutlist_edit_part` instead. It cannot be undone from here, so name the part (label, cabinet, size and how many) in your reply. A deleted part can be added again with `cutlist_add_part`.
+- **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it asks the person, and refuses one the project does not have, naming it; nothing is sent then.
+- **A refusal that names a part, a group or a board id** means the parts may have changed: read `cutlist_get_parts` and `cutlist_get_cutlist_state` once more and use what they give.
+
+One request per call. When the person asked for several changes, send them all in one reply and say how many are waiting. Say "waiting for your Yes in CabDesign" on the Cut List page, give the `approve_url` each answer carries, and end the turn.
+
+### 4. Read it back
+
+When the person says they answered, `cabdesign_proposal_status` once for each request. On `applied`, call `cutlist_get_parts` again and say the part as it now reads, in the page's unit. A request that did not apply says why: pass that on.
+
+The sheets are not laid out again on their own. Offer `cut-list` to lay out the sheets again. A change the design itself should build goes on the Designer design (`design-room`, `set-materials`), and the design is sent to the cut list again.
+
+## Not done from here yet
+
+No tool does these. Say so in one sentence and name the place on the Cut List page where the person does it:
+
+- **A new sheet in stock, or an edgebanding added to Shop Edgebanding**: the Shop Sheet Stock tab and the Shop Edgebanding tab.
+- **Which edgebanding a part has on each edge now**: the Edgebanding box on its row, Parts tab.
+- **Undo, or bring back a deleted part as it was**: not from here; a deleted part can be added again with `cutlist_add_part`.
+
+## Done
+
+One sentence: which parts changed and how, or what is waiting for their Yes. Offer one next job, usually laying out the sheets again (`cut-list`).

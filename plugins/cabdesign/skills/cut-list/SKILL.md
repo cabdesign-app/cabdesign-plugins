@@ -1,18 +1,34 @@
 ---
 name: cut-list
-description: "Send a CabDesign design to the Cut List Optimizer, ask CabDesign to lay out the sheets, report the parts list and the cut list totals exactly as CabDesign gives them, and say what a job needs to buy (sheet goods, lumber, edgebanding, hardware) from those reads and the Buy List page, in the project's unit. Use when the person invokes /cut-list, asks for the cut list, the parts list, the buy list, what to buy or order for a job, how many sheets, how much lumber, how many rolls of edgebanding or what hardware a job needs, to change the layout options (kerf, edge trim, cut method), asks how many sheets the laid-out job used, its yield, which parts will not fit or what the layout costs, says they cut a job and want their offcut rack updated, or asks for the Cut List report on the Reports page, to print that report, or to show only some parts or the edgebanding totals on it. For the CNC files, and to print or save a file from the Cut List Optimizer itself (its cut list, labels or sheet diagrams, or the DXF, SVG or CSV), use cnc-pack; for the Designer's estimate use quote."
+description: "The CabDesign cut list and CNC: send a design to the cut list, lay out the sheets, report the parts, totals, yield, layout cost and what to buy, add or change cut list parts by hand or from a photo of fronts, the CNC shop pack, DXF, SVG and CSV exports, labels and prints. Use when the person asks for a cut list, parts list, buy list, what to buy, sheets, nesting, CNC files, DXF or labels."
 ---
 
-# The cut list
+# The cut list and CNC
 
-Get the design onto the cut list, have CabDesign lay out the sheets, report the parts and totals CabDesign reads back, and say what the job needs to buy. Every number here is CabDesign's own. Its nesting engine lays the parts out on the Cut List Optimizer, `cutlist_get_cutlist_state` and `cutlist_get_cost_report` read what it made, and the Buy List page lists what to buy and prices it. Never work out a sheet count, a yield, a roll count or a cost yourself.
+From a design to the Cut List Optimizer, its parts, its sheet layout, what to buy, and the files and prints for the shop. Each job below has a reference with its steps, its arguments and what to say: read the one the request needs before the first call, and only that one.
 
 ## Tools
 
-Call only these CabDesign tools:
+Your CabDesign tool list holds the everyday tools, and every other CabDesign tool is one search away. Call a tool the table marks "directly" by its own name. For any other tool: when your list has it (an app connected at `?tools=all` lists every tool), call it by its own name; otherwise call `find_tools` with its exact name, then the run tool the table gives, with `tool` set to that name and `arguments` set to its own arguments, as `find_tools` gave its input schema. `run_read` runs a read, `run_add` a change that adds or sets something, `run_change` a change that changes or removes something. A change through `run_add` or `run_change` is a request exactly like one from a listed tool: it waits for the person's Yes in CabDesign.
 
-- Reading: `designer_get_design_state`, `list_projects`, `get_project`, `designer_get_parts`, `designer_get_cut_list_summary`, `cutlist_get_cutlist_state`, `cutlist_get_cost_report`, `cabdesign_proposal_status`
-- Changing: `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_set_layout_options`, `cutlist_mark_sheet_nested`
+| Tool | How to call it |
+| --- | --- |
+| `cabdesign_proposal_status` | directly (on your list) |
+| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_parts` | directly (on your list) |
+| `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
+| `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
+| `cutlist_get_cutlist_state` | `find_tools` with `cutlist_get_cutlist_state`, then `run_read` |
+| `cutlist_get_cost_report` | `find_tools` with `cutlist_get_cost_report`, then `run_read` |
+| `cutlist_get_parts` | `find_tools` with `cutlist_get_parts`, then `run_read` |
+| `cutlist_add_parts` | `find_tools` with `cutlist_add_parts`, then `run_change` |
+| `cutlist_edit_part` | `find_tools` with `cutlist_edit_part`, then `run_change` |
+| `cutlist_bulk_edit_parts` | `find_tools` with `cutlist_bulk_edit_parts`, then `run_change` |
+| `cutlist_assign_material` | `find_tools` with `cutlist_assign_material`, then `run_change` |
+| `cutlist_download_cnc_pack` | `find_tools` with `cutlist_download_cnc_pack`, then `run_change` |
+| `cutlist_print` | `find_tools` with `cutlist_print`, then `run_change` |
+| `cutlist_download_exports` | `find_tools` with `cutlist_download_exports`, then `run_change` |
+| `list_projects` | directly (on your list) |
 
 ## House rules
 
@@ -24,144 +40,20 @@ Call only these CabDesign tools:
 - **No timers.** Never call a tool on a timer or in a loop to wait. Read a request's status once when the person says they answered it, or when they ask.
 - **Short replies.** Reply in one or two sentences and offer one next job at a time.
 
-## What you can read and what stays on the page
+## Jobs
 
-- **You read, from the saved design, before nesting:** the parts list (`designer_get_parts`) and the cut list totals (`designer_get_cut_list_summary`). Both work on the design as last saved, with the person's own materials, Company Standards and unit.
-- **You read, from the saved cut list project, after nesting:** the laid-out sheets (`cutlist_get_cutlist_state`): the sheets and the yield of each material, the parts that did not place, the problems on the stop sign, the Layout Options and each sheet's id; and what the layout costs and needs to buy (`cutlist_get_cost_report`). CabDesign's nesting engine makes the layout again from the saved parts, Sheet Stock, offcut rack and options each time, so a part moved by hand in an open Cut List Optimizer tab is not in it: see "The laid-out sheets" below.
-- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. No tool reads that list yet; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
-- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.
+| The person wants | Read | The main tools |
+| --- | --- | --- |
+| Send a design to the cut list, lay out the sheets, the parts list and totals, the yield and the layout's cost, the buy list and what to buy, mark a job cut, the Cut List report | [references/cut-list.md](references/cut-list.md) | `designer_get_cut_list_summary`, `designer_get_parts`, `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_get_cutlist_state`, `cutlist_get_cost_report` |
+| Read, add, change, copy or delete cut list parts by hand; band or turn the grain of several; cut a group of parts from another board | [references/cut-list-parts.md](references/cut-list-parts.md) | `cutlist_get_parts`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material` |
+| The CNC shop pack, a print (cut list, labels, offcut labels, sheets), the DXF, SVG or CSV export | [references/cnc-pack.md](references/cnc-pack.md) | `cutlist_generate_layout`, `cutlist_download_cnc_pack`, `cutlist_print`, `cutlist_download_exports` |
+| Photos or sketches of door and drawer fronts with sizes into cut list parts | [references/spec-photo.md](references/spec-photo.md) | `cutlist_add_parts` |
 
-## Steps
+## Every job
 
-### 1. Check the design
+1. Find the row with `list_projects`: a Designer design and its cut list are two rows (the cut list's `module` is `cut-list-project`); the reference says which `id` each tool takes.
+2. Read before any change, as the reference says, and report numbers exactly as CabDesign gives them.
+3. Send the request the reference names, say "waiting for your Yes in CabDesign" on the Cut List page and end the turn.
+4. When the person says they answered, call `cabdesign_proposal_status` once.
 
-Call `designer_get_design_state`. With no cabinets, say there is nothing to cut yet and offer `design-room`. With cabinets but no board on the carcass (no material whose `defaultFor` names it), say the boxes have no material yet and offer `set-materials` first.
-
-### 2. Send it to the cut list
-
-Call `designer_send_to_cut_list`. CabDesign checks the design first and says plainly if a piece cannot be used: pass that on in its own words. Say "waiting for your Yes in CabDesign" on the Designer and end the turn.
-
-When they say they answered, `cabdesign_proposal_status` once. On `applied`, the parts are handed to the Cut List Optimizer in the browser where they said yes. They become a cut list project when the person opens the Cut List Optimizer there (the Designer offers Open Cut List Optimizer) and confirms the import (Import these parts, or Update these parts for a job sent before). Then `list_projects` lists it, and `get_project` reads its saved fields (the design's details and one page of its parts, each a path and a value). Those fields confirm it is there; they are not the sheet count.
-
-### 3. Lay out the sheets
-
-Every Cut List Optimizer tool takes `id`: the cut list project's id from `list_projects` (a row whose `module` is `cut-list-project`, named after the job). When two rows could be the job, ask which, naming them. When none is, the parts have not reached the cut list yet: go back to step 2, or ask the person to finish the import there.
-
-Call `cutlist_generate_layout` with that `id`. CabDesign checks it against the saved project first: a project with no parts is refused in CabDesign's own words, so pass them on. The person answers on the Cut List Optimizer with that project open, and CabDesign's own nesting engine places every part on their Yes. If the sheets carry hand moves (parts dragged on the sheets by hand), the new layout replaces them, and CabDesign's card says so. Say "waiting for your Yes in CabDesign" on the Cut List Optimizer and end the turn.
-
-To change the Layout Options first (kerf, edge trim, smallest offcut worth keeping, strategy, cut method, first cut, passes, rotation), send `cutlist_set_layout_options` with the same `id` and only the fields the person named, each length written as text in the page's unit (for example `"1/8"` or `"3 mm"`). A new cut method, first cut or number of passes lays the sheets out again on the person's Yes. The other options count the next time the sheets are laid out: when the person says they answered, `cabdesign_proposal_status` once, and on `applied` send `cutlist_generate_layout`.
-
-### 4. Report
-
-When the layout reads `applied`, the sheets are laid out on the Sheet Layout tab of the person's Cut List Optimizer. Read the design's `id` from `list_projects`, then:
-
-1. `designer_get_cut_list_summary`: the parts, the distinct cuts, the sheet area by material, lumber in board feet, hardware items, drawer boxes, and any parts with no stock or a size problem. Its areas are before nesting: say so.
-2. `designer_get_parts` when the person asks for the parts list: the CSV the Outputs page exports, one row per distinct cut piece with its part name, material, thickness, quantity, length and width, and a note. While `next_cursor` is not null, call again with it and join every page's content in order.
-
-On a project of more than one room, the first answer names the rooms: ask which one and give its `room_id`.
-
-Say it in one or two sentences, in CabDesign's own text: the parts and the totals by material, and anything with no stock or a size problem. The CSV gives each length and width in both millimeters and inches: repeat the column in the project's unit. Then read the sheets the layout made (`cutlist_get_cutlist_state`, "The laid-out sheets" below) and say what to buy and its cost from the Buy List page, or from the layout (`cutlist_get_cost_report`). Never work them out.
-
-## The buy list: what the job needs
-
-For "what do I need to buy", "how many sheets", "how much lumber", "how many rolls of edgebanding", "what hardware do I order". Both reads change nothing, so nothing here waits for a Yes, and nothing is sent to the cut list unless the person asks.
-
-### 1. Read the totals
-
-Take the design's `id` from `list_projects`. A StackDesign job (its `tool` is stackdesign) is not read here: offer `stack-cabinet`, which sends it to the cut list.
-
-Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.
-
-- `available` false: the cut list is not open to this account. Pass on its `note` in its own words and stop.
-- A `note` that there are no pieces yet: there is nothing to buy yet. Offer `design-room`. When the note says every cabinet is left out of the cut list, say so, and that the Problems list on the Designer says why.
-- A project of more than one room: the answer names the rooms. Ask which room, or, when the person asked for the whole job, read each room it names with its `room_id`, one call each. Give each room's lines under its name and never add rooms together.
-
-### 2. Say what the job needs
-
-In one or two sentences, in CabDesign's own words and the project's unit:
-
-- **What stops a buy, first:** `pieces_with_no_stock` (pieces with no board yet: offer `set-materials`) and `pieces_with_a_size_problem`. These change what to buy.
-- **Sheet goods:** each `sheet_goods` row's material, pieces and area. The area is the parts' own area before nesting, never a sheet count: never divide it by a sheet size.
-- **Lumber:** each `lumber` row's material, pieces and board feet. These are the board feet the parts make. The Buy List's Board Feet To Buy adds rough thickness and waste, so never call the summary's figure what to buy.
-- **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). No read names the hinges, slides and pulls to buy.
-- **Edgebanding:** no read gives it.
-- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.
-
-Then say the sheets to buy, the edgebanding rolls, the hardware lines and the costs are on the Buy List page.
-
-### 3. One board's pieces
-
-When the person asks what is cut from one board ("how many pieces of Baltic birch, and what sizes"), call `designer_get_parts` with the `id` (and the same `room_id` on a project of more than one room). While `next_cursor` is not null, call again with it and join every page in order. Give that board's rows from the Material column as CabDesign wrote them: the part, the quantity, and the length and width from the CSV's columns in the project's unit (the inch columns for an inch project). That board's total is its `pieces` in the summary from step 1: never add the rows up yourself.
-
-### 4. The sheet count from the nest
-
-The Buy List's sheet rows say Estimated until the Cut List Optimizer has laid out the sheets for the design as it is now, and Nested after. When the person wants the count from the nest and the job has a cut list project (`list_projects`, a row whose `module` is `cut-list-project`), the sheets the layout needs are in `cutlist_get_cost_report` ("The laid-out sheets" below). When it has none, offer steps 2 and 3 above (send the design to the cut list, then lay out the sheets). Each is a request they answer in CabDesign.
-
-### Not done from here yet
-
-No tool reads the Buy List page yet. Say so in one sentence and name the place in CabDesign:
-
-- **The sheets to buy of each board:** the Buy List page, Sheet Goods (the Sheets To Buy tile under What This Job Needs). The sheets the laid-out layout needs are in `cutlist_get_cost_report`, when the job has a layout.
-- **How many rolls of edgebanding:** the Buy List page, Edgebanding (the Edgebanding Rolls tile). The layout's edgebanding comes as a length, never as rolls.
-- **The lumber boards and board feet to buy:** the Buy List page, Lumber.
-- **Which hinges, slides, pulls and other hardware to buy, and how many:** the Buy List page, Hardware.
-- **What a row costs, the Buy List Total, or a price for a row that says Cost Not Known:** the Buy List page; the row's Set Price button sets its price. Never give a price yourself.
-- **Placing the order:** CabDesign does not order or buy anything. The person orders from the Buy List.
-
-## The Cut List report on the Reports page
-
-For "print my cut list", "the cut list report", "what size are the side panels", "show only the door parts", "add the edgebanding totals". The Reports page draws its Cut List from the saved design. Reading it changes nothing, so nothing here waits for a Yes, and nothing is sent to the cut list.
-
-### 1. Read the parts
-
-Take the design's `id` from `list_projects`. A StackDesign job (its `tool` is stackdesign) has no Reports page: offer `stack-cabinet`.
-
-Call `designer_get_parts` with that `id`: the parts file the Outputs page exports for the saw, one row per distinct cut piece with its part name, material, thickness, quantity, length, width and note. While `next_cursor` is not null, call again with it and join every page in order. On a project of more than one room, the answer names the rooms: ask which one and call again with its `room_id`.
-
-For the totals (how many parts, each board's area, the lumber, any part with no stock or a size problem), call `designer_get_cut_list_summary` with the same `id`. Its areas are before nesting: say so.
-
-### 2. Say it
-
-Answer what the person asked from those rows, in CabDesign's own words: the part, the material, the quantity, and the length and width from the CSV's columns in the project's unit (the inch columns for an inch project). Pass on a row's note when it tells the bench something, such as a notch or a mirrored pair. Give the rows in the order and the words they came in. Never regroup them by grain, sort them or add them up yourself: that is the report's job, on the page.
-
-Then say the report itself, ready to print, is on Reports, Cut List in CabDesign.
-
-### Not done from here yet
-
-No tool reads the report as the Reports page lays it out, or prints it, yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:
-
-- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.
-- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.
-- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). No read gives edgebanding lengths.
-- **The report as a file:** the Export button beside Print.
-- **The report set up the shop's way every time:** Saved settings in Choose columns names the setup to pick again on any job.
-
-## The laid-out sheets
-
-For "how many sheets did it take", "what's my yield", "did everything fit", "what does the layout cost", and "we cut the job, update my rack". Both reads change nothing, so nothing here waits for a Yes.
-
-### What the sheets came to
-
-Take the cut list project's `id` from `list_projects` (the row whose `module` is `cut-list-project`; when none fits, the parts have not reached the cut list yet: step 2). Call `cutlist_get_cutlist_state` with it.
-
-- **`has_layout` false, or `part_count` 0:** nothing is laid out yet. Offer step 3.
-- **`needs_regenerate` true:** the parts, the Sheet Stock or the options changed since the layout, and the sheets and the yield are left out. Pass on its `stale_note` and offer step 3.
-- **Otherwise,** say each `groups` row in CabDesign's own numbers: the material and its `thickness_display`, its `sheet_count`, its `yield_pct` and its `part_count`; the `overall_yield_pct`; `unplaced_count` parts that did not place (Won't fit); and each `problems` entry in the stop sign's own words. Never work a sheet count, a yield or a cost out from the parts list or the summary's areas.
-- **The layout is made now** from the saved parts, stock, offcut rack and options. The answer says so. When the person moved parts by hand in an open Cut List Optimizer tab, say those moves are not in this read and the tab's Sheet Layout shows them.
-
-### What the layout costs and what to buy from it
-
-Call `cutlist_get_cost_report` with the same `id`. Say its `headline`, then its `total`. When `partial` is true, some material has no price yet: say how many rows (`unpriced_count`) and read each unpriced row's `note`. Never price a row yourself. Then the `buy` lists as CabDesign gives them: `sheets` (material, size and `buy`, with the `remnants` it uses), `edgebanding` (a length), `boards` (pieces and boards) and `hardware` (label and quantity). It is the Cut List page's Buy this card, read from the layout; the Buy List page is the job's own list, so say the Buy List page when the person asks for that one. When `needs_regenerate` is true there is no report: offer step 3.
-
-### Mark a job cut
-
-On the Sheet Layout tab, "I cut this job: update my rack" takes the remnants this layout uses off the person's offcut rack and saves the new offcuts worth keeping, for the whole layout at once, then lays the sheets out again on the new rack. It cannot be undone, so it is done once, after the cuts are really made. When the person says the job is cut:
-
-1. Call `cutlist_get_cutlist_state`. When `needs_regenerate` is true, lay the sheets out again first (step 3), so the rack matches what was cut.
-2. Read `rack_update`. When `available` is false, the layout uses no remnant and leaves no offcut worth keeping: say there is nothing to update, and send no request. Otherwise it gives `remnants_used`, `offcuts_saved` and their `materials`: say them.
-3. Send `cutlist_mark_sheet_nested` with the `id`, a `sheet_id` copied from a sheet in `groups` (the update covers the whole layout, whichever sheet it is sent with), and `nested` true. Never make up a sheet id.
-4. Say what it does (the rack update, for the whole layout, cannot be undone) and "waiting for your Yes in CabDesign" on the Cut List Optimizer. End the turn. When they say they answered, `cabdesign_proposal_status` once.
-
-## Done
-
-Offer one next job: the CNC shop pack (`cnc-pack`) or the Designer's estimate (`quote`).
+What the cut list cuts from (Shop Sheet Stock, offcuts, edgebanding) is the `materials` skill; the Designer's estimate is `quote-and-reports`; a StackDesign job's cut list is `stackdesign`.

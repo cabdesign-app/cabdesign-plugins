@@ -2,6 +2,25 @@
 
 These are facts about the product, true for every shop. Where the person's own project settings or words say otherwise, theirs win.
 
+How to call each tool this file names (the rule is in SKILL.md, under Tools):
+
+| Tool | How to call it |
+| --- | --- |
+| `designer_update_cabinet_dim` | directly (on your list) |
+| `designer_set_wall_turn` | `find_tools` with `designer_set_wall_turn`, then `run_add` |
+| `designer_set_wall_anchor` | `find_tools` with `designer_set_wall_anchor`, then `run_add` |
+| `designer_add_cabinet` | directly (on your list) |
+| `designer_add_corner_cabinet` | `find_tools` with `designer_add_corner_cabinet`, then `run_add` |
+| `designer_add_island` | `find_tools` with `designer_add_island`, then `run_add` |
+| `designer_set_island_dim` | `find_tools` with `designer_set_island_dim`, then `run_add` |
+| `designer_move_island` | `find_tools` with `designer_move_island`, then `run_add` |
+| `designer_rotate_island` | `find_tools` with `designer_rotate_island`, then `run_add` |
+| `designer_rename_island` | `find_tools` with `designer_rename_island`, then `run_add` |
+| `designer_delete_island` | `find_tools` with `designer_delete_island`, then `run_change` |
+| `designer_answer_open_question` | `find_tools` with `designer_answer_open_question`, then `run_add` |
+| `designer_accept_proposal` | `find_tools` with `designer_accept_proposal`, then `run_change` |
+| `designer_discard_sketch` | `find_tools` with `designer_discard_sketch`, then `run_add` |
+
 ## Sizes
 
 - Every Designer tool takes lengths as numbers of millimeters (`width_mm`, `height_mm`, `depth_mm`, `value_mm`, `gap_mm`, `mount_height_mm`). An inch is exactly 25.4 mm. Say lengths back to the person with the `_display` text the read gives, never your own millimeters.
