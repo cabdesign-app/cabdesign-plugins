@@ -1,6 +1,6 @@
 # Gola profiles (reference of the `hardware` skill)
 
-Formerly the `gola-profiles` skill; its command /cabdesign:gola-profiles is now /cabdesign:hardware. When to read this file: Make a CabDesign job's cabinets handleless with the Gola channel, or take the channel off: every cabinet, every base, upper, tall or shelving unit, or one cabinet, each a request the person approves; say what the channel does to the doors and drawer fronts; read the job's C, L and top profile lengths and the sticks and parts to buy, and send the person to the right CabDesign page for the Gola line and finish and the channel color. Use when the person invokes /gola-profiles, or says Gola, handleless, the channel, C profile, L profile or top profile about their cabinets, or asks what Gola profiles, lengths or sticks a job needs. For another handle style alone use edit-cabinet; for a maker's pull or knob use cabinet-hardware.
+Formerly the `gola-profiles` skill; its command /cabdesign:gola-profiles is now /cabdesign:hardware. When to read this file: Make a CabDesign job's cabinets handleless with the Gola channel, or take the channel off: every cabinet, every base, upper, tall or shelving unit, or one cabinet, each made at once; say what the channel does to the doors and drawer fronts; read the job's C, L and top profile lengths and the sticks and parts to buy, and send the person to the right CabDesign page for the Gola line and finish and the channel color. Use when the person invokes /gola-profiles, or says Gola, handleless, the channel, C profile, L profile or top profile about their cabinets, or asks what Gola profiles, lengths or sticks a job needs. For another handle style alone use edit-cabinet; for a maker's pull or knob use cabinet-hardware.
 
 Other jobs this file names, and where each one is now: `cabinet-hardware` is `hardware`, references/cabinet-hardware.md; `cut-list` is `cut-list`, references/cut-list.md; `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md.
 
@@ -11,10 +11,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `outputs_get_gola_profiles` | `find_tools` with `outputs_get_gola_profiles`, then `run_read` |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 The Gola channel is the aluminum grip on a handleless cabinet: a recessed lip the person hooks their fingers into, so the door or drawer needs no pull. In CabDesign it is a handle style, `gola`, set on the cabinets the way the handle setting in the Cabinet Editor sets it. The profile lengths the job takes are worked out by CabDesign's Gola engine, shown on the Buy List and read here with `outputs_get_gola_profiles`.
 
@@ -22,7 +22,7 @@ The Gola channel is the aluminum grip on a handleless cabinet: a recessed lip th
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `outputs_get_gola_profiles`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`, `outputs_get_gola_profiles`
 - Gola on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - Gola on one cabinet: `designer_set_cabinet_field`
 - Gola on every cabinet added to the job later: `designer_set_project_defaults`
@@ -37,10 +37,10 @@ The house rules in SKILL.md apply.
 
 - **Gola is a handle style.** It is `handle_type` `gola`. "Handleless" means the Gola channel here, as the Gola Profile Configurator says it. Push to open and a touch latch are handle styles of their own (`push-to-open`, `touch-latch`) with no channel: send one of those only when the person names it.
 - **The channel shortens the fronts.** It takes the grip edge of the door face: the top on base and tall cabinets, the bottom on uppers. The doors come out shorter and the drawing follows. On a drawer bank, the fronts nobody sized by hand share what is left of the face; a front sized by hand keeps its height.
-- **Only a cabinet takes a handle.** A filler, an end panel and an appliance have none. `designer_set_all_handle_type` changes cabinets only, whatever the scope, and `designer_set_cabinet_field` refuses a handle on one of the others. Say so instead of sending a request.
+- **Only a cabinet takes a handle.** A filler, an end panel and an appliance have none. `designer_set_all_handle_type` changes cabinets only, whatever the scope, and `designer_set_cabinet_field` refuses a handle on one of the others. Say so instead of sending the change.
 - **Gola takes no pull or knob.** A bought pull goes only on a cabinet whose handle style is a bar pull or a cup pull, and a knob only on one whose handle style is a knob (`cabinet-hardware`).
 - **Each cabinet keeps its own handle.** `designer_set_all_handle_type` writes the handle onto every cabinet in its scope as that cabinet's own. It does not change the job's Default Handle Type, so a cabinet added later starts from the job's handle, not from Gola. To start cabinets added later from Gola, set the job's own default (see step 2). `inherit` puts a cabinet back on the job's handle.
-- **A refused request comes back at once.** CabDesign works most changes out on the saved design before it files them. A change it refuses comes back right away in its own words, and nothing is filed: pass the reason on.
+- **A refused change comes back at once.** CabDesign works each change out on the saved design before it writes it. A change it refuses comes back right away in its own words, and nothing is written: pass the reason on.
 - **The lengths are CabDesign's.** `outputs_get_gola_profiles` reads the job's Gola profile runs, its sticks, end caps, connectors and brackets, and their part numbers, from the same Gola engine the Buy List uses. Never work one out yourself from the cabinet sizes, and never quote a stick length or a part number the read did not give. The engine shows no Gola lines until at least one cabinet has the Gola handle.
 
 ## Steps
@@ -53,43 +53,42 @@ Keep each cabinet's `id`, its tag and `displayName`, its `type` (`base`, `wall` 
 
 When every cabinet the person named already reads `handle_type` `gola`, say so and send nothing.
 
-### 2. Pick the request
+### 2. Pick the change
 
 | The person asks for | Send |
 | --- | --- |
 | Gola on every cabinet ("make the whole kitchen Gola", "go handleless") | `designer_set_all_handle_type` with `handle_type` `gola` and `scope` `all` |
 | Gola on every base, every upper, every tall or every shelving unit | `designer_set_all_handle_type` with `handle_type` `gola` and `scope` `base`, `wall` (the uppers), `tall` or `shelving` |
-| Gola on one cabinet, on a few, or on all of a kind but some ("every base but the sink base") | `designer_set_cabinet_field` with `cabinet_id` and `handle_type` `gola`, one request for each cabinet that gets the channel, all sent together in one reply. Never one request for the kind and a second one taking a cabinet back out |
+| Gola on one cabinet, on a few, or on all of a kind but some ("every base but the sink base") | `designer_set_cabinet_field` with `cabinet_id` and `handle_type` `gola`, one step for each cabinet that gets the channel, all in one `cabdesign_run_steps` job with a new `idempotency_key`. Never one change for the kind and a second one taking a cabinet back out |
 | Gola on every cabinet added to the job later ("make Gola the default") | `designer_set_project_defaults` with `defaults` `{ "handleType": "gola" }`. Every cabinet that follows the job's handle gets the channel too, not only the ones added later. Say the setting as the job's Default Handle Type, never by its key. When `defaults` in the read already has `handleType` `gola`, say so and send nothing |
 | The Gola off, back to the job's handle | `handle_type` `inherit`: `designer_set_cabinet_field` for one cabinet, `designer_set_all_handle_type` with the `scope` for a kind or for all |
-| The Gola off and another handle style on | The same tools with that `handle_type`: `bar-pull`, `cup-pull`, `knob`, `j-pull`, `edge-pull`, `push-to-open` or `touch-latch`. A maker's pull or knob for it waits for the Yes, then `cabinet-hardware` |
+| The Gola off and another handle style on | The same tools with that `handle_type`: `bar-pull`, `cup-pull`, `knob`, `j-pull`, `edge-pull`, `push-to-open` or `touch-latch`. A maker's pull or knob for it comes after that change is made, then `cabinet-hardware` |
 
 ### 3. Ask once for what is missing
 
 Ask only when the person did not say which cabinets and their words fit more than one set in the read: "the kitchen" or "everything" is every cabinet, while "the run by the window" names none, so ask which, naming the real ones. One short numbered list, lettered choices with your recommendation first, at most six. End the turn.
 
-When the person said which cabinets and asked you to go ahead, skip this and send: their Yes in CabDesign is the check.
+When the person said which cabinets and asked you to go ahead, skip this and make the change: the read back is the check, and Undo is one call.
 
-### 4. Send the requests
+### 4. Make the change
 
-Each call files one request on the Designer. The person sees it there with Yes and No, and nothing changes until they say Yes.
+Each call makes its change in the person's account at once. An open Designer page picks it up within seconds.
 
-In the reply that sends them, say once that the channel shortens each door at its grip edge (the top on base and tall cabinets, the bottom on uppers) and that a drawer bank's fronts are spaced again to fill what is left, except a front sized by hand. Say "waiting for your Yes in CabDesign" on the Designer, and end the turn.
+In the reply, say once that the channel shortens each door at its grip edge (the top on base and tall cabinets, the bottom on uppers) and that a drawer bank's fronts are spaced again to fill what is left, except a front sized by hand.
 
 ### 5. Read it back
 
-When they say they answered: `cabdesign_proposal_status` once for each `proposal_id`.
+Check the answer: its `status`, its steps' notes and every line of `warnings`.
 
-- `applied`: call `designer_get_design_state` and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why, from `outcome`.
-- An answer that the design changed after the request: read the design again and send that step again on the version it is at now.
+- `applied`: check the answer's `result` (call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.
+- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.
+- `conflict`: nothing changed; send the same call again (same key).
 
-Pass on every note an answer carried, word for word where it names a size.
+Pass on every note and warning an answer carried, word for word where it names a size.
 
 ## The profile lengths and what to buy
 
-For "what Gola profiles does this job take", "how long is each run", "how many sticks do I buy". It reads the saved design and changes nothing, so nothing waits for a Yes. A cabinet whose Gola request is still waiting is not in it.
+For "what Gola profiles does this job take", "how long is each run", "how many sticks do I buy". It reads the saved design and changes nothing.
 
 1. Find the design with `list_projects` and call `outputs_get_gola_profiles` with its `id`. A project of more than one room is read for all its rooms together, and the answer names the rooms: when the person asked about one room, call again with its `room_id`.
 2. Look at the answer's `state`:

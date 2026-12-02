@@ -9,17 +9,19 @@ What a job is made of, the shop's material library, the sheets and offcuts the c
 
 ## Tools
 
-Your CabDesign tool list holds the everyday tools, and every other CabDesign tool is one search away. Call a tool the table marks "directly" by the name your tool list shows (some apps add the connector's name in front, as Claude Code's `mcp__plugin_cabdesign_cabdesign__list_projects` does). For any other tool: when your list has it (an app connected at `?tools=all` lists every tool), call it by its own name; otherwise call `find_tools` with its exact name, then the run tool the table gives, with `tool` set to that name and `arguments` set to its own arguments, as `find_tools` gave its input schema. `run_read` runs a read, `run_add` a change that adds or sets something, `run_change` a change that changes or removes something. A change through `run_add` or `run_change` is a request exactly like one from a listed tool: it waits for the person's Yes in CabDesign.
+Your CabDesign tool list holds the everyday tools, and every other CabDesign tool is one search away. Call a tool the table marks "directly" by the name your tool list shows (some apps add the connector's name in front, as Claude Code's `mcp__plugin_cabdesign_cabdesign__list_projects` does). For any other tool: when your list has it (an app connected at `?tools=all` lists every tool), call it by its own name; otherwise call `find_tools` with its exact name, then the run tool the table gives, with `tool` set to that name and `arguments` set to its own arguments, as `find_tools` gave its input schema. `run_read` runs a read, `run_add` a change that adds or sets something, `run_change` a change that changes or removes something. A change through `run_add` or `run_change` is made at once, exactly like one from a listed tool.
 
 | Tool | How to call it |
 | --- | --- |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_run_steps` | directly (on your list) |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_find_material` | `find_tools` with `designer_find_material`, then `run_read` |
 | `designer_set_project_default_material` | `find_tools` with `designer_set_project_default_material`, then `run_add` |
 | `designer_add_material` | `find_tools` with `designer_add_material`, then `run_add` |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
-| `materials_propose_batch` | `find_tools` with `materials_propose_batch`, then `run_change` |
 | `materials_delete_material` | `find_tools` with `materials_delete_material`, then `run_change` |
 | `materials_duplicate_material` | `find_tools` with `materials_duplicate_material`, then `run_change` |
 | `materials_export_materials_csv` | `find_tools` with `materials_export_materials_csv`, then `run_add` |
@@ -35,20 +37,25 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## House rules
 
-- **A change is a request.** Every CabDesign tool that changes something answers "Waiting for your approval in CabDesign" with a `proposal_id`, and nothing has changed yet. Say "waiting for your Yes in CabDesign". Never say done, added or saved until `cabdesign_proposal_status` reads `applied` for that `proposal_id`.
+- **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
+- **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
+- **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
+- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
+- **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
 - **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
-- **No timers.** Never call a tool on a timer or in a loop to wait. Read a request's status once when the person says they answered it, or when they ask.
+- **No timers.** Never call a tool on a timer or in a loop to wait. A change answers in the same call.
 - **Short replies.** Reply in one or two sentences and offer one next job at a time.
 
 ## Jobs
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| A job's board for each part, its edgebanding and banded edges, the grain, a board or edgebanding the library lacks, one or two boards from a supplier quote | [references/set-materials.md](references/set-materials.md) | `designer_get_design_state`, `designer_find_material`, `designer_set_project_default_material`, `designer_add_material`, `materials_get_materials_state`, `materials_propose_batch` |
-| A whole supplier price list or several quotes into the library, priced by collection, group or tier; TFL, melamine, HPL or edgebanding pricing | [references/import-supplier-pricing.md](references/import-supplier-pricing.md) | `materials_get_materials_state`, `materials_propose_batch` |
+| A job's board for each part, its edgebanding and banded edges, the grain, a board or edgebanding the library lacks, one or two boards from a supplier quote | [references/set-materials.md](references/set-materials.md) | `designer_get_design_state`, `designer_find_material`, `designer_set_project_default_material`, `designer_add_material`, `materials_get_materials_state`, `materials_add_batch` |
+| A whole supplier price list or several quotes into the library, priced by collection, group or tier; TFL, melamine, HPL or edgebanding pricing | [references/import-supplier-pricing.md](references/import-supplier-pricing.md) | `materials_get_materials_state`, `materials_add_batch` |
 | Delete or copy a material, delete a swatch picture, save the library as CSV or JSON, bring a JSON backup back in | [references/manage-library.md](references/manage-library.md) | `materials_get_materials_state`, `materials_delete_material`, `materials_duplicate_material`, `materials_export_materials_csv` |
 | Shop Sheet Stock and Shop Edgebanding: what is stocked, add sheets or offcuts, change or remove a row | [references/sheet-stock.md](references/sheet-stock.md) | `list_projects`, `cutlist_get_stock`, `cutlist_add_stock`, `cutlist_add_remnant` |
 | Laminated panels: face sheets and cores, a panel with known thickness and price, a thick end glued up from boards | [references/laminated-panel.md](references/laminated-panel.md) | `materials_get_materials_state`, `materials_add_material`, `designer_set_applied_panels` |
@@ -58,7 +65,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Read before any change: the library with `materials_get_materials_state`, a job's materials with `designer_get_design_state` (its `id` from `list_projects`), as the reference says.
 2. Name new rows the way the person's own rows are named, and check the library for duplicates first.
-3. Send the request the reference names, say "waiting for your Yes in CabDesign" and end the turn.
-4. When the person says they answered, call `cabdesign_proposal_status` once, then read back once with the read you started from.
+3. Make the change the reference names, and say what the answer says was made, in the person's unit.
+4. Check the answer's `result` (a job's materials) or its rows (the library) against what was asked, and read back once with the read you started from only when the answer does not show it.
 
 An appliance, sink or faucet from the catalog is the `design-room` skill; laying out the sheets is `cut-list`; a hardware part in the Hardware Library is `hardware`.

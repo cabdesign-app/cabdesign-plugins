@@ -10,12 +10,14 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_group` | `find_tools` with `designer_set_cabinet_group`, then `run_add` |
 | `designer_add_cabinet_group` | `find_tools` with `designer_add_cabinet_group`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 The job's build rules, the way a shop sets them up: how tall the room is, how every cabinet is built, then the exceptions on one cabinet or one group.
 
@@ -23,12 +25,13 @@ The job's build rules, the way a shop sets them up: how tall the room is, how ev
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`
 - The whole job: `designer_set_project_defaults`, `designer_use_construction_method`
 - One cabinet: `designer_set_cabinet_construction`, `designer_set_cabinet_group`
 - A new cabinet group: `designer_add_cabinet_group`
+- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms.
 
 ## House rules
 
@@ -75,7 +78,7 @@ Call `list_projects` for the design's id when you do not have it, then `designer
 
 - **The whole job** ("a 3 1/2 inch toe kick", "the ceiling is 9 feet", "build it face frame"): `designer_set_project_defaults`. In a job of several rooms the ceiling height is each room's own, so it is set on the page (see Not from here yet).
 - **A saved method** ("use my frameless method"): `designer_use_construction_method`. Match the person's words to a name in `constructionMethods`. Two that could fit, or none: name the real ones and ask. An empty list: say the read names no saved method, and the person picks or makes one on Project Setup, Saved Construction Methods.
-- **One cabinet, or a few named ones** ("an applied back on the sink base", "no nailers on the pantry"): `designer_set_cabinet_construction`, one request per cabinet. Find each cabinet by its tag or `displayName` in the read. No cabinet matches: say what the read has and ask; never guess an id.
+- **One cabinet, or a few named ones** ("an applied back on the sink base", "no nailers on the pantry"): `designer_set_cabinet_construction`, one change per cabinet. Find each cabinet by its tag or `displayName` in the read. No cabinet matches: say what the read has and ask; never guess an id.
 - **A cabinet into a group**: `designer_set_cabinet_group` with a `group_id` from `cabinetGroups`, or `""` for the Default group. A group that is not in the list is made first with `designer_add_cabinet_group`.
 - **A new group** ("make a group for the uppers"): `designer_add_cabinet_group`.
 
@@ -85,23 +88,23 @@ When the words could mean the whole job or a few cabinets ("make the backs appli
 
 A number the person did not give is asked for, never picked. Ask in one short numbered list, each question with lettered choices, the job's value now first. End the turn.
 
-When the person gave every value and asked you to send it, skip this step: their Yes in CabDesign is the check.
+When the person gave every value and asked you to make it, skip this step: the read back is the check, and Undo is one call.
 
-### 4. Send the request
+### 4. Make the change
 
 - **The whole job**: ONE `designer_set_project_defaults` with every setting the person named in one `defaults` object, lengths in millimeters.
-- **A method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job will follow it, that cut sizes can change across the job, and that what is set on one cabinet stays.
-- **One cabinet**: `designer_set_cabinet_construction` with `cabinet_id` and only the fields asked for. Several cabinets: one request each, all in one reply.
+- **A method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job follows it now, that cut sizes can change across the job, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back.
+- **One cabinet**: `designer_set_cabinet_construction` with `cabinet_id` and only the fields asked for. Several cabinets: one change each, all in one `cabdesign_run_steps` job with a new `idempotency_key`.
 - **A group**: `designer_set_cabinet_group` with `cabinet_id` and `group_id`.
-- **A new group**: `designer_add_cabinet_group` with `name` (80 characters or fewer, one the project does not have yet) and, only when the person gave them, `settings`: the construction values its cabinets share, by `designer_set_project_defaults`' names, lengths in millimeters, only what the group's editor offers. Putting a cabinet in the new group waits until the group reads `applied`, because `designer_set_cabinet_group` needs the new group's `group_id` from `cabinetGroups`. Say that it follows their Yes.
+- **A new group**: `designer_add_cabinet_group` with `name` (80 characters or fewer, one the project does not have yet) and, only when the person gave them, `settings`: the construction values its cabinets share, by `designer_set_project_defaults`' names, lengths in millimeters, only what the group's editor offers. Putting a cabinet in the new group comes after it, because `designer_set_cabinet_group` needs the new group's `group_id`: take it from `cabinetGroups` in the answer's `result` (or the read).
 
-Say "waiting for your Yes in CabDesign" on the Designer, with every length in the project's unit, and end the turn. A refused request comes back with its reason: say the reason and offer a change that fits.
+Say what the answer says was made, with every length in the project's unit. A refused change comes back with its reason and nothing is written: say the reason and offer a change that fits.
 
 ### 5. Read it back
 
-When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`, then `designer_get_design_state`. Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group.
+Check the answer's `result` (one `designer_get_design_state` read when it has none). Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group.
 
-`declined`: nothing changed; ask what to change. `failed`: say which change stopped and why. An answer that the design changed after the request: read the design again and send that change again on the design as it is now.
+`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key. `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key). Pass on every line of `warnings`.
 
 ## Done
 

@@ -9,7 +9,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `designer_get_estimate` | `find_tools` with `designer_get_estimate`, then `run_read` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
 | `shop_set_company_identity` | `find_tools` with `shop_set_company_identity`, then `run_change` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
@@ -26,7 +26,7 @@ Report the estimate CabDesign works out, never a price of your own, and change t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `cabdesign_get_change`
 - Changing: `shop_set_shop_rates`, `shop_set_company_identity`, `designer_set_project_pricing`
 
 ## House rules
@@ -74,15 +74,15 @@ A change by an amount ("raise my labor rate $5", "markup up 2 points") needs tod
 
 Company details on quotes and drawings: `shop_set_company_identity` with only what they said.
 
-**The request.** Each change goes to CabDesign as a request the person answers on the Shop Details page, showing each number from what to what. Say "waiting for your Yes in CabDesign" and end the turn. When they say they answered, `cabdesign_proposal_status` once, and say in one sentence what it reports.
+**The change.** Each change is made in CabDesign at once. Say in one sentence what the answer reports.
 
-**After their Yes.** New estimates and quotes use the new numbers; a job with its own rates keeps them, and step 3 (`use_shop_defaults`) puts a job back on the shop's rates. The estimate read from here does not use the shop's pricing defaults yet, so `designer_get_estimate` will not show the change: the new estimate is on the Designer's cost chip in CabDesign.
+**After the change.** New estimates and quotes use the new numbers; a job with its own rates keeps them, and step 3 (`use_shop_defaults`) puts a job back on the shop's rates. The estimate read from here does not use the shop's pricing defaults yet, so `designer_get_estimate` will not show the change: the new estimate is on the Designer's cost chip in CabDesign.
 
 **Not from here.** No tool sets this yet, so send the person to the Shop Details page in CabDesign:
 
 - The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.
 
-Making or changing a pricing table is the `shop-standards` job: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each send a request the person answers on Shop Details.
+Making or changing a pricing table is the `shop-standards` job: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each make the change at once.
 
 ### 3. Set one project's own rates and quote charges, on their word only
 
@@ -98,10 +98,10 @@ Find the project with `list_projects` and confirm which one. Call `designer_set_
 
 If they ask: sales tax is charged on the cabinets, the design charge and the tariff, not on shipping or installation.
 
-Say "waiting for your Yes in CabDesign" on the Designer and end the turn. When they say they answered, `cabdesign_proposal_status` once, and say in one sentence what it reports. After a rate change, `designer_get_estimate` once gives the new estimate. Quote charges are not part of the estimate: they go on the customer quote, which the person sees on the project's Outputs page in CabDesign.
+Say in one sentence what the answer reports. After a rate change, `designer_get_estimate` once gives the new estimate. Quote charges are not part of the estimate: they go on the customer quote, which the person sees on the project's Outputs page in CabDesign.
 
-A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is a request the person answers on the Designer.
+A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is made at once.
 
 ## Done
 
-One sentence: the estimate as CabDesign gives it, or which rate or charge now waits for their Yes. Offer one next job.
+One sentence: the estimate as CabDesign gives it, or which rate or charge was set. Offer one next job.

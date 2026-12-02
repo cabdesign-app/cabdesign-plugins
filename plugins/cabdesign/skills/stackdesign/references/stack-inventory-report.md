@@ -10,7 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `stack_inventory_get_stack_inventory_state` | `find_tools` with `stack_inventory_get_stack_inventory_state`, then `run_read` |
 
-What the shop owns of each Systainer, how many of them sit in a cabinet on a wall across every StackDesign job, and how many are still free: the numbers the Inventory Report page in StackDesign shows. This job only reads. Nothing here files a request, so nothing waits for a Yes.
+What the shop owns of each Systainer, how many of them sit in a cabinet on a wall across every StackDesign job, and how many are still free: the numbers the Inventory Report page in StackDesign shows. This job only reads and changes nothing.
 
 ## Tools
 
@@ -37,7 +37,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the report
 
-Call `stack_inventory_get_stack_inventory_state` once. When `models` is empty and every total is 0, the shop owns no Systainer in the catalog yet: say so, and that the counts are set on the StackDesign planner (the `stack-cabinet` job sends them).
+Call `stack_inventory_get_stack_inventory_state` once. When `models` is empty and every total is 0, the shop owns no Systainer in the catalog yet: say so, and that the counts are set on the StackDesign planner (the `stack-cabinet` job sets them).
 
 ### 2. Say what they asked
 
@@ -54,7 +54,7 @@ Say `jobs_counted` once when the person asks how many jobs it covers.
 ## Needs CabDesign: no tool yet
 
 - **Print it, save it as a PDF, or download it** to a spreadsheet or a text file: no tool does that from here. Tell the person to open Inventory Report in StackDesign (the left menu, under Library, or https://studio.stackdesign.app/inventory-report) and use Print Or Save As PDF, Download CSV or Download Text.
-- **Change how many the shop owns:** this report never changes a count. Use the `stack-cabinet` job, which sends the change as a request the person says Yes to on the StackDesign planner, or change it in the Inventory panel on the StackDesign planner.
+- **Change how many the shop owns:** this report never changes a count. Use the `stack-cabinet` job, which sets the count in CabDesign, or the person changes it in the Inventory panel on the StackDesign planner.
 - **One job's own cabinets and boxes:** `stack-cabinet` reads a single job.
 
 ## Done

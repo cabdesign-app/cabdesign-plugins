@@ -1,6 +1,6 @@
 # The Designer's Catalog (reference of the `design-room` skill)
 
-Formerly the `designer-catalog` skill; its command /cabdesign:designer-catalog is now /cabdesign:design-room. When to read this file: Work with the Designer's Catalog in CabDesign: look up a maker's appliance, sink, faucet or hood in the shared CabDesign catalog and read its real size and cutout from the maker's page, put a sink or faucet from the person's own catalog on a base cabinet as a request, and say exactly where in CabDesign to add an appliance to their catalog, save a cabinet as a named cabinet, or place a saved cabinet or a catalog item on a wall. Use when the person invokes /designer-catalog, asks whether a maker's appliance, sink or faucet is in the CabDesign catalog or what its real size or cutout is, asks to add an appliance, sink or faucet to their catalog, to put a sink or faucet from their catalog on a cabinet, or to save, reuse or place a named (saved) cabinet. To put an appliance on a wall at a size use room-items; for walls and cabinets use design-room.
+Formerly the `designer-catalog` skill; its command /cabdesign:designer-catalog is now /cabdesign:design-room. When to read this file: Work with the Designer's Catalog in CabDesign: look up a maker's appliance, sink, faucet or hood in the shared CabDesign catalog and read its real size and cutout from the maker's page, put a sink or faucet from the person's own catalog on a base cabinet, and say exactly where in CabDesign to add an appliance to their catalog, save a cabinet as a named cabinet, or place a saved cabinet or a catalog item on a wall. Use when the person invokes /designer-catalog, asks whether a maker's appliance, sink or faucet is in the CabDesign catalog or what its real size or cutout is, asks to add an appliance, sink or faucet to their catalog, to put a sink or faucet from their catalog on a cabinet, or to save, reuse or place a named (saved) cabinet. To put an appliance on a wall at a size use room-items; for walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `room-items` is `design-room`, references/room-items.md.
 
@@ -10,7 +10,6 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `catalog_search_catalog` | `find_tools` with `catalog_search_catalog`, then `run_read` |
 | `catalog_get_catalog_product` | `find_tools` with `catalog_get_catalog_product`, then `run_read` |
 | `catalog_add_catalog_product` | `find_tools` with `catalog_add_catalog_product`, then `run_change` |
@@ -22,11 +21,11 @@ The Catalog is the list on the Designer's left rail of everything a person can p
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`
 - The shared CabDesign catalog: `catalog_search_catalog`, `catalog_get_catalog_product`, `catalog_add_catalog_product`
 - A sink or faucet from the person's catalog: `designer_set_sink_base`
 
-`designer_set_sink_base` takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. The catalog tools take no design id.
+`designer_set_sink_base` takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and on a project of more than one room the `room_id`. The catalog tools take no design id.
 
 ## House rules
 
@@ -58,13 +57,13 @@ The house rules in SKILL.md apply.
 
 ### A board or a hardware part
 
-A board or a hardware part found in the shared catalog is copied into the Materials or the Hardware library with `catalog_add_catalog_product`: the `product_id`, `version_no` and `kind` (`material` or `hardware`) the search gave. It files as a request on that page, and the copy has no price: the person sets their own afterwards. Its answer says `added`, `exists` (the same request came again), `in_library` (the library already holds a copy), `full`, `unavailable` (taken out or merged) or `incomplete`.
+A board or a hardware part found in the shared catalog is copied into the Materials or the Hardware library with `catalog_add_catalog_product`: the `product_id`, `version_no` and `kind` (`material` or `hardware`) the search gave. The copy is made in that library at once and has no price: the person sets their own afterwards. Its answer says `added`, `exists` (the same call came again), `in_library` (the library already holds a copy), `full`, `unavailable` (taken out or merged) or `incomplete`.
 
 ## What has no tool yet
 
 Say it plainly, name the place in CabDesign, and never stand in for the thing with something else (CabDesign's starting sink for one of theirs, a plain appliance for a model from their catalog, a new cabinet for a saved one).
 
-- **An appliance, sink, faucet or hood into the person's catalog**, from the shared catalog or from a maker's page: `catalog_add_catalog_product` refuses an appliance or any other room object from outside CabDesign, and nothing is asked. Never send it for one. Say: "I can't add an appliance to your catalog from here yet. In CabDesign, open the Designer, press AI Designer at the top, and ask it to add the [maker and model] from the CabDesign catalog to your catalog. It asks you first, then it is under Appliances in the Catalog." Name the real maker and model. A sink or a faucet is then under Sinks and faucets.
+- **An appliance, sink, faucet or hood into the person's catalog**, from the shared catalog or from a maker's page: `catalog_add_catalog_product` refuses an appliance or any other room object from outside CabDesign, and nothing is made. Never send it for one. Say: "I can't add an appliance to your catalog from here yet. In CabDesign, open the Designer, press AI Designer at the top, and ask it to add the [maker and model] from the CabDesign catalog to your catalog. It asks you first, then it is under Appliances in the Catalog." Name the real maker and model. A sink or a faucet is then under Sinks and faucets.
 - **Save a cabinet as a named cabinet**: say: "I can't save a named cabinet from here yet. In CabDesign, open the Designer, select the cabinet, press Open editor in its panel, then press Save as named cabinet at the bottom of the Cabinet editor. Type the name and press Save." It is kept in that project. To reuse it in every project: open the Catalog, pick Cabinets, and press ↑ Library on its row. Only a built box can be saved: fillers, end panels, appliances and corner cabinets cannot.
 - **Place a saved cabinet or one of the person's own catalog items**: say: "In CabDesign, open the Designer and press Catalog on the left rail. Pick the wall in Add to where?, pick the heading (Cabinets, Appliances, Sinks and faucets), then click the item, or drag it onto the drawing." A saved cabinet wears Yours. A sink or a faucet needs its base cabinet selected on the drawing first.
 - **A sink or a faucet from their catalog with no id**: say: "I can't pick one of your own sinks from here yet. In CabDesign, open the Designer, select the base cabinet, and in its panel's Sink and faucet section press + From catalog..., then pick it under Sinks (or Faucets)."
@@ -83,13 +82,12 @@ Say it plainly, name the place in CabDesign, and never stand in for the thing wi
 
 ### Put a sink or faucet from their catalog on a base cabinet
 
-1. **The id first.** Use only an id a CabDesign answer gave in this conversation, or one the person copied from CabDesign. None: say the no-id line above and stop, with no read and no request. Never send CabDesign's starting sink instead.
+1. **The id first.** Use only an id a CabDesign answer gave in this conversation, or one the person copied from CabDesign. None: say the no-id line above and stop, with no read and no change. Never send CabDesign's starting sink instead.
 2. **Read the design.** `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag. Not there, or not a base: say so, naming the real base cabinets, and ask which.
-3. **Send.** `designer_set_sink_base` with the `cabinet_id` and the id. Say "waiting for your Yes in CabDesign, on the Designer", and end the turn.
-4. **Read it back.** When the person says they answered: `cabdesign_proposal_status` once.
-   - `applied`: `designer_get_design_state` once. Check `appliances` lists it with `hostCabinetId` of that cabinet. Say its cutout in the project's unit, and any fit note.
-   - `failed` with the sinks and faucets their appliances hold: say them by name and ask which. Send once more with the id given beside the one they pick.
-   - `declined`: nothing changed; ask what to change.
-   - An answer that the design changed after the request: read the design again and send it again on the version it is at now.
+3. **Make it.** `designer_set_sink_base` with the `cabinet_id` and the id.
+4. **Read it back.** Check the answer's `result` (one `designer_get_design_state` read when it has none).
+   - `applied`: check `appliances` lists it with `hostCabinetId` of that cabinet. Say its cutout in the project's unit, and any fit note.
+   - `failed` with the sinks and faucets their appliances hold: nothing was written; say them by name and ask which. Make it once more with the id given beside the one they pick.
+   - `conflict`: nothing changed; send the same call again with the same key.
 
 Then one sentence on what is now on the cabinet, and offer one next job, usually the rest of that wall's cabinets (`design-room`).

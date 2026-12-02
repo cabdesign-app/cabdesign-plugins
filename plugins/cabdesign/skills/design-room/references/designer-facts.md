@@ -56,7 +56,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 ## Islands
 
 - `designer_add_island` takes no size. A new island is 1800 mm by 900 mm at angle 0, stands on the open floor nearest the middle of the room, and is named "Island 1", "Island 2" and so on. Set its size next with `designer_set_island_dim`. A plan holds at most 20 islands.
-- `designer_set_island_dim` sets one size per request: `w_mm` (the width, 300 to 6000 mm) or `d_mm` (the depth, 300 to 2500 mm). A size outside its range is refused; say the range in the project's unit.
+- `designer_set_island_dim` sets one size per call: `w_mm` (the width, 300 to 6000 mm) or `d_mm` (the depth, 300 to 2500 mm). A size outside its range is refused; say the range in the project's unit.
 - An island has a front side and a back side. The read lists each side's `ref`; pass that `ref` as `wall_id` to put a cabinet on that side. An upper or corner cabinet never goes on an island. On an island, cabinets sit in the order they were added, from one end, with no gap before the first.
 - `designer_move_island` places the island's middle, measured from the room's starting corner (x to the right, y down the page, either may be negative). Everything on both sides moves with it, and no cabinet size changes. It goes wherever it is sent, even where too little room is left to walk, so say what you are doing and check the aisle with the person.
 - `designer_rotate_island` sets the angle, 0 to 359 degrees, to a tenth of a degree. At 0 the width runs left to right on the floor plan and the front side faces down the page. Each 90 turns it a quarter clockwise as the plan is drawn, the way the island's Quarter turn button does. Everything on both sides turns with it.

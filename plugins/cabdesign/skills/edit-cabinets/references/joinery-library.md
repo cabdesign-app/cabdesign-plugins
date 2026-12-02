@@ -62,17 +62,17 @@ A joint's own numbers (its connector, where the connectors go, how far apart) ar
 
 ## What has no tool yet
 
-Nothing in this skill files a request. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` sends that as a request.
+Nothing in this skill changes the library. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once.
 
 All of these are on the Joinery Library page (Joinery Library in the left menu), Joinery Types tab, unless it says the Joints tab:
 
 - **A new type.** New Type, then From Butt Joint, From Domino, or Copy This Type (a copy of the type that is open). To start from another starter, open it and click Copy To Edit. Name it in the name box (80 characters or fewer, and a name no other type has: starters and hidden types count), pick the joint at each place in the Joint column of the Case and Drawer Box tables, then Save.
 - **A type's joints.** Open the type, click the joint at that place in the Joint column, pick another, then Save. When projects use the type, Save names them first (Save And Update, with how many projects), and every one of them follows the change. A starter is locked: Copy To Edit first, then change the copy.
-- **Rename, Duplicate, Hide or Show, Delete.** Type Actions (the three-dot button beside the type's name). A hidden type is left out of the library list; Show Hidden, at the foot of the type list, shows it again. Delete is held while any project uses the type: give those projects another type first (`set-joinery` sends that), or hide it. Undo, beside the tabs, brings a deleted type back.
+- **Rename, Duplicate, Hide or Show, Delete.** Type Actions (the three-dot button beside the type's name). A hidden type is left out of the library list; Show Hidden, at the foot of the type list, shows it again. Delete is held while any project uses the type: give those projects another type first (`set-joinery` makes that), or hide it. Undo, beside the tabs, brings a deleted type back.
 - **How many connectors a type takes.** The On A Sample Cabinet card counts them on a sample Base, 3 Drawers or Tower, 2 Shelves. For a real cabinet's drawer boxes, set-joinery reads the counts.
 - **A joint of the shop's own** (Joints tab). New Joint: name it, pick what it Starts From, then Create Joint. A starter joint is locked: open its card and click Copy To Edit. Open a joint's card to change its connector and where the connectors go in the drawer that opens, then Save: every type and place that uses it follows its last save. More (the three-dot button at the top of that drawer): Rename, Duplicate, Hide or Show, Delete; Delete says first what each construction method, type and project that uses the joint falls back to. Import Joints reads a joints file (.json).
 
-CabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, a copy of a type with the joints the person names at any places, after their Yes on its card. It does not change, rename, hide or delete a type, and it does not make a joint. Offer it as the other way for a new type only.
+CabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, a copy of a type with the joints the person names at any places, after the person confirms it on the chat's own card. It does not change, rename, hide or delete a type, and it does not make a joint. Offer it as the other way for a new type only.
 
 ## Steps
 
@@ -99,7 +99,7 @@ For a job the person names, read it (step 1) and say whether the project, which 
 
 1. Read first (step 1), so you can say what the type has now and what it would become ("Side To Fixed Shelf goes from Butt Joint to Domino").
 2. Match the type and the joints they named to the library by name. A starter: say it is locked and the change goes on a copy (Copy To Edit). A delete of a type a job uses: name that job and say Delete is held until it has another type, or hide the type instead.
-3. Say plainly a change to the library cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which sends it as a request.
+3. Say plainly a change to the library cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which makes it at once.
 4. When they say they made it, call `designer_get_design_state` once and confirm the type and its joints as the library now gives them. A type they hid is left out of that read, so say that is expected.
 
 ## Done

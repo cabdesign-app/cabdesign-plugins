@@ -1,6 +1,6 @@
 # Styles and Sets (reference of the `edit-cabinets` skill)
 
-Formerly the `styles-and-sets` skill; its command /cabdesign:styles-and-sets is now /cabdesign:edit-cabinets. When to read this file: Put a CabDesign job on the shop's saved Styles and Sets, one request each: a construction method, a front style for the whole job or only the uppers (slab, shaker, raised panel, five-piece, glass), and a hardware set. Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet, except the part one row of a saved hardware set holds. Use when the person invokes /styles-and-sets, names a door or drawer front style, asks for glass uppers, asks to set a job up with their saved method, fronts or hardware set, or asks to save or change a method, front style, material assignment, hardware set or connection. For one part's board use set-materials.
+Formerly the `styles-and-sets` skill; its command /cabdesign:styles-and-sets is now /cabdesign:edit-cabinets. When to read this file: Put a CabDesign job on the shop's saved Styles and Sets, one change each: a construction method, a front style for the whole job or only the uppers (slab, shaker, raised panel, five-piece, glass), and a hardware set. Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet, except the part one row of a saved hardware set holds. Use when the person invokes /styles-and-sets, names a door or drawer front style, asks for glass uppers, asks to set a job up with their saved method, fronts or hardware set, or asks to save or change a method, front style, material assignment, hardware set or connection. For one part's board use set-materials.
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -10,12 +10,14 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_front_style` | `find_tools` with `designer_set_project_front_style`, then `run_add` |
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 A shop names its building blocks once, on its CabDesign account, and points any job at them: construction methods, front styles, material assignments, hardware sets and saved connections. From here you can point a job at a saved construction method, front style or hardware set. Saving, copying or changing one is done in CabDesign, except the part one row of a saved hardware set holds, which is changed from here.
 
@@ -23,11 +25,12 @@ A shop names its building blocks once, on its CabDesign account, and points any 
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`, `hardware_search_hardware`
+- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`
 - Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`
 - Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`
+- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `hardware_search_hardware` takes `query`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -55,29 +58,28 @@ The read does not say which method or hardware set the job follows now. When the
 
 ### 2. Match their words to a saved one
 
-Match by name, and a front style also by its kind ("shaker doors" is the shop's one shaker style). One clear match: use it. Two that could fit, or none: name the real ones and ask which. Never guess a name or an id. An empty list means the shop has none saved yet: say where to make one (step 5) and stop. When the job already follows what they asked for, say so and send nothing.
+Match by name, and a front style also by its kind ("shaker doors" is the shop's one shaker style). One clear match: use it. Two that could fit, or none: name the real ones and ask which. Never guess a name or an id. An empty list means the shop has none saved yet: say where to make one (step 5) and stop. When the job already follows what they asked for, say so and make no change.
 
-### 3. Send the requests
+### 3. Make the changes
 
-- **A construction method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job will follow it, that cut sizes can change across the job, and that what is set on one cabinet stays.
+- **A construction method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job follows it now, that cut sizes can change across the job, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back.
 - **A front style for the whole job**: `designer_set_project_front_style` with the style's `front_style_id`, and `applies_to` left out.
-- **A front style for the uppers only**: the same with `applies_to` `"uppers"`. "Glass uppers over shaker bases" is two requests, the job's style and the uppers' style, and neither changes the other. When the job already follows the base style, the uppers' request alone does it.
+- **A front style for the uppers only**: the same with `applies_to` `"uppers"`. "Glass uppers over shaker bases" is two changes, the job's style and the uppers' style, and neither changes the other. When the job already follows the base style, the uppers' change alone does it.
 - **Stop following a front style**: `front_style_id` `""`. On the job, it goes back to its own front settings; on the uppers, they follow the rest of the job again.
 - **A hardware set**: `designer_set_project_surfaces` with only the hardware_set field: the set's name as the read lists it, or `""` to follow no set. Leave out the countertop and the hardware finish, so they stay as they are.
-- **The part one row of a saved hardware set holds** ("make the hinge in my Kitchen set a Blum CLIP top"): `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as the read's `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number, found with `hardware_search_hardware` (one word or one part number at a time; references/cabinet-hardware.md of the `hardware` skill has the steps), or `""` for the Shop Standard. Never name a part the search did not return. One request per row. Say once that its hinge bores the doors and its drawer guide sizes each drawer box, so the cut list can change.
+- **The part one row of a saved hardware set holds** ("make the hinge in my Kitchen set a Blum CLIP top"): `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as the read's `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number, found with `hardware_search_hardware` (one word or one part number at a time; references/cabinet-hardware.md of the `hardware` skill has the steps), or `""` for the Shop Standard. Never name a part the search did not return. One change per row. Say once that its hinge bores the doors and its drawer guide sizes each drawer box, so the cut list can change.
 
-When the person named what they want, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. Say "waiting for your Yes in CabDesign" on the Designer, pass on any link the answer gives, and end the turn.
+When the person named what they want, make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`. Say what the answer says was made, and pass on every line of `warnings`.
 
 A name or an id that is not one of the shop's comes back refused with the real ones, and a hidden front style comes back saying it is hidden: pass the reason on and offer the real ones.
 
 ### 4. Read it back
 
-When they say they answered: `cabdesign_proposal_status` once for each `proposal_id`.
+The call answers at once with what it made.
 
-- `applied`: say what the outcome says each step did. For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id. The read lists a hardware set by name only, so for a set's row part the outcome is the read-back.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why.
-- An answer that the design changed after the request: read the design again and send that step again.
+- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `result` (one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.
+- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
+- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key).
 
 ### 5. Saving or changing a saved set: done in CabDesign
 

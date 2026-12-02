@@ -1,6 +1,6 @@
 # Design a room (reference of the `design-room` skill)
 
-Formerly the `design-room` skill; its command /cabdesign:design-room is now /cabdesign:design-room. When to read this file: Design or change a room of cabinets in CabDesign from the person's pictures (photo, floor plan, elevation, sketch) and words: read the pictures, say what is printed, ask once for the sizes no picture or word gives, show the plan, then send the walls and cabinets to CabDesign as requests and read the design back. Use when the person invokes /design-room, sends a picture of a room or a drawing, or asks to design, lay out, add or resize walls, cabinets, islands, uppers, fillers or end panels, or to move, turn, rename or remove an island, or to change a wall: a corner, the room's shape, a free standing wall or peninsula, a half wall, a soffit or bulkhead, a sloped ceiling, how far the cabinets stand off it, its name, or taking it out, or to slide, reorder, center, widen, copy, merge, rename or delete a cabinet, fill a gap, hang an upper or add a corner cabinet. For materials use set-materials; for the cut list use cut-list.
+Formerly the `design-room` skill; its command /cabdesign:design-room is now /cabdesign:design-room. When to read this file: Design or change a room of cabinets in CabDesign from the person's pictures (photo, floor plan, elevation, sketch) and words: read the pictures, say what is printed, ask once for the sizes no picture or word gives, show the plan, then build the walls and cabinets in CabDesign and read the design back. Use when the person invokes /design-room, sends a picture of a room or a drawing, or asks to design, lay out, add or resize walls, cabinets, islands, uppers, fillers or end panels, or to move, turn, rename or remove an island, or to change a wall: a corner, the room's shape, a free standing wall or peninsula, a half wall, a soffit or bulkhead, a sloped ceiling, how far the cabinets stand off it, its name, or taking it out, or to slide, reorder, center, widen, copy, merge, rename or delete a cabinet, fill a gap, hang an upper or add a corner cabinet. For materials use set-materials; for the cut list use cut-list.
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -10,7 +10,6 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `designer_add_wall` | directly (on your list) |
 | `designer_set_wall_dim` | directly (on your list) |
 | `designer_set_wall_turn` | `find_tools` with `designer_set_wall_turn`, then `run_add` |
@@ -28,7 +27,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_calc` | `find_tools` with `designer_calc`, then `run_read` |
 | `designer_layout_run` | `find_tools` with `designer_layout_run`, then `run_read` |
-| `cabdesign_propose_steps` | directly (on your list) |
+| `cabdesign_run_steps` | directly (on your list) |
 | `designer_add_cabinet` | directly (on your list) |
 | `designer_add_cabinet_to_each_wall` | `find_tools` with `designer_add_cabinet_to_each_wall`, then `run_add` |
 | `designer_add_corner_cabinet` | `find_tools` with `designer_add_corner_cabinet`, then `run_add` |
@@ -53,7 +52,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_answer_open_question` | `find_tools` with `designer_answer_open_question`, then `run_add` |
 | `designer_accept_proposal` | `find_tools` with `designer_accept_proposal`, then `run_change` |
 | `designer_discard_sketch` | `find_tools` with `designer_discard_sketch`, then `run_add` |
-| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 Turn the person's pictures and words into walls and cabinets in their CabDesign project, the way a careful designer reads a client's drawings: read first, separate what is printed from what is worked out or missing, ask once, show the plan, build, then read it back and compare.
 
@@ -61,17 +60,16 @@ Turn the person's pictures and words into walls and cabinets in their CabDesign 
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`
 - Walls and the room: `designer_add_wall`, `designer_set_wall_dim`, `designer_set_wall_turn`, `designer_apply_room_preset`, `designer_set_wall_anchor`, `designer_clear_wall_anchor`, `designer_set_wall_soffit`, `designer_set_wall_slope`, `designer_set_wall_to_ceiling`, `designer_set_wall_standoff`, `designer_set_wall_to_plan_thickness`, `designer_set_wall_snap`, `designer_rename_wall`, `designer_delete_wall`, `designer_set_project_defaults`
 - Lengths and runs, read only: `designer_calc`, `designer_layout_run`
-- A whole job as one request: `cabdesign_propose_steps`
+- A whole job as one call: `cabdesign_run_steps`
 - Cabinets: `designer_add_cabinet`, `designer_add_cabinet_to_each_wall`, `designer_add_corner_cabinet`, `designer_update_cabinet_dim`, `designer_set_drawer_count`, `designer_delete_cabinet`
 - Cabinets already on a wall: `designer_set_cabinet_gap`, `designer_move_cabinet`, `designer_center_cabinet`, `designer_expand_cabinet`, `designer_fill_gap`, `designer_duplicate_cabinet`, `designer_merge_cabinets`, `designer_rename_cabinet`, `designer_set_mount_height`
 - Islands: `designer_add_island`, `designer_set_island_dim`, `designer_move_island`, `designer_rotate_island`, `designer_rename_island`, `designer_delete_island`
 - A sketch already waiting in CabDesign (`sketchQuestions` in the read): `designer_answer_open_question`, `designer_accept_proposal`, `designer_discard_sketch`
-- A job of several rooms, to open the room the changes are for: `designer_switch_room`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
 ## House rules
 
@@ -83,7 +81,7 @@ The house rules in SKILL.md apply.
 
 Call `designer_get_design_state`. Keep the `unit`, each wall's id and length, each cabinet's id, `displayName` and sizes, the islands and their `sides`, the `defaults` block (the project's own settings, such as the toe kick and heights) and any `sketchQuestions`. This read is the only trustworthy source of what is there now; never re-total the cabinets yourself.
 
-If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. A change on such a project is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the changes.
+If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. Give that same `room_id` with every change on such a project, and the change is made in that room, whichever room is open in CabDesign (references/job-rooms.md).
 
 ### 2. Read the pictures
 
@@ -102,27 +100,26 @@ Ask in one short numbered list, each question with lettered choices and your rec
 
 ### 4. Show the plan and ask once
 
-In a few lines, in the project's unit: the walls, then each run from the left end of its wall (type, width, height, depth, fronts), then the uppers and fillers. Ask one question: "Send these to CabDesign as requests?" End the turn.
+In a few lines, in the project's unit: the walls, then each run from the left end of its wall (type, width, height, depth, fronts), then the uppers and fillers. Ask one question: "Build this in CabDesign?" End the turn.
 
-When the person already gave every size and asked you to send it, skip the question and send: their Yes in CabDesign is the check. Skip steps 2 to 4 the same way for one small change whose every value they gave ("make the sink base 36 inches wide").
+When the person already gave every size and asked you to build it, skip the question and build: the read back is the check, and Undo is one call. Skip steps 2 to 4 the same way for one small change whose every value they gave ("make the sink base 36 inches wide").
 
-### 5. Send the requests, in order
+### 5. Make the changes, in order
 
-One change goes by its own tool. Two or more go as ONE `cabdesign_propose_steps` request, so the person answers once: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words, and the `steps` in build order:
+One change goes by its own tool. Two or more go as ONE `cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job, and the `steps` in build order:
 
-1. **Walls**: add, length, corner or room shape, a free standing wall's place.
+1. **Walls**: add, length, corner or room shape, a free standing wall's place, and the name, soffit, sloped ceiling, standoff, catch or removal of a wall when the person asked for one.
 2. **Corner cabinets** first (`designer_add_corner_cabinet`), then **floor units** on each wall from its left end, then **uppers and top boxes** with `above_cabinet_id`, then **fillers and end panels**.
-3. **Last, the wall steps CabDesign works out only on the Yes**: a wall's name, a soffit, a sloped ceiling, the standoff, where it catches cabinets, taking a wall out, and a room shape on a design that has cabinets. CabDesign checks every step before the first of these as soon as the request is filed.
 
-A step uses what an earlier step adds through that step's `ref`: `{ "$ref": "w3.wall_id" }` is the wall the step with ref `w3` adds, `{ "$ref": "b1.cabinet_id" }` the cabinet. Every other id comes from the read. A step refused in that check comes back at once with its step number and the reason, and nothing is filed: fix that step and send the whole request again.
+A step uses what an earlier step adds through that step's `ref`: `{ "$ref": "w3.wall_id" }` is the wall the step with ref `w3` adds, `{ "$ref": "b1.cabinet_id" }` the cabinet. Every other id comes from the read. A refused step comes back with its step number and the reason, and nothing of the job is written: fix that step and send the whole job again with a new `idempotency_key`.
 
-Give the person the `approve_url` from the answer, say it is waiting for their Yes in CabDesign on the Designer, and end the turn. When they say they answered: `cabdesign_proposal_status` once; it lists what each step did and every new id.
+The answer lists what each step did and every new id it made (`ids`): say what was made, in the project's unit, and pass on each of its `warnings`. An open CabDesign page shows the change within seconds, and `cabdesign_undo_change` with the answer's `change_id` takes it back.
 
-`declined`: nothing changed; ask what to change. `failed`: say which step stopped and why. An answer that the design changed after the request: read the design again and send that step again on the version it is at now.
+`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key. `conflict`: CabDesign was saving at the same moment and nothing changed; send the same call again with the same key. `engine_lacks`: CabDesign cannot work that step out from here and nothing was written; say so and offer one change that fits.
 
 ### 6. Read it back
 
-When the last requests read `applied`, call `designer_get_design_state` and compare it piece by piece with the plan. Fix only the piece that differs, with its own request. Then a few short sentences: what differs from the plan and why, and only what truly needs the person. Offer one next job, usually the job's materials (`set-materials`).
+When the last change reads `applied`, compare the answer's `result` (one `designer_get_design_state` read when it has none) piece by piece with the plan. Fix only the piece that differs, with its own change. Then a few short sentences: what differs from the plan and why, and only what truly needs the person. Offer one next job, usually the job's materials (`set-materials`).
 
 ## Change a wall
 
@@ -153,7 +150,7 @@ A soffit, a slope, the standoff, a thickness and the catch change the drawing on
 
 **Let CabDesign do the sums.** A chain of lengths along a wall, what is left of a wall, a wall split into equal parts: `designer_calc` with the lengths in the person's own words ("144 in - 36 in - 24 in"), then say its answer. One length on its own needs no call.
 
-**Send and read back.** As in step 5: one change by its own tool, several as one `cabdesign_propose_steps` request with the name, soffit, slope, standoff, catch and delete steps last. Say it is waiting for their Yes in CabDesign on the Designer and end the turn. When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`, and compare each wall with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answered request says each step did.
+**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `result` (one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer says each step did.
 
 **Not in CabDesign yet, or not from here:**
 
@@ -167,7 +164,7 @@ For a change to cabinets that are already there, or a corner cabinet: a size, a 
 1. **Find the cabinet.** The person may name it by its tag (B3, U1), its `displayName` or what and where it is ("the sink base", "the drawer base left of the range"). Keep its `id`, its wall, `run_position` (1 at the wall's left end), `gap_mm` and sizes. Call it by its `displayName`. Two could fit, or none: ask which, naming the real ones. Never guess an id. A size or distance the person did not give is asked for, once.
 2. **Pick the tool.** Every length goes in millimeters.
    - **A size**: `designer_update_cabinet_dim`, `key` `width`, `height` or `depth`, and `value_mm`. One size per change. A size under the box's range is refused; one over its range is built with a note to check: pass the note on. A box sitting on this one moves with its height.
-   - **Slide it along the wall** ("6 inches to the right", "start it 3 inches off the left wall"): `designer_set_cabinet_gap`. `gap_mm` is the open space before it: from the cabinet before it in the same row, or from the wall's left end for the first. 0 puts it tight. To move it by a distance, add the distance to its `gap_mm` from the read (to the right) or take it off (to the left, never below 0). Every cabinet after it in that row moves the same distance: say which ones. To keep the next one where it is, take the same distance off its gap in the same request; that works only when its gap is at least that big. A run that starts at the corner takes no gap: never copy the hatched corner strip's width into a gap.
+   - **Slide it along the wall** ("6 inches to the right", "start it 3 inches off the left wall"): `designer_set_cabinet_gap`. `gap_mm` is the open space before it: from the cabinet before it in the same row, or from the wall's left end for the first. 0 puts it tight. To move it by a distance, add the distance to its `gap_mm` from the read (to the right) or take it off (to the left, never below 0). Every cabinet after it in that row moves the same distance: say which ones. To keep the next one where it is, take the same distance off its gap in the same job; that works only when its gap is at least that big. A run that starts at the corner takes no gap: never copy the hatched corner strip's width into a gap.
    - **The order** ("swap the sink base and the drawer base"): `designer_move_cabinet`, `direction` `earlier` (toward the wall's left end, facing it) or `later`, and `steps` (how many places; 1 when left out). Only the order changes: every box keeps its size and its own gap. Uppers and floor units are separate rows, and a corner cabinet stays in its corner.
    - **Center it** on a window, a door, a range or the middle of the wall: `designer_center_cabinet` with `center_on` in its Center on menu's words: `window`, `window #2`, `door`, `range` or `middle of the wall`. It slides the box by changing the gap before it, so the cabinets after it in that row move with it: say so. The menu's middle of the wall leaves out what is kept at the wall's ends (a corner cabinet's leg), so it can differ from the middle of the whole wall. A place where the box would be drawn through something is refused with the places the menu does offer: give those to the person.
    - **Widen it into the open space beside it** ("stretch it to the wall"): `designer_expand_cabinet`, `direction` `left` or `right`. It grows to the next cabinet, window, door or wall end on that side. A filler, end panel or appliance keeps its width and is refused.
@@ -179,9 +176,9 @@ For a change to cabinets that are already there, or a corner cabinet: a size, a 
    - **A new upper or top box over a cabinet**: `designer_add_cabinet` with `above_cabinet_id`, no `wall_id`, and its own sizes.
    - **A corner cabinet**: `designer_add_corner_cabinet`, `type` `cornerBase` (on the floor) or `cornerWall` (an upper), `corner_type` `blind` (the default), `diagonal` or `diagonalClipped`, and `wall_id`, the wall that STARTS at that corner (the corner is where it meets the wall before it). The first wall has no corner at its start, and the room needs two walls that meet. It is anchored to its corner, so add it before the other cabinets of the two runs it joins. It takes no size: set its sizes once it is there. Its blind panel width, door side or lazy susan: `edit-cabinet`.
    - **A cabinet on every empty wall**, to start a room fast: `designer_add_cabinet_to_each_wall` with `type` `base`, `wall`, `tall` or `shelving`. A wall that already has a cabinet is left alone. It takes no size: set each one's sizes once they are there.
-   - **Take one out**: `designer_delete_cabinet`, only for a cabinet the person named. Say its `displayName` in the same reply, so they know which box their Yes removes.
-3. **Send.** One change by its own tool; several as one request, as step 5 says. CabDesign works out a corner cabinet, a copy, a name, widening, merging, centering, filling a gap and deleting only on the Yes, so in a request of several steps those go after the others, except a corner cabinet, which still goes before the runs it joins. Give the person the `approve_url` when the answer has one, say it is waiting for their Yes in CabDesign on the Designer, and end the turn. A refusal comes back at once in CabDesign's own words (nothing was filed), or after the Yes as `failed` with the reason. Either way, say the reason in plain words and offer one change that fits.
-4. **Read it back.** When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`, and say where the cabinet is now and its size, from the read in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have.
+   - **Take one out**: `designer_delete_cabinet`, only for a cabinet the person named. Say its `displayName` and ask once before you send it, so they know which box the call removes.
+3. **Make it.** One change by its own tool; several as one `cabdesign_run_steps` job, as step 5 says. A corner cabinet goes before the runs it joins. A refusal comes back in CabDesign's own words (`failed`, and nothing was written): say the reason in plain words and offer one change that fits.
+4. **Read it back.** Check the answer's `result` (one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`.
 
 Not here yet. Say so, and send the person to CabDesign, on the Designer:
 
@@ -194,16 +191,16 @@ Not here yet. Say so, and send the person to CabDesign, on the Designer:
 For an island on its own: add one, size it, move it, turn it, rename it or take it out. Read the design first (step 1), then:
 
 1. **Find the island.** Each island in the read gives its `id`, `name`, width and depth (`w_display`, `d_display`), where its middle is (`x_display`, `y_display`), its angle (`rot_deg`) and its two `sides`, each with how many cabinets it holds. Call the island by its `name`. Two islands and no name given: ask which. No island: say so and offer to add one.
-2. **Pick the tool.** One request per change, every length in millimeters:
-   - **Add**: `designer_add_island`. It takes no size. No size given: send it anyway, say it starts at 1800 mm by 900 mm (in their unit), and ask what size they want; the size goes out after their Yes.
+2. **Pick the tool.** One call per change, every length in millimeters:
+   - **Add**: `designer_add_island`. It takes no size. No size given: send it anyway, say it starts at 1800 mm by 900 mm (in their unit), and ask what size they want; the size is set next.
    - **Size**: `designer_set_island_dim`, once with `key` `w_mm` for the width and once with `d_mm` for the depth. The width runs along its two sides, where the cabinets line up; the depth is front to back. Two sizes with no word for which is which: take the longer as the width and say so.
    - **Move**: `designer_move_island` takes where its middle goes, not a distance. To move it by a distance, add the distance to the read's `x_mm` (to the right on the floor plan) or `y_mm` (down the page) and send both numbers. A move toward a wall or a window: ask which way that is on the floor plan, unless the person said.
    - **Turn**: `designer_rotate_island` takes the angle it ends at, not the turn. To turn it by an amount, add the amount to `rot_deg` (past 359, take 360 off). A quarter turn is 90.
    - **Rename**: `designer_rename_island` with the name the person gave.
    - **Take out**: `designer_delete_island`. Every cabinet on both of its sides goes with it and leaves the cut list, so say how many in the same reply (the `sides` counts). If they want to keep those cabinets, do not send it.
-3. **Send.** Changes to an island that is already there go out together in one reply. A new island goes alone: say "waiting for your Yes in CabDesign" on the Designer and end the turn. When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`; the new island is the one the first read did not have. Then send its size, place, turn and name together.
-4. **Check the walkway.** After a move, a turn or a bigger size, ask the person to check the space around the island on the Designer's floor plan when they answer. No tool here measures it.
-5. **Read it back.** When the requests read `applied`, call `designer_get_design_state` once and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
+3. **Make it.** Changes to an island that is already there go out together in one reply. A new island goes alone first: its answer shows the new island, the one the first read did not have. Then make its size, place, turn and name together.
+4. **Check the walkway.** After a move, a turn or a bigger size, ask the person to check the space around the island on the Designer's floor plan. No tool here measures it.
+5. **Read it back.** When the changes read `applied`, check the answer's `result` (one `designer_get_design_state` read when it has none) and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
 
 Not here yet. Send the person to CabDesign, on the Designer, with the island selected on the floor plan:
 
@@ -213,4 +210,4 @@ Not here yet. Send the person to CabDesign, on the Designer, with the island sel
 
 ## What the Designer does
 
-Read [references/designer-facts.md](references/designer-facts.md) before the first request of a build. It says how the Designer's tools behave so a build is right the first time.
+Read [references/designer-facts.md](references/designer-facts.md) before the first change of a build. It says how the Designer's tools behave so a build is right the first time.

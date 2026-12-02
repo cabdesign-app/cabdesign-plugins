@@ -22,6 +22,20 @@ const front = JSON.parse(readFileSync(join(ROOT, 'scripts', 'front-door.json'), 
 const TOOLS = new Map(toolList.map((t) => [t.name, t]));
 const FRONT = new Set(front.tools.map((t) => t.name));
 const CORE = new Set(front.core);
+// card P4552: until the connector's lane 10 lands, the saved lists hold the names production serves, and the front door's pending_lane_10 note says
+// which new names the skills use: a renamed tool takes its old name's tier and place on the list, an added one the tier the note gives, and a leaving
+// name is refused. refresh-tools.mjs drops the note once it reads lane 10's list.
+const PENDING = front.pending_lane_10 || {};
+Object.entries(PENDING.renamed || {}).forEach(([now, was]) => {
+  if (TOOLS.has(now) || !TOOLS.has(was)) return;
+  TOOLS.set(now, { ...TOOLS.get(was), name: now });
+  if (CORE.has(was)) CORE.add(now);
+});
+Object.entries(PENDING.added || {}).forEach(([now, tier]) => {
+  if (!TOOLS.has(now)) TOOLS.set(now, { name: now, annotations: { readOnlyHint: tier === 'read', destructiveHint: tier === 'change' } });
+});
+const LEAVING = new Set(PENDING.leaving || []);
+const OLD_NAMES = new Set(Object.values(PENDING.renamed || {}));
 const RUN = { read: 'run_read', add: 'run_add', change: 'run_change' };
 // a backticked word is a tool when the server serves it, or when it is written like one (an area's prefix), which then has to be served
 const TOOL_LIKE = /^(?:(?:designer|cutlist|materials|hardware|outputs|shop|stack|cabdesign|catalog|quotes|feedback|account)_[a-z0-9_]+|list_projects|get_project|find_tools|run_read|run_add|run_change)$/;
@@ -47,6 +61,7 @@ function toolsNamed(text, file) {
   const seen = [];
   for (const m of text.matchAll(/`([a-z]+_[a-z0-9_]+)`/g)) {
     const n = m[1];
+    if (LEAVING.has(n) || OLD_NAMES.has(n)) { problems.push(file + ': names `' + n + '`, which ' + (LEAVING.has(n) ? 'leaves the connector' : 'is renamed') + ' with CabDesign card P4552 (lane 10)'); continue; }
     if (!TOOLS.has(n) && !FRONT.has(n)) {
       if (TOOL_LIKE.test(n)) problems.push(file + ': names `' + n + '`, which the CabDesign server does not offer');
       continue;
@@ -138,7 +153,7 @@ const gemini = [
   '',
   'The cabdesign MCP server connects you to the CabDesign account of the person who signed in: their cabinet designs, their material library, their cut lists and their StackDesign Systainer jobs.',
   '',
-  'You never change anything in CabDesign yourself. A tool that changes something files a request, and the person answers it in CabDesign with Yes or No, on the page that makes the change (a Designer change on the Designer, a materials change on the Materials page, a cut list change on the Cut List page). Read the outcome with `cabdesign_proposal_status`.',
+  'A tool that changes something makes the change in the person\'s CabDesign account in the same call and answers what it made, with a `change_id`: there is no request and no Yes to wait for. `cabdesign_undo_change` puts a change back, and `cabdesign_list_changes` lists what you changed.',
   '',
   frontRule,
   '',
@@ -168,5 +183,5 @@ if (existsSync(join(ROOT, 'commands'))) readdirSync(join(ROOT, 'commands')).forE
 
 console.log(summary.join('\n'));
 console.log('server tools known: ' + TOOLS.size + ' (' + CORE.size + ' listed by default, and the front door\'s ' + FRONT.size + ')');
-if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+if (problems.length) { console.error([...new Set(problems)].join('\n')); process.exit(1); }
 console.log(CHECK ? 'check: everything matches' : 'built: the tool tables, commands/*.toml and GEMINI.md');

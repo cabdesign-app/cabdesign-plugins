@@ -1,6 +1,6 @@
 # Feedback and bug reports (reference of the `requests-and-feedback` skill)
 
-Formerly the `feedback` skill; its command /cabdesign:feedback is now /cabdesign:requests-and-feedback. When to read this file: Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands. `feedback_submit_bug_report` and `feedback_submit_feedback` send it, as a request the person says Yes to in CabDesign, and `feedback_list_my_submissions` reads that list. Use when the person invokes /feedback, says something in CabDesign or this AI connection is wrong or broken, wants to report a bug, wants to send an idea, a wish, something confusing or praise to the CabDesign team, asks whether the team saw a report, what its status is or whether it was fixed, wants to take back or change a report they sent, or wants to change how they hear back about one.
+Formerly the `feedback` skill; its command /cabdesign:feedback is now /cabdesign:requests-and-feedback. When to read this file: Write a bug report or feedback for the CabDesign team from the conversation, ready for the person to send in CabDesign (the Report a bug button, or Send Feedback on the Feedback page) or by email, and tell them where they see what they sent and where each one stands. `feedback_submit_bug_report` and `feedback_submit_feedback` send it to the CabDesign team in the same call, once the person says yes in the chat, and the answer gives its ticket id; a sent one cannot be taken back. `feedback_list_my_submissions` reads that list. Use when the person invokes /feedback, says something in CabDesign or this AI connection is wrong or broken, wants to report a bug, wants to send an idea, a wish, something confusing or praise to the CabDesign team, asks whether the team saw a report, what its status is or whether it was fixed, wants to take back or change a report they sent, or wants to change how they hear back about one.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -9,15 +9,14 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `feedback_submit_bug_report` | `find_tools` with `feedback_submit_bug_report`, then `run_change` |
 | `feedback_submit_feedback` | `find_tools` with `feedback_submit_feedback`, then `run_change` |
 | `feedback_list_my_submissions` | `find_tools` with `feedback_list_my_submissions`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
 
-Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it as a request the person answers on the Feedback page in CabDesign, whose card shows exactly what is sent; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.
+Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it to the CabDesign team in the same call, so you show the person exactly what will be sent and ask once first, because a sent one cannot be taken back; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `feedback_list_my_submissions`, `cabdesign_proposal_status`
+- Reading: `feedback_list_my_submissions`
 - Sending: `feedback_submit_bug_report`, `feedback_submit_feedback`
 
 ## House rules
@@ -41,10 +40,10 @@ Something in CabDesign, or in this AI connection, that does not work as it shoul
 1. If the conversation already shows what went wrong, do not ask again. Otherwise ask one question: what were you doing, and what did CabDesign do instead?
 2. Write the report yourself from the conversation, in the three boxes Report a bug asks for. Use the person's own words and numbers where they gave them; never quiz them on it.
    - **What is the bug, in one line?** Short and plain, under 140 characters, like "Cut list prints the wrong door height".
-   - **What happened?** A few short sentences: what they did and what they saw, with the page and the project when known. When the problem came through this AI connection, add which AI app this is, the CabDesign tools you called, what they answered in their own words, and the `proposal_id` when a request was involved. Mark a guess at the cause as a guess.
+   - **What happened?** A few short sentences: what they did and what they saw, with the page and the project when known. When the problem came through this AI connection, add which AI app this is, the CabDesign tools you called, what they answered in their own words, and the `change_id` when a change was involved. Mark a guess at the cause as a guess.
    - **What did you expect to happen?** Only when the person said it or it is plain from what they said; otherwise leave it blank.
    - Leave out what the team does not need to understand the problem, such as their customers' names and prices. Never add a size, a number or a step the person did not give.
-3. Show the three boxes in one short block and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_bug_report` with `title`, `what_happened`, `expected` (only when step 2 has it) and `updates`. Say "waiting for your Yes in CabDesign" on the Feedback page, where the card shows exactly what is sent, and end the turn. When they say they answered, `cabdesign_proposal_status` once: on `applied` it shows on their Feedback page. They can also send it themselves in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report.
+3. Show the three boxes in one short block and ask once how they want to hear back, by email (`email`) or on cabdesign.app only (`site`), and whether to send it now: a sent report reaches the CabDesign team at once and cannot be taken back. Never pick it for them. When they say, send `feedback_submit_bug_report` with `title`, `what_happened`, `expected` (only when step 2 has it) and `updates`. Say what the answer says was sent, with its ticket id: it shows on their Feedback page. They can also send it themselves in CabDesign with Report a bug: paste each box, pick how they want updates, and press Send the report.
 4. When they cannot sign in or would rather email, give this link and ask them to paste the report into the email: `mailto:support@cabdesign.app?subject=<CabDesign bug: the one-line title, URL-encoded>`.
 5. When they want changes, revise and show it again. Then stop.
 
@@ -56,7 +55,7 @@ An idea, a wish, something confusing, or what worked well: anything that is not 
 
 1. If the conversation already shows what they want to say, do not ask again. Otherwise ask one question: what is the one thing that would make CabDesign better for you?
 2. Write one note in the person's own words, a few short sentences, under 2000 characters. Leave out their customers' names and prices. Never say a feature exists, is coming or is planned.
-3. Show the note and ask how they want to hear back: by email (`email`) or on cabdesign.app only (`site`). Never pick it for them. When they say, send `feedback_submit_feedback` with `message` (the note) and `updates`. Say "waiting for your Yes in CabDesign" on the Feedback page and end the turn; when they say they answered, `cabdesign_proposal_status` once. They can also send it themselves on the Feedback page in CabDesign: press Send Feedback at the top, paste the note, pick how they want to hear back, and press Send. It then shows on that page under What You Sent.
+3. Show the note and ask once how they want to hear back, by email (`email`) or on cabdesign.app only (`site`), and whether to send it now: sent feedback reaches the CabDesign team at once and cannot be taken back. Never pick it for them. When they say, send `feedback_submit_feedback` with `message` (the note) and `updates`. Say what the answer says was sent, with its ticket id. They can also send it themselves on the Feedback page in CabDesign: press Send Feedback at the top, paste the note, pick how they want to hear back, and press Send. It then shows on that page under What You Sent.
 4. When they cannot sign in or would rather email, give `mailto:support@cabdesign.app?subject=CabDesign%20feedback` and ask them to paste the note into the email.
 5. When they want changes, revise and show it again. Then stop.
 
@@ -88,4 +87,4 @@ No tool does these. Say so in one sentence and name the place:
 
 ## Done
 
-One sentence: what you sent and that it waits for their Yes on the Feedback page, or where each one stands. This reaches the team that builds CabDesign; it does not change anything in CabDesign or fix the problem, so say so if the person expects that. Then stop.
+One sentence: what you sent and its ticket id, or where each one stands. This reaches the team that builds CabDesign; it does not change anything in CabDesign or fix the problem, so say so if the person expects that. Then stop.

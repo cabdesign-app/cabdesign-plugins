@@ -1,6 +1,6 @@
 # Laminated panels (reference of the `materials` skill)
 
-Formerly the `laminated-panel` skill; its command /cabdesign:laminated-panel is now /cabdesign:materials. When to read this file: Laminated panels in CabDesign: a face (an HPL, laminate or wood veneer sheet), a core and a back made into one sheet the shop presses itself or buys pressed. From here: add the face sheets and the core boards the Laminated Panel Builder picks from, save a panel whose finished thickness and price the person already has, and glue two to four boards into a thicker finished end, top or bottom on one cabinet, each as a request the person approves in CabDesign. Building the panel from its layers, with its thickness and price worked out, is done on the Laminated Panel Builder page, and this skill says exactly how. Use when the person invokes /laminated-panel, asks to build, make, price or save a laminated panel, asks what HPL or veneer on a core costs a sheet, asks to add an HPL, laminate or veneer sheet to use as a face, asks to recalculate or change a saved panel, or asks for a thick end panel glued up from two or more boards. To put a panel on a job's parts use set-materials; for a whole HPL price list use import-supplier-pricing.
+Formerly the `laminated-panel` skill; its command /cabdesign:laminated-panel is now /cabdesign:materials. When to read this file: Laminated panels in CabDesign: a face (an HPL, laminate or wood veneer sheet), a core and a back made into one sheet the shop presses itself or buys pressed. From here: add the face sheets and the core boards the Laminated Panel Builder picks from, save a panel whose finished thickness and price the person already has, and glue two to four boards into a thicker finished end, top or bottom on one cabinet, each made in CabDesign at once. Building the panel from its layers, with its thickness and price worked out, is done on the Laminated Panel Builder page, and this skill says exactly how. Use when the person invokes /laminated-panel, asks to build, make, price or save a laminated panel, asks what HPL or veneer on a core costs a sheet, asks to add an HPL, laminate or veneer sheet to use as a face, asks to recalculate or change a saved panel, or asks for a thick end panel glued up from two or more boards. To put a panel on a job's parts use set-materials; for a whole HPL price list use import-supplier-pricing.
 
 Other jobs this file names, and where each one is now: `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -11,8 +11,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 
@@ -22,10 +23,10 @@ A laminated panel is one sheet made of three layers: Side A (the face), a core, 
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `materials_get_materials_state`, `designer_get_design_state`, `cabdesign_proposal_status`
-- A face sheet, a core board or a finished panel for the library, answered on the Materials Library page: `materials_add_material`
-- A library row's type changed, for example a sheet to a Laminate or Veneer Sheet, answered on the Materials Library page: `materials_update_material`
-- A finished end, top or bottom glued up from layers on one cabinet, answered on the Designer: `designer_set_applied_panels`
+- Reading: `list_projects`, `materials_get_materials_state`, `designer_get_design_state`, `cabdesign_get_change`
+- A face sheet, a core board or a finished panel for the library: `materials_add_material`, or several together as `materials_add_batch`
+- A library row's type changed, for example a sheet to a Laminate or Veneer Sheet: `materials_update_material`
+- A finished end, top or bottom glued up from layers on one cabinet: `designer_set_applied_panels`
 
 `designer_set_applied_panels` takes `id`, the saved design's id from `list_projects`, and `cabinet_id`, the cabinet's `id` from `designer_get_design_state`.
 
@@ -66,27 +67,27 @@ Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this pe
 
 - A row that is there is used, never added again.
 - Two rows that could fit: ask which, naming them with their thickness.
-- An HPL or veneer the person has as a `sheet` row: say the builder offers only Laminate or Veneer Sheet rows as a face, and offer to change its type: `materials_update_material` with `material_id` (the row's `id` from the read) and `fields` `type` `laminate`. Say once that the row is the shop's, so every project using it follows. Say "waiting for your Yes in CabDesign" on the Materials Library page and end the turn. After the Yes, call `materials_get_materials_state` once and say its type now.
+- An HPL or veneer the person has as a `sheet` row: say the builder offers only Laminate or Veneer Sheet rows as a face, and offer to change its type: `materials_update_material` with `material_id` (the row's `id` from the read) and `fields` `type` `laminate`. Say once that the row is the shop's, so every project using it follows. Then say its type now, from the answer (one `materials_get_materials_state` read when it does not show it).
 
 ### 3. Add a layer the builder needs
 
-Send `materials_add_material`, named the way the person names their rows of that kind (`naming`). The maker's decor code goes in `decor_code` and the supplier's item number in `sku`, never in the name.
+Call `materials_add_material`, named the way the person names their rows of that kind (`naming`). The maker's decor code goes in `decor_code` and the supplier's item number in `sku`, never in the name.
 
 - **A face**: `type` `laminate`, `thickness_mm` the sheet's own thickness, and its sheet size in `sheet_w_mm` and `sheet_l_mm`. Add `cost_per_sheet`, `manufacturer`, `supplier` and `color` only when the person gave them, and a maker's swatch in `swatch_url` only when you have the picture file itself, with `source_page`. `finish_sides`, `core_type`, `thickness_nominal` and `back_face` are for sheet goods only: leave them out of a face.
 - **A core**: `type` `sheet`, `thickness_mm` the board's real thickness (`thickness_nominal` only when it is called another size), `core_type`, the sheet size, and a price only when the person gave it.
 - When nobody gave the thickness or the sheet size, ask once before you send: the builder cannot use a layer without them. When nobody gave a price, send it without one and say the panel will read Not priced until the price is filled in on the Materials Library page.
-- Several missing layers: send one request for each, together in one reply.
+- Several missing layers: add them together as one `materials_add_batch`, with a new `idempotency_key`.
 
-Say "waiting for your Yes in CabDesign" on the Materials Library page, give the `approve_url` the answer carries when there is one, and end the turn. After the Yes, send them to the builder (step 5).
+Say what the answer says was added, by the name the library gives it. Then send them to the builder (step 5).
 
 ### 4. Save a panel whose numbers the person has
 
 For a panel the shop buys already pressed, or one whose finished thickness and price per sheet the person gives (a supplier's quote, or the builder's result they read out):
 
-1. Send `materials_add_material` with `type` `sheet`, `thickness_mm` the finished thickness they gave, the sheet size, `cost_per_sheet` their price, `core_type` the core, `finish_sides` (`one` or `both`), and `back_face` for a one-sided panel with a backer (its kind as they said it). Add `supplier`, `quote_ref` and `quote_date` when they gave them.
+1. Call `materials_add_material` with `type` `sheet`, `thickness_mm` the finished thickness they gave, the sheet size, `cost_per_sheet` their price, `core_type` the core, `finish_sides` (`one` or `both`), and `back_face` for a one-sided panel with a backer (its kind as they said it). Add `supplier`, `quote_ref` and `quote_date` when they gave them.
 2. A missing finished thickness or price is never worked out from the layers. Ask for it once, or offer the builder, which adds the layers up.
 3. Say once that it is saved as a plain sheet with no layers, so it never shows Layer Prices Changed or Recalculate; a panel made on the builder does.
-4. Say "waiting for your Yes in CabDesign" on the Materials Library page and end the turn.
+4. Say what the answer says was added, by the name the library gives it.
 
 ### 5. Send them to the builder
 
@@ -104,24 +105,22 @@ The builder is in CabDesign, not StackDesign. After they save, offer to put the 
 
 1. Call `list_projects` for the design's `id`, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag, and keep its `id`, its `applied_panels` and the `materials` and `library` ids.
 2. "Subside panel" means two things in CabDesign: a finished panel on the outside of the box, or the Subside Panel, the hidden inner side under one. When the person's words could mean either, ask which before you send anything.
-3. Send `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 to 4.
+3. Call `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 to 4.
    - The first layer is the face, cut from the job's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `library`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the job's applied panel material first (`set-materials`).
    - `joined` true bands the stack with one strip, so that edgebanding must be wider than the stack: say so in the same reply. `joined` false bands each layer on its own. Give it only as the person said it. `edgebanding_material_id` only when they named an edgebanding; left out, the cabinet's or the job's applied panel edgebanding is used.
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.
    - Each panel you give is set whole: carry over every field it already has in `applied_panels` that the person did not ask to change.
 4. In the same reply, say once that a thicker side panel makes the box between them narrower, unless the project keeps the box size.
-5. Say "waiting for your Yes in CabDesign" on the Designer and end the turn. After the Yes, say the panel's thickness as the answer or `designer_get_design_state` gives it, never your own sum of the boards.
+5. Say the panel's thickness as the answer's `result` (or `designer_get_design_state`) gives it, never your own sum of the boards.
 
 A corner cabinet, an appliance, a filler or an end panel takes no applied panel: say so and send nothing.
 
 ### 7. Read it back
 
-When they say they answered, call `cabdesign_proposal_status` once for each `proposal_id`.
+Read each answer's `status`.
 
-- `applied`: a new layer or panel: call `materials_get_materials_state` once and say in one sentence what was added, by the name the library gives it. A glued-up end: read `designer_get_design_state` once and say the panel as it reads.
-- `declined`: nothing changed. Ask what to change.
-- `failed`: say what stopped and why, from `outcome`, and give one next action.
-- `waiting`: still waiting for their Yes in CabDesign, and nothing has changed.
+- `applied`: a new layer or panel: say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `result` reads it (one `designer_get_design_state` read when it has none).
+- `failed`: nothing was written. Say what stopped and why, from `error.message`, and give one next action.
 
 ## Not done from here yet
 
@@ -136,4 +135,4 @@ No tool does these yet. Say so in one sentence and name the place in CabDesign:
 
 ## Done
 
-One sentence: which layer or panel is waiting for their Yes or was added, or which cabinet's end is glued up, by its name as CabDesign reads it. Offer one next job: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the job (`set-materials`).
+One sentence: which layer or panel was added, or which cabinet's end is glued up, by its name as CabDesign reads it. Offer one next job: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the job (`set-materials`).

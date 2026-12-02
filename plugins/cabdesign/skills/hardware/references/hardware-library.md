@@ -1,6 +1,6 @@
 # Hardware library (reference of the `hardware` skill)
 
-Formerly the `hardware-library` skill; its command /cabdesign:hardware-library is now /cabdesign:hardware. When to read this file: Keep the shop's CabDesign Hardware Library: find a part and read its price and specs, add a hinge, hinge plate, drawer slide, pull, knob, leg, shelf pin, connector, channel profile or channel cap, change a part's name, type, maker, SKU, price or product link, hide a part or show it again, or delete one. Each change goes to CabDesign as a request the person approves on the Hardware Library page. Use when the person invokes /hardware-library, asks what hardware they have saved or what a part costs, or asks to add, price, rename, hide or delete a hinge, slide, pull, knob, leg, shelf pin or other part in their hardware library. To put a part on cabinets use cabinet-hardware; to copy a maker's part from the shared CabDesign catalog use shared-catalog; for a job's hardware set or finish use countertop-and-hardware.
+Formerly the `hardware-library` skill; its command /cabdesign:hardware-library is now /cabdesign:hardware. When to read this file: Keep the shop's CabDesign Hardware Library: find a part and read its price and specs, add a hinge, hinge plate, drawer slide, pull, knob, leg, shelf pin, connector, channel profile or channel cap, change a part's name, type, maker, SKU, price or product link, hide a part or show it again, or delete one. Each change is made in the shop's library at once. Use when the person invokes /hardware-library, asks what hardware they have saved or what a part costs, or asks to add, price, rename, hide or delete a hinge, slide, pull, knob, leg, shelf pin or other part in their hardware library. To put a part on cabinets use cabinet-hardware; to copy a maker's part from the shared CabDesign catalog use shared-catalog; for a job's hardware set or finish use countertop-and-hardware.
 
 Other jobs this file names, and where each one is now: `cabinet-hardware` is `hardware`, references/cabinet-hardware.md; `countertop-and-hardware` is `hardware`, references/countertop-and-hardware.md; `cut-list` is `cut-list`, references/cut-list.md; `shared-catalog` is `materials`, references/shared-catalog.md.
 
@@ -10,13 +10,13 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
 | `hardware_set_hardware_hidden` | `find_tools` with `hardware_set_hardware_hidden`, then `run_change` |
 | `hardware_delete_hardware` | `find_tools` with `hardware_delete_hardware`, then `run_change` |
 | `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 The Hardware Library in CabDesign holds every part the shop buys, each with its name, type, maker, SKU, price and specs. Hardware sets and the Cabinet Editor pick parts from it. This job finds parts and adds, changes, hides and deletes them.
 
@@ -24,7 +24,7 @@ The Hardware Library in CabDesign holds every part the shop buys, each with its 
 
 Call only these CabDesign tools:
 
-- Reading: `hardware_search_hardware`, `hardware_get_hardware_state`, `cabdesign_proposal_status`
+- Reading: `hardware_search_hardware`, `hardware_get_hardware_state`
 - Adding a part: `hardware_add_hardware`
 - Changing a part: `hardware_update_hardware`
 - Hiding a part or showing it again: `hardware_set_hardware_hidden`
@@ -48,7 +48,7 @@ The house rules in SKILL.md apply.
 - **Changing a slide to another type** clears its slide specs, as it does on the page.
 - **A hidden part** is left out when hardware is picked for a project, and still works on any job already using it. The reads from here leave hidden parts out; `hiddenCount` says how many there are.
 - **A deleted part** no longer appears when hardware is picked for a project. No tool brings it back.
-- **The person answers on the Hardware Library page.** The change is made there when they say Yes, and it saves to the account in the background.
+- **A change is written at once.** The answer gives the row as written (id, name, `updated_at`), and an open Hardware Library page picks the change up within seconds.
 
 ## Steps
 
@@ -61,9 +61,9 @@ The house rules in SKILL.md apply.
 - A question about a price or a spec: answer from the row, `priceDisplay` and `specSummary` as written. A price or a spec that is not set is said to be not set, never a typical value.
 - A read that says there is no saved Designer design yet: pass it on. The library is read through a saved design, so the person saves one in CabDesign first.
 
-### 2. Send the request
+### 2. Make the change
 
-When the person named the part and every value, send without asking first: their Yes in CabDesign is the check.
+When the person named the part and every value and asked for the change, make it without asking first: the answer and one read are the check, and Undo is one call.
 
 - **Add a part**: search first by its SKU and by one word of its name, so the library does not get the same part twice. Two empty searches here mean the part is not there yet: go on and add it.
   - Already there as the shop's own: change that one instead (below).
@@ -71,26 +71,25 @@ When the person named the part and every value, send without asking first: their
   - Not there: `hardware_add_hardware` with `name` and hardware_type, plus `manufacturer`, `sku`, `unit_price` and `product_url` only when the person gave them. Write the name the way the person said it, or the way their own rows are named; the maker's part number goes in `sku`.
   - For a slide, say once that its lengths, clearances and depth are typed in its drawer on the Hardware Library page.
   - A price for a box or a pack: ask once for the price of one piece (of a pair, for a slide).
-  - Several parts from a quote or an invoice the person hands you: one add per line, each name, SKU and price exactly as printed, all sent together in one reply. A cell you cannot read is asked about. A long list goes in faster with Import CSV on the Hardware Library page.
+  - Several parts from a quote or an invoice the person hands you: one add per line, each name, SKU and price exactly as printed, all in one `cabdesign_run_steps` job with a new `idempotency_key`. A cell you cannot read is asked about. A long list goes in faster with Import CSV on the Hardware Library page.
 - **Change a part**: `hardware_update_hardware` with hardware_id and only the fields that change, each as the person said it. Only the shop's own parts. Before changing a slide to another type, say its slide specs will be cleared.
-- **Hide a part, or show it again**: `hardware_set_hardware_hidden` with hardware_id and `hidden` true to hide it, false to show it again. Only the shop's own parts, and check the row's `hidden` first: a part already hidden, or already shown, is refused. When the person wants a part out of the way but may need it again, hide it rather than delete it. To show a part again you need its hardware_id, and the reads from here do not list hidden parts: use the id from a hide request earlier in this conversation, or else the person does it on the page (see "What no tool does yet").
-- **Delete a part**: `hardware_delete_hardware` with hardware_id, one request per part, naming the part with its maker and SKU in your reply. Only the shop's own parts.
+- **Hide a part, or show it again**: `hardware_set_hardware_hidden` with hardware_id and `hidden` true to hide it, false to show it again. Only the shop's own parts, and check the row's `hidden` first: a part already hidden, or already shown, is refused. When the person wants a part out of the way but may need it again, hide it rather than delete it. To show a part again you need its hardware_id, and the reads from here do not list hidden parts: use the id from a hide earlier in this conversation, or else the person does it on the page (see "What no tool does yet").
+- **Delete a part**: `hardware_delete_hardware` with hardware_id, one change per part. Name the part with its maker and SKU and ask once before sending, unless the person already named it. Only the shop's own parts.
 
-Requests that do not need each other's answers go out together in one reply. A change to a part you just asked to add needs that part's id: send the add alone and end the turn.
+Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`. A change to a part you just added needs that part's id, which the add's answer gives (its step's `ids`): make the add first, then the change.
 
-Say "waiting for your Yes in CabDesign" on the Hardware Library page, pass on the link the answer gives (`approve_url`), and end the turn.
+Say what the answer says was made, and pass on every line of `warnings`.
 
 ### 3. Read it back
 
-When they say they answered, `cabdesign_proposal_status` once for each `proposal_id`.
+Check the answer: its `status`, its steps' notes and its `warnings`.
 
-- `applied`: say what each step's note says. A new part's hardware_id is in its step of the outcome. Then `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why, in its own words (a built-in part, a part already hidden, an id the library does not hold).
+- `applied`: say what each step's note says. A new part's hardware_id is in its step of the answer. Then `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again.
+- `failed`: nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold), fix that step and send the whole job again with a new key.
 
 ## Where to drill for a hinge
 
-For "where do I drill for a Blum hinge" or "which hinge and plate does this door take": `hardware_hinge_calculator` works out the Hinge Calculator (Salice or Blum). It reads and changes nothing, so nothing waits for a Yes. Send only what the person gave:
+For "where do I drill for a Blum hinge" or "which hinge and plate does this door take": `hardware_hinge_calculator` works out the Hinge Calculator (Salice or Blum). It reads and changes nothing. Send only what the person gave:
 
 - `brand` (`salice` or `blum`; left out, Salice), `overlay` (`full`, `half` or `inset`), `doors` (1 or 2), `hinge_side` and `hinges`.
 - `measure` `carcass` with `carcass_width_mm` and `carcass_height_mm`, or `measure` `door` with `door_width_mm` and `door_height_mm`. The reveals and the side panel, partition and door thicknesses go in millimeters too.
@@ -119,4 +118,4 @@ Say in one sentence that it cannot be done from here yet, and name the place in 
 
 ## Done
 
-One sentence: what was asked for in the library, and that it waits for the person's Yes, or what the library holds now. Offer one next job, usually pointing a job at a hardware set (`countertop-and-hardware`).
+One sentence: what the library holds now. Offer one next job, usually pointing a job at a hardware set (`countertop-and-hardware`).

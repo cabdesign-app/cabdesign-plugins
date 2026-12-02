@@ -1,6 +1,6 @@
 # Set a project up like earlier projects (reference of the `get-started` skill)
 
-Formerly the `setup-from-earlier` skill; its command /cabdesign:setup-from-earlier is now /cabdesign:get-started. When to read this file: Set a CabDesign project up the way the person's earlier projects were set up: read what their own saved projects agree on (the box board, box joinery, toe kick and the other Project Setup choices), or what one project they name was set up with, show it row by row, and send the rows as one request they approve in CabDesign. Use when the person invokes /setup-from-earlier, says set it up like my last job, like the Smith kitchen, the way I usually do, the same as before, or asks how they usually set up a project. For one board use set-materials; for walls and cabinets use design-room.
+Formerly the `setup-from-earlier` skill; its command /cabdesign:setup-from-earlier is now /cabdesign:get-started. When to read this file: Set a CabDesign project up the way the person's earlier projects were set up: read what their own saved projects agree on (the box board, box joinery, toe kick and the other Project Setup choices), or what one project they name was set up with, show it row by row, and make the rows in CabDesign in one call. Use when the person invokes /setup-from-earlier, says set it up like my last job, like the Smith kitchen, the way I usually do, the same as before, or asks how they usually set up a project. For one board use set-materials; for walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -10,16 +10,15 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_account_setup` | `find_tools` with `designer_get_account_setup`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `designer_apply_setup_changes` | `find_tools` with `designer_apply_setup_changes`, then `run_change` |
 
-Read how the person's own projects were set up, show them the settings in their words, and send the ones that can go as ONE request they answer in CabDesign.
+Read how the person's own projects were set up, show them the settings in their words, and make the ones that can go in ONE call.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_account_setup`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_account_setup`
 - The change: `designer_apply_setup_changes`
 
 Both Designer tools take `id`, the saved design's id from `list_projects`, and an optional `project_id`. Leave `project_id` out: it is the project the person last had open in CabDesign, and that is the project being set up.
@@ -34,17 +33,17 @@ The house rules in SKILL.md apply.
 
 - **With `id` only:** what their earlier projects agree on. A setting counts only when two or more projects chose the same value; `rule` gives the exact bar. `projects` names the earlier projects it read, newest first, each with its `design_id`, title, last saved day and cabinets. `left_out` names projects it skipped and why. The project being set up is never one of its own examples.
 - **With `from_design_id`:** what ONE project was set up with that this project does not hold yet. `source` names that project. The `design_id` comes from the `projects` list of the read with `id` only; the `id` that `list_projects` gives is a different id.
-- **Each row of `offers`:** `id` (what the request takes), `what` and `value` (in the person's words and unit), `from` and `agree` (the projects behind it), `ready`, `pre_checked`, and when they apply: `why_not`, `this_project_now` (the value this project holds now, which the row would replace), `needs_kind` (depends on the kind of job), `set_by_hand`, `other_projects`, shop_standard_says.
+- **Each row of `offers`:** `id` (what the call takes), `what` and `value` (in the person's words and unit), `from` and `agree` (the projects behind it), `ready`, `pre_checked`, and when they apply: `why_not`, `this_project_now` (the value this project holds now, which the row would replace), `needs_kind` (depends on the kind of job), `set_by_hand`, `other_projects`, shop_standard_says.
 - **`note`** says when there is nothing to learn from: no other projects, none with cabinets yet, or a named project left as it started.
 
-## What can be sent from here
+## What can be made from here
 
-- `designer_apply_setup_changes` files ONE request with every row in it. From outside CabDesign, the request is always worked out with what the earlier projects agree on (the read with `id` only), whatever was read last.
+- `designer_apply_setup_changes` makes every row in ONE call. From outside CabDesign, the change is always worked out with what the earlier projects agree on (the read with `id` only), whatever was read last.
 - **A row of the read with `id` only** can be sent when it is `ready`.
 - **A row of one named project** can be sent only when the read with `id` only holds a `ready` row with the same `id` and the same `value`. Any other row of that project would be refused ("no row called ...") or would set the value the other projects agree on instead. Never send it from here.
 - **A row that is not `ready`** is never sent: its `why_not` says why.
-- The card in CabDesign reads "Set this project up like your earlier projects?" and lists each row with its value and the projects it came from. The answer's `preview` is that card's words.
-- On the person's Yes, the request changes exactly what the card shows, in one undo step. It never changes the shop's saved standards or any other project. A row the project already holds is skipped. A board row moves only the parts it names, and the answer says which parts that followed it were set back.
+- CabDesign's own AI Designer asks "Set this project up like your earlier projects?" and lists each row with its value and the projects it came from. From here the rows go in one call, with the values you showed the person.
+- The call changes exactly the rows you send, as one change with one Undo. It never changes the shop's saved standards or any other project. A row the project already holds is skipped. A board row moves only the parts it names, and the answer says which parts that followed it were set back.
 
 ## What is not done from here yet
 
@@ -64,7 +63,7 @@ Call `list_projects`. The person's Designer projects are in a row whose `tool` i
 
 ### 2. Read what the earlier projects agree on
 
-Call `designer_get_account_setup` with `id` only. Make this read first even when the person names one project: it lists the projects with their `design_id`, and it is the read a request from here is worked out with. Do not pass `job_kind` or `job_kinds`: a request from here is worked out without them, so rows read with them may not match it.
+Call `designer_get_account_setup` with `id` only. Make this read first even when the person names one project: it lists the projects with their `design_id`, and it is the read a call from here is worked out with. Do not pass `job_kind` or `job_kinds`: a call from here is worked out without them, so rows read with them may not match it.
 
 - The project the person wants set up is named in `projects` or `left_out`: the read was made on another project. Ask them to open the project they mean in CabDesign, then say again. End the turn.
 - `note` says there is nothing to learn from: say so in one sentence. Offer `set-materials` for the job's boards; the rest is set in Project Setup on the Designer page. Stop.
@@ -88,20 +87,19 @@ One short line per row, in the person's unit: `what`: `value`, and where it came
 - **Rows that are not ready:** `what` and `why_not`, and where to do them (above).
 - A row with `this_project_now` replaces a value this project already has: say both values.
 
-If the person only asked how they usually set up, stop here and offer to send the rows. If they asked to set the project up, send in the same turn: their Yes in CabDesign is the check.
+If the person only asked how they usually set up, stop here and offer to make the rows. If they asked to set the project up, make them in the same turn, unless a row replaces a value this project already holds: then say both values and ask once.
 
-### 5. Send one request
+### 5. Make the change
 
-Call `designer_apply_setup_changes` once, with `id` and `rows`: the `id` of every row to send. Read the answer's `preview` and check every value on it is the one you meant. A value that differs: say so before the person answers. A refusal names each row and why, and nothing was filed: say it and give one next action.
+Call `designer_apply_setup_changes` once, with `id` and `rows`: the `id` of every row to send. Read the answer and check every value in it is the one you meant. A value that differs: say so, and offer to put it back with Undo. A refusal names each row and why, and nothing was written: say it and give one next action.
 
-Say "waiting for your Yes in CabDesign" on the Designer, and give the request's `approve_url` when the answer holds one. Then name, in one line, anything left for the person to do in CabDesign. End the turn.
+Say what the answer says was set. Then name, in one line, anything left for the person to do in CabDesign.
 
-### 6. After they answer
+### 6. After it is made
 
-When they say they answered, call `cabdesign_proposal_status` once.
+Check the answer against what the person asked.
 
 - `applied`: one sentence on what this project is now set up with.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why, from `outcome`, and give one next action.
+- `failed`: nothing was written; say the step and its `error.message`, and give one next action.
 
 Offer one next job, usually the walls and cabinets (`design-room`) or the job's boards (`set-materials`).

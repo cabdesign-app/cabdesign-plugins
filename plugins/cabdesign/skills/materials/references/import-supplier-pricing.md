@@ -9,20 +9,20 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | Tool | How to call it |
 | --- | --- |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
-| `materials_propose_batch` | `find_tools` with `materials_propose_batch`, then `run_change` |
+| `cabdesign_get_change` | directly (on your list) |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
 | `materials_add_materials_from_csv` | `find_tools` with `materials_add_materials_from_csv`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
 
-Bring a supplier's whole price list into the shop's material library, every product at its own printed price, as requests the person approves in CabDesign. Every price, code and size comes from the sheet or from the person. Nothing here assumes a maker, a supplier or a tier layout: read the sheet you were given.
+Bring a supplier's whole price list into the shop's material library, every product at its own printed price, each batch made in CabDesign at once. Every price, code and size comes from the sheet or from the person. Nothing here assumes a maker, a supplier or a tier layout: read the sheet you were given.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `materials_get_materials_state`, `cabdesign_proposal_status`
-- Changing: `materials_propose_batch`, `materials_add_materials_from_csv`, `materials_update_material`, `materials_attach_material_look`
+- Reading: `materials_get_materials_state`, `cabdesign_get_change`
+- Changing: `materials_add_batch`, `materials_add_materials_from_csv`, `materials_update_material`, `materials_attach_material_look`
 
 ## House rules
 
@@ -31,14 +31,14 @@ The house rules in SKILL.md apply.
 ## What CabDesign enforces
 
 - A material's `type` decides which parts it can build. A `sheet` can be a cabinet box, a back, a door or a drawer part. Edgebanding (`banding`), a `countertop` and a `hardware` finish are never a part's board.
-- A price goes in only as the sheet prints it, and every price asks the person first.
-- The price sheet tools inside CabDesign read only a sheet attached inside CabDesign. From here you read the sheet yourself and send the rows.
+- A price goes in only as the sheet prints it, and you ask the person before you change a price.
+- The price sheet tools inside CabDesign read only a sheet attached inside CabDesign. From here you read the sheet yourself and add the rows.
 
 ## Steps
 
 ### 1. Read the library first
 
-Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this person names their rows, kind by kind), its `fields` (where each fact goes) and every row, which you need for the duplicate check. Read the `type` values that `materials_propose_batch` accepts, and the number of rows one batch takes.
+Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this person names their rows, kind by kind), its `fields` (where each fact goes) and every row, which you need for the duplicate check. Read the `type` values that `materials_add_batch` accepts, and the number of rows one batch takes.
 
 ### 2. Read the sheet
 
@@ -53,7 +53,7 @@ Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this pe
 - **Price as printed.** Use the per-sheet price for a sheet and the per-roll price for edgebanding. If the list prints only a per-square-foot or per-foot price, ask whether to leave the price blank. Never multiply it out yourself.
 - **Blank stays blank.** A blank cell, "call" or "special order" with no figure gets no price. The `note` says what is missing.
 - If the list does not say which product comes in which format, ask once whether to add every format of its tier or only the ones they buy.
-- Before you send anything, ask one grouped set of questions for the facts the sheet leaves out: actual thickness, core, faces, edgebanding material. Say how many rows you will send, by maker and kind, and how many have a price.
+- Before you add anything, ask one grouped set of questions for the facts the sheet leaves out: actual thickness, core, faces, edgebanding material. Say how many rows you will add, by maker and kind, and how many have a price.
 
 ### 4. Name the rows their way
 
@@ -72,22 +72,22 @@ Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this pe
 ### 6. Swatches, found by code
 
 - With your own web tools, find each product on its **maker's own site** by its code. Use a picture only when the page names that same code. Never use a near match by color name.
-- Put the picture file's own address (a JPEG, PNG or WebP) in the row's `look.image_url`, with the page in `look.source_page`. Every row of the same product shares that picture: each thickness, its edgebanding and its laminate.
+- Put the picture file's own address (a JPEG, PNG or WebP) in the row's `look.image_url`, with the page in `look.source_page`. Every row of the same product shares that picture: each thickness, its edgebanding and its laminate. CabDesign resizes and stores the picture in the same call.
 - If you find no swatch, leave `look` out and list the product. A picture for a row already in the library goes through `materials_attach_material_look`.
 
 ### 7. Duplicates
 
-Check each row against the library. A row is a duplicate when it has the same name, the same `sku`, or the same maker, product, thickness, faces and core under another name. Leave each duplicate out of the batch and name it. Ask whether their row should take the new price. If yes, use `materials_update_material` (every price change asks the person).
+Check each row against the library. A row is a duplicate when it has the same name, the same `sku`, or the same maker, product, thickness, faces and core under another name. Leave each duplicate out of the batch and name it. Ask whether their row should take the new price. If yes, use `materials_update_material` (they have just said yes to that price).
 
-### 8. Send in batches, smallest first
+### 8. Add in batches, smallest first
 
-- One `materials_propose_batch` per maker or per kind. Each gets a one-line `summary` naming the supplier and the quote, and holds no more rows than a batch takes. Each row carries a `ref`, its `type`, its `thickness_mm` (always), its sizes in millimeters, its `sku`, `manufacturer`, `supplier`, `quote_ref`, `quote_date`, its price as printed, and a `note` with the tier, the size as printed and anything still missing.
-- Send the smallest batch first and say "waiting for your Yes in CabDesign" on the Materials page. When they say they answered: call `cabdesign_proposal_status` once, compare each name with its `nearest_rows`, then send the rest the same way.
+- One `materials_add_batch` per maker or per kind. Each gets a one-line `summary` naming the supplier and the quote, a new `idempotency_key`, and holds no more rows than a batch takes. Each row carries a `ref`, its `type`, its `thickness_mm` (always), its sizes in millimeters, its `sku`, `manufacturer`, `supplier`, `quote_ref`, `quote_date`, its price as printed, and a `note` with the tier, the size as printed and anything still missing.
+- Add the smallest batch first. The answer gives each row written, with its id and its `nearest_rows`: compare each name with them, correct a name that does not read like theirs with `materials_update_material`, then add the rest the same way, each batch with its own new key.
 - If the person hands you a CSV already in CabDesign's own Export CSV columns, send its text unchanged with `materials_add_materials_from_csv`.
 
 ### 9. Read it back
 
-After the last batch reads `applied`, call `materials_get_materials_state` once. Check that the counts match what you sent. Say in one sentence what was added, what is waiting on a price, and which swatches are missing.
+After the last batch answers `applied`, call `materials_get_materials_state` once. Check that the counts match what you sent. Say in one sentence what was added, what is waiting on a price, and which swatches are missing.
 
 ## Done
 

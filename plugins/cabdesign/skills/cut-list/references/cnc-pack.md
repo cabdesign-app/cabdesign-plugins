@@ -1,6 +1,6 @@
 # The CNC shop pack, the prints and the exports (reference of the `cut-list` skill)
 
-Formerly the `cnc-pack` skill; its command /cabdesign:cnc-pack is now /cabdesign:cut-list. When to read this file: Prepare the CNC shop pack for a CabDesign cut list: one zip with a layered DXF for every sheet and part, an SVG of every sheet, the parts, holes and labels lists and a README, for the shop that owns the CNC machine to bring into its own CAM software. Also print the cut list, the part labels, the offcut labels or the sheet diagrams from the Cut List page, and save the DXF, SVG or CSV export of the layout, each as a request the person approves on the Cut List page. Use when the person invokes /cnc-pack or asks for CNC files, DXF or SVG files, the shop pack, drilling or hole files, files for a CNC shop, the cut list as a CSV file, or to print the cut list, its labels or the sheets.
+Formerly the `cnc-pack` skill; its command /cabdesign:cnc-pack is now /cabdesign:cut-list. When to read this file: Prepare the CNC shop pack for a CabDesign cut list: one zip with a layered DXF for every sheet and part, an SVG of every sheet, the parts, holes and labels lists and a README, for the shop that owns the CNC machine to bring into its own CAM software. Also print the cut list, the part labels, the offcut labels or the sheet diagrams from the Cut List page, and make the DXF, SVG or CSV export of the layout, each answered as a file to download (nothing opens on the person's page). Use when the person invokes /cnc-pack or asks for CNC files, DXF or SVG files, the shop pack, drilling or hole files, files for a CNC shop, the cut list as a CSV file, or to print the cut list, its labels or the sheets.
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `quote` is `quote-and-reports`, references/quote.md.
 
@@ -9,22 +9,21 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | Tool | How to call it |
 | --- | --- |
 | `list_projects` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
 | `cutlist_download_cnc_pack` | `find_tools` with `cutlist_download_cnc_pack`, then `run_change` |
 | `cutlist_download_exports` | `find_tools` with `cutlist_download_exports`, then `run_change` |
 | `cutlist_print` | `find_tools` with `cutlist_print`, then `run_change` |
 
-Have CabDesign save the shop pack for the current layout to the person's computer, and tell them what is in it. For a print, or a DXF, SVG or CSV file, send the request that does what the Cut List page's own button does. The person says yes on the Cut List page.
+Have CabDesign make the shop pack for the current layout, answered as a file to download, and tell the person what is in it. For a print, or a DXF, SVG or CSV file, call the tool that does what the Cut List page's own button does; it answers the file the same way.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `cabdesign_proposal_status`
+- Reading: `list_projects`
 - Changing: `cutlist_generate_layout`, `cutlist_download_cnc_pack`, `cutlist_download_exports`, `cutlist_print`
 
-Every one of the four takes `id`: the saved cut list project's id from `list_projects`, the row whose `module` is `cut-list-project`. Never send a Designer design's id there. The Cut List page opens that project when the person answers.
+Every one of the four takes `id`: the saved cut list project's id from `list_projects`, the row whose `module` is `cut-list-project`. Never send a Designer design's id there. Nothing opens on the person's page.
 
 ## House rules
 
@@ -36,42 +35,42 @@ The house rules in SKILL.md apply.
 - It is for the shop that owns the CNC machine, to bring into its own CAM software. It is not a program for one machine; never call it one.
 - Every part is drawn from the face that is drilled, and that face goes up: sides from the inside, doors from the back, left and right parts already the right way round.
 - The 32 mm holes, the hinge cups and the hinge plate screws are drawn. A hole with no depth set is on its own `_ZNOTSET` layer, never guessed: tell the person to check that layer with their CNC shop before anything is cut.
-- Saving the pack changes nothing in the project.
+- Making the pack changes nothing in the project.
 
 ## Steps: the shop pack
 
 ### 1. Find the cut list
 
-The pack is made from the layout on the Cut List page. Call `list_projects` and take the row whose `module` is `cut-list-project` and whose `title` is the name the person gave. A Designer design and its cut list are two rows and often share a name: use the cut list's row. When two cut list rows fit, ask once which, naming each with the day it last changed. When none fits, the design was never sent to the cut list: run the `cut-list` skill first.
+The pack is made from the cut list project's layout. Call `list_projects` and take the row whose `module` is `cut-list-project` and whose `title` is the name the person gave. A Designer design and its cut list are two rows and often share a name: use the cut list's row. When two cut list rows fit, ask once which, naming each with the day it last changed. When none fits, the design was never sent to the cut list: run the `cut-list` skill first.
 
 ### 2. Make sure the layout is current
 
-The layout the person has open on the Cut List page is the one the pack is made from, and whether it is current cannot be read from here. It is current when it was generated after the last change to the design, the parts, the Sheet Stock or the Layout Options.
+The pack is made from the project's current layout, and whether that layout is up to date cannot be read from here. It is up to date when it was generated after the last change to the design, the parts, the Sheet Stock or the Layout Options.
 
 - The person already said it is current: go on to step 3.
-- They said something changed since, or they say no or are not sure when you ask once: send `cutlist_generate_layout` with the `id` first. If the sheets carry hand moves, the new layout replaces them, and CabDesign's card says so. Say "waiting for your Yes in CabDesign" on the Cut List page and end the turn. Do not ask for the pack in the same turn.
+- They said something changed since, or they say no or are not sure when you ask once: call `cutlist_generate_layout` with the `id` first. If the sheets carry hand moves, the new layout replaces them: say so. Then go on to step 3.
 
-When they say they answered, `cabdesign_proposal_status` once, and go on when it reads `applied`.
+Go on when it reads `applied`.
 
-### 3. Ask for the pack
+### 3. Make the pack
 
-Call `cutlist_download_cnc_pack` with the `id`. Tell the person to answer it in CabDesign with the project open on the Cut List page (the request's link opens that page): on their Yes, CabDesign saves the zip to their computer. Say "waiting for your Yes in CabDesign" and end the turn.
+Call `cutlist_download_cnc_pack` with the `id`. The answer is the zip itself, inline or as a link to download: give the person the link. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it.
 
 ### 4. Confirm
 
-When they say they answered, `cabdesign_proposal_status` once. On `applied`, say in one or two sentences that the zip was saved to their computer, what is in it, and to check the `_ZNOTSET` layer if it has anything on it. On `failed`, say which step stopped and why, with one next action.
+Say in one or two sentences that the zip is ready to download (with its link), what is in it, and to check the `_ZNOTSET` layer if it has anything on it. On `failed`, nothing was made: say its `error.message`, with one next action.
 
 ## Steps: prints and the other exports
 
-A print and an export change nothing in the project. Each is a request: on the person's Yes, the Cut List page opens its print view, or saves the file to their computer.
+A print and an export change nothing in the project. Each answers the file itself: the print view, or the export, inline or as a link to download. Nothing opens on the person's page.
 
 ### 1. Find the cut list
 
 As step 1 above, for the `id`.
 
-### 2. Pick the request
+### 2. Pick the tool
 
-| The person wants | Send |
+| The person wants | Call |
 | --- | --- |
 | The cut list on paper | `cutlist_print` with `what` `cut_list` |
 | A sticker label for every part | `cutlist_print` with `what` `labels` |
@@ -81,17 +80,17 @@ As step 1 above, for the `id`.
 | An SVG drawing of the nested sheets | `cutlist_download_exports` with `format` `svg` |
 | The cut list as a CSV file | `cutlist_download_exports` with `format` `csv` |
 
-- **The DXF and the SVG** are made from the layout, so it has to be current: ask as in step 2 of the shop pack, and send `cutlist_generate_layout` first when it is not. The CSV is the Cut List tab's own and needs no layout.
+- **The DXF and the SVG** are made from the layout, so it has to be current: ask as in step 2 of the shop pack, and call `cutlist_generate_layout` first when it is not. The CSV is the Cut List tab's own and needs no layout.
 - **A print that needs a layout** (the sheet diagrams do): when there is none, CabDesign answers in the page's own words. Pass them on, and offer to lay out the sheets (`cut-list`).
-- **One request for each thing**, sent together in one reply when the person wants several ("the DXF and the SVG"), and say how many are waiting. The shop pack holds a DXF and an SVG of every sheet too: say so once when the person wants the sheet drawings, and send `cutlist_download_cnc_pack` only when they ask for the pack.
+- **One call for each thing**, made together in one reply when the person wants several ("the DXF and the SVG"), and give each link. The shop pack holds a DXF and an SVG of every sheet too: say so once when the person wants the sheet drawings, and call `cutlist_download_cnc_pack` only when they ask for the pack.
 
-### 3. Wait for the Yes
+### 3. Give the files
 
-Say "waiting for your Yes in CabDesign" on the Cut List page, with the `approve_url` the answer carries, and end the turn. When they say they answered, `cabdesign_proposal_status` once for each request. On `applied`, say in one sentence that the print view opened, or that the file was saved to their computer. A refusal says why: pass it on in its words.
+Give the person each link the answers carry, in one sentence each: the print view, or the file to download. Nothing opens on their page. A refusal says why: pass it on in its words, and nothing was made.
 
 ## Not done from here
 
-Two things on those prints are the page's own settings, not part of a request. Say so in one sentence and name the place on the Cut List page:
+Two things on those prints are the page's own settings, not part of a call. Say so in one sentence and name the place on the Cut List page:
 
 | The person wants | Where they do it on the Cut List page |
 | --- | --- |

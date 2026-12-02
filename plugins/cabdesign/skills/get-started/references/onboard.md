@@ -1,6 +1,6 @@
 # CabDesign onboarding (reference of the `get-started` skill)
 
-Formerly the `onboard` skill; its command /cabdesign:onboard is now /cabdesign:get-started. When to read this file: First run with CabDesign: check the connection, explain that every change waits for the person's Yes in CabDesign, pick a saved project, read it, and offer one next job (design a room, set materials, build the cut list, or a StackDesign cabinet). Use when the person invokes /onboard, connects CabDesign for the first time, or asks to get started, set up, or see what CabDesign can do. For one job the person already named, use that job's skill instead.
+Formerly the `onboard` skill; its command /cabdesign:onboard is now /cabdesign:get-started. When to read this file: First run with CabDesign: check the connection, explain that every change is made at once and can be undone, pick a saved project, read it, and offer one next job (design a room, set materials, build the cut list, or a StackDesign cabinet). Use when the person invokes /onboard, connects CabDesign for the first time, or asks to get started, set up, or see what CabDesign can do. For one job the person already named, use that job's skill instead.
 
 Other jobs this file names, and where each one is now: `cnc-pack` is `cut-list`, references/cnc-pack.md; `cut-list` is `cut-list`, references/cut-list.md; `design-room` is `design-room`, references/design-room.md; `quote` is `quote-and-reports`, references/quote.md; `set-materials` is `materials`, references/set-materials.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md.
 
@@ -13,6 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_design_state` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 Take the person from "I just connected CabDesign" to one open project and one next job.
 
@@ -43,11 +44,11 @@ Call `list_projects` with `limit: 20`.
 
 ### 2. Say how changes work, once
 
-One sentence, once per conversation: "I can read your CabDesign designs, and anything I change goes to CabDesign as a request with Yes and No, so nothing changes until you say yes there."
+One sentence, once per conversation: "I can read your CabDesign designs, and anything I change is made at once in CabDesign, shows on any page you have open, and each change can be undone with one call." The call is `cabdesign_undo_change`.
 
 ### 3. Pick a project
 
-- **No projects:** no tool can create a project from outside CabDesign yet. Say to create and save one in CabDesign (the Designer for cabinets, StackDesign for a Systainer cabinet), then come back. Stop.
+- **No projects:** offer to start one (the Designer for cabinets, StackDesign for a Systainer cabinet) as one yes-or-no question. A Designer project is made inside the design, and a workspace with no Designer document gets its first one; a StackDesign job also needs the connection's `projects:manage` permission. references/manage-projects.md has the steps; then go on to step 4 with the new project.
 - **One project:** use it.
 - **Several:** name up to five of the newest by title (and say which are StackDesign jobs), then ask which one. End the turn.
 
@@ -74,4 +75,4 @@ A no offers the next row once. A second no: say they can ask for any job by name
 
 ## Done
 
-Close with the project that is open, its unit, and the one next job. A request still waiting in CabDesign means the work is not finished: say which one.
+Close with the project that is open, its unit, and the one next job. A change that failed wrote nothing and means the work is not finished: say which one.

@@ -11,8 +11,6 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
 | `stack_search_catalog` | `find_tools` with `stack_search_catalog`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
-| `stack_propose_cabinet` | `find_tools` with `stack_propose_cabinet`, then `run_add` |
 | `stack_add_cabinet` | `find_tools` with `stack_add_cabinet`, then `run_change` |
 | `stack_place_systainers` | `find_tools` with `stack_place_systainers`, then `run_change` |
 | `stack_add_boxes_to_cabinet` | `find_tools` with `stack_add_boxes_to_cabinet`, then `run_change` |
@@ -20,14 +18,12 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `stack_duplicate_cabinet` | `find_tools` with `stack_duplicate_cabinet`, then `run_change` |
 | `stack_rename_cabinet` | `find_tools` with `stack_rename_cabinet`, then `run_change` |
 | `stack_remove_cabinet` | `find_tools` with `stack_remove_cabinet`, then `run_change` |
-| `stack_accept_proposal` | `find_tools` with `stack_accept_proposal`, then `run_change` |
-| `stack_discard_proposal` | `find_tools` with `stack_discard_proposal`, then `run_change` |
-| `stack_undo_change` | `find_tools` with `stack_undo_change`, then `run_change` |
-| `stack_redo_change` | `find_tools` with `stack_redo_change`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `stack_set_inventory_qty` | `find_tools` with `stack_set_inventory_qty`, then `run_change` |
 | `stack_set_inventory_quantities` | `find_tools` with `stack_set_inventory_quantities`, then `run_change` |
-| `stack_propose_inventory` | `find_tools` with `stack_propose_inventory`, then `run_add` |
 | `stack_send_to_cut_list` | `find_tools` with `stack_send_to_cut_list`, then `run_change` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 StackDesign sizes every cabinet from what goes in it. You choose the boxes and their order; its engine works out the cabinet height, the tray positions and whether the stack fits. You never send a dimension.
 
@@ -35,16 +31,15 @@ StackDesign sizes every cabinet from what goes in it. You choose the boxes and t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `stack_get_stack_state`, `stack_search_catalog`, `cabdesign_proposal_status`
-- A new cabinet: `stack_propose_cabinet`, `stack_add_cabinet`, `stack_place_systainers`
+- Reading: `list_projects`, `stack_get_stack_state`, `stack_search_catalog`
+- A new cabinet: `stack_add_cabinet`, `stack_place_systainers`
 - What is in a cabinet: `stack_add_boxes_to_cabinet`, `stack_remove_box_from_cabinet`
 - One cabinet: `stack_duplicate_cabinet`, `stack_rename_cabinet`, `stack_remove_cabinet`
-- Suggestions on the StackDesign planner: `stack_accept_proposal`, `stack_discard_proposal`
-- Undo and redo: `stack_undo_change`, `stack_redo_change`
-- The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`, `stack_propose_inventory`
+- Undo: `cabdesign_undo_change`, `cabdesign_list_changes`
+- The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`
 - The cut list: `stack_send_to_cut_list`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`). A change is refused without it; `stack_get_stack_state` without it reads the person's newest job. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
 
 ## House rules
 
@@ -56,14 +51,14 @@ The house rules in SKILL.md apply.
 - A cabinet has no size of its own; the engine sizes it from the boxes in it, and no tool makes a cabinet taller, wider or deeper. Each cabinet in the read carries the engine's sizes in millimeters (`exact_height_mm`, `buildable_height_mm`, `exterior_width_mm`, `headroom_mm`) and `fits`: say them in the job's `unit`.
 - A locked cabinet (it has `locked_height_mm`) takes no box in or out until the person unlocks it on the StackDesign planner.
 - Taking a box out is refused when it would change the cabinet's built height or width. Pass the words on: the person takes it out on the StackDesign planner with the x on that Systainer.
-- A reading taken from a photo is a suggested inventory (`stack_propose_inventory`), with only the boxes whose label you actually read; anything you could not read is a question to the person. A number the person tells you directly is `stack_set_inventory_qty`, or one `stack_set_inventory_quantities` for several.
-- `stack_send_to_cut_list` refuses while any suggestion is still waiting to be accepted; a cut list is never built from a guess. Pass its words on.
+- Counts read from a photograph are shown to the person and asked about once before they are set, with only the boxes whose label you actually read; anything you could not read is a question to the person. Counts, from a photograph or from the person, are set with `stack_set_inventory_qty`, or one `stack_set_inventory_quantities` for several.
+- `stack_send_to_cut_list` sends the job as it is saved to the cut list: read the job back first, and pass any refusal's words on.
 
 ## Steps
 
 ### 1. Read the job
 
-Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall marked `active`).
+Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall you give as `wall_id`; ask which when the job has several and the person did not say).
 
 ### 2. Turn the person's words into boxes and cabinets
 
@@ -80,37 +75,36 @@ Call `stack_search_catalog` with `query`, the distinctive part of the person's w
 - **None**: try once with fewer words. When it still finds nothing, say the catalog has no such box, and never guess a code: StackDesign counts only the boxes in its catalog, so it cannot be added anywhere in StackDesign yet. Offer to ask for the box's catalog code if the person has it.
 - **A match is not what the shop owns.** Owned counts come from `stack_get_stack_state`'s `owned_systainers`; a box that is not listed there is owned 0 until a count is set.
 
-### 3. Ask for the change
+### 3. Make the change
 
-One request per change. Every one waits for the person's Yes on the StackDesign planner (its `approve_url` opens it).
+Each change is made in the person's account in the same call, on the server, whether or not CabDesign is open. Two or more go as ONE `cabdesign_run_steps` job (a new cabinet and the boxes for it, for one), so they are made together and undone together.
 
-- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): `stack_propose_cabinet` with `band` (`lower` or `upper`), the `boxes` in the order the person gave them (each `code`, with `qty` for several), their `label` when they named it, and a one-line `summary`. On their Yes it lands as a suggestion under "Waiting for you" on the StackDesign planner, and it is built only when they press Accept there.
-- **An empty cabinet**: `stack_add_cabinet` with `band` and their `label` when they named it. It has no size until boxes go in. After the Yes, the outcome's note names the new cabinet's id; then put boxes in with `stack_add_boxes_to_cabinet`.
-- **Boxes into a cabinet on the job**: `stack_add_boxes_to_cabinet` with `cabinet_id` and `boxes` (each `code`, with `qty` for several). When a code has no free copy, say so in the same reply: on the Yes, StackDesign places it anyway and raises the owned count to cover it (see "Counts StackDesign raised itself").
-- **One box out**: `stack_remove_box_from_cabinet` with `cabinet_id` and `code`. The last one of that code in the cabinet comes out and goes back to the shop's free boxes; what the shop owns does not change. One request per box.
+- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): plan it with the person in the chat (the `band`, `lower` or `upper`, the boxes in the order they gave them, the label when they named it), ask once "build this in CabDesign?" unless they already asked you to build exactly that, then `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ "$ref": "c1.cabinet_id" }` carries the id of the cabinet the step with `ref` `c1` adds.
+- **An empty cabinet**: `stack_add_cabinet` with `band` and their `label` when they named it. It has no size until boxes go in. The answer's `steps` give the new cabinet's id; then put boxes in with `stack_add_boxes_to_cabinet`.
+- **Boxes into a cabinet on the job**: `stack_add_boxes_to_cabinet` with `cabinet_id` and `boxes` (each `code`, with `qty` for several). When a code has no free copy, say so when you ask: when it is made, StackDesign places it anyway and raises the owned count to cover it (see "Counts StackDesign raised itself").
+- **One box out**: `stack_remove_box_from_cabinet` with `cabinet_id` and `code`. The last one of that code in the cabinet comes out and goes back to the shop's free boxes; what the shop owns does not change. One call per box.
 - **Let StackDesign fill cabinets with what the shop owns**: `stack_place_systainers`, with `band` `upper` for the uppers (left out, it fills the lowers). The arrangement is StackDesign's; report what it did from the read afterwards.
-- **A copy of a cabinet**: `stack_duplicate_cabinet` with `cabinet_id`. The copy lands beside it, named "<name> copy". It carries the same Systainers only when the shop has enough free copies of every box in it; otherwise it starts empty and the outcome names the boxes that ran short. Say which it will be before they answer.
+- **A copy of a cabinet**: `stack_duplicate_cabinet` with `cabinet_id`. The copy lands beside it, named "<name> copy". It carries the same Systainers only when the shop has enough free copies of every box in it; otherwise it starts empty and the answer names the boxes that ran short. Say which it will be before you send it.
 - **A new name**: `stack_rename_cabinet` with `cabinet_id` and `label`; an empty `label` puts back its automatic name (Lower 1, Upper 2). A name moves, resizes and refills nothing.
-- **Delete a cabinet** and everything in it: `stack_remove_cabinet` with `cabinet_id`. Name the cabinet and how many boxes are in it; it cannot be undone from here.
+- **Delete a cabinet** and everything in it: `stack_remove_cabinet` with `cabinet_id`. Name the cabinet and how many boxes are in it and ask once before you send it; `cabdesign_undo_change` puts it back.
 
-Say "waiting for your Yes in CabDesign" and end the turn. When they say they answered, `cabdesign_proposal_status` once for each request, then `stack_get_stack_state` again. Pass on each step's `note` in the outcome (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` request names its reason in `error`: say it and give one next action.
+Say what was made, from the answer, then `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key.
 
 ### 4. Take a change back
 
-- **A request still waiting**: nothing has changed yet. The person answers No on it in CabDesign; send no undo and no opposite request.
-- **Undo or redo** ("undo that", "put it back"): `stack_undo_change`, or `stack_redo_change`, once. The undo history is kept by the StackDesign tab the person has open, so from here it answers "Nothing left to undo" (or "Nothing to redo"). Pass that on and tell them to press Cmd+Z (Ctrl+Z on Windows) on the StackDesign planner, or Cmd+Shift+Z (Ctrl+Shift+Z) to redo. If it files a request instead, say "waiting for your Yes in CabDesign".
-- **A change of yours that was made**: offer its opposite as a question. A box put in: `stack_remove_box_from_cabinet`. A box taken out: `stack_add_boxes_to_cabinet`. A new name: `stack_rename_cabinet` with the old one. A cabinet added or copied: `stack_remove_cabinet`.
+- **Undo** ("undo that", "put it back"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that Version history in CabDesign restores that version. There is no redo: make the change again.
+- **A change of yours the person wants done differently**: make the opposite change once they say so. A box put in: `stack_remove_box_from_cabinet`. A box taken out: `stack_add_boxes_to_cabinet`. A new name: `stack_rename_cabinet` with the old one. A cabinet added or copied: `stack_remove_cabinet`.
 
 ### 5. The cut list
 
-When no suggestion is waiting and the person asks, `stack_send_to_cut_list`. Then the `cut-list` skill reports it.
+When the person asks, `stack_send_to_cut_list`. Then the `cut-list` skill reports it.
 
 ## What only the open StackDesign planner holds
 
-`stack_get_stack_state`, and the check CabDesign runs on every request before it files it, open the saved job the way a new StackDesign tab does. Its `not_read` names what that leaves out:
+`stack_get_stack_state` opens the saved job the way a new StackDesign tab does. Its `not_read` names what that leaves out:
 
-- **Suggestions waiting** (`unconfirmed_proposals` reads empty here). A suggested cabinet or inventory reading waits under "Waiting for you", below the chat on the StackDesign planner, with Accept and Throw away buttons, and the person presses one there. `stack_accept_proposal` and `stack_discard_proposal` take the suggestion's `proposal_id` (in the outcome of the request that made it, never that request's own id), and from here they answer that no such suggestion is waiting. Call one only when the person asks you to, once, and pass its words on.
-- **The undo history** (`page.next_undo` and `page.next_redo` read null here): see step 4.
+- **The chat's own suggestions** (`unconfirmed_proposals` reads empty here). A cabinet or inventory reading that the chat on the StackDesign planner suggested waits under "Waiting for you", with Accept and Throw away buttons, and the person presses one there. It is not in the saved job, so a read never lists one, and nothing from here accepts or throws one away: never tell them nothing is waiting because of a read.
+- **The page's own undo history** (`page.next_undo` and `page.next_redo` read null here): it is the open tab's. From here undo is `cabdesign_undo_change` (step 4).
 
 ## The Systainers the shop owns
 
@@ -118,24 +112,22 @@ The counts are the shop's, not one job's: every StackDesign job on the account r
 
 ### 1. Read what the shop owns
 
-Find the job with `list_projects` and call `stack_get_stack_state` with its `id`. Keep `owned_systainers` (each `code`, `qty_owned` and `model_name`; a code the shop owns none of is not listed) and the boxes in each cabinet. This read opens the job the way a new StackDesign tab does, so it cannot see a suggestion waiting in a tab the person has open (its `not_read` says so): never tell them nothing is waiting because of it.
+Find the job with `list_projects` and call `stack_get_stack_state` with its `id`. Keep `owned_systainers` (each `code`, `qty_owned` and `model_name`; a code the shop owns none of is not listed) and the boxes in each cabinet. This read opens the job the way a new StackDesign tab does, so it cannot see a suggestion the chat left waiting in a tab the person has open (its `not_read` says so): never tell them nothing is waiting because of it.
 
 ### 2. Turn their words into codes
 
 Match the person's words to a `model_name` in the read and use that row's `code` ("the M 137" is `M137` when the read lists Systainer³ M 137). When their words match nothing in the read, search the catalog with `stack_search_catalog` as in "Finding a box's code" above; a box the shop owns none of is not in the read, but it is in the catalog, and its count can be set. Never guess a code. Two codes that could fit: ask which.
 
-### 3. Send the counts
+### 3. Set the counts
 
 A count is the whole number the shop owns of that code, never an amount to add: "I bought 2 more" is the read's `qty_owned` plus 2. When a tool takes `id`, give the job's id from `list_projects`.
 
 - **One count** ("I have 6 of the M 137", "I sold my last M 237"): `stack_set_inventory_qty` with `code` and `qty`. A `qty` of 0 means the shop owns none.
-- **Several counts** ("4 of the 137, 2 of the 187"): ONE `stack_set_inventory_quantities` with a row (`code`, `qty`) for each code, each code once. The person sees one card that lists every count from what it is to what it would be.
-- **A photo of their Systainers**: `stack_propose_inventory` with a row (`code`, `qty`) only for each box whose label you actually read and whose code you have, a one-line `summary`, and each box you could not read in `unreadable` (`what` and `why`). Ask about those in your reply; never count a box you cannot read. Each row becomes the shop's whole count for that code once it is accepted, so when the read shows the shop owns more of a code than the photo shows, ask before you send it. A count read from a photo never goes through the two set tools.
-  - On their Yes in CabDesign the reading waits as a suggestion under "Waiting for you", below the chat on the StackDesign planner, with Accept and Throw away buttons. The counts change only when they accept it there, and `stack_send_to_cut_list` refuses while it waits.
-  - When it answers that reading a photo is switched off, pass its words on and offer to set the counts the person tells you.
+- **Several counts** ("4 of the 137, 2 of the 187"): ONE `stack_set_inventory_quantities` with a row (`code`, `qty`) for each code, each code once. Say each count from what the read showed to what it is now.
+- **A photo of their Systainers**: show the person a row (`code`, `qty`) only for each box whose label you actually read and whose code you have, and name each box you could not read and why. Ask about those in your reply; never count a box you cannot read. Each row becomes the shop's whole count for that code, so when the read shows the shop owns more of a code than the photo shows, ask before you send it. Ask once "set these counts?", then set them with `stack_set_inventory_quantities` (or `stack_set_inventory_qty` for one).
 - **A code StackDesign does not know** comes back refused ("These are not Systainers in the catalog"): pass that on and go back to step 2.
 
-Say "waiting for your Yes in CabDesign" and end the turn. When they say they answered, `cabdesign_proposal_status` once, then `stack_get_stack_state` again, and say in one sentence each count the shop now owns. Offer one next job, usually letting StackDesign fill cabinets with what the shop owns (`stack_place_systainers`).
+Then `stack_get_stack_state` once, and say in one sentence each count the shop now owns. Offer one next job, usually letting StackDesign fill cabinets with what the shop owns (`stack_place_systainers`).
 
 ### 4. Counts StackDesign raised itself
 

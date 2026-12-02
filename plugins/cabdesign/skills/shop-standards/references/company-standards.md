@@ -1,6 +1,6 @@
 # Company standards (reference of the `shop-standards` skill)
 
-Formerly the `company-standards` skill; its command /cabdesign:company-standards is now /cabdesign:shop-standards. When to read this file: Read the shop's Company Standards on CabDesign's Shop Details page and change them as requests the person approves: Cabinet Defaults (how high new projects hang the uppers), StackDesign Defaults (where every new StackDesign job starts), Rounding, Countertops (the countertop kept around a sink or cooktop cutout), Glue-Ups and Label Templates (add or change a label, make it the default), and say where on Shop Details the few things no tool does are done (the unit sizes show in; deleting, hiding or showing a label). Use when the person invokes /company-standards, asks what their shop's standards or defaults are, how high new projects hang the uppers, how much countertop the shop keeps around a cutout, or asks to change where new projects or new StackDesign jobs start, the shop's rounding, the width a board loses before a glue-up, or the shop's label template. For one job's own heights use setup-construction; for the shop's name, contact, logo or pricing defaults use quote.
+Formerly the `company-standards` skill; its command /cabdesign:company-standards is now /cabdesign:shop-standards. When to read this file: Read the shop's Company Standards on CabDesign's Shop Details page and change them at once: Cabinet Defaults (how high new projects hang the uppers), StackDesign Defaults (where every new StackDesign job starts), Rounding, Countertops (the countertop kept around a sink or cooktop cutout), Glue-Ups and Label Templates (add or change a label, make it the default), and say where on Shop Details the few things no tool does are done (the unit sizes show in; deleting, hiding or showing a label). Use when the person invokes /company-standards, asks what their shop's standards or defaults are, how high new projects hang the uppers, how much countertop the shop keeps around a cutout, or asks to change where new projects or new StackDesign jobs start, the shop's rounding, the width a board loses before a glue-up, or the shop's label template. For one job's own heights use setup-construction; for the shop's name, contact, logo or pricing defaults use quote.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `quote` is `quote-and-reports`, references/quote.md; `setup-construction` is `edit-cabinets`, references/setup-construction.md.
 
@@ -9,7 +9,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | Tool | How to call it |
 | --- | --- |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
 | `shop_set_stackdesign_defaults` | `find_tools` with `shop_set_stackdesign_defaults`, then `run_change` |
@@ -17,15 +17,18 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
 | `shop_set_glue_ups` | `find_tools` with `shop_set_glue_ups`, then `run_change` |
 | `shop_set_label_template` | `find_tools` with `shop_set_label_template`, then `run_change` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
-The shop's standing settings are on the Shop Details page in CabDesign, in six sections: Cabinet Defaults, StackDesign Defaults, Rounding, Countertops, Glue-Ups and Label Templates. From here you read all six and change each of them: the height for uppers, the countertop kept around a cutout, the width a board loses before a glue-up, how finely sizes round, where new StackDesign jobs start, and the shop's label templates. Every change goes to CabDesign as a request, and the person says yes on Shop Details. Two things stay on the page, named under "Not done from here".
+The shop's standing settings are on the Shop Details page in CabDesign, in six sections: Cabinet Defaults, StackDesign Defaults, Rounding, Countertops, Glue-Ups and Label Templates. From here you read all six and change each of them: the height for uppers, the countertop kept around a cutout, the width a board loses before a glue-up, how finely sizes round, where new StackDesign jobs start, and the shop's label templates. Every change is made at once, on the server, and Undo writes the document back as it was. Two things stay on the page, named under "Not done from here".
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `shop_get_shop_state` (the shop's saved standards; leave `id` out to read the person's own shop), `cabdesign_proposal_status`, and `materials_get_materials_state` only to find a library board's id for the StackDesign boards
+- Reading: `shop_get_shop_state` (the shop's saved standards; leave `id` out to read the person's own shop), `cabdesign_get_change`, and `materials_get_materials_state` only to find a library board's id for the StackDesign boards
 - Changing: `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`
+- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
 ## House rules
 
@@ -58,7 +61,7 @@ The house rules in SKILL.md apply.
 
 ## Changing a standard
 
-Each change is one request. Send only what the person said, exactly as they said it, and never a number you suggested or worked out.
+Each change is one call. Send only what the person said, exactly as they said it, and never a number you suggested or worked out.
 
 | The person wants | The tool and what it takes |
 | --- | --- |
@@ -74,7 +77,7 @@ Each change is one request. Send only what the person said, exactly as they said
 - **Rounding** is the person's own unit setting, not the Company Standards document, and a row that is not in use under their unit is refused with the page's own reason: pass it on. Say the row by its name from the read ("Cut Lists And Bills Of Materials"), and the denominator as a fraction of an inch (16 is 1/16").
 - **The StackDesign boards** are library board ids, never a name the person typed. Read `materials_get_materials_state` once and take the `id` of the sheet board they named; when none matches, say so and ask which. All the lengths are checked before anything is saved: one refusal and nothing changes.
 - **A label.** To change one, give its `template_id` from the read; to add one, leave `template_id` out and give a `name`. Give only what changes: `name`, `width`, `height`, `margin`, `clearance` (lengths), `layout` (`sheet` or `roll`), `blocks`, `small_template_id` and `make_default`. The `blocks` you send replace the old rows, so read the label's current `blocks` first and send them all with the change. A block is `text` (with its `text`, `size` s, m or l, `weight` normal or bold, and `align`), `barcode`, `qr`, `edgeband-key` or `rule`. A label must name the cabinet, the part and something that identifies the part, or the page refuses it: pass that on in its words.
-- **Several standards** go as one request each, in one reply (the StackDesign fields are one request). Say how many are waiting.
+- **Several standards** go as ONE `cabdesign_run_steps` job (`surface` `shop`), with a new `idempotency_key` (the StackDesign fields are one change). Say how many were made.
 
 ## Not done from here
 
@@ -97,9 +100,9 @@ Call `shop_get_shop_state` once. Give the value in the shop's unit, say whether 
 Never stand in for a shop standard with a change to one project, one cabinet, one StackDesign job, the shop's rates or its name: a value set on one job is a different setting, and the next new project would not start from it.
 
 1. Call `shop_get_shop_state` once so you can say what it is now. For a label change, it also gives the label's `blocks` and its `template_id`.
-2. Send the tool for that standard ("Changing a standard"), with only what the person said.
-3. Say what is waiting, from what to what in the shop's unit: "waiting for your Yes in CabDesign" on Shop Details, with the `approve_url` the answer carries. Say what follows the change ("The six sections"): Cabinet Defaults and StackDesign Defaults reach new projects and new jobs only. End the turn.
-4. When they say they answered, `cabdesign_proposal_status` once. On `applied`, call `shop_get_shop_state` once and say the standard as it now reads. A request that did not apply says why: pass that on.
+2. Call the tool for that standard ("Changing a standard"), with only what the person said. Rounding, Countertops, Glue-Ups and a label default reach every project at once: when the person gave the value and asked for the change, make it; when they only wondered about it, say what it would reach and ask first.
+3. Say what was made, from what to what in the shop's unit, from the answer's rows. Say what follows the change ("The six sections"): Cabinet Defaults and StackDesign Defaults reach new projects and new jobs only.
+4. On `applied`, call `shop_get_shop_state` once and say the standard as it now reads. A call that came back `failed` wrote nothing and says why: pass that on, fix it and call again. To put a change back, call `cabdesign_undo_change` with its `change_id`; it writes the document back as it was.
 
 ### 3. A job that is already built
 
@@ -112,4 +115,4 @@ Countertops, Glue-Ups and Rounding are the same on every project, so a change on
 
 ## Done
 
-One sentence: the standard as the read gives it, or what is waiting for their Yes on Shop Details and what follows the change. Offer one next job, usually setting up the job itself (`setup-construction`).
+One sentence: the standard as the read gives it, or what was just made on Shop Details and what follows the change. Offer one next job, usually setting up the job itself (`setup-construction`).

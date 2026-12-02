@@ -1,6 +1,6 @@
 # Lengths and units (reference of the `requests-and-feedback` skill)
 
-Formerly the `unit-converter` skill; its command /cabdesign:unit-converter is now /cabdesign:requests-and-feedback. When to read this file: Work out lengths exactly through CabDesign: add, take away, multiply or split lengths, see how much is left or how much is over, and turn a length into the person's own unit and millimeters (inches, fractions, feet, millimeters, centimeters). It only reads and changes nothing, so there is nothing to approve. For a unit it does not answer in, it sends the person to the Unit Converter in CabDesign. Use when the person invokes /unit-converter, asks a quick sum of lengths they give (what is left, the total, does it go in, how much over, split it evenly, two of these and one of those), or asks what a length is in inches, millimeters, centimeters, meters, feet or decimals. For the room left on a wall of the design itself, use design-room; to put a size on a cabinet or a wall, use design-room or edit-cabinet.
+Formerly the `unit-converter` skill; its command /cabdesign:unit-converter is now /cabdesign:requests-and-feedback. When to read this file: Work out lengths exactly through CabDesign: add, take away, multiply or split lengths, see how much is left or how much is over, and turn a length into the person's own unit and millimeters (inches, fractions, feet, millimeters, centimeters). It only reads and changes nothing. For a unit it does not answer in, it sends the person to the Unit Converter in CabDesign. Use when the person invokes /unit-converter, asks a quick sum of lengths they give (what is left, the total, does it go in, how much over, split it evenly, two of these and one of those), or asks what a length is in inches, millimeters, centimeters, meters, feet or decimals. For the room left on a wall of the design itself, use design-room; to put a size on a cabinet or a wall, use design-room or edit-cabinet.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md.
 
@@ -28,7 +28,7 @@ The house rules in SKILL.md apply.
 
 ## What `designer_calc` does
 
-- **It only reads.** It files no request, so there is no Yes to wait for in CabDesign. Never say a size was set, saved or changed.
+- **It only reads.** It makes no change in CabDesign. Never say a size was set, saved or changed.
 - **Their own unit.** It answers in the unit the person works in, the one CabDesign shows them, and that unit is the same in every project. When they name no project, use their newest CabDesign project and do not ask which.
 - **What it reads.** Send `expression`, the lengths in the person's own words:
   - add with `+`; take away with `-` with a space on both sides, so 8'-6" and 35-1/2" each stay one length;
@@ -59,7 +59,7 @@ The house rules in SKILL.md apply.
 | A length in centimeters or meters | Steps 2 and 3, then move the decimal point of `exact_mm` |
 | Feet and inches, decimal feet, decimal inches, a finer fraction, or inches when they work in millimeters | Steps 2 and 3 for what `designer_calc` gives, then step 4 |
 | The room left on a wall of their design, or whether its cabinets fit it | Use `design-room`: it reads the wall's own run. |
-| Put the answer on a cabinet or a wall | Use `design-room` or `edit-cabinet`: that change is a request they approve. |
+| Put the answer on a cabinet or a wall | Use `design-room` or `edit-cabinet`: that change is made in CabDesign at once. |
 
 ### 2. Find the project
 

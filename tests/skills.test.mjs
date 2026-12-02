@@ -138,7 +138,6 @@ check(notDefined.length === 0, 'every tool named is a tool of shared/ai-tool-def
 check(routeProblems.length === 0, 'every file\'s tool table names each tool it names, with the right route (directly when listed by default, else find_tools and the run tool of its tier)', routeProblems);
 
 // ---- no content lost: the 37 old skills ----
-const HOUSE = readFileSync(join(ROOT, 'scripts', 'house-rules.md'), 'utf8').trim();
 function words(text) {
   const bag = new Map();
   for (const w of text.toLowerCase().split(/[^a-z0-9]+/)) if (w) bag.set(w, (bag.get(w) || 0) + 1);
@@ -146,6 +145,8 @@ function words(text) {
 }
 function count(bag) { let n = 0; bag.forEach((v) => { n += v; }); return n; }
 const git = (args) => execFileSync('git', ['-C', ROOT].concat(args), { encoding: 'utf8' });
+// the house rules every old SKILL.md carried, as they read at the base commit (card P4552 rewrote scripts/house-rules.md for building directly)
+const HOUSE = git(['show', BASE + ':scripts/house-rules.md']).trim();
 const oldFiles = git(['ls-tree', '-r', '--name-only', BASE, 'plugins/cabdesign/skills']).split('\n').filter((f) => /^plugins\/cabdesign\/skills\/[^/]+\/SKILL\.md$/.test(f));
 check(oldFiles.length === 37, 'the base commit ' + BASE + ' has ' + oldFiles.length + ' skills');
 const refByOld = new Map(files.filter((f) => f.file.includes('/references/')).map((f) => [f.file.split('/references/')[1].replace(/\.md$/, ''), f]));

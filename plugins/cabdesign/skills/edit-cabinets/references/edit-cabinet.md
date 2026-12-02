@@ -10,7 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_get_change` | directly (on your list) |
 | `designer_set_cabinet_front` | `find_tools` with `designer_set_cabinet_front`, then `run_add` |
 | `designer_set_drawer_count` | `find_tools` with `designer_set_drawer_count`, then `run_add` |
 | `designer_set_drawer_heights` | `find_tools` with `designer_set_drawer_heights`, then `run_add` |
@@ -28,6 +28,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 Change what a cabinet is and how it is built, the way the person would in CabDesign: select the cabinet on the Designer, then **Open editor** on its panel. Its size and its place on the wall belong to `design-room`.
 
@@ -35,7 +37,7 @@ Change what a cabinet is and how it is built, the way the person would in CabDes
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`
 - Fronts and drawers: `designer_set_cabinet_front`, `designer_set_drawer_count`, `designer_set_drawer_heights`
 - Inside the box: `designer_set_shelves`, `designer_set_closet_rod`, `designer_set_line_boring`
 - Ends and corners: `designer_set_exposed_sides`, `designer_set_applied_panels`, `designer_set_corner_shape`
@@ -44,8 +46,9 @@ Call only these CabDesign tools:
 - A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part
 - A drawer box joint and where its connectors go: `designer_set_cabinet_joint`
 - What every new cabinet of the job starts from: `designer_set_project_defaults`
+- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`.
 
 ## House rules
 
@@ -53,8 +56,8 @@ The house rules in SKILL.md apply.
 
 ## What CabDesign enforces
 
-- **Only a cabinet has these.** A filler, an end panel and an appliance have no front, drawers, shelves, rod, handle, holes or box to build. A filler takes only its scribe and its board (`designer_set_cabinet_field`). Say so instead of sending a request.
-- **A refused request comes back at once.** CabDesign works most changes out on the saved design before it files them. A change it refuses comes back right away in its own words, and nothing is filed: pass the reason on.
+- **Only a cabinet has these.** A filler, an end panel and an appliance have no front, drawers, shelves, rod, handle, holes or box to build. A filler takes only its scribe and its board (`designer_set_cabinet_field`). Say so instead of making a change.
+- **A refused change comes back at once.** CabDesign works most changes out on the saved design before it makes them. A change it refuses comes back right away in its own words, and nothing is written: pass the reason on.
 - **Doors.** Left out, `door_count` follows the Designer's own count for the width. A hinged door is at most 610 mm wide and 2134 mm tall (say it in the project's unit); the answer notes a door past that, and you pass the note on. One door on a box wider than 610 mm needs the person's yes in writing: then send `door_count` 1 with `wide_door_accepted` true.
 - **Doors that lift.** A lift-up is one door that flips up; a bi-fold is one front of two panels that fold up. Neither has a hinge side or a door count, and neither goes on a corner cabinet or on a front that shares a drawer. A box outside its lift's range is still built, with an Out Of Spec warning in the maker's words: pass it on.
 - **Drawer fronts fill the face they share.** Heights go top drawer first, each at least 40 mm, and they must add up to that face. Fronts that do not are refused with the arithmetic (their sum, the face, the difference). The person's fronts are theirs: show the arithmetic and ask which front, or the box, gives. Never change one on your own.
@@ -77,9 +80,9 @@ Find the design with `list_projects` (with several, confirm which), then call `d
 
 The person names a cabinet by its tag (B2) or by the name they see (its `displayName`). Match it and keep its `id`, its `type`, its sizes and what it has now. Each cabinet reads back under the same names the tools take: `door_count`, `drawer_count`, `drawer_heights_mm` (top first), `shelves_adjustable`, `shelves_fixed`, `closet_rod`, `exposed_sides`, `applied_panels`, `line_boring`, `zones`, `sink_base` and the rest. Two cabinets that could fit, or none: ask which, naming the real ones. Never guess an id.
 
-### 2. Pick the request
+### 2. Pick the change
 
-| The person asks for | Send |
+| The person asks for | Call |
 | --- | --- |
 | Doors, drawers, open, a door over a drawer, a drawer over a door | `designer_set_cabinet_front` with `type`; `door_count` only when they named a count |
 | A lift-up or bi-fold door, Tip-On, SERVO-DRIVE | `designer_set_cabinet_front` with `door_type`, and `lift_opener` or `servo_drive` when they asked; `lift_part` only with a part number the person gave |
@@ -106,26 +109,26 @@ The person names a cabinet by its tag (B2) or by the name they see (its `display
 
 Ask only for what the change needs and the person did not give: which cabinet, which end, a drawer front's, shelf's or rod's height, a blind corner's width. One short numbered list, lettered choices with your recommendation first, at most six. Where the read holds a value (the cabinet's own, or a project setting in `defaults`), offer it first, by name. A height given without saying where it was measured from: ask once whether it is from the floor. End the turn.
 
-When the person gave every value and asked you to go ahead, skip this and send: their Yes in CabDesign is the check.
+When the person gave every value and asked you to go ahead, skip this and make the change: the read back is the check, and Undo is one call.
 
-### 4. Send the requests
+### 4. Make the changes
 
-Each call files one request on the Designer. The person sees it there with Yes and No, and nothing changes until they say Yes. Say "waiting for your Yes in CabDesign" on the Designer, and end the turn.
+Each call makes one change in the person's account at once, on the server, whether or not CabDesign is open. An open Designer shows it within seconds. Say what the answer says was made, in the project's unit.
 
-- Requests that do not need each other go out together in one reply.
-- A change that needs another one made first waits for it. Drawer heights wait until the new drawer count reads `applied`, and a section's shelf heights wait for its sections. Say what comes next and that it follows their Yes.
-- Fronts worked out from the face ("the top one 6 inches, the rest even"): once the count is made, read the design. The fronts the Designer spaced add up to the face; work each front out exactly from that sum and send the list.
+- Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`, so they are made together and undone together.
+- A change that needs another one made first comes after it. Drawer heights come after the new drawer count, and a section's shelf heights after its sections: in one job, put them in that order.
+- Fronts worked out from the face ("the top one 6 inches, the rest even"): once the count is made, check the answer's `result` (or read the design). The fronts the Designer spaced add up to the face; work each front out exactly from that sum and make the change.
 
 ### 5. Read it back
 
-When they say they answered: `cabdesign_proposal_status` once for each `proposal_id`.
+The call answers at once with what it made.
 
-- `applied`: call `designer_get_design_state` and compare the cabinet with what was asked, field by field. Then one sentence on what the cabinet has now, in the project's unit.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why, from `outcome`.
-- An answer that the design changed after the request: read the design again and send that step again on the version it is at now.
+- `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and compare the cabinet with what was asked, field by field. Then one sentence on what the cabinet has now, in the project's unit.
+- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
+- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key).
+- To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 
-Pass on every note an answer carried: a door past the hinged door size, an Out Of Spec lift, a rod close under a shelf, an applied panel's thickness and the box's new width, a handle that shortens the door.
+Pass on every line of `warnings` and every note an answer carried: a door past the hinged door size, an Out Of Spec lift, a rod close under a shelf, an applied panel's thickness and the box's new width, a handle that shortens the door.
 
 ## Not here yet: do it in CabDesign
 

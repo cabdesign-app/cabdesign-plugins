@@ -1,6 +1,6 @@
 # Countertop and hardware (reference of the `hardware` skill)
 
-Formerly the `countertop-and-hardware` skill; its command /cabdesign:countertop-and-hardware is now /cabdesign:hardware. When to read this file: Set a CabDesign job's countertop, a different countertop on one wall's run or on the island, a wall's backsplash (on or off, how high, what it is made of), the hardware finish the 3D view shows, and which of the shop's saved hardware sets the job follows. Each change goes to CabDesign as a request the person approves. Use when the person invokes /countertop-and-hardware, names a countertop or a backsplash (quartz, granite, butcher block, a 4 inch splash, full height to the uppers), wants another top on the island or on one run, or names a hardware finish (brushed nickel, matte black) or a hardware set for the job. For the cabinet boards use set-materials.
+Formerly the `countertop-and-hardware` skill; its command /cabdesign:countertop-and-hardware is now /cabdesign:hardware. When to read this file: Set a CabDesign job's countertop, a different countertop on one wall's run or on the island, a wall's backsplash (on or off, how high, what it is made of), the hardware finish the 3D view shows, and which of the shop's saved hardware sets the job follows. Each change is made in CabDesign at once. Use when the person invokes /countertop-and-hardware, names a countertop or a backsplash (quartz, granite, butcher block, a 4 inch splash, full height to the uppers), wants another top on the island or on one run, or names a hardware finish (brushed nickel, matte black) or a hardware set for the job. For the cabinet boards use set-materials.
 
 Other jobs this file names, and where each one is now: `quote` is `quote-and-reports`, references/quote.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -10,7 +10,6 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 | `designer_set_countertop` | `find_tools` with `designer_set_countertop`, then `run_add` |
 | `designer_set_backsplash` | `find_tools` with `designer_set_backsplash`, then `run_add` |
@@ -18,6 +17,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 Put the countertop, the backsplash and the hardware look on a job, the way Project Setup, Countertop And Hardware and each wall's and island's Countertop and Backsplash sections do in CabDesign.
 
@@ -25,7 +25,7 @@ Put the countertop, the backsplash and the hardware look on a job, the way Proje
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`
 - The whole job: `designer_set_project_surfaces`
 - One wall's run or one island: `designer_set_countertop`
 - One wall's backsplash: `designer_set_backsplash`
@@ -60,7 +60,7 @@ Find the project with `list_projects` and confirm which one. Call `designer_get_
 - `hardwareFinishes` (each `id` and `name`) and `hardwareSets` (by name)
 - in `defaults`, `countertopMaterial` and `hardwareMaterial`: the ids the job uses now (empty is the default look)
 
-If the read says the project has more than one room, read it again with `room_id` for the room the person means. Say which room when you send, so they answer with that room open in the Designer.
+If the read says the project has more than one room, read it again with `room_id` for the room the person means. Give that `room_id` with every change, and say which room you changed.
 
 ### 2. Match their words to real rows
 
@@ -69,32 +69,31 @@ If the read says the project has more than one room, read it again with `room_id
 - Where it goes: "the countertops", "the whole kitchen", "all the tops" is the job. A wall they name or the island is that run only. When you cannot tell, ask once, recommending the whole job.
 - A wall with no cabinets: say it shows no counter or backsplash until cabinets are on it, and send only if they still want it.
 
-### 3. Send the request
+### 3. Make the change
 
-- **The job's countertop, hardware finish or hardware set:** `designer_set_project_surfaces` with only what changes. The countertop (`countertop_material_id`) and the finish (the hardware_finish_material_id field) take an id from the read, or `""` for the default look. The set (the hardware_set field) takes a name from `hardwareSets`, or `""` to follow no set. One request can carry all three.
-- **One wall's run or one island:** `designer_set_countertop` with `surface` (`wall` or `island`), `target_id` (that wall's or island's id) and `material_id`. `""` puts it back on the job's countertop. One request per run.
+- **The job's countertop, hardware finish or hardware set:** `designer_set_project_surfaces` with only what changes. The countertop (`countertop_material_id`) and the finish (the hardware_finish_material_id field) take an id from the read, or `""` for the default look. The set (the hardware_set field) takes a name from `hardwareSets`, or `""` to follow no set. One call can carry all three.
+- **One wall's run or one island:** `designer_set_countertop` with `surface` (`wall` or `island`), `target_id` (that wall's or island's id) and `material_id`. `""` puts it back on the job's countertop. One change per run.
 - **A wall's backsplash:** `designer_set_backsplash` with `wall_id` and only what changes:
   - off or back on: `on` false or true
   - a height they gave: `mode` `height` and `height_mm` in millimeters (4 inches is 101.6, 6 inches is 152.4)
   - up to the cabinets above: `mode` `to-uppers`, with no `height_mm` (sending a height switches it back to a set height)
   - what it is made of: `material_id` from `countertops`, or `""` to match the countertop
 
-  One request per wall. "Every wall": one request for each wall that has cabinets.
+  One change per wall. "Every wall": one change for each wall that has cabinets.
 - **How much countertop stays around a sink or cooktop cutout:** read `shop_get_shop_state` first, then `shop_set_countertop_standards` with `cutout_edge_min`, the length exactly as the person said it ("1 1/2 in", "38"). Empty text clears the shop's own standard, so designs use the usual one. Never a number you suggested or worked out. A number past the ceiling is refused in the page's own words: pass it on. This is the shop's standard on Shop Details, not this job's alone: say so once.
 - **The part one row of a saved hardware set holds:** `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` and the hardware_set field, the set's name as `hardwareSets` lists it (left out, this project's). `item_id` is the part's id or its maker and part number from `hardware_search_hardware` (search one word or one part number at a time; references/cabinet-hardware.md, step 2, has the steps), or `""` for the Shop Standard. Never name a part the search did not return.
 
-When the person gave every value, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. A refusal comes back in the tool's own words (no such countertop, no such set): say it and name the real choices it lists.
+When the person gave every value and asked for the change, make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`, so they are made together and undone together. A refusal comes back in the tool's own words (no such countertop, no such set): say it and name the real choices it lists.
 
-Say "waiting for your Yes in CabDesign" on the Designer, pass on any link the answer gives, and end the turn.
+Say what the answer says was made, in the project's unit, and pass on every line of `warnings`.
 
 ### 4. Read it back
 
-When they say they answered, `cabdesign_proposal_status` once for each `proposal_id`.
+Check the answer: its `status`, its steps' notes and its `result`.
 
 - `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back. The shop's cutout standard reads back from `shop_get_shop_state`; a saved set's row part is not in the design read, so the step's note is the read-back.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why.
-- An answer that the design changed after the request: read the design again and send that step again.
+- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.
+- `conflict`: nothing changed; send the same call again (same key).
 
 ## What no tool does yet
 

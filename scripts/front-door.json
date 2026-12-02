@@ -154,5 +154,30 @@
         "openWorldHint": true
       }
     }
-  ]
+  ],
+  "pending_lane_10": {
+    "note": "CabDesign card P4552: the connector's lane 10 renames three tools, adds two and takes eleven off the list. Production serves the lists above until it lands, so they stay as served; the skills already use the new names, and scripts/build.mjs routes each one as below and refuses a leaving name. refresh-tools.mjs drops this block when it reads lane 10's list.",
+    "renamed": {
+      "cabdesign_run_steps": "cabdesign_propose_steps",
+      "cabdesign_get_change": "cabdesign_proposal_status",
+      "materials_add_batch": "materials_propose_batch"
+    },
+    "added": {
+      "cabdesign_undo_change": "change",
+      "cabdesign_list_changes": "read"
+    },
+    "leaving": [
+      "designer_undo_change",
+      "designer_redo_change",
+      "designer_switch_room",
+      "stack_propose_cabinet",
+      "stack_propose_inventory",
+      "stack_accept_proposal",
+      "stack_discard_proposal",
+      "stack_open_project",
+      "stack_switch_wall",
+      "stack_undo_change",
+      "stack_redo_change"
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 # Room items (reference of the `design-room` skill)
 
-Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each as a request the person approves: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool yet: this skill sends the person to Room Items on the Designer for them. For walls and cabinets use design-room.
+Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool yet: this skill sends the person to Room Items on the Designer for them. For walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md.
 
@@ -10,13 +10,12 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
 | `designer_add_opening` | `find_tools` with `designer_add_opening`, then `run_add` |
 | `designer_update_opening` | `find_tools` with `designer_update_opening`, then `run_add` |
 | `designer_delete_opening` | `find_tools` with `designer_delete_opening`, then `run_change` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
-| `designer_switch_room` | `find_tools` with `designer_switch_room`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 Windows, doors, appliances and sinks are what the cabinets fit around. Put them on the walls first, then build the cabinets (`design-room`).
 
@@ -24,13 +23,12 @@ Windows, doors, appliances and sinks are what the cabinets fit around. Put them 
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`
+- Reading: `list_projects`, `designer_get_design_state`
 - Windows and doors: `designer_add_opening`, `designer_update_opening`, `designer_delete_opening`
 - Appliances: `designer_add_appliance`
 - Sinks and faucets: `designer_set_sink_base`
-- A job of several rooms, to open the room the items are for: `designer_switch_room`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
 ## House rules
 
@@ -81,7 +79,7 @@ Say it plainly, name the place in CabDesign, and never stand in for the item wit
 
 Call `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, length and height, each wall's `openings`, the cabinets with their `displayName` and type, `roomObjects` and `appliances`.
 
-On a project of more than one room, a read without `room_id` names the rooms (each with its name and id): read again with the one the person means. A change on such a project is filed as usual, with no preview, and made on their Yes in the room open in CabDesign. You cannot tell which room is open, so send `designer_switch_room` with the room's `name` first (references/job-rooms.md), unless the person says that room is already open. Wait for that Yes, read the room again, then send the requests.
+On a project of more than one room, a read without `room_id` names the rooms (each with its name and id): read again with the one the person means. Give that same `room_id` with every change on such a project, and the change is made in that room, whichever room is open in CabDesign (references/job-rooms.md).
 
 ### 2. Match the words to real things
 
@@ -99,24 +97,23 @@ On a project of more than one room, a read without `room_id` names the rooms (ea
 
 Ask for everything missing in one short numbered list, each question with lettered choices and your recommendation first, at most six. A photo prints no sizes: every size seen only in a picture is asked for. End the turn.
 
-When the person already gave every value and asked you to send it, skip the question and send: their Yes in CabDesign is the check.
+When the person already gave every value and asked you to build it, skip the question and build: the read back is the check, and Undo is one call.
 
-### 4. Send the requests
+### 4. Make the changes
 
 1. Convert every length to millimeters exactly (inches times 25.4).
-2. A wall's windows and doors go before its cabinets. Requests that do not need each other's answers go out together in one reply.
+2. A wall's windows and doors go before its cabinets. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
 3. Removing a door or a window: say which one, by its place and size, in the same reply.
-4. Each change answers with a `proposal_id`: say "waiting for your Yes in CabDesign, on the Designer", and end the turn.
+4. Each change answers `applied` with its `change_id`, each step's note and the ids it made: say what was made, in the project's unit.
 
-A refused request comes back with a sentence and no `proposal_id`: nothing was asked. Say the reason in plain words and offer one fix (a window too tall for the wall: check its sill and height).
+A refused call comes back `failed` with a sentence in `error.message`: nothing was written. Say the reason in plain words and offer one fix (a window too tall for the wall: check its sill and height).
 
 ### 5. Read it back
 
-When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`.
+Each answer says `applied` or `failed`.
 
-- `applied`: `designer_get_design_state` once. Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.
-- `declined`: nothing changed; ask what to change.
-- `failed`: say which step stopped and why.
-- An answer that the design changed after the request: read the design again and send that step again on the version it is at now.
+- `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.
+- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
+- `conflict`: nothing changed; send the same call again with the same key.
 
 Then one sentence on what is now on the wall, in the project's unit, and offer one next job, usually the cabinets on that wall (`design-room`).

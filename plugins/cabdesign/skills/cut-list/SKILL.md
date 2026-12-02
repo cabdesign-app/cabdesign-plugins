@@ -1,6 +1,6 @@
 ---
 name: cut-list
-description: "The CabDesign cut list and CNC: send a design to the cut list, lay out the sheets, report the parts, totals, yield, layout cost and what to buy, add or change cut list parts by hand or from a photo of fronts, the CNC shop pack, DXF, SVG and CSV exports, labels and prints. Use when the person asks for a cut list, parts list, buy list, what to buy, sheets, nesting, CNC files, DXF or labels."
+description: "The CabDesign cut list and CNC: send a design to the cut list, lay out the sheets, report the parts, totals, yield, layout cost and what to buy, edit parts by hand or from a photo of fronts, the CNC shop pack, DXF, SVG and CSV exports, labels and prints as files to download. Use when the person asks for a cut list, parts list, buy list, what to buy, sheets, nesting, CNC files, DXF or labels."
 ---
 
 # The cut list and CNC
@@ -9,11 +9,14 @@ From a design to the Cut List Optimizer, its parts, its sheet layout, what to bu
 
 ## Tools
 
-Your CabDesign tool list holds the everyday tools, and every other CabDesign tool is one search away. Call a tool the table marks "directly" by the name your tool list shows (some apps add the connector's name in front, as Claude Code's `mcp__plugin_cabdesign_cabdesign__list_projects` does). For any other tool: when your list has it (an app connected at `?tools=all` lists every tool), call it by its own name; otherwise call `find_tools` with its exact name, then the run tool the table gives, with `tool` set to that name and `arguments` set to its own arguments, as `find_tools` gave its input schema. `run_read` runs a read, `run_add` a change that adds or sets something, `run_change` a change that changes or removes something. A change through `run_add` or `run_change` is a request exactly like one from a listed tool: it waits for the person's Yes in CabDesign.
+Your CabDesign tool list holds the everyday tools, and every other CabDesign tool is one search away. Call a tool the table marks "directly" by the name your tool list shows (some apps add the connector's name in front, as Claude Code's `mcp__plugin_cabdesign_cabdesign__list_projects` does). For any other tool: when your list has it (an app connected at `?tools=all` lists every tool), call it by its own name; otherwise call `find_tools` with its exact name, then the run tool the table gives, with `tool` set to that name and `arguments` set to its own arguments, as `find_tools` gave its input schema. `run_read` runs a read, `run_add` a change that adds or sets something, `run_change` a change that changes or removes something. A change through `run_add` or `run_change` is made at once, exactly like one from a listed tool.
 
 | Tool | How to call it |
 | --- | --- |
-| `cabdesign_proposal_status` | directly (on your list) |
+| `cabdesign_run_steps` | directly (on your list) |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 | `designer_get_cut_list_summary` | directly (on your list) |
 | `designer_get_parts` | directly (on your list) |
@@ -33,12 +36,17 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## House rules
 
-- **A change is a request.** Every CabDesign tool that changes something answers "Waiting for your approval in CabDesign" with a `proposal_id`, and nothing has changed yet. Say "waiting for your Yes in CabDesign". Never say done, added or saved until `cabdesign_proposal_status` reads `applied` for that `proposal_id`.
+- **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
+- **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
+- **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
+- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
+- **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
 - **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
-- **No timers.** Never call a tool on a timer or in a loop to wait. Read a request's status once when the person says they answered it, or when they ask.
+- **No timers.** Never call a tool on a timer or in a loop to wait. A change answers in the same call.
 - **Short replies.** Reply in one or two sentences and offer one next job at a time.
 
 ## Jobs
@@ -54,7 +62,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Find the row with `list_projects`: a Designer design and its cut list are two rows (the cut list's `module` is `cut-list-project`); the reference says which `id` each tool takes.
 2. Read before any change, as the reference says, and report numbers exactly as CabDesign gives them.
-3. Send the request the reference names, say "waiting for your Yes in CabDesign" on the Cut List page and end the turn.
-4. When the person says they answered, call `cabdesign_proposal_status` once.
+3. Make the change the reference names and say what the answer says was made; a download or a print answers the file, so give the person the link.
+4. Check the answer's `result`, or one read when it has none, against what was asked.
 
 What the cut list cuts from (Shop Sheet Stock, offcuts, edgebanding) is the `materials` skill; the Designer's estimate is `quote-and-reports`; a StackDesign job's cut list is `stackdesign`.

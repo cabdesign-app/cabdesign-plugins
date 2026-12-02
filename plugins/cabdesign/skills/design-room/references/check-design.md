@@ -1,6 +1,6 @@
-# Check the design, undo and redo (reference of the `design-room` skill)
+# Check the design and undo a change (reference of the `design-room` skill)
 
-Formerly the `check-design` skill; its command /cabdesign:check-design is now /cabdesign:design-room. When to read this file: Check a CabDesign design before anyone calls it done, and take a change back. Checks that every run fits its wall and nothing overlaps or collides, counts the parts with no stock or a size problem, compares the design with what was asked for, and asks CabDesign to undo or redo the last change on the Designer. Use when the person invokes /check-design, asks what is wrong with a design, whether it is ready to cut or done, to check or verify it, about the Problems list or the stop sign, or to undo or redo a change. For the cut list itself use cut-list; for what happened to one request use check-approvals.
+Formerly the `check-design` skill; its command /cabdesign:check-design is now /cabdesign:design-room. When to read this file: Check a CabDesign design before anyone calls it done, and take a change back. Checks that every run fits its wall and nothing overlaps or collides, counts the parts with no stock or a size problem, compares the design with what was asked for, and puts a change back as it was with `cabdesign_undo_change`. Use when the person invokes /check-design, asks what is wrong with a design, whether it is ready to cut or done, to check or verify it, about the Problems list or the stop sign, or to undo a change. For the cut list itself use cut-list; for what happened to one change use check-approvals.
 
 Other jobs this file names, and where each one is now: `check-approvals` is `requests-and-feedback`, references/check-approvals.md; `cut-list` is `cut-list`, references/cut-list.md; `design-room` is `design-room`, references/design-room.md.
 
@@ -8,23 +8,23 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `designer_check_design` | directly (on your list) |
 | `designer_get_cut_list_summary` | directly (on your list) |
 | `designer_verify_design` | `find_tools` with `designer_verify_design`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
-| `cabdesign_proposal_status` | directly (on your list) |
-| `designer_undo_change` | `find_tools` with `designer_undo_change`, then `run_add` |
-| `designer_redo_change` | `find_tools` with `designer_redo_change`, then `run_add` |
+| `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
+| `cabdesign_get_change` | directly (on your list) |
 
-Read CabDesign's own checks of the design and say what fails, in its words, with the fix it names. Take a change back only through a request the person says yes to in CabDesign.
+Read CabDesign's own checks of the design and say what fails, in its words, with the fix it names. Take a change back with `cabdesign_undo_change`, when the person asks for it.
 
 ## Tools
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `designer_get_design_state`, `cabdesign_proposal_status`
-- Undo and redo: `designer_undo_change`, `designer_redo_change`
+- Reading: `list_projects`, `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `designer_get_design_state`, `cabdesign_list_changes`, `cabdesign_get_change`
+- Undo: `cabdesign_undo_change`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, a check's first answer names the rooms: ask which one and give its `room_id`.
 
@@ -48,30 +48,29 @@ The house rules in SKILL.md apply.
    - **The room:** where a wall's length or the ceiling in `room` differs from what the person told you, say so.
    - **Every time:** the Problems list was not read from here; they read it under Problems on the Designer.
 4. With `pass` true and every count 0, say it passes the checks in `checked`, and that Problems on the Designer is the last look before cutting. Never say the design has no problems, is ready to cut or is done.
-5. Offer one fix at a time, the one a failure names. Make it only on the person's word, as its own request, with the job that owns it (`design-room` for a cabinet's size or place). Check again once that request reads `applied`.
+5. Offer one fix at a time, the one a failure names. Make it only on the person's word, as its own change, with the job that owns it (`design-room` for a cabinet's size or place). Check again once that change reads `applied`.
 
 ## Job: compare with what was asked for
 
-1. Call `designer_verify_design` once. It compares the last plan the person approved with the saved design, but only a plan built in the same session it runs in. Requests sent from here are not such a plan, so from here it answers `pass` null: CabDesign has no plan to compare.
-   - **`pass` null:** the requests this conversation sent are the plan. Read `designer_get_design_state` once and compare it piece by piece with each request that reads `applied` (its wall, its sizes, its fronts). Say only what differs. With no requests in this conversation, say there is nothing here to compare against, and ask what they expected to see.
+1. Call `designer_verify_design` once. It compares the last plan the person approved with the saved design, but only a plan built in the same session it runs in. Changes made from here are not such a plan, so from here it answers `pass` null: CabDesign has no plan to compare.
+   - **`pass` null:** the changes this conversation made are the plan. Read `designer_get_design_state` once and compare it piece by piece with each change that reads `applied` (its wall, its sizes, its fronts). Say only what differs. With no changes in this conversation, say there is nothing here to compare against, and ask what they expected to see.
    - **`pass` true or false:** say each of its `differences` (the step, the field, what was planned and what is there now) and each step in `not_built`.
 2. Then run the check (Job: check the design, steps 2 to 4).
 
-## Job: undo or redo
+## Job: undo a change
 
-Undo and redo are requests. On the person's Yes, CabDesign presses Undo (or Redo) once on the Designer, exactly like the Undo and Redo buttons (Ctrl+Z and Ctrl+Shift+Z) there.
+Undo puts a change back as a new revision in the person's account, whether or not CabDesign is open. There is no redo: to bring a change back, make it again.
 
-1. **A request from this conversation: read it first.** When the change to take back is one you sent, call `cabdesign_proposal_status` once for it:
-   - `waiting`: nothing has changed. Tell the person to answer No on that request in CabDesign. Send no undo.
-   - `declined`: nothing changed, so there is nothing to take back.
-   - `failed`: say which step stopped, from `outcome`; only the steps before it were made.
-   - `approved`: CabDesign is making it now. Read it again when they ask.
+1. **Find the change.** One made in this conversation has its `change_id` in its answer. For any other, `cabdesign_list_changes` lists this connection's changes, newest first: `change_id`, when, summary, status (applied, failed, undone), whether Undo is still possible, the design and project. `cabdesign_get_change` reads one by its `change_id`:
+   - `failed`: nothing was written, so there is nothing to take back.
+   - `undone`: it is already back; say so.
    - `applied`: go on.
-2. **Send it.** `designer_undo_change` once for each change to take back, newest first. `designer_redo_change` once for each change to put back. Redo only puts back what was just undone: after any new change there is nothing to redo.
-3. **Say what it takes back, in the same reply.** Undo takes back the newest change on the Designer the person has open, whoever made it. If they changed something there after the change they want back, that newer change goes first. A Designer just opened, or one that has just switched rooms, has nothing to undo yet. When the change they want back is not the newest, offer to change it back with its own request instead (`design-room` for a cabinet or a wall).
-4. Say "waiting for your Yes in CabDesign" on the Designer they already have open, and end the turn.
-5. When they say they answered, `cabdesign_proposal_status` once. `applied`: read `designer_get_design_state` and say in one sentence what is back the way it was. `failed` because there was nothing to undo or redo: say so, and offer to change it back with its own request instead.
+2. **Make it.** `cabdesign_undo_change` with the `change_id`, once for each change to take back, newest first.
+3. **Say what it takes back, in the same reply.** Undo takes back that one change. When the work was edited since, by the person or by a later change that touched the same things, it answers `changed_since` and writes nothing: say so, and name the saved version it gives, which Version history in CabDesign restores. Or offer to change it back with its own change instead (`design-room` for a cabinet or a wall).
+4. An open CabDesign page picks the undo up within seconds.
+5. `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.
+6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), and a download.
 
 ## Done
 
-One sentence: what passed, what fails and its fix, or what the undo or redo changed. Offer one next job: the fix, or the cut list (`cut-list`).
+One sentence: what passed, what fails and its fix, or what the undo changed. Offer one next job: the fix, or the cut list (`cut-list`).
