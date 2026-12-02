@@ -1,6 +1,6 @@
 ---
 name: edit-cabinets
-description: "Change cabinets in a CabDesign job at once: fronts, drawers, heights, shelves, finished ends, applied panels, handle style (bar pull, knob) for all uppers or bases, sink base, how the box is built (face frame, toe kick, ceiling, groups); joinery, joints, dowel counts; saved methods, front styles, material sets (assignments), hardware sets. Use when the person names a cabinet, joint or the build."
+description: "Change cabinets in a CabDesign job at once: fronts, drawers, heights, shelves, finished ends, handle style (bar pull, knob) for all uppers or bases, sink base, how the box is built (face frame, toe kick, groups); joinery types (their joints, which projects use one), dowel counts; saved methods, front styles, material sets, hardware sets. Use when the person names a cabinet, joint or the build."
 ---
 
 # Edit cabinets

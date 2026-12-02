@@ -1,6 +1,6 @@
 ---
 name: hardware
-description: "CabDesign hardware, Gola and countertops: put a maker's hinge, slide, pull, knob, leg or lift on cabinets; keep the shop's Hardware Library (add, price, specs, picture, copy, CSV, hide or delete a part), and where to drill a hinge; make cabinets handleless with Gola, read its profile lengths; set a job's countertop, backsplash, hardware finish and hardware set. Use when the person names these."
+description: "CabDesign hardware, Gola and countertops: put a named maker's hinge, slide, pull, knob, leg or lift on cabinets or all uppers; keep the shop's Hardware Library (add, price, specs, picture, copy, CSV, hide, delete), where to drill a hinge; handleless Gola and its profile lengths; a job's countertop, backsplash, hardware finish and hardware set. Use when the person names these."
 ---
 
 # Hardware, Gola and countertops

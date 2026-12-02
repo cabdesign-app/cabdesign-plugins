@@ -43,7 +43,7 @@ The house rules in SKILL.md apply.
 - **A full sheet** is a sheet the layout cuts from, and buys more of when the job needs more.
 - **A remnant** is a leftover offcut of a library material, at its own size. Remnants are cut from before any full sheet and are never topped up. Two offcuts of the same material at the same size are one row with a higher count.
 - **Only sheet goods.** Only a library row whose `type` is `sheet` can be stocked. Hardwood and edgebanding are not sheet stock. An edgebanding (a library row whose `type` is `banding`) goes in Shop Edgebanding.
-- **Stock is read with `cutlist_get_stock`.** Its `stock` rows are what is stocked and its `banding` rows are the stocked edgebanding. Its `library_sheets` and `library_banding` are only what the library can add: never report one as stocked, and never report a Materials Library row as stocked.
+- **Stock is read with `cutlist_get_stock`, sent with the cut list project's `id`.** Call `list_projects` first even for a plain question, and never send the read with no `id`. Its `stock` rows are what is stocked and its `banding` rows are the stocked edgebanding. Its `library_sheets` and `library_banding` are only what the library can add: never report one as stocked, and never report a Materials Library row as stocked.
 
 ## Steps
 

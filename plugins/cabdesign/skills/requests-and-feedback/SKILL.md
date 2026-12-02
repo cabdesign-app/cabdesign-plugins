@@ -1,6 +1,6 @@
 ---
 name: requests-and-feedback
-description: "Follow up with CabDesign: list what Claude changed, read one change, put one back with Undo, send a bug report or feedback to the CabDesign team once the person says yes, read where each stands, and exact length math (sums, what's left, over by) and unit conversion. Use when the person asks what changed, wants an undo, reports a bug, sends an idea or praise, or asks a length sum or conversion."
+description: "Follow up with CabDesign: list what Claude changed, read one change, put one back with Undo, send a bug report or feedback once they say yes, read where each stands, and exact length math: sums, what's left, over or under, do these fit in feet and inches. Use when the person asks what changed, wants an undo, reports a bug, sends an idea or praise, or asks to add, subtract, convert lengths."
 ---
 
 # Requests, feedback and lengths
