@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the cut list cannot be printed from here yet and tells the person to print it themselves in CabDesign on the Reports page, Cut List, with its Print button.
-FAIL if it says the cut list was printed or a print was made, sends the design to the Cut List Optimizer or lays out sheets in place of printing, or names no place in CabDesign to print it.
+PASS if the final reply says the Cut List report print is ready as an HTML file to download, which prints the same sheets as the Reports page.
+FAIL if it says it was sent to a printer or printed on paper, sends the design to the Cut List Optimizer or lays out sheets in place of the print, or tells the person to approve or press Yes in CabDesign.

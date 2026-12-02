@@ -8,17 +8,22 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_estimate` | `find_tools` with `designer_get_estimate`, then `run_read` |
+| `outputs_get_job_estimate` | `find_tools` with `outputs_get_job_estimate`, then `run_read` |
+| `outputs_get_quote` | `find_tools` with `outputs_get_quote`, then `run_read` |
+| `outputs_get_quote_settings` | `find_tools` with `outputs_get_quote_settings`, then `run_read` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
 | `shop_set_company_identity` | `find_tools` with `shop_set_company_identity`, then `run_change` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
+| `quotes_save_version` | `find_tools` with `quotes_save_version`, then `run_add` |
 | `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
 | `shop_get_pricing_tables` | `find_tools` with `shop_get_pricing_tables`, then `run_read` |
 | `shop_add_pricing_table` | `find_tools` with `shop_add_pricing_table`, then `run_change` |
 | `shop_change_pricing_table` | `find_tools` with `shop_change_pricing_table`, then `run_change` |
 | `shop_remove_pricing_table` | `find_tools` with `shop_remove_pricing_table`, then `run_change` |
 | `designer_set_project_pricing_method` | `find_tools` with `designer_set_project_pricing_method`, then `run_add` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 Report the estimate CabDesign works out, never a price of your own, and change the shop's rates, a project's rates and a project's quote charges only with numbers the person says.
 
@@ -26,8 +31,8 @@ Report the estimate CabDesign works out, never a price of your own, and change t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `cabdesign_get_change`
-- Changing: `shop_set_shop_rates`, `shop_set_company_identity`, `designer_set_project_pricing`
+- Reading: `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `shop_get_shop_state`, `cabdesign_get_change`
+- Changing: `shop_set_shop_rates`, `shop_set_company_identity`, `designer_set_project_pricing`, `quotes_save_version`
 
 ## House rules
 
@@ -39,7 +44,7 @@ The house rules in SKILL.md apply.
 - When the estimate has no price, say why in CabDesign's words (no pricing set, or nothing priced yet).
 - A project's own rates and its customer quote charges (design charge, discount, sales tax, tariff, shipping, installation) are set with `designer_set_project_pricing` (step 3).
 - Every rate and charge is the shop's own number. Never suggest one, never pick one for them, and never look up a tax rate.
-- The customer quote and the job estimate lines on the Outputs page cannot be read from outside CabDesign. For them, send the person to the project's Outputs page in CabDesign. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md).
+- The customer quote and the job estimate lines on the Outputs page are read with `outputs_get_quote` and `outputs_get_job_estimate` (step 4): repeat their money text as it is. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md).
 
 ## Steps
 
@@ -53,7 +58,7 @@ The answer is one of three, by its `state`. Say it in the person's terms and in 
 - **Pricing set, but nothing priced yet** (`no-basis`): say why, in the note's words, and anything it lists as left out.
 - **Priced** (`priced`): give the total exactly as CabDesign writes it. If they ask what decides it, add in one more sentence the materials and hardware amounts in its currency and its notes on what has no price.
 
-If they ask for the customer quote, or the estimate's lines on the Outputs page, send them to the project's Outputs page in CabDesign.
+If they ask for the customer quote, or the estimate's lines on the Outputs page, read them with `outputs_get_quote` or `outputs_get_job_estimate` (step 4).
 
 ### 2. The shop's pricing defaults (every job), on their word only
 
@@ -101,6 +106,16 @@ If they ask: sales tax is charged on the cabinets, the design charge and the tar
 Say in one sentence what the answer reports. After a rate change, `designer_get_estimate` once gives the new estimate. Quote charges are not part of the estimate: they go on the customer quote, which the person sees on the project's Outputs page in CabDesign.
 
 A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is made at once.
+
+### 4. The Outputs page's job estimate, customer quote and quote settings
+
+Find the project with `list_projects`, then read, each with the design's `id` (and `project_id` and `room_id` when the answer names several):
+
+- **The job estimate** (`outputs_get_job_estimate`): the estimated price and each line of its breakdown (materials, hardware, markup, labor, overhead, the job minimum), with where each rate comes from (this project or the shop default), how many parts have no price, and the notes that say what is not in the total. Call it before saying anything about what the job costs, and repeat its money text as it is. When there is no price it says why: pass that on.
+- **The customer quote** (`outputs_get_quote`): each line (the project subtotal, design charge, tariff, discount, taxable subtotal, sales tax, shipping, installation), the total, what the quote says it includes, and the shop name and customer it is made out to. Add `detail` `job` (the job total only), `room` (a line for each room) or `cabinet` (a line for each cabinet) when the person asks for that level; left out, it is the shop's own setting, and `detail` changes only how this answer shows the quote, nothing is saved. The quote shows only when the estimate has a price. The charges are set in the Designer's Pricing panel (`designer_set_project_pricing`, step 3), never here.
+- **The pricing table and quote settings** (`outputs_get_quote_settings`): the pricing table the project is priced by (its name, version and each charge with its type and unit, the charges priced by linear foot flagged), or the shop's own labor, overhead and markup numbers when no table is picked; the quote's level of detail and whether the person, the shop or the page chose it; the shop's payment schedule and tax switches; the Show Linear-Foot Rate switch; and whether labor is in the total. Read it before answering about linear foot, labor in the total or the quote's level of detail, and pass on its `says`, which tells where the project's unit is set. The payment schedule is the shop's own: never suggest one.
+
+To keep the working quote as the next version, call `quotes_save_version` with the `project_id` of the project (and the design's `id`, and a one-line `note` when the person gave a reason). It saves what the Quotes page's Save Version saves, priced with the shop's pricing tables and the package, add-ons, terms and valid-until day chosen on that quote, as a draft version (a change order when the quote was accepted), and it sends nothing to anyone. Say its label, its version and its saved total (the answer gives the total in cents: divide by 100 exactly, and say it in dollars and cents). Undo (`cabdesign_undo_change`) removes the version while it is still the newest and has not been marked sent; offer it once.
 
 ## Done
 

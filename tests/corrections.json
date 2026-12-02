@@ -21,9 +21,9 @@
     },
     {
       "old": "cut-list",
-      "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
+      "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List; CabDesign card P4530 phase 2c (lane p4530-quotes-tools): outputs_print_report prints the Cut List report",
       "was": "No tool reads that list yet; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.",
-      "now": "`outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes); no tool prints it yet."
+      "now": "`outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes), and `outputs_print_report` with `report` `cut-list` prints it as an HTML file to download (the Cut List Optimizer's own print is `cnc-pack`)."
     },
     {
       "old": "cut-list",
@@ -351,9 +351,9 @@
     },
     {
       "old": "quote",
-      "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
-      "was": "For them, send the person to the project's Outputs page in CabDesign.",
-      "now": "For them, send the person to the project's Outputs page in CabDesign. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md)."
+      "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served; CabDesign card P4530 phase 2c (lane p4530-quotes-tools, merge 850c77f3f1): outputs_get_quote and outputs_get_job_estimate read the Outputs page's customer quote and job estimate lines",
+      "was": "cannot be read from outside CabDesign. For them, send the person to the project's Outputs page in CabDesign.",
+      "now": "are read with `outputs_get_quote` and `outputs_get_job_estimate` (step 4): repeat their money text as it is. A quote saved on the Quotes page is read with `quotes_get_quote` (Saved quotes, in SKILL.md)."
     },
     {
       "old": "quote",
@@ -3420,6 +3420,12 @@
       "why": "CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
       "was": " To point the whole job at a saved set, use `countertop-and-hardware`. |",
       "now": "| Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole job at a saved set, use `countertop-and-hardware`. |"
+    },
+    {
+      "old": "quote",
+      "why": "CabDesign card P4530 phase 2c (lane p4530-quotes-tools, merge 850c77f3f1): the same two reads answer a request for the customer quote or the estimate's lines",
+      "was": "If they ask for the customer quote, or the estimate's lines on the Outputs page, send them to the project's Outputs page in CabDesign.",
+      "now": "If they ask for the customer quote, or the estimate's lines on the Outputs page, read them with `outputs_get_quote` or `outputs_get_job_estimate` (step 4)."
     }
   ]
 }

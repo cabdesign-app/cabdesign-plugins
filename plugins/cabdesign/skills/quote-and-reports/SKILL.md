@@ -20,6 +20,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `designer_get_estimate` | `find_tools` with `designer_get_estimate`, then `run_read` |
+| `outputs_get_job_estimate` | `find_tools` with `outputs_get_job_estimate`, then `run_read` |
+| `outputs_get_quote` | `find_tools` with `outputs_get_quote`, then `run_read` |
+| `outputs_get_quote_settings` | `find_tools` with `outputs_get_quote_settings`, then `run_read` |
+| `quotes_save_version` | `find_tools` with `quotes_save_version`, then `run_add` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
@@ -32,6 +36,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
 | `quotes_mark_quote` | `find_tools` with `quotes_mark_quote`, then `run_change` |
 | `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
+| `outputs_print_report` | `find_tools` with `outputs_print_report`, then `run_read` |
 
 ## House rules
 
@@ -53,11 +58,11 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| What a job costs, its estimate; one job's own rates and quote charges; the shop's pricing defaults; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
+| What a job costs, its estimate; the Outputs page's job estimate, customer quote (by job, room or cabinet) and quote settings; save the working quote as a version; one job's own rates and quote charges; the shop's pricing defaults; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `quotes_save_version`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
 | An accessory, a service or a charge on a job (a heater, crown molding, a field-measure charge): add, change or take off an extra item; a spare library part on the Buy List | [references/extra-items.md](references/extra-items.md) | `list_projects`, `designer_get_design_state`, `designer_add_extra_item`, `designer_update_extra_item`, `designer_add_buy_list_item` |
 | The saved quotes and drafts, one quote's lines, or marking a quote sent, accepted or declined | Saved quotes, below | `quotes_list_quotes`, `quotes_get_quote`, `quotes_mark_quote` |
 | Print a Designer project's drawings or its print packet (where in CabDesign to do it) | [references/print-drawings.md](references/print-drawings.md) | none |
-| A report of the Reports page (Cabinet List, Assembly Report, Door List, Vendor Orders, Bill of Materials and the others it serves) | Reports, below | `outputs_get_report` |
+| A report of the Reports page (Cabinet List, Assembly Report, Door List, Vendor Orders, Bill of Materials and the others it serves), read or printed as a file | Reports, below | `outputs_get_report`, `outputs_print_report` |
 
 ## Saved quotes
 
@@ -66,7 +71,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Reports
 
-1. Find the design's `id` with `list_projects`, then read the report once with `outputs_get_report`, with `report` set to one of the reports its input schema lists.
+1. Find the design's `id` with `list_projects`, then read the report once with `outputs_get_report`, with `report` set to one of the 15 its input schema lists: `cabinet-list`, `cut-list`, `assembly`, `door-list`, `door-summary`, `drawer-box-list`, `drawer-box-summary`, `vendor-orders`, `material-report`, `bom`, `labels`, `quote`, `shopping-list`, `cabinet-pricing` and `catalog-list`. To print one, call `outputs_print_report` with the same `id` and `report`: the answer is the print as an HTML file (inline when it fits, otherwise a download link that lasts one hour) with the paper, direction, margins and footer the report's Page Setup holds; say where the file is, never that it went to a printer. The labels and an unpriced quote print from the page, and the answer says so.
 2. Say what the person asked from it in their unit. When it answers that a report is not served from outside, say so and name the Reports page.
 
 ## Every job
