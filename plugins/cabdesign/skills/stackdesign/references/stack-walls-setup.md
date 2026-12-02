@@ -61,7 +61,7 @@ The house rules in SKILL.md apply.
 ### What is on the wall
 
 - `page.obstruction_kinds` lists the kinds by `id`. Each is in the table below. Anything else that blocks part of a wall is a keep-clear area.
-- `stack_add_obstruction` with `kind` puts one at the left end of the wall named by `wall_id`, at its kind's usual sizes. Its `id` is in the next read (and in the answer's `steps` when it gives one); then place it and set its sizes.
+- `stack_add_obstruction` with `kind` puts one at the left end of the wall named by `wall_id`, at its kind's usual sizes. Its `id` is in the next read (and in the answer's `steps` when it gives one); then place it and set its sizes. Send the add alone, as its own call, before the job that places and sizes it: the new `id` comes back in its answer.
 - Its place is its left edge, measured from the left end of the wall: `stack_move_obstruction` with `obstruction_id` and `from_left`. A distance past the end of the wall is pulled back to the end, and the answer's `warnings` say so. A wall made narrower pulls back anything past its new end.
 - Its sizes, its type and its label are setup guide fields (below), one call each, or one `cabdesign_run_steps` job for several.
 - `stack_remove_obstruction` takes it off the wall named by `wall_id`.

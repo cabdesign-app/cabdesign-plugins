@@ -138,4 +138,4 @@ No tool does these yet. Say so in one sentence and name the place in CabDesign:
 
 ## Done
 
-One sentence: which layer or panel was added, or which cabinet's end is glued up, by its name as CabDesign reads it. Offer one next job: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the job (`set-materials`).
+One sentence: which layer or panel was added, or which cabinet's end is glued up, by its name as CabDesign reads it. For a built panel say its thickness and its sheet price exactly as the answer gives them, and never show how the price adds up. Offer one next job: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the job (`set-materials`).

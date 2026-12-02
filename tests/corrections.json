@@ -239,7 +239,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "- `applied`: for a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`. For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why, from `outcome`, and give one next action.\n- `waiting`: still waiting for their Yes in CabDesign, and nothing has changed.",
-      "now": "- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
+      "now": "- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds. When the answer's `rows` already give its cabinet count, say that and skip the read.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
     },
     {
       "old": "cabinet-hardware",
@@ -275,7 +275,7 @@
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "| The hardware this job buys, with prices | The Outputs page, Buy List (Hardware to buy). |\n| A hinge plate, or a cabinet's own hardware markup | The Cabinet Editor: Hinge Plate, Hardware Markup. |\n| Put a cabinet on legs, change its leg height, or add the shop's own leg | The Cabinet Editor: Cabinet Legs, Change. Once the cabinet stands on legs, a leg from the library can be picked from here. |\n| Make or change a saved hardware set | Project Setup, Hardware Sets.",
-      "now": "| Make or copy a saved hardware set, add a row to one, or change a set other than the part one of its rows holds | Project Setup, Hardware Sets."
+      "now": ""
     },
     {
       "old": "countertop-and-hardware",
@@ -291,9 +291,9 @@
     },
     {
       "old": "countertop-and-hardware",
-      "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served",
+      "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served; CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
       "was": "- **Make or change a saved hardware set** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.\n- **How much countertop stays around a sink or cooktop cutout:** the Shop Details page, Countertops.",
-      "now": "- **Make a saved hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set."
+      "now": "- **Make a saved hardware set, copy one, add a row to one, or change a row of one** (its hinges, slides and pulls): `shop_save_hardware_set` makes it at once; `edit-cabinets` has the steps."
     },
     {
       "old": "gola-profiles",
@@ -321,9 +321,9 @@
     },
     {
       "old": "hardware-library",
-      "why": "hardware_hinge_calculator and designer_set_hardware_set_part are served",
+      "why": "hardware_hinge_calculator and designer_set_hardware_set_part are served; CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
       "was": "- **Make or change a hardware set**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). Pointing a job at a saved set is the `countertop-and-hardware` job.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.\n- **Where to drill for a hinge**: the Hinge Calculator button on the Hardware Library page.",
-      "now": "- **Make a hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). The part one row of a saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning."
+      "now": "- **Make a hardware set, copy one, add a row to one, or change a row of one**: `shop_save_hardware_set`, at once, with hardware_set (a set's id) or `name` for a new set, `copy_of` (a set id) to start from a copy, and `rows` (each row that changes with a part id from `hardware_search_hardware`); `edit-cabinets` has the steps. The part one row of a job's saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning."
     },
     {
       "old": "laminated-panel",
@@ -1545,9 +1545,9 @@
     },
     {
       "old": "manage-projects",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
-      "was": "jobs (StackDesign opens that one first, and it stays saved). It starts from the shop's own defaults, and its setup guide opens. With no StackDesign job yet this cannot be sent from here:",
-      "now": "jobs. Send the `id` every time, not only when there is a job to start from. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses,"
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; CabDesign card P4530 phase 2b: the served stack_new_project takes a title and nothing else (additionalProperties false), so the old line sending the id of one of their jobs is corrected",
+      "was": "`stack_new_project` with the `title` and the `id` of any one of their StackDesign jobs (StackDesign opens that one first, and it stays saved). It starts from the shop's own defaults, and its setup guide opens. With no StackDesign job yet this cannot be sent from here:",
+      "now": "`stack_new_project` with the `title` only: it takes no job `id` (the server refuses an argument it does not list). It starts from the shop's own defaults. If CabDesign refuses,"
     },
     {
       "old": "manage-projects",
@@ -1653,9 +1653,9 @@
     },
     {
       "old": "setup-from-earlier",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; CabDesign card P4530 phase 2b: the person who asks to set a project up has given the go-ahead, and a change is made at once with Undo, so a row that replaces a value is made and both values are said, not asked first (the eval setup-like-usual-made)",
       "was": "send the rows. If they asked to set the project up, send in the same turn: their Yes in CabDesign is the check.",
-      "now": "make the rows. If they asked to set the project up, make them in the same turn, unless a row replaces a value this project already holds: then say both values and ask once."
+      "now": "make the rows. If they asked to set the project up, make them in the same turn, and in the same reply say both values of a row that replaces a value this project already holds (Undo puts it back)."
     },
     {
       "old": "setup-from-earlier",
@@ -2243,7 +2243,7 @@
       "old": "manage-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Yes clears the picture from every material that uses it. In the same reply, say the picture cannot be brought back and that those materials will draw in their own color.",
-      "now": "call clears the picture from every material that uses it. Before you send it, say the picture cannot be brought back and that those materials will draw in their own color, and ask once."
+      "now": "call clears the picture from every material that uses it. Before you send it, say the picture cannot be brought back, that those materials will draw in their own color and that the material itself stays in the library, and ask once."
     },
     {
       "old": "manage-library",
@@ -3414,6 +3414,12 @@
       "why": "CabDesign card P4530 lane p4530-shop-sets made shop_get_shop_state answer the four pricing defaults (merge 2a398db8e8, 12/02/2026)",
       "was": "A change by an amount (\"raise my labor rate $5\", \"markup up 2 points\") needs today's number, which cannot be read from here: ask once for the new number itself, and never work it out. A rate named without saying this job or every job is asked about once (step 3 is this job only).",
       "now": "A change by an amount (\"raise my labor rate $5\", \"markup up 2 points\") needs today's number: read it with `shop_get_shop_state`, say it, and ask once for the new number itself (never work it out yourself). A rate named without saying this job or every job is asked about once (step 3 is this job only)."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
+      "was": " To point the whole job at a saved set, use `countertop-and-hardware`. |",
+      "now": "| Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole job at a saved set, use `countertop-and-hardware`. |"
     }
   ]
 }

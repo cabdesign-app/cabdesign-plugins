@@ -159,4 +159,4 @@ No tool does these yet. Say so in one sentence and name the place in CabDesign w
 
 ## Done
 
-One sentence: what now follows which board, which edges are banded, which way the grain runs, or what was added. Offer one next job, usually the cut list (`cut-list`).
+One sentence: what now follows which board, which edges are banded, which way the grain runs, or what was added. Offer one next job, usually the cut list (`cut-list`). Say only what the answer says was made; never say what the parts you did not change do.

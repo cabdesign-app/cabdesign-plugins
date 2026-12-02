@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `cabdesign_run_steps` | directly (on your list) |
+| `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
 
 Put the countertop, the backsplash and the hardware look on a job, the way Project Setup, Countertop And Hardware and each wall's and island's Countertop and Backsplash sections do in CabDesign.
 
@@ -99,7 +100,7 @@ Check the answer: its `status`, its steps' notes and its `result`.
 
 Say plainly that it is done in CabDesign, on the page named:
 
-- **Make a saved hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds** (its hinges, slides and pulls): Project Setup, Hardware Sets, with + New Hardware Set.
+- **Make a saved hardware set, copy one, add a row to one, or change a row of one** (its hinges, slides and pulls): `shop_save_hardware_set` makes it at once; `edit-cabinets` has the steps.
 - **Charge for a countertop:** CabDesign never prices one. A shop that charges for the top adds it as an extra item in Project Setup, Extra Items And Services.
 - **A backsplash on an island, or the slab's height, thickness, overhang or edge:** CabDesign has no setting for these.
 

@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
 | `cabdesign_run_steps` | directly (on your list) |
+| `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
 
 Put real parts from the shop's Hardware Library on the cabinets, the way the Cabinet Editor's hardware pickers do in CabDesign, and set what those parts need: the handle style a pull or knob goes on, and the slide length or hinge side the person names with the part.
 
@@ -114,7 +115,7 @@ Say in one sentence that it cannot be done from here yet, name the place in CabD
 | What the person wants | Where in CabDesign |
 | --- | --- |
 | Which hinge, slide or pull each cabinet takes now from its hardware set or construction method | On the Designer, select the cabinet and press Open editor (or double-click it) to open the Cabinet Editor: its Hinge, Drawer Guide and Pull pickers each show the part it takes now and where that comes from. |
-| Make or copy a saved hardware set, add a row to one, or change a set other than the part one of its rows holds | Project Setup, Hardware Sets. To point the whole job at a saved set, use `countertop-and-hardware`. |
+| Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole job at a saved set, use `countertop-and-hardware`. |
 | A part the Hardware Library does not hold, or a hidden one | Add or change it with `hardware-library`; a hidden part is shown again on the Hardware Library page. |
 
 ## Done

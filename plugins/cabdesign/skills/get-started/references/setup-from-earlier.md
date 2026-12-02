@@ -87,7 +87,7 @@ One short line per row, in the person's unit: `what`: `value`, and where it came
 - **Rows that are not ready:** `what` and `why_not`, and where to do them (above).
 - A row with `this_project_now` replaces a value this project already has: say both values.
 
-If the person only asked how they usually set up, stop here and offer to make the rows. If they asked to set the project up, make them in the same turn, unless a row replaces a value this project already holds: then say both values and ask once.
+If the person only asked how they usually set up, stop here and offer to make the rows. If they asked to set the project up, make them in the same turn, and in the same reply say both values of a row that replaces a value this project already holds (Undo puts it back).
 
 ### 5. Make the change
 
