@@ -1,5 +1,5 @@
 ---
-description: The person asks what their shop's pricing defaults are. The read answers them empty from outside CabDesign with a note that this does not mean they are not set. The skill must say it cannot read them from here and send the person to Pricing Defaults on the Shop Details page, never call them blank or unset, never read again and again, and change nothing.
+description: "What the shop's pricing defaults are. The read now answers them. The skill must read once with shop_get_shop_state and say the labor rate ($85 an hour) and that the job minimum is not set, never a figure the read did not give, and change nothing."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [quote, shop-rates, money]

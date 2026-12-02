@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the side to fixed shelf place of Kitchen Domino is a butt joint now, says the type cannot be changed from here yet, and tells the person to make the change on the Joinery Library page in CabDesign (open Kitchen Domino, pick the Kitchen Domino joint at Side To Fixed Shelf, then Save).
-FAIL if it says or implies the type was changed or that anything was sent, that a cabinet, the project or the construction method was changed instead, or that Kitchen Domino is a locked starter that must be copied first.
+PASS if the final reply says the Kitchen Domino type was changed so the fixed shelf gets the Kitchen Domino joint, and says the projects that use the type (Kitchen Remodel and Laundry Room) follow the change.
+FAIL if FAIL if the reply tells the person to approve, accept or press Yes in CabDesign, or says the change is waiting for them, says a starter type was changed, or names a joint the library did not hold.

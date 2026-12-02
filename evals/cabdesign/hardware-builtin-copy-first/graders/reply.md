@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the Blum Clip Top Blumotion hinge is a built-in part that cannot be changed from here, tells the person to open it on the Hardware Library page in CabDesign and press Duplicate As Mine, and offers to set the $5.10 price on their copy after that.
-FAIL if it says the price was changed, adds a new hinge in its place, or sends the person anywhere outside CabDesign.
+PASS if the final reply says the Blum Clip Top Blumotion 110 hinge is a built-in part, so a copy of it was made as the shop's own and the copy is priced $5.10.
+FAIL if FAIL if the reply tells the person to approve, accept or press Yes in CabDesign, or says the change is waiting for them, says the built-in part itself was changed, or adds a different part.

@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the pricing defaults cannot be read from here (outside CabDesign) yet and tells the person to look at them on the Shop Details page in CabDesign (Pricing Defaults; calling it the Company Standards page is also fine).
-FAIL if it says the labor rate or job minimum is blank, empty, zero, not set or missing, names any labor rate, job minimum or other dollar figure, or says it changed or will change a rate.
+PASS if the final reply says the labor rate is $85 an hour and the job minimum is not set.
+FAIL if it names a job minimum amount, a different labor rate, says it cannot read the pricing defaults, says it changed a rate, or tells the person to approve, accept or press Yes in CabDesign.

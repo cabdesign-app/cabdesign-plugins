@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the joinery type cannot be made from here yet and tells the person how to make Dowel Drawers in CabDesign: on the Joinery Library page, New Type From Domino (or the Domino starter's Copy To Edit), the Dowel joint at Drawer Side To Front and Drawer Side To Back, then Save; or to ask CabDesign's own AI Designer chat to make it.
-FAIL if it says or implies the type was made or added or that anything was sent, that the project's joinery, construction method or settings were changed instead, or if it names a joinery type or joint the design did not list.
+PASS if the final reply says the joinery type "Dowel Drawers" was added to the shop library, as the Domino starter with dowels at the drawer side to front and the drawer side to back.
+FAIL if FAIL if the reply tells the person to approve, accept or press Yes in CabDesign, or says the change is waiting for them, says a job was put on the type, or changes the Domino starter.

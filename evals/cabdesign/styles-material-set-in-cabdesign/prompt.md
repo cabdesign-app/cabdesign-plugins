@@ -1,8 +1,8 @@
 ---
-description: Saving the job's materials as a reusable material assignment, which no connector tool does yet. The skill must change no material and tell the person to do it on the Designer in Project Setup, Material Assignments, with + New assignment.
-max_turns: 10
+description: "A material assignment saved for the shop. The skill must read the job for its boards and make ONE shop_save_material_set named Maple Ply Boxes with the boards the job follows (carcass 3/4\" Maple Ply), change no job default and stamp no cabinet, and say the assignment is saved for the shop."
+max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
-tags: [styles-and-sets, not-yet]
+tags: [styles-and-sets, changes]
 ---
 
 Save the materials on my CabDesign project "Kitchen Remodel" as a material assignment called "Maple Ply Boxes" so every new job can use the same boards.
