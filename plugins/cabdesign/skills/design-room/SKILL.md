@@ -14,7 +14,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Tool | How to call it |
 | --- | --- |
 | `cabdesign_run_steps` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
@@ -32,7 +32,6 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_add_room` | `find_tools` with `designer_add_room`, then `run_add` |
 | `designer_rename_room` | `find_tools` with `designer_rename_room`, then `run_add` |
 | `designer_delete_room` | `find_tools` with `designer_delete_room`, then `run_change` |
-| `designer_set_view_mode` | `find_tools` with `designer_set_view_mode`, then `run_add` |
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `catalog_search_catalog` | `find_tools` with `catalog_search_catalog`, then `run_read` |
@@ -47,10 +46,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
 - **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
-- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
-- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
+- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
@@ -64,13 +63,13 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
 | Windows, doors, appliances, the sink and faucet on a base | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base` |
 | Add, rename, copy or delete a room of the job; work in one room of several | [references/job-rooms.md](references/job-rooms.md) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
-| The view, the room's look in 3D, measurements on a wall's elevation | [references/designer-show.md](references/designer-show.md) | `designer_set_view_mode`, `designer_set_room_look`, `designer_add_dimension` |
+| The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension` |
 | A maker's appliance, sink or faucet from the catalog; a sink from their catalog on a base; named cabinets | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_set_sink_base` |
 | Check the design before anyone calls it done; compare with what was asked; undo a change | [references/check-design.md](references/check-design.md) | `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
 
 ## Every job
 
-1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` before any change.
+1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` before any change. With no Designer design yet, there is nothing to read: leave `id` out of the first change and CabDesign makes the design.
 2. Ask once for every size no picture or word gives, as the reference says.
 3. Make the changes the reference names, in its order; two or more go as one `cabdesign_run_steps` job with a new `idempotency_key`. Say what the answer says was made, in the project's unit.
 4. Check the answer's `result` against what was asked (one `designer_get_design_state` read when it has none), and fix only what differs.

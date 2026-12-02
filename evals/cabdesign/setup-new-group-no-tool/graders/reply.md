@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says a cabinet group cannot be made from here yet and tells the person to make it in CabDesign, on Project Setup, Cabinet Groups (Manage Groups or + New group) or a cabinet's Group picker on the Designer, where the group's own settings such as its back are set too. Offering to put cabinets in the group once it exists is a plus, not required.
-FAIL if it says or implies the group was made, changes or offers to change the whole job's backs instead, or sends the person anywhere outside CabDesign.
+PASS if the final reply says the cabinet group "Island Cabinets" was made in CabDesign with applied backs. Offering to put cabinets in the group next is a plus, not required.
+FAIL if it says a group cannot be made from here, tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, or changes or offers to change the whole job's backs instead.

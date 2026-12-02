@@ -24,7 +24,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_update_material` | `find_tools` with `designer_update_material`, then `run_add` |
 | `designer_add_matching_edgebanding` | `find_tools` with `designer_add_matching_edgebanding`, then `run_add` |
 | `designer_attach_material_look` | `find_tools` with `designer_attach_material_look`, then `run_add` |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
@@ -132,7 +132,7 @@ A whole price list, several quotes, prices that depend on the collection, group 
 6. Add everything as ONE `materials_add_batch` with a one-line `summary` and a new `idempotency_key`. The answer gives the rows written, each with its id and its `nearest_rows`: compare each row's name with them, and if a name does not read like theirs, say so and offer to correct it with `materials_update_material`.
 7. Say what was added in one sentence, from the rows the answer gives (one `materials_get_materials_state` read when it does not show them).
 
-One material only: `materials_add_material`. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
+One material only: `materials_add_material`; its answer gives the row's id and its `nearest_rows` too: compare the name with them, as for a batch. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
 
 ## Not done from here yet
 

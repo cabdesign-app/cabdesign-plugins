@@ -471,9 +471,9 @@
     },
     {
       "old": "cnc-pack",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: files over 40 KB come back by a one-hour link",
       "was": "Tell the person to answer it in CabDesign with the project open on the Cut List page (the request's link opens that page): on their Yes, CabDesign saves the zip to their computer. Say \"waiting for your Yes in CabDesign\" and end the turn.",
-      "now": "The answer is the zip itself, inline or as a link to download: give the person the link. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it."
+      "now": "The answer is the zip itself, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour): give the person the link and say it works for an hour. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it."
     },
     {
       "old": "cnc-pack",
@@ -483,9 +483,9 @@
     },
     {
       "old": "cnc-pack",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: files over 40 KB come back by a one-hour link",
       "was": "is a request: on the person's Yes, the Cut List page opens its print view, or saves the file to their computer.",
-      "now": "answers the file itself: the print view, or the export, inline or as a link to download. Nothing opens on the person's page."
+      "now": "answers the file itself: the print view, or the export, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour, so say it works for an hour). Nothing opens on the person's page."
     },
     {
       "old": "cnc-pack",
@@ -567,9 +567,9 @@
     },
     {
       "old": "cut-list-parts",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a job's id goes once at the top, never inside a step",
       "was": "request per call. When the person asked for several changes, send them all in one reply and say how many are waiting. Say \"waiting for your Yes in CabDesign\" on the Cut List page, give the `approve_url` each answer carries, and end the turn.",
-      "now": "change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the same `id` in each step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made."
+      "now": "change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the cut list project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made."
     },
     {
       "old": "cut-list-parts",
@@ -867,9 +867,9 @@
     },
     {
       "old": "design-room",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: room_id and project_id go at the top of a job beside id, never inside a step",
       "was": "`cabdesign_propose_steps` request, so the person answers once: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words,",
-      "now": "`cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job,"
+      "now": "`cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top with `project_id` and, on a project of more than one room, `room_id` beside it (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job,"
     },
     {
       "old": "design-room",
@@ -1059,9 +1059,9 @@
     },
     {
       "old": "designer-show",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and CabDesign card P4552 lane 10 took designer_set_view_mode off the connector's list (the view is the person's own screen)",
       "was": "`designer_set_view_mode` with `mode` `plan` (Floor Plan), `elevation` (Elevation) or `three` (3D). On the person's Yes the Designer switches to that view; nothing in the design changes. Say once that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) does the same",
-      "now": "which view is showing is the person's own screen, not part of the design, so CabDesign makes no change for it from outside: `designer_set_view_mode` (`mode` `plan`, `elevation` or `three`) answers \"Changing the view is not a change to the design, so there is nothing to save. Open the design in CabDesign to change the view.\" and writes nothing. Say that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) changes it"
+      "now": "which view is showing is the person's own screen, not part of the design, so no CabDesign tool changes it from outside and nothing is saved for it. Say that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) changes it"
     },
     {
       "old": "designer-show",
@@ -2199,9 +2199,9 @@
     },
     {
       "old": "manage-library",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: files over 40 KB come back by a one-hour link",
       "was": "It is saved on the computer where the person clicks Yes, where that browser saves downloads, the same as the page's Export buttons. You never see the file.",
-      "now": "The answer gives the file itself: its text when it is short enough, or a link to download it. Give the person the link; nothing opens on their page."
+      "now": "The answer gives the file itself: its text when it is short enough (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page."
     },
     {
       "old": "manage-library",
@@ -2493,9 +2493,9 @@
     },
     {
       "old": "shared-catalog",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a catalog offer from here lands pending for review",
       "was": "**When they say they answered.** `cabdesign_proposal_status` once. Say whether the facts joined the catalog or wait for the curator, with its `reason_meaning` in plain words when there is one. When the outcome",
-      "now": "**Say what the answer says.** Say whether the facts joined the catalog or wait for the curator, with its `reason_meaning` in plain words when there is one. When the answer"
+      "now": "**Say what the answer says.** Say whether the facts joined the catalog or wait for the curator (an offer from here lands pending, for the curator's review), with its `reason_meaning` in plain words when there is one. When the answer"
     },
     {
       "old": "shared-catalog",
@@ -2871,9 +2871,9 @@
     },
     {
       "old": "stack-cabinet",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a StackDesign answer carries result, the job as it stands",
       "was": "\"waiting for your Yes in CabDesign\" and end the turn. When they say they answered, `cabdesign_proposal_status` once for each request, then `stack_get_stack_state` again. Pass on each step's `note` in the outcome (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` request names its reason in `error`: say it and give one next action.",
-      "now": "what was made, from the answer, then `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "what was made, from the answer, then check its `result`, the job as it stands after the change; only when `result` is null, call `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key."
     },
     {
       "old": "stack-cabinet",
@@ -2937,9 +2937,9 @@
     },
     {
       "old": "stack-cabinet",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a StackDesign answer carries result, the job as it stands",
       "was": "Say \"waiting for your Yes in CabDesign\" and end the turn. When they say they answered, `cabdesign_proposal_status` once, then `stack_get_stack_state` again,",
-      "now": "Then `stack_get_stack_state` once,"
+      "now": "Then read the answer's `result` (or `stack_get_stack_state` once when it is null),"
     },
     {
       "old": "stack-elevation",
@@ -2973,9 +2973,9 @@
     },
     {
       "old": "stack-elevation",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: files over 40 KB come back by a one-hour link",
       "was": "**It happens on their Yes, on their computer.** The person answers the request on StackDesign with this job open. Their Yes opens the print preview, or saves the file, on the computer where they click it. Nothing prints or saves before that.",
-      "now": "**The drawing comes back here.** The answer carries the SVG: inline when it is small, or a link to download it. Give the person the link; nothing opens on their page, and nothing prints or saves by itself."
+      "now": "**The drawing comes back here.** The answer carries the SVG: inline when it is small (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page, and nothing prints or saves by itself."
     },
     {
       "old": "stack-elevation",
@@ -3081,9 +3081,9 @@
     },
     {
       "old": "stack-elevation",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: files over 40 KB come back by a one-hour link",
       "was": "pass on the `outcome` note. For a print: the preview opened on their screen; if no window appeared, the browser blocked it, so they allow pop-ups for StackDesign or use the Print button above the elevation. For a download: the file was saved where their browser saves downloads.\n- `declined`: nothing opened or saved. Ask what to change.",
-      "now": "give the link, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link."
+      "now": "give the link, say it works for one hour, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link."
     },
     {
       "old": "stack-elevation",
@@ -3273,9 +3273,9 @@
     },
     {
       "old": "stack-walls-setup",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a job's id goes once at the top, never inside a step",
       "was": "Requests that do not need each other go out together in one reply: the place and several sizes of something already on the wall on screen, or several wall fields.\n- A request that needs another one's answer waits for it, and you say it follows their Yes:",
-      "now": "Changes that do not need each other go together as ONE `cabdesign_run_steps` job with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.\n- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:"
+      "now": "Changes that do not need each other go together as ONE `cabdesign_run_steps` job (`surface` `stack`, the job's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.\n- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:"
     },
     {
       "old": "stack-walls-setup",
@@ -3318,6 +3318,12 @@
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "say why in the words of its `outcome` (for a setup guide request, the guide's own words) and offer one fix.",
       "now": "nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole job again with a new key."
+    },
+    {
+      "old": "designer-show",
+      "why": "CabDesign card P4552 lane 10 took designer_set_view_mode off the connector's list: the view is the person's own screen, and its old name answers unlisted only until 12/31/2026",
+      "was": "- The view: `designer_set_view_mode`",
+      "now": "- The view: no tool; it is the person's own screen (step 2)"
     }
   ]
 }

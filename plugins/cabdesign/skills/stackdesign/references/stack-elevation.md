@@ -31,7 +31,7 @@ The house rules in SKILL.md apply.
 ## What StackDesign does
 
 - **One wall, the one you name.** Both tools draw the wall whose `wall_id` you give, one wall per call. No wall is on screen to fall back on, and nothing is switched first.
-- **The drawing comes back here.** The answer carries the SVG: inline when it is small, or a link to download it. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
+- **The drawing comes back here.** The answer carries the SVG: inline when it is small (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
 - **A wall needs a cabinet.** A job with no cabinets is refused with its reason and no drawing. On a wall with no cabinets, StackDesign says to add a cabinet first and draws nothing.
 - **Paper and PDF** come from the person's side: the Print button above the elevation in StackDesign opens a print preview with a Paper box, an Orientation box (Landscape or Portrait) and a Layout box (One page, or Split across several sheets when the wall is too wide for one), then its own Print button. A PDF is saved from the browser's print window, by choosing to save as PDF there. None of these can be chosen from here: tell the person which to pick.
 - **The file** is an SVG drawing named after the job (wall-elevation-, then the job's title). It opens in any web browser.
@@ -66,7 +66,7 @@ Then give the person the link the answer carries (the SVG to download), or, when
 
 Read each answer.
 
-- `applied`: give the link, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link.
+- `applied`: give the link, say it works for one hour, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link.
 - `failed`: nothing was made; say the step and `error.message`, and give one next action.
 
 ## Not from here yet

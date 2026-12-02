@@ -14,7 +14,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Tool | How to call it |
 | --- | --- |
 | `cabdesign_run_steps` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
@@ -36,10 +36,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
 - **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
-- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
-- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
+- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
@@ -60,7 +60,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 1. Find the job's `id` with `list_projects`, then read it once with `stack_get_stack_state` before any change.
 2. Find a box's code with `stack_search_catalog`; never guess one. StackDesign sizes every cabinet from its contents.
 3. Make the change the reference names with the job's `id` (and the `wall_id` of the wall it is for), and say what was made, in the job's unit.
-4. Check the answer's `steps` and `warnings`, then read the job back once with `stack_get_stack_state`.
+4. Check the answer's `steps` and `warnings`, and its `result`: the job as `stack_get_stack_state` reads it after the change. Only when `result` is null (its `result_note` says so), read the job back once with `stack_get_stack_state`.
 
 Starting, renaming, copying or deleting a StackDesign job is the `get-started` skill; it needs the connection's `projects:manage` permission.
 
@@ -107,7 +107,7 @@ Call only these CabDesign tools:
 - The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`
 - The cut list: `stack_send_to_cut_list`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. In one `cabdesign_run_steps` job (`surface` `stack`) the job's `id` goes once at the top, never inside a step; each step keeps its own `wall_id` or `cabinet_id`. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
 
 ## House rules
 
@@ -156,7 +156,7 @@ Each change is made in the person's account in the same call, on the server, whe
 - **A new name**: `stack_rename_cabinet` with `cabinet_id` and `label`; an empty `label` puts back its automatic name (Lower 1, Upper 2). A name moves, resizes and refills nothing.
 - **Delete a cabinet** and everything in it: `stack_remove_cabinet` with `cabinet_id`. Name the cabinet and how many boxes are in it and ask once before you send it; `cabdesign_undo_change` puts it back.
 
-Say what was made, from the answer, then `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key.
+Say what was made, from the answer, then check its `result`, the job as it stands after the change; only when `result` is null, call `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key.
 
 ### 4. Take a change back
 
@@ -195,7 +195,7 @@ A count is the whole number the shop owns of that code, never an amount to add: 
 - **A photo of their Systainers**: show the person a row (`code`, `qty`) only for each box whose label you actually read and whose code you have, and name each box you could not read and why. Ask about those in your reply; never count a box you cannot read. Each row becomes the shop's whole count for that code, so when the read shows the shop owns more of a code than the photo shows, ask before you send it. Ask once "set these counts?", then set them with `stack_set_inventory_quantities` (or `stack_set_inventory_qty` for one).
 - **A code StackDesign does not know** comes back refused ("These are not Systainers in the catalog"): pass that on and go back to step 2.
 
-Then `stack_get_stack_state` once, and say in one sentence each count the shop now owns. Offer one next job, usually letting StackDesign fill cabinets with what the shop owns (`stack_place_systainers`).
+Then read the answer's `result` (or `stack_get_stack_state` once when it is null), and say in one sentence each count the shop now owns. Offer one next job, usually letting StackDesign fill cabinets with what the shop owns (`stack_place_systainers`).
 
 ### 4. Counts StackDesign raised itself
 
@@ -247,7 +247,7 @@ The house rules in SKILL.md apply.
 ## What StackDesign does
 
 - **One wall, the one you name.** Both tools draw the wall whose `wall_id` you give, one wall per call. No wall is on screen to fall back on, and nothing is switched first.
-- **The drawing comes back here.** The answer carries the SVG: inline when it is small, or a link to download it. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
+- **The drawing comes back here.** The answer carries the SVG: inline when it is small (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
 - **A wall needs a cabinet.** A job with no cabinets is refused with its reason and no drawing. On a wall with no cabinets, StackDesign says to add a cabinet first and draws nothing.
 - **Paper and PDF** come from the person's side: the Print button above the elevation in StackDesign opens a print preview with a Paper box, an Orientation box (Landscape or Portrait) and a Layout box (One page, or Split across several sheets when the wall is too wide for one), then its own Print button. A PDF is saved from the browser's print window, by choosing to save as PDF there. None of these can be chosen from here: tell the person which to pick.
 - **The file** is an SVG drawing named after the job (wall-elevation-, then the job's title). It opens in any web browser.
@@ -282,7 +282,7 @@ Then give the person the link the answer carries (the SVG to download), or, when
 
 Read each answer.
 
-- `applied`: give the link, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link.
+- `applied`: give the link, say it works for one hour, and pass on the answer's `note`. For a print: they open the file in a browser and print it from there, or use the Print button above the elevation in StackDesign for its print preview. For a download: they save the file from the link.
 - `failed`: nothing was made; say the step and `error.message`, and give one next action.
 
 ## Not from here yet
@@ -498,7 +498,7 @@ When the person gave every value and asked you to build it, skip this and build:
 
 Each is made in the same call and answers `applied` with each step's `note`. Say what was made, in the job's unit, and pass on each line of `warnings`.
 
-- Changes that do not need each other go together as ONE `cabdesign_run_steps` job with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
+- Changes that do not need each other go together as ONE `cabdesign_run_steps` job (`surface` `stack`, the job's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
 - A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:
   - a new wall's width needs the new wall's `wall_id`;
   - a new thing's place, sizes and type need its `id`, which the next read gives once it is added;
@@ -509,7 +509,7 @@ Each is made in the same call and answers `applied` with each step's `note`. Say
 
 Right after each change: check the answer.
 
-- `applied`: `stack_get_stack_state` once, and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
+- `applied`: read the answer's `result`, the job as it stands now (when it is null, `stack_get_stack_state` once), and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
 - `failed`: nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole job again with a new key.
 
 ## Not done from here yet

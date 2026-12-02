@@ -10,7 +10,6 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
-| `designer_set_view_mode` | `find_tools` with `designer_set_view_mode`, then `run_add` |
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_move_dimension` | `find_tools` with `designer_move_dimension`, then `run_add` |
@@ -25,7 +24,7 @@ Change how the design is drawn, never what is built. Every tool here is look onl
 Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`
-- The view: `designer_set_view_mode`
+- The view: no tool; it is the person's own screen (step 2)
 - The room's look in 3D: `designer_set_room_look`
 - Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`
 
@@ -45,7 +44,7 @@ If it answers that the project has more than one room, it names the rooms (each 
 
 ### 2. Switch the view
 
-"Show me the floor plan", "go to 3D": which view is showing is the person's own screen, not part of the design, so CabDesign makes no change for it from outside: `designer_set_view_mode` (`mode` `plan`, `elevation` or `three`) answers "Changing the view is not a change to the design, so there is nothing to save. Open the design in CabDesign to change the view." and writes nothing. Say that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) changes it in one click.
+"Show me the floor plan", "go to 3D": which view is showing is the person's own screen, not part of the design, so no CabDesign tool changes it from outside and nothing is saved for it. Say that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) changes it in one click.
 
 ### 3. Set the room's look in 3D
 

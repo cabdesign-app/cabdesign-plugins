@@ -10,7 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_add_materials_from_csv` | `find_tools` with `materials_add_materials_from_csv`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |

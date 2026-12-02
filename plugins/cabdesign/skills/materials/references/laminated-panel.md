@@ -13,7 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_get_change` | directly (on your list) |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 

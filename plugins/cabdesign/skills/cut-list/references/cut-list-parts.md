@@ -99,7 +99,7 @@ Call `cutlist_get_parts` with that `id`. Find the part the person means by its l
 - **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it changes anything, and refuses one the project does not have, naming it; nothing is changed then.
 - **A refusal that names a part, a group or a board id** means the parts may have changed: read `cutlist_get_parts` and `cutlist_get_cutlist_state` once more and use what they give.
 
-One change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the same `id` in each step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made.
+One change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the cut list project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made.
 
 ### 4. Read it back
 

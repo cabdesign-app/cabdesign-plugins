@@ -87,6 +87,7 @@ Your AI app may ask you to allow a tool before it runs it. That is your app's ow
 - Making any change, at once, with Undo.
 - Some things are read only on a page in CabDesign: the sheet layout and its cost on the Cut List page, the customer quote on the Outputs page, the hardware library on the Hardware page, and the StackDesign job as it stands open on the StackDesign page (your AI reads the saved job). Your AI sends you to that page for them.
 - A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
+- A file your AI asks for (the CNC shop pack, an export, a wall drawing) comes back in the answer, or, when it is over 40 KB, as a download link that works for one hour.
 
 ## Tested with
 

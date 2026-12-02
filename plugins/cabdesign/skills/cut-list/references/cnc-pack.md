@@ -54,7 +54,7 @@ Go on when it reads `applied`.
 
 ### 3. Make the pack
 
-Call `cutlist_download_cnc_pack` with the `id`. The answer is the zip itself, inline or as a link to download: give the person the link. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it.
+Call `cutlist_download_cnc_pack` with the `id`. The answer is the zip itself, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour): give the person the link and say it works for an hour. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it.
 
 ### 4. Confirm
 
@@ -62,7 +62,7 @@ Say in one or two sentences that the zip is ready to download (with its link), w
 
 ## Steps: prints and the other exports
 
-A print and an export change nothing in the project. Each answers the file itself: the print view, or the export, inline or as a link to download. Nothing opens on the person's page.
+A print and an export change nothing in the project. Each answers the file itself: the print view, or the export, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour, so say it works for an hour). Nothing opens on the person's page.
 
 ### 1. Find the cut list
 

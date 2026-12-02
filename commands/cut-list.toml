@@ -14,7 +14,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Tool | How to call it |
 | --- | --- |
 | `cabdesign_run_steps` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
@@ -39,10 +39,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
 - **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
-- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
-- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
+- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
@@ -62,7 +62,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Find the row with `list_projects`: a Designer design and its cut list are two rows (the cut list's `module` is `cut-list-project`); the reference says which `id` each tool takes.
 2. Read before any change, as the reference says, and report numbers exactly as CabDesign gives them.
-3. Make the change the reference names and say what the answer says was made; a download or a print answers the file, so give the person the link.
+3. Make the change the reference names and say what the answer says was made; a download or a print answers the file (inline up to 40 KB, else a `url` that works for one hour), so give the person the link and say it lasts an hour.
 4. Check the answer's `result`, or one read when it has none, against what was asked.
 
 What the cut list cuts from (Shop Sheet Stock, offcuts, edgebanding) is the `materials` skill; the Designer's estimate is `quote-and-reports`; a StackDesign job's cut list is `stackdesign`.
@@ -125,7 +125,7 @@ Go on when it reads `applied`.
 
 ### 3. Make the pack
 
-Call `cutlist_download_cnc_pack` with the `id`. The answer is the zip itself, inline or as a link to download: give the person the link. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it.
+Call `cutlist_download_cnc_pack` with the `id`. The answer is the zip itself, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour): give the person the link and say it works for an hour. Nothing opens on their page, and a download cannot be undone, so make it only when they asked for it.
 
 ### 4. Confirm
 
@@ -133,7 +133,7 @@ Say in one or two sentences that the zip is ready to download (with its link), w
 
 ## Steps: prints and the other exports
 
-A print and an export change nothing in the project. Each answers the file itself: the print view, or the export, inline or as a link to download. Nothing opens on the person's page.
+A print and an export change nothing in the project. Each answers the file itself: the print view, or the export, inline or as a link to download (a file up to 40 KB comes inline, and a bigger one as a `url` that works for one hour, so say it works for an hour). Nothing opens on the person's page.
 
 ### 1. Find the cut list
 
@@ -277,7 +277,7 @@ Call `cutlist_get_parts` with that `id`. Find the part the person means by its l
 - **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it changes anything, and refuses one the project does not have, naming it; nothing is changed then.
 - **A refusal that names a part, a group or a board id** means the parts may have changed: read `cutlist_get_parts` and `cutlist_get_cutlist_state` once more and use what they give.
 
-One change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the same `id` in each step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made.
+One change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the cut list project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made.
 
 ### 4. Read it back
 

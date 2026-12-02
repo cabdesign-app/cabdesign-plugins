@@ -106,7 +106,7 @@ When the person already gave every size and asked you to build it, skip the ques
 
 ### 5. Make the changes, in order
 
-One change goes by its own tool. Two or more go as ONE `cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job, and the `steps` in build order:
+One change goes by its own tool. Two or more go as ONE `cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top with `project_id` and, on a project of more than one room, `room_id` beside it (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job, and the `steps` in build order:
 
 1. **Walls**: add, length, corner or room shape, a free standing wall's place, and the name, soffit, sloped ceiling, standoff, catch or removal of a wall when the person asked for one.
 2. **Corner cabinets** first (`designer_add_corner_cabinet`), then **floor units** on each wall from its left end, then **uppers and top boxes** with `above_cabinet_id`, then **fillers and end panels**.

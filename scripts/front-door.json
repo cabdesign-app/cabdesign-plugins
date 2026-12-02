@@ -12,8 +12,8 @@
     "designer_set_cabinet_field",
     "designer_set_wall_dim",
     "designer_update_cabinet_dim",
-    "cabdesign_proposal_status",
-    "cabdesign_propose_steps",
+    "cabdesign_run_steps",
+    "cabdesign_get_change",
     "designer_get_parts"
   ],
   "tools": [
@@ -98,8 +98,8 @@
     },
     {
       "name": "run_add",
-      "title": "Ask CabDesign to Add or Set Something",
-      "description": "Ask for one change through a CabDesign tool of tier add that find_tools returned (it adds or sets something and removes nothing, such as a cabinet, a wall or a size), with arguments that match its input schema. It is filed as a request the person answers in CabDesign; nothing changes until they press Yes.",
+      "title": "Add or Set Something in CabDesign",
+      "description": "Make one change through a CabDesign tool of tier add that find_tools returned (it adds or sets something and removes nothing, such as a cabinet, a wall or a size), with arguments that match its input schema. The change is made at once; the answer is what was made and a change_id that cabdesign_undo_change takes back.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -122,13 +122,13 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
       "name": "run_change",
-      "title": "Ask CabDesign to Change or Remove Something",
-      "description": "Ask for one change or removal through a CabDesign tool of tier change that find_tools returned, with arguments that match its input schema. It is filed as a request the person answers in CabDesign; nothing changes until they press Yes.",
+      "title": "Change or Remove Something in CabDesign",
+      "description": "Make one change or removal through a CabDesign tool of tier change that find_tools returned, with arguments that match its input schema. The change is made at once; the answer is what was made and a change_id that cabdesign_undo_change takes back.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -151,33 +151,8 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": true
+        "openWorldHint": false
       }
     }
-  ],
-  "pending_lane_10": {
-    "note": "CabDesign card P4552: the connector's lane 10 renames three tools, adds two and takes eleven off the list. Production serves the lists above until it lands, so they stay as served; the skills already use the new names, and scripts/build.mjs routes each one as below and refuses a leaving name. refresh-tools.mjs drops this block when it reads lane 10's list.",
-    "renamed": {
-      "cabdesign_run_steps": "cabdesign_propose_steps",
-      "cabdesign_get_change": "cabdesign_proposal_status",
-      "materials_add_batch": "materials_propose_batch"
-    },
-    "added": {
-      "cabdesign_undo_change": "change",
-      "cabdesign_list_changes": "read"
-    },
-    "leaving": [
-      "designer_undo_change",
-      "designer_redo_change",
-      "designer_switch_room",
-      "stack_propose_cabinet",
-      "stack_propose_inventory",
-      "stack_accept_proposal",
-      "stack_discard_proposal",
-      "stack_open_project",
-      "stack_switch_wall",
-      "stack_undo_change",
-      "stack_redo_change"
-    ]
-  }
+  ]
 }

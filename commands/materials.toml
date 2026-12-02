@@ -14,7 +14,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Tool | How to call it |
 | --- | --- |
 | `cabdesign_run_steps` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
@@ -40,10 +40,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
 - **Read it back.** Check the answer's `result`, or one read when it has none, against what was asked before the next change, and fix only what differs. Pass on every line of `warnings`.
-- **One job, one call.** Two or more changes go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. Send a call that got no answer again with the same key; a changed job takes a new key.
+- **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
-- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A size seen only in a picture is asked for, once.
+- **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
 - **Two tries, then stop.** After two failed or empty calls in one step, stop: say what came back and give one next action. A read that answers with where to read instead is an answer, not a failure: follow it once and do not retry.
@@ -84,7 +84,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_add_materials_from_csv` | `find_tools` with `materials_add_materials_from_csv`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
@@ -184,7 +184,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_get_change` | directly (on your list) |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 
@@ -353,7 +353,7 @@ The house rules in SKILL.md apply.
 - **The library is shared.** A deleted material leaves the library for every project in the account. A project that used it moves to the next material it has, so that project's cut list and price can change.
 - **A copy** keeps every size, price and setting of the original and is named after it with " (copy)" on the end. The original is not touched.
 - **A swatch picture** is deleted only when it is one of the shop's own looks (a picture saved for the shop's library, such as a maker's swatch attached from here or on the page). A look from the shared catalog (the page's Browse Maker Looks) is kept for everybody and is never deleted. A deleted look cannot be brought back. The call clears it from every material that uses it, so they draw in their own color.
-- **A saved file changes nothing in the library.** The answer gives the file itself: its text when it is short enough, or a link to download it. Give the person the link; nothing opens on their page. The JSON file is the backup that keeps every field; the CSV opens in a spreadsheet.
+- **A saved file changes nothing in the library.** The answer gives the file itself: its text when it is short enough (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page. The JSON file is the backup that keeps every field; the CSV opens in a spreadsheet.
 - **Adding from a backup** adds only the materials whose name and id are not in the library yet. The rest are skipped, and nothing already in the library changes or goes. Every price in the file goes in exactly as written.
 - **A call CabDesign cannot carry out** (an id that is no longer in the library, a board with no swatch of its own to delete, a file that is not a library backup) answers `failed`, with the reason in `error.message`, and nothing is written. Pass the reason on in plain words.
 
@@ -435,7 +435,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_update_material` | `find_tools` with `designer_update_material`, then `run_add` |
 | `designer_add_matching_edgebanding` | `find_tools` with `designer_add_matching_edgebanding`, then `run_add` |
 | `designer_attach_material_look` | `find_tools` with `designer_attach_material_look`, then `run_add` |
-| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_change` |
+| `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
@@ -543,7 +543,7 @@ A whole price list, several quotes, prices that depend on the collection, group 
 6. Add everything as ONE `materials_add_batch` with a one-line `summary` and a new `idempotency_key`. The answer gives the rows written, each with its id and its `nearest_rows`: compare each row's name with them, and if a name does not read like theirs, say so and offer to correct it with `materials_update_material`.
 7. Say what was added in one sentence, from the rows the answer gives (one `materials_get_materials_state` read when it does not show them).
 
-One material only: `materials_add_material`. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
+One material only: `materials_add_material`; its answer gives the row's id and its `nearest_rows` too: compare the name with them, as for a batch. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
 
 ## Not done from here yet
 
@@ -653,7 +653,7 @@ The house rules in SKILL.md apply.
 - At most two pictures from the maker's page in `images`, each by the picture's own address, with `role` `front_hi` or `back_hi`. At most 5 sources for one fact and 6 pages in all.
 - Never send a price, a cost, a supplier, stock, a SKU, a markup or a stock length: CabDesign refuses the whole call and nothing is submitted. A hardware part's spec numbers cannot be sent either; they stay in the person's own library.
 - A submission is sent at once, and once a curator has published it, it cannot be undone (withdraw it instead): ask the person before you submit, and tell them the product's facts also join the shared catalog while their price and purchasing details stay in their account.
-- Nothing joins the catalog by itself unless every identifying fact checks out on a trusted maker website, and the catalog's list of trusted maker websites is empty today, so for now an offer waits for the catalog curator. The answer says which. The person's own library is never affected.
+- Nothing joins the catalog by itself unless every identifying fact checks out on a trusted maker website, and the catalog's list of trusted maker websites is empty today, so for now an offer waits for the catalog curator. The answer says which. An offer or a correction sent from here lands pending, for the curator's review, and is never published from here; `catalog_withdraw_catalog_contribution` takes it back. The person's own library is never affected.
 - A correction (`catalog_suggest_catalog_correction`) is the whole product as the catalog should read: the same `kind`, `name`, `maker` and `maker_code`, every fact the catalog read gave with the wrong ones changed, and a source for each. Nothing published changes by itself: the curator decides.
 
 ### Taking back an offer
@@ -684,7 +684,7 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 2. **Get the facts from the maker's page.** Every fact the table above names for that kind of product, each read off the maker's own page. A fact you cannot get from the page: ask the person for the page that prints it, once, or send without it and say that product waits for the curator.
 3. **Ask, then send it.** Say that only the product's facts are shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead), and ask once. On their yes, `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
 4. It is sent at once, and the person's own library and price are never affected.
-5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator, with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
+5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator (an offer from here lands pending, for the curator's review), with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
 
 ## Job: correct a product in the catalog
 

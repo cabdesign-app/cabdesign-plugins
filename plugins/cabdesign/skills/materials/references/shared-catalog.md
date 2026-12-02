@@ -91,7 +91,7 @@ The house rules in SKILL.md apply.
 - At most two pictures from the maker's page in `images`, each by the picture's own address, with `role` `front_hi` or `back_hi`. At most 5 sources for one fact and 6 pages in all.
 - Never send a price, a cost, a supplier, stock, a SKU, a markup or a stock length: CabDesign refuses the whole call and nothing is submitted. A hardware part's spec numbers cannot be sent either; they stay in the person's own library.
 - A submission is sent at once, and once a curator has published it, it cannot be undone (withdraw it instead): ask the person before you submit, and tell them the product's facts also join the shared catalog while their price and purchasing details stay in their account.
-- Nothing joins the catalog by itself unless every identifying fact checks out on a trusted maker website, and the catalog's list of trusted maker websites is empty today, so for now an offer waits for the catalog curator. The answer says which. The person's own library is never affected.
+- Nothing joins the catalog by itself unless every identifying fact checks out on a trusted maker website, and the catalog's list of trusted maker websites is empty today, so for now an offer waits for the catalog curator. The answer says which. An offer or a correction sent from here lands pending, for the curator's review, and is never published from here; `catalog_withdraw_catalog_contribution` takes it back. The person's own library is never affected.
 - A correction (`catalog_suggest_catalog_correction`) is the whole product as the catalog should read: the same `kind`, `name`, `maker` and `maker_code`, every fact the catalog read gave with the wrong ones changed, and a source for each. Nothing published changes by itself: the curator decides.
 
 ### Taking back an offer
@@ -122,7 +122,7 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 2. **Get the facts from the maker's page.** Every fact the table above names for that kind of product, each read off the maker's own page. A fact you cannot get from the page: ask the person for the page that prints it, once, or send without it and say that product waits for the curator.
 3. **Ask, then send it.** Say that only the product's facts are shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead), and ask once. On their yes, `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
 4. It is sent at once, and the person's own library and price are never affected.
-5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator, with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
+5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator (an offer from here lands pending, for the curator's review), with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
 
 ## Job: correct a product in the catalog
 

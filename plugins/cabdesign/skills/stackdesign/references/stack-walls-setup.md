@@ -127,7 +127,7 @@ When the person gave every value and asked you to build it, skip this and build:
 
 Each is made in the same call and answers `applied` with each step's `note`. Say what was made, in the job's unit, and pass on each line of `warnings`.
 
-- Changes that do not need each other go together as ONE `cabdesign_run_steps` job with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
+- Changes that do not need each other go together as ONE `cabdesign_run_steps` job (`surface` `stack`, the job's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
 - A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:
   - a new wall's width needs the new wall's `wall_id`;
   - a new thing's place, sizes and type need its `id`, which the next read gives once it is added;
@@ -138,7 +138,7 @@ Each is made in the same call and answers `applied` with each step's `note`. Say
 
 Right after each change: check the answer.
 
-- `applied`: `stack_get_stack_state` once, and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
+- `applied`: read the answer's `result`, the job as it stands now (when it is null, `stack_get_stack_state` once), and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
 - `failed`: nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole job again with a new key.
 
 ## Not done from here yet
