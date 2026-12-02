@@ -1,6 +1,6 @@
 ---
 name: edit-cabinets
-description: "Change cabinets already in a CabDesign design at once: fronts, door style, drawers and heights, shelves, closet rods, corner shape, finished ends, applied panels, 32 mm holes, handles, sink base, how the box is built (frameless, face frame, back, toe kick, ceiling height, groups), saved construction methods, front styles and joinery. Use when the person names a cabinet or the build to change."
+description: "Change cabinets already in a CabDesign design at once: fronts, door style, drawers and heights, shelves, closet rods, corner shape, finished ends, applied panels, 32 mm holes, handles, sink base, how the box is built (frameless, face frame, back, toe kick, ceiling height, groups), the shop's saved methods, front styles, hardware sets and joinery. Use when the person names a cabinet or the build."
 ---
 
 # Edit cabinets
@@ -29,12 +29,19 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_cabinet_group` | `find_tools` with `designer_set_cabinet_group`, then `run_add` |
 | `designer_set_project_front_style` | `find_tools` with `designer_set_project_front_style`, then `run_add` |
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
+| `shop_save_construction_method` | `find_tools` with `shop_save_construction_method`, then `run_change` |
+| `shop_save_front_style` | `find_tools` with `shop_save_front_style`, then `run_change` |
+| `shop_save_material_set` | `find_tools` with `shop_save_material_set`, then `run_change` |
+| `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
+| `shop_save_connection` | `find_tools` with `shop_save_connection`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
 | `designer_set_project_joinery_type` | `find_tools` with `designer_set_project_joinery_type`, then `run_add` |
 | `designer_set_room_joinery_type` | `find_tools` with `designer_set_room_joinery_type`, then `run_add` |
 | `designer_set_cabinet_joinery_type` | `find_tools` with `designer_set_cabinet_joinery_type`, then `run_add` |
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
+| `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
+| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
 | `list_projects` | directly (on your list) |
 
 ## House rules
@@ -59,9 +66,9 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | --- | --- | --- |
 | One cabinet's front, drawers, drawer heights, shelves, closet rod, corner shape, finished ends, applied panels, 32 mm holes, handles, sink base or its own box | [references/edit-cabinet.md](references/edit-cabinet.md) | `designer_set_cabinet_front`, `designer_set_drawer_count`, `designer_set_shelves`, `designer_set_cabinet_field`, `designer_set_all_handle_type`, `designer_set_cabinet_construction`, `cabdesign_run_steps` |
 | How the whole job is built and how tall its room is: ceiling, toe kick, frameless or face frame, back, gaps, a saved construction method, a cabinet's group | [references/setup-construction.md](references/setup-construction.md) | `designer_set_project_defaults`, `designer_use_construction_method`, `designer_set_cabinet_group`, `cabdesign_run_steps` |
-| The job on the shop's saved construction method, front style (slab, shaker, glass uppers) or hardware set; where to save or change one | [references/styles-and-sets.md](references/styles-and-sets.md) | `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`, `cabdesign_run_steps` |
+| The job on the shop's saved construction method, front style (slab, shaker, glass uppers) or hardware set; save or change a method, front style, material assignment, hardware set or connection of the shop's | [references/styles-and-sets.md](references/styles-and-sets.md) | `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`, `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`, `cabdesign_run_steps` |
 | The joinery a job, group or cabinet uses; one cabinet's drawer box joints and connectors | [references/set-joinery.md](references/set-joinery.md) | `designer_get_design_state`, `designer_get_cabinet_joints`, `designer_set_project_joinery_type`, `designer_set_room_joinery_type`, `designer_set_cabinet_joinery_type`, `designer_set_cabinet_joint`, `cabdesign_run_steps` |
-| The shop's Joinery Library: its types, joints, and which jobs use a type | [references/joinery-library.md](references/joinery-library.md) | `designer_get_design_state`, `designer_get_cabinet_joints` |
+| The shop's Joinery Library: its types, joints, and which jobs use a type; make or change a type | [references/joinery-library.md](references/joinery-library.md) | `shop_get_joinery_library`, `shop_save_joinery_type`, `designer_get_design_state`, `designer_get_cabinet_joints` |
 
 ## Every job
 

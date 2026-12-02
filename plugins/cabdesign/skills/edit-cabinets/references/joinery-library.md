@@ -11,6 +11,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
+| `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
+| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
@@ -34,7 +37,7 @@ The house rules in SKILL.md apply.
 
 ### The shop's types, read through a job
 
-No tool reads the Joinery Library page itself. The library belongs to the shop, so any one of the person's CabDesign designs shows the same types: `designer_get_design_state` answers them in its `joinery` block.
+`shop_get_joinery_library` reads the Joinery Library as the page shows it: each type (the shop's own, hidden ones marked, then the five locked starters) with its joint and where and how many at every place, in millimeters, and the type ids `shop_save_joinery_type` and the Designer take. The library belongs to the shop, so any one of the person's CabDesign designs shows the same types: `designer_get_design_state` answers them too, in its `joinery` block.
 
 - `joinery.library`: the shop's joinery types by `name`, the shop's own first, then the five starters (`starter` true): Butt Joint, Domino, Tongue And Groove, Dowel and Confirmat. Each type lists its `joints` (each joint by name, with the `places` it is put at) and its `note`.
 - A hidden type is left out of this list. A joint named "A joint not in the shop library" means the type points at a joint that is gone from the library.
@@ -58,11 +61,11 @@ A joint's own numbers (its connector, where the connectors go, how far apart) ar
 ### Which jobs use a type
 
 - **One job:** the same `joinery` block says the type the project (`project`), each cabinet group (`rooms`) and each cabinet (`cabinets`) ends up on. That job uses the type when any of them names it.
-- **Every job at once:** the Used By card on the Joinery Library page lists every project that uses the type. No tool reads it from here, and reading every design one by one does not stand in for it.
+- **Every job at once:** `shop_get_joinery_library` says which projects and how many cabinets use each type, where the designs are read. It is the Used By card of the Joinery Library page; never read every design one by one to stand in for it.
 
 ## What has no tool yet
 
-Nothing in this skill changes the library. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once.
+Nothing in this skill changes the library except `shop_save_joinery_type`, which makes or changes a joinery type of the shop's own, at once: give `joinery_type_id` to change one, or a `name` to make one (a new type starts as a copy of `based_on`, a type id from `shop_get_joinery_library`, Butt Joint when left out), and `joints` naming only the places that change, each { joint, connectors }: the joint id (such as starter_domino), and where and how many in millimeters. A place left out keeps its joint, and the five starters are locked. Say the type and the joints as the answer gives them, and never invent a joint id or a size. `cabdesign_undo_change` takes a save back. No tool renames, hides, shows or deletes a type, or makes or changes a joint (the Joints tab): say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once.
 
 All of these are on the Joinery Library page (Joinery Library in the left menu), Joinery Types tab, unless it says the Joints tab:
 
@@ -72,7 +75,6 @@ All of these are on the Joinery Library page (Joinery Library in the left menu),
 - **How many connectors a type takes.** The On A Sample Cabinet card counts them on a sample Base, 3 Drawers or Tower, 2 Shelves. For a real cabinet's drawer boxes, set-joinery reads the counts.
 - **A joint of the shop's own** (Joints tab). New Joint: name it, pick what it Starts From, then Create Joint. A starter joint is locked: open its card and click Copy To Edit. Open a joint's card to change its connector and where the connectors go in the drawer that opens, then Save: every type and place that uses it follows its last save. More (the three-dot button at the top of that drawer): Rename, Duplicate, Hide or Show, Delete; Delete says first what each construction method, type and project that uses the joint falls back to. Import Joints reads a joints file (.json).
 
-CabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, a copy of a type with the joints the person names at any places, after the person confirms it on the chat's own card. It does not change, rename, hide or delete a type, and it does not make a joint. Offer it as the other way for a new type only.
 
 ## Steps
 
@@ -99,8 +101,8 @@ For a job the person names, read it (step 1) and say whether the project, which 
 
 1. Read first (step 1), so you can say what the type has now and what it would become ("Side To Fixed Shelf goes from Butt Joint to Domino").
 2. Match the type and the joints they named to the library by name. A starter: say it is locked and the change goes on a copy (Copy To Edit). A delete of a type a job uses: name that job and say Delete is held until it has another type, or hide the type instead.
-3. Say plainly a change to the library cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which makes it at once.
-4. When they say they made it, call `designer_get_design_state` once and confirm the type and its joints as the library now gives them. A type they hid is left out of that read, so say that is expected.
+3. Make a new type, or a change to a type's joints, with `shop_save_joinery_type` (read first, step 1). A rename, hide, show or delete of a type, and a joint of the shop's own, cannot be done from here: say so plainly and give the exact place from **What has no tool yet**. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which makes it at once.
+4. After a save, check the answer's rows against what was asked (one `shop_get_joinery_library` read when it shows none) and confirm the type and its joints as the library now gives them. A type they hid is left out of that read, so say that is expected.
 
 ## Done
 

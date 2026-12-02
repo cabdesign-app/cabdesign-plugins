@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
@@ -87,11 +88,9 @@ Say what each one made in one line, from what the answer gives. A change CabDesi
 
 ## What has no tool yet
 
-No tool makes a joinery type of the shop's own, or changes, renames, hides, shows or deletes a type or a joint in the Joinery Library, from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made.
+`shop_save_joinery_type` makes or changes a joinery type of the shop's own (references/joinery-library.md has its arguments). No tool renames, hides, shows or deletes a type, or makes or changes a joint in the Joinery Library: say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made.
 
-- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet with the tools above.
-
-CabDesign's own AI Designer chat, on the Designer, can also make a new type for the shop's library, after the person confirms it on the chat's own card. Offer it as the other way for a new type.
+- **A new joinery type of the shop's own.** `shop_save_joinery_type`. Then give it to the project, a group or a cabinet with the tools above.
 
 ## Steps
 
@@ -121,7 +120,7 @@ Find the cabinet's `id` by its tag or `displayName`, then call `designer_get_cab
    - `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.
    - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
    - To put a change back, call `cabdesign_undo_change` with its `change_id`.
-5. A new type of the shop's own: say it is made on the Joinery Library page (**What has no tool yet**), and give it to the job with a change once it is there.
+5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.
 
 ## Done
 

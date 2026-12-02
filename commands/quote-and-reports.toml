@@ -239,7 +239,7 @@ If they ask for the customer quote, or the estimate's lines on the Outputs page,
 
 The shop's pricing defaults are the four numbers in Pricing Defaults on the Shop Details page in CabDesign (CabDesign's notes sometimes call it Company Standards): Labor Rate (an hour), Material Markup (a percent), Overhead (a percent of cost, or a flat amount on every job) and Job Minimum. Every new estimate and quote starts from them. A job that set its own rates keeps its own (step 3).
 
-**What they are now.** They cannot be read from outside CabDesign yet. `shop_get_shop_state` answers the shop's name, contact and other standards, but its `pricing` comes back empty (null), and its `not_read` note says so. Empty there never means not set: never say a rate is blank, zero or not set, never guess one, and never read again to wait for it. When the person asks what a rate is now, say: "I can't read your pricing defaults from here yet. They're in Pricing Defaults on the Shop Details page in CabDesign."
+**What they are now.** `shop_get_shop_state` answers them in its `pricing`: the labor rate, the material markup, the overhead and the job minimum, as Pricing Defaults shows them. A number that is null there is not set (a blank labor rate means they do not bill by the hour), and 0 is a real number: say each as the read gives it, in dollars or percent, and never guess one. When `pricing` is empty (null) with a note that it was not read, say: "I can't read your pricing defaults from here. They're in Pricing Defaults on the Shop Details page in CabDesign." and never call a rate blank, zero or not set then.
 
 **Change one.** When the person names a new number for every job, call `shop_get_shop_state` once (an empty `pricing` is expected: go on, do not read it again), then `shop_set_shop_rates` once with only what they said, exactly as they said it:
 
@@ -250,7 +250,7 @@ The shop's pricing defaults are the four numbers in Pricing Defaults on the Shop
 - **Leave one blank** (Not Set): `clear` with the ones they named: `labor_rate_per_hour`, `material_markup_pct`, `overhead`, `job_minimum`. A blank labor rate means they do not bill by the hour. 0 is a real number (0% markup), so never send 0 to mean blank, and never `clear` when they said 0.
 - One call never sets and clears the same one.
 
-A change by an amount ("raise my labor rate $5", "markup up 2 points") needs today's number, which cannot be read from here: ask once for the new number itself, and never work it out. A rate named without saying this job or every job is asked about once (step 3 is this job only).
+A change by an amount ("raise my labor rate $5", "markup up 2 points") needs today's number: read it with `shop_get_shop_state`, say it, and ask once for the new number itself (never work it out yourself). A rate named without saying this job or every job is asked about once (step 3 is this job only).
 
 Company details on quotes and drawings: `shop_set_company_identity` with only what they said.
 
