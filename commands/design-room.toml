@@ -66,6 +66,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Windows, doors, appliances, the sink and faucet on a base | references/room-items.md (below) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base` |
 | Add, rename, copy or delete a room of the job; work in one room of several | references/job-rooms.md (below) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
 | The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation | references/designer-show.md (below) | `designer_set_room_look`, `designer_add_dimension` |
+| A floating shelf: design it, save it to the catalog, place it on a wall (where in CabDesign to do it) | references/floating-shelf.md (below) | none |
 | A maker's appliance, sink or faucet from the catalog; a sink from their catalog on a base; named cabinets | references/designer-catalog.md (below) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_set_sink_base` |
 | Check the design before anyone calls it done; compare with what was asked; undo a change | references/check-design.md (below) | `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
 
@@ -632,6 +633,40 @@ No tool does these from outside CabDesign yet. Say so in one sentence and send t
 ## Done
 
 One sentence: what the drawing shows now. Offer one next job, usually the next room change (`design-room`) or the job's materials (`set-materials`).
+
+# references/floating-shelf.md
+
+# Floating shelves (reference of the `design-room` skill)
+
+When to read this file: Design a floating shelf with CabDesign's Floating Shelf Designer (the shelf and the brackets it takes), save it to the person's catalog, and place it on a wall of the Designer. No tool designs, saves or places a shelf from outside CabDesign yet, so this file says what the job is and where in CabDesign the person does it, and sends nothing in its place. Use when the person asks for a floating shelf, a shelf on brackets or a shelf over a counter, or asks where their saved shelves are.
+
+## House rules
+
+The house rules in SKILL.md apply.
+
+## What it is
+
+- **The Floating Shelf Designer** is on the Tools menu in CabDesign. The person designs a shelf there, and it works out the parts and the brackets the shelf takes.
+- **A saved shelf** is kept in the person's catalog. The Designer's Catalog, on its left rail, lists it under Floating Shelves, beside the cabinets, appliances, windows and doors, and sinks and faucets.
+- **A placed shelf** is on a wall of the project, put there from the Catalog.
+
+## What no tool does yet
+
+Say in one sentence that it cannot be done from here yet and name the place. Never stand in for a shelf with a cabinet or a filler, and never invent a shelf's size, its brackets or its parts.
+
+- **Design a shelf, and save it to the catalog**: Tools, Floating Shelf Designer.
+- **Place a saved shelf on a wall**: in the Designer, press Catalog on the left rail, pick the wall in Add to where?, pick Floating Shelves, then click the shelf, or drag it onto the drawing.
+- **See which shelves are saved**: the Catalog on the Designer lists them under Floating Shelves.
+
+## Steps
+
+1. Say what the person asked for in a sentence: the shelf is designed and saved on the Tools menu, then placed from the Catalog.
+2. Say where in CabDesign they do each part, as the list above names it.
+3. When what they want is a cabinet on the wall, a window or an appliance, that is a different job: read `references/design-room.md` or `references/room-items.md`.
+
+## Done
+
+One sentence: where to design and where to place the shelf. Offer one next job.
 
 # references/job-rooms.md
 

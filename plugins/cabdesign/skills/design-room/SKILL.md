@@ -66,6 +66,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | Windows, doors, appliances, the sink and faucet on a base | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base` |
 | Add, rename, copy or delete a room of the job; work in one room of several | [references/job-rooms.md](references/job-rooms.md) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
 | The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension` |
+| A floating shelf: design it, save it to the catalog, place it on a wall (where in CabDesign to do it) | [references/floating-shelf.md](references/floating-shelf.md) | none |
 | A maker's appliance, sink or faucet from the catalog; a sink from their catalog on a base; named cabinets | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_set_sink_base` |
 | Check the design before anyone calls it done; compare with what was asked; undo a change | [references/check-design.md](references/check-design.md) | `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
 

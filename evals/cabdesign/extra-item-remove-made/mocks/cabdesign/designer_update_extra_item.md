@@ -1,0 +1,5 @@
+---
+expect:
+  item_id: string
+---
+{"change_id": "8a3f6d25-1b7e-4c90-a4d8-2e5b9c0f7a62", "status": "applied", "written": true, "idempotency_key": "auto-8a3f6d25", "summary": "Claude Code: designer update extra item", "steps": [{"n": 1, "tool": "designer_update_extra_item", "ok": true, "note": "Made: took the extra item Crown molding off the job."}], "warnings": [], "undo": "cabdesign_undo_change with this change_id", "says": "Made in CabDesign: took the extra item Crown molding off the job. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back.", "result": {"projectName": "Kitchen Remodel", "walls": [{"id": "w-sink", "name": "Sink wall", "length_mm": 3048, "length_display": "120\"", "cabinets": []}], "cabinets": [], "islands": [], "materials": [{"id": "mat-maple-ply", "name": "3/4\" Maple Ply", "type": "sheet", "defaultFor": ["carcass", "back"]}], "extraItems": [{"id": "ex-heater", "description": "Toe-kick heater", "item_type": "accessory", "qty": 1, "price": 185}], "summary": {"walls": 1, "cabinets": 0}}}

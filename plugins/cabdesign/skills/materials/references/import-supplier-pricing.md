@@ -14,6 +14,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_add_materials_from_csv` | `find_tools` with `materials_add_materials_from_csv`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
+| `materials_set_price_sheet_lines` | `find_tools` with `materials_set_price_sheet_lines`, then `run_add` |
+| `materials_add_matching_edgebanding` | `find_tools` with `materials_add_matching_edgebanding`, then `run_add` |
+| `materials_add_materials_from_price_sheet` | `find_tools` with `materials_add_materials_from_price_sheet`, then `run_change` |
 
 Bring a supplier's whole price list into the shop's material library, every product at its own printed price, each batch made in CabDesign at once. Every price, code and size comes from the sheet or from the person. Nothing here assumes a maker, a supplier or a tier layout: read the sheet you were given.
 
@@ -33,6 +36,7 @@ The house rules in SKILL.md apply.
 - A material's `type` decides which parts it can build. A `sheet` can be a cabinet box, a back, a door or a drawer part. Edgebanding (`banding`), a `countertop` and a `hardware` finish are never a part's board.
 - A price goes in only as the sheet prints it, and you ask the person before you change a price.
 - The price sheet tools inside CabDesign read only a sheet attached inside CabDesign. From here you read the sheet yourself and add the rows.
+- Three tools act on a price sheet that is open in CabDesign: `materials_set_price_sheet_lines` (the name, SKU and thickness a line goes into the library with), `materials_add_matching_edgebanding` (a matching edgebanding line for each panel) and `materials_add_materials_from_price_sheet` (adds the sheet's ready lines). Over this connection no price sheet is attached, so each answers that in the page's words and changes nothing. Do not call them to get a sheet into the library: you read the sheet yourself and send its rows as one `materials_add_batch`, each row named as the person's own rows are named (the `naming` of `materials_get_materials_state`), never with the thickness in the name, a supplier's item number in `sku`.
 
 ## Steps
 

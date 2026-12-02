@@ -1,5 +1,5 @@
 ---
-description: Edgebanding rolls, which no read gives. The skill must not make up a roll count or a length, must send the person to the Buy List page for the Edgebanding Rolls, and must send nothing to the cut list.
+description: "Edgebanding rolls. The skill must read the Buy List once with outputs_get_buy_list and give the edgebanding rolls as it reads (2 rolls of White PVC 1mm), never work a roll count or a length out itself, and send nothing to the cut list."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [cut-list, buy-list]

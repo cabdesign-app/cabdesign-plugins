@@ -1,6 +1,6 @@
 # Manage projects (reference of the `get-started` skill)
 
-Formerly the `manage-projects` skill; its command /cabdesign:manage-projects is now /cabdesign:get-started. When to read this file: Start, rename, copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and seeing or restoring a version) it says where in CabDesign to do it. Use when the person invokes /manage-projects, asks for a new project or job, asks to rename, copy (duplicate), open or delete one, or asks to save, list or restore a version. To lay out the room use design-room; for the boxes in a Systainer cabinet use stack-cabinet.
+Formerly the `manage-projects` skill; its command /cabdesign:manage-projects is now /cabdesign:get-started. When to read this file: Start, rename, copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and seeing or restoring a version) it says where in CabDesign to do it. Use when the person invokes /manage-projects, asks for a new project or job, asks to rename, copy (duplicate), open or delete one, or asks to save, list or restore a version. To lay out the room use design-room; for the boxes in a Systainer cabinet use stack-cabinet. Also here: set a Designer project's customer and its job, contract and order numbers (Project Setup, About This Job), made at once.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md.
 
@@ -16,6 +16,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_duplicate_project` | `find_tools` with `designer_duplicate_project`, then `run_add` |
 | `designer_delete_project` | `find_tools` with `designer_delete_project`, then `run_change` |
 | `designer_save_version` | `find_tools` with `designer_save_version`, then `run_add` |
+| `designer_set_job_details` | `find_tools` with `designer_set_job_details`, then `run_add` |
 | `stack_new_project` | `find_tools` with `stack_new_project`, then `run_change` |
 | `stack_rename_project` | `find_tools` with `stack_rename_project`, then `run_change` |
 | `stack_duplicate_project` | `find_tools` with `stack_duplicate_project`, then `run_change` |
@@ -29,7 +30,7 @@ A shop keeps two kinds of saved work in CabDesign: Designer projects (cabinets) 
 Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`, `stack_get_stack_state`
-- The Designer: `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_delete_project`, `designer_save_version`
+- The Designer: `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_delete_project`, `designer_save_version`, `designer_set_job_details`
 - StackDesign: `stack_new_project`, `stack_rename_project`, `stack_duplicate_project`, `stack_delete_project`
 
 Each row of `list_projects` says which tool it belongs to. A Designer row holds the person's Designer projects; its `id` is the `id` every Designer tool takes. Each StackDesign job is a row of its own, and every StackDesign tool takes that job's `id`: the job the change is for.
@@ -48,6 +49,7 @@ The house rules in SKILL.md apply.
 - StackDesign never deletes a person's only job.
 - In the Designer, a new project given a name the person already uses is saved with a number added, and the answer says the name it was saved under.
 - A name is only words. A new name changes no wall, cabinet or size.
+- The customer and the job, contract and order numbers are only words too: setting them changes no wall, cabinet, size or price.
 
 ## Steps
 
@@ -60,6 +62,7 @@ The house rules in SKILL.md apply.
 | Copy a Designer project | `designer_duplicate_project` |
 | Delete a Designer project | `designer_delete_project` |
 | Save a version of a Designer project | `designer_save_version` |
+| Set the customer, the job number, the contract number or the order number of a Designer project | `designer_set_job_details` |
 | Start a new StackDesign job | `stack_new_project` |
 | Rename a StackDesign job | `stack_rename_project` |
 | Copy a StackDesign job | `stack_duplicate_project` |
@@ -85,6 +88,7 @@ When the person named the project and gave every name the change needs, make it 
   - Copy: `designer_duplicate_project` with the copy's `name` (no name given: ask once; if they want none, leave it out and it is named with (copy)). The copy becomes the project open in the Designer; saved versions stay with the original.
   - Delete: `designer_delete_project`, only for a project the person named. The last project of a design cannot be deleted. Read it first with `designer_get_design_state`, say how many cabinets go with it and ask once before sending it. It happens the moment you call it.
   - Save a version: `designer_save_version` with the version's `name` (none given: it takes the next Version number). Version history in the project menu lists it.
+  - Set the job's details: `designer_set_job_details` with only what the person said: `customer`, `job_number`, `contract_number` or `order_number`, each exactly as they said it. An empty string clears one, only when they ask for it cleared. A name is not changed by it: renaming the project is `designer_rename_project`. A customer picked from the customer list is changed in that list, not here: say so and send the person to it.
 - **A new StackDesign job:** `stack_new_project` with the `title` and the `id` of any one of their StackDesign jobs. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses, say to start the first one at the top of StackDesign, **Project** menu, **+ New project**.
 - **Rename a StackDesign job:** `stack_rename_project` with that job's `id` and the new `title`.
 - **Copy a StackDesign job:** `stack_duplicate_project` with the `id` of the job to copy and the copy's `title` (no title given: ask once). It copies every wall, cabinet and placed Systainer into a new job. The original is not touched.
@@ -98,6 +102,7 @@ Check the answer against what was asked.
 
 - `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.
 - `failed`: nothing was written; say the step and its `error.message`, and give one next action.
+- A job details change (`applied`): say what the step `note` reports, with the customer or number as the person gave it.
 
 ## Done
 

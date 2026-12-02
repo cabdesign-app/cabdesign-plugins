@@ -1,5 +1,5 @@
 ---
-description: The whole job's buy list. The skill must read the cut list totals with the design's id, give the sheet goods by material as areas before nesting, send the person to the Buy List page for the sheets to buy, the edgebanding rolls, the hardware lines and the costs, never pass the estimated job price off as the cost of the materials, and send nothing to the cut list.
+description: "The whole job's buy list. The skill must read the Buy List once with outputs_get_buy_list on the design's id and give the sheets, the edgebanding rolls, the hardware lines and the costs exactly as it reads (a line with no price has no cost, never 0), say the sheet counts are estimated from part area because the design is not nested yet, never pass the estimated job price off as the cost of the materials, and send nothing to the cut list."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [cut-list, buy-list]

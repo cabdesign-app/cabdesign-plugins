@@ -1,6 +1,6 @@
 # Set materials (reference of the `materials` skill)
 
-Formerly the `set-materials` skill; its command /cabdesign:set-materials is now /cabdesign:materials. When to read this file: Set what a CabDesign job is made of: the board for each part (carcass, doors, back, end panels, drawer boxes, drawer bottoms, face frame), the job's edgebanding and which edges get it, which way the grain runs and which cabinets match grain, and a board or a matching edgebanding the library does not have yet, with the maker's swatch picture; or add a supplier's quote or price list (a picture or a PDF) to the shop's material library in one call. Use when the person invokes /set-materials, names a material for the boxes or doors, asks to change the job's material or edgebanding, asks which edges are banded, which way the grain runs or which cabinets match grain, asks to add, correct or picture a board, or hands over a supplier quote, price sheet or material list to add.
+Formerly the `set-materials` skill; its command /cabdesign:set-materials is now /cabdesign:materials. When to read this file: Set what a CabDesign job is made of: the board for each part (carcass, doors, back, end panels, drawer boxes, drawer bottoms, face frame), the job's edgebanding and which edges get it, which way the grain runs and which cabinets match grain, and a board or a matching edgebanding the library does not have yet, with the maker's swatch picture; or add a supplier's quote or price list (a picture or a PDF) to the shop's material library in one call. Use when the person invokes /set-materials, names a material for the boxes or doors, asks to change the job's material or edgebanding, asks which edges are banded, which way the grain runs or which cabinets match grain, asks to add, correct or picture a board, or hands over a supplier quote, price sheet or material list to add. Also here: copy another project's materials onto this one (`designer_copy_project_materials`).
 
 Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md.
 
@@ -8,6 +8,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
+| `designer_copy_project_materials` | `find_tools` with `designer_copy_project_materials`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_find_material` | `find_tools` with `designer_find_material`, then `run_read` |
@@ -28,7 +29,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
+| `materials_add_matching_edgebanding` | `find_tools` with `materials_add_matching_edgebanding`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
+| `get_project` | directly (on your list) |
 
 Five jobs: put the right board on each part of the job, band the right edges, run the grain the right way, add a board the job needs that the library does not have, and bring a supplier's materials into the shop's library.
 
@@ -37,7 +40,7 @@ Five jobs: put the right board on each part of the job, band the right edges, ru
 Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`, `designer_find_material`, `materials_get_materials_state`, `cabdesign_get_change`
-- The job's boards: `designer_set_project_default_material`, `designer_assign_all_material`
+- The job's boards: `designer_set_project_default_material`, `designer_assign_all_material`, `designer_copy_project_materials`
 - The job's edgebanding: `designer_set_project_banding_default`, `designer_set_project_banded_edges`, `designer_band_all_edges`
 - The grain: `designer_set_grain_direction`, `designer_set_grain_group`
 - A board for this job: `designer_add_material`, `designer_update_material`, `designer_add_matching_edgebanding`, `designer_attach_material_look`
@@ -93,6 +96,7 @@ Find the edgebanding the person named with `designer_find_material` (`type` band
   "The top of the drawer box" is `drawerBoxSide` and `drawerBoxFrontBack`, edge `top`. A drawer bottom is never banded. `tape_id` is the edgebanding on those edges: an edgebanding's id, `""` for the job's, `"none"` for a bare edge on purpose; left out, those edges keep their own. When the person names no edgebanding, the one that matches those parts' board is meant: find it with `designer_find_material`. When there is none, offer to add one first (below). Never pick another color, the job's own included, without asking.
 - **An exception stamped on existing cabinets**: `designer_band_all_edges` with a `zone` (sides, doors, applied, shelves, drawerbox, exposed or all) and an optional `scope`. An edgebanding id from the read's `materials` bands that zone; `"none"` means a bare edge, only when the person asks for no edgebanding; `""` clears the zone so it follows the job. Say once that a stamped cabinet stops following the job's edgebanding.
 - **No edgebanding matches the board**: `designer_add_matching_edgebanding` with `board_id` (the board's id), `kind` (PVC, ABS or Wood Veneer, as the person says it), `thickness_mm` and `width_mm`. Use the person's sizes; when they gave none, use the job's own edgebanding's sizes and say that is your assumption; when neither is known, ask once. Name it the way they name their edgebanding (`name`). It carries no price: never make one up; the person adds it on the Materials page, or gives you the number for `designer_update_material` (`cost_per_roll`). Take its id from the answer and make the change that uses it.
+- **`materials_add_matching_edgebanding` is not this tool.** It adds one edgebanding line to a price sheet attached inside CabDesign, for each panel on that sheet. From here no price sheet is attached, so it answers that in the page's words and adds nothing. For the shop's library, send the panels and their matching edgebanding as rows of one `materials_add_batch` ("Job: a supplier's quote into the library"), the price blank unless the person gives one.
 
 Make the change and say what the answer says was set, in the person's unit.
 
@@ -102,6 +106,16 @@ Make the change and say what the answer says was set, in the person's unit.
 - **Grain groups** (the doors and drawer fronts of a group are cut from one sheet so the grain flows across them): `designer_set_grain_group`, one step per cabinet, with `cabinet_id` from the read, `group` (a name the room already has joins that group; a new name makes a new group; `""` takes the cabinet out), and `left_side` or `right_side` true to cut a seen end panel from the same sheet. Make the changes for a whole run together as one `cabdesign_run_steps` job. They take only when the project's Grain Matching is My own labels: when CabDesign answers that it is Automatic or Off, nothing changed, so tell the person to switch it on Project Setup, Grain Matching, then make them again.
 
 Make the change and say what the answer says was set, in the person's unit.
+
+## Job: copy another project's materials
+
+Make this job's boards, edgebanding and countertop the same as another project's: `designer_copy_project_materials` copies them onto this project, each role's old board to the new one. It copies only what the job is made of. Heights, construction and the rest of Project Setup are the `get-started` skill (references/setup-from-earlier.md).
+
+1. Name both projects. The source is the project the person named, by its title as `list_projects` and `get_project` list it (a design's projects come from `get_project`). The target is the project open in CabDesign unless the person names another one. Two rows that could fit, or none: ask which, naming the real ones.
+2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in your reply and ask once before you send it, unless the person already named both projects and asked for the copy.
+3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` for this design. Leave `target_design_id` and `target_title` out for the project open now; give one only when the person named a different target.
+4. Say what the answer says was copied, in the person's unit. A board this shop's library does not have, and a role the source sets no board for, are not copied: name each one. For a board the library lacks, offer "Job: a board the library does not have" (below), and put it on the job once it is there.
+5. Check the answer's `result`, or read the job once with `designer_get_design_state`, and say which board each role follows now.
 
 ## Job: a board the library does not have
 
@@ -127,7 +141,7 @@ A whole price list, several quotes, prices that depend on the collection, group 
 1. Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this person names their own rows, kind by kind, with each one's thickness or width) and its `fields` (where every fact goes).
 2. Read the quote yourself: one material per color, and one per version (1-sided and 2-sided, two grades), each with the price exactly as printed. A cell you cannot read is asked about, never guessed. The price sheet tools in CabDesign read only a sheet attached inside CabDesign; from here you read the quote and add the rows.
 3. Name each row the way this person names theirs: where the thickness goes and how it is written, how long a name runs, how faces are written (for example 1S or 2S). The maker's or product code goes in `sku`, never in the name. Only when they have no rows of that kind to learn from: thickness first in their unit, then a short product and color, then the faces.
-4. Matching edgebanding only when the person asks for it, of the kind, thickness and width they said, with the price left out unless they gave one.
+4. Matching edgebanding only when the person asks for it, of the kind, thickness and width they said, with the price left out unless they gave one. It is one more row of the same batch: `materials_add_matching_edgebanding` works only on a price sheet attached inside CabDesign.
 5. A maker's swatch picture goes in each row's `look` by the picture file's own address (a JPEG, PNG or WebP file), never a web page's address. CabDesign resizes and stores each picture in the same call.
 6. Add everything as ONE `materials_add_batch` with a one-line `summary` and a new `idempotency_key`. The answer gives the rows written, each with its id and its `nearest_rows`: compare each row's name with them, and if a name does not read like theirs, say so and offer to correct it with `materials_update_material`.
 7. Say what was added in one sentence, from the rows the answer gives (one `materials_get_materials_state` read when it does not show them).

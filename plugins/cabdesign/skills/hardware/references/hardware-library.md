@@ -12,6 +12,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
 | `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
+| `designer_set_hardware_price` | `find_tools` with `designer_set_hardware_price`, then `run_change` |
 | `hardware_set_hardware_hidden` | `find_tools` with `hardware_set_hardware_hidden`, then `run_change` |
 | `hardware_delete_hardware` | `find_tools` with `hardware_delete_hardware`, then `run_change` |
 | `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
@@ -27,6 +28,7 @@ Call only these CabDesign tools:
 - Reading: `hardware_search_hardware`, `hardware_get_hardware_state`
 - Adding a part: `hardware_add_hardware`
 - Changing a part: `hardware_update_hardware`
+- A shop-owned part's price as a step of a Designer job: `designer_set_hardware_price`
 - Hiding a part or showing it again: `hardware_set_hardware_hidden`
 - Deleting a part: `hardware_delete_hardware`
 - Where to drill for a hinge: `hardware_hinge_calculator`
@@ -73,6 +75,7 @@ When the person named the part and every value and asked for the change, make it
   - A price for a box or a pack: ask once for the price of one piece (of a pair, for a slide).
   - Several parts from a quote or an invoice the person hands you: one add per line, each name, SKU and price exactly as printed, all in one `cabdesign_run_steps` job with a new `idempotency_key`. A cell you cannot read is asked about. A long list goes in faster with Import CSV on the Hardware Library page.
 - **Change a part**: `hardware_update_hardware` with hardware_id and only the fields that change, each as the person said it. Only the shop's own parts. Before changing a slide to another type, say its slide specs will be cleared.
+- **A price as a step of a Designer job**: `designer_set_hardware_price` with `item_id` (the part's id from `hardware_search_hardware`) and `price` sets a shop-owned part's price inside a `cabdesign_run_steps` job that also changes a design (for example putting the part on the cabinets and pricing it in the same all-or-nothing job, with the design's `id` once at the top). A price change on its own is `hardware_update_hardware` with `unit_price`. Both take only the number the person gave (a slide's is for a pair) and both refuse a built-in part: copy it first ("What no tool does yet").
 - **Hide a part, or show it again**: `hardware_set_hardware_hidden` with hardware_id and `hidden` true to hide it, false to show it again. Only the shop's own parts, and check the row's `hidden` first: a part already hidden, or already shown, is refused. When the person wants a part out of the way but may need it again, hide it rather than delete it. To show a part again you need its hardware_id, and the reads from here do not list hidden parts: use the id from a hide earlier in this conversation, or else the person does it on the page (see "What no tool does yet").
 - **Delete a part**: `hardware_delete_hardware` with hardware_id, one change per part. Name the part with its maker and SKU and ask once before sending, unless the person already named it. Only the shop's own parts.
 

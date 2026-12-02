@@ -1,6 +1,6 @@
 ---
 name: quote-and-reports
-description: "CabDesign estimates, quotes and reports: read the Designer's estimate as CabDesign gives it, set one job's own rates and quote charges (design charge, discount, sales tax, shipping, installation), the shop's rates, markup and company details on quotes, the saved quotes, and the shop and office reports. Use when the person asks what a job costs, for an estimate, quote, rate or report."
+description: "CabDesign estimates, quotes and reports: the estimate, a job's own rates and quote charges (design charge, discount, tax, shipping, installation), extra items and spare parts, shop rates and company details, saved quotes, and the Reports page (door list, vendor orders, bill of materials). Use when the person asks what a job costs, for an estimate, quote, rate, extra item, spare part or report."
 ---
 
 # Estimates, quotes and reports
@@ -24,6 +24,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
 | `shop_set_company_identity` | `find_tools` with `shop_set_company_identity`, then `run_change` |
+| `designer_get_design_state` | directly (on your list) |
+| `designer_add_extra_item` | `find_tools` with `designer_add_extra_item`, then `run_add` |
+| `designer_update_extra_item` | `find_tools` with `designer_update_extra_item`, then `run_add` |
+| `designer_add_buy_list_item` | `find_tools` with `designer_add_buy_list_item`, then `run_add` |
 | `quotes_list_quotes` | `find_tools` with `quotes_list_quotes`, then `run_read` |
 | `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
 | `quotes_mark_quote` | `find_tools` with `quotes_mark_quote`, then `run_change` |
@@ -50,13 +54,15 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | What a job costs, its estimate; one job's own rates and quote charges; the shop's pricing defaults; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
+| An accessory, a service or a charge on a job (a heater, crown molding, a field-measure charge): add, change or take off an extra item; a spare library part on the Buy List | [references/extra-items.md](references/extra-items.md) | `list_projects`, `designer_get_design_state`, `designer_add_extra_item`, `designer_update_extra_item`, `designer_add_buy_list_item` |
 | The saved quotes and drafts, one quote's lines, or marking a quote sent, accepted or declined | Saved quotes, below | `quotes_list_quotes`, `quotes_get_quote`, `quotes_mark_quote` |
+| Print a Designer project's drawings or its print packet (where in CabDesign to do it) | [references/print-drawings.md](references/print-drawings.md) | none |
 | A report of the Reports page (Cabinet List, Assembly Report, Door List, Vendor Orders, Bill of Materials and the others it serves) | Reports, below | `outputs_get_report` |
 
 ## Saved quotes
 
 1. Read the list once with `quotes_list_quotes`, and one quote with `quotes_get_quote`. Say each total and state exactly as they read.
-2. Mark a quote sent, accepted or declined only on the person's word, with `quotes_mark_quote`; it is made at once. Nothing in the Quotation System sends, emails or charges anything.
+2. Mark a quote sent, accepted or declined only on the person's word, with `quotes_mark_quote`; it is made at once. Nothing in the Quotation System sends, emails or charges anything. A quote's state only moves forward, so a mark has no Undo: never offer one.
 
 ## Reports
 

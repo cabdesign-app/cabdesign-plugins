@@ -1,0 +1,1 @@
+{"library_of": "6b0d2f4e-1c3a-4e8b-9f21-7a5c3d9e0b14", "answer": {"ok": true, "material_id": "mat-white-mel", "name": "3/4\" White Melamine 2S", "pricing_mode": null, "cost": null, "reason": "This material has no price yet. It is set in the Materials Library.", "page": {"label": "Materials Cost Calculator", "url": "/modules/material-cost-calculator/material-cost-calculator"}}}

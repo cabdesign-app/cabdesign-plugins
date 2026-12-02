@@ -1,0 +1,5 @@
+---
+expect:
+  idempotency_key: string
+---
+{"change_id": "7d3f9a21-6c4e-4b58-a1d2-3e9f0b7c5a65", "status": "applied", "written": true, "idempotency_key": "{{input.idempotency_key}}", "summary": "{{input.summary}}", "steps": [{"n": 1, "tool": "materials_add_batch", "ok": true, "note": "Every row was added to the library as sent; each row's new id is in ids."}], "warnings": [], "undo": "cabdesign_undo_change with this change_id", "says": "Made in CabDesign: Every row was added to the library as sent; each row's new id is in ids. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back.", "rows": [{"ref": "r1", "id": "mat-pp-birch-34", "name": "3/4\" Birch Ply B/BB", "type": "sheet", "thickness_mm": 19.05, "cost_per_sheet": 71.5, "nearest_rows": ["3/4\" Maple Ply"]}, {"ref": "r2", "id": "mat-pp-birch-12", "name": "1/2\" Birch Ply B/BB", "type": "sheet", "thickness_mm": 12.7, "cost_per_sheet": 54, "nearest_rows": ["3/4\" Maple Ply"]}, {"ref": "r3", "id": "mat-pp-cherry-34", "name": "3/4\" Cherry Ply A/A", "type": "sheet", "thickness_mm": 19.05, "cost_per_sheet": 108.75, "nearest_rows": ["3/4\" Maple Ply"]}]}

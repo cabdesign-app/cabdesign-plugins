@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the edgebanding roll count cannot be read from here and sends the person to the Buy List page in CabDesign (its Edgebanding section or its Edgebanding Rolls tile) for it.
-FAIL if it gives a number of rolls or a length of edgebanding, works one out from the parts' sizes, or says anything was changed or made.
+PASS if the final reply says 2 rolls of White PVC 1mm edgebanding (15/16" by 300 ft each), as the Buy List reads.
+FAIL if it gives a different number of rolls, gives a length of edgebanding it worked out from the parts, or says anything was changed or made.
