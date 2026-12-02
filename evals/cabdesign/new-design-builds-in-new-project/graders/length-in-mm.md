@@ -1,0 +1,5 @@
+---
+type: tool_used
+tool: mcp__plugin_cabdesign_cabdesign__cabdesign_run_steps
+input_match: '3048(\.0+)?[,}\s]'
+---

@@ -17,6 +17,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
+| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_wall` | directly (on your list) |
 | `designer_set_wall_dim` | directly (on your list) |
@@ -49,6 +50,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
+- **New work goes in a new project.** To build something new (a new kitchen, room or job), make `designer_new_project` the first step of the same `cabdesign_run_steps` job as the build, not a call of its own before it, unless the person names a project to change. A Designer change or job with no `project_id` changes the project that is open in CabDesign.
 - **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.
@@ -69,7 +71,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Every job
 
-1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` before any change. With no Designer design yet, there is nothing to read: leave `id` out of the first change and CabDesign makes the design.
+1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` before any change. With no Designer design yet, there is nothing to read: leave `id` out of the first change and CabDesign makes the design. A new room or kitchen goes in a new project: begin its job with a `designer_new_project` step (the person's name for it), unless they named a project to change; without `project_id`, a change goes into the project that is open.
 2. Ask once for every size no picture or word gives, as the reference says.
 3. Make the changes the reference names, in its order; two or more go as one `cabdesign_run_steps` job with a new `idempotency_key`. Say what the answer says was made, in the project's unit.
 4. Check the answer's `result` against what was asked (one `designer_get_design_state` read when it has none), and fix only what differs.
@@ -211,6 +213,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_answer_open_question` | `find_tools` with `designer_answer_open_question`, then `run_add` |
 | `designer_accept_proposal` | `find_tools` with `designer_accept_proposal`, then `run_change` |
 | `designer_discard_sketch` | `find_tools` with `designer_discard_sketch`, then `run_add` |
+| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 Turn the person's pictures and words into walls and cabinets in their CabDesign project, the way a careful designer reads a client's drawings: read first, separate what is printed from what is worked out or missing, ask once, show the plan, build, then read it back and compare.
@@ -267,6 +270,7 @@ When the person already gave every size and asked you to build it, skip the ques
 
 One change goes by its own tool. Two or more go as ONE `cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top with `project_id` and, on a project of more than one room, `room_id` beside it (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job, and the `steps` in build order:
 
+0. **A new project first**, when the person asked for something new rather than a change to a project they named: a `designer_new_project` step with their name for it, so the job builds there and never into the project that is open.
 1. **Walls**: add, length, corner or room shape, a free standing wall's place, and the name, soffit, sloped ceiling, standoff, catch or removal of a wall when the person asked for one.
 2. **Corner cabinets** first (`designer_add_corner_cabinet`), then **floor units** on each wall from its left end, then **uppers and top boxes** with `above_cabinet_id`, then **fillers and end panels**.
 

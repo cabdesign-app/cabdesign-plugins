@@ -20,6 +20,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `stack_rename_project` | `find_tools` with `stack_rename_project`, then `run_change` |
 | `stack_duplicate_project` | `find_tools` with `stack_duplicate_project`, then `run_change` |
 | `stack_delete_project` | `find_tools` with `stack_delete_project`, then `run_change` |
+| `cabdesign_run_steps` | directly (on your list) |
 
 A shop keeps two kinds of saved work in CabDesign: Designer projects (cabinets) and StackDesign jobs (Systainer cabinets). From here you can start, rename, copy or delete a Designer project and save a version of it, and start, rename, copy or delete a StackDesign job. The rest is done in CabDesign for now, and this skill says exactly where.
 
@@ -78,7 +79,7 @@ Call `list_projects` with `limit: 50`, and again with `next_offset` while it is 
 
 When the person named the project and gave every name the change needs, make it without asking first: the read back is the check, and Undo is one call. A delete is the exception (below).
 
-- **A new Designer project:** `designer_new_project` with the Designer row's `id` and `name`. More than one Designer row: ask which, by title. With no Designer row yet, call it anyway: a workspace with no Designer document gets its first one. No name given: ask once what to call it; if they want none, leave `name` out and CabDesign names it with the date, the way the New project dialog does. It starts from the shop's standards. The project open now stays saved in their projects, and the new one becomes the project open in the Designer, so every Designer tool works on it from then on.
+- **A new Designer project:** `designer_new_project` with the Designer row's `id` and `name`. More than one Designer row: ask which, by title. With no Designer row yet, call it anyway: a workspace with no Designer document gets its first one. No name given: ask once what to call it; if they want none, leave `name` out and CabDesign names it with the date, the way the New project dialog does. It starts from the shop's standards. The project open now stays saved in their projects, and the new one becomes the project open in the Designer, so every Designer tool works on it from then on. When the person also wants something built in it (walls, cabinets, a room), make the new project the first step of that one `cabdesign_run_steps` job (`design-room`), so the build goes into the new project and never into the one that was open.
 - **Rename, copy or delete a Designer project, or save a version of it:** each takes the Designer row's `id` and works on the project last open in the Designer, or the one `project_id` names.
   - Rename: `designer_rename_project` with the new `name`. A name is only words.
   - Copy: `designer_duplicate_project` with the copy's `name` (no name given: ask once; if they want none, leave it out and it is named with (copy)). The copy becomes the project open in the Designer; saved versions stay with the original.
