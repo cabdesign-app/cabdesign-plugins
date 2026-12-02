@@ -1989,9 +1989,9 @@
     },
     {
       "old": "hardware-library",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a library or shop change answers the rows it wrote",
       "was": "outcome. Then `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again.\n- `declined`: nothing changed; ask what to change.",
-      "now": "answer. Then `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again."
+      "now": "answer. Then check the answer's `rows`, the part as it was written; only when it has none, `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again."
     },
     {
       "old": "hardware-library",
@@ -2757,9 +2757,9 @@
     },
     {
       "old": "company-standards",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a library or shop change answers the rows it wrote",
       "was": "When they say they answered, `cabdesign_proposal_status` once. On `applied`, call `shop_get_shop_state` once and say the standard as it now reads. A request that did not apply says why: pass that on.",
-      "now": "On `applied`, call `shop_get_shop_state` once and say the standard as it now reads. A call that came back `failed` wrote nothing and says why: pass that on, fix it and call again. To put a change back, call `cabdesign_undo_change` with its `change_id`; it writes the document back as it was."
+      "now": "On `applied`, say the standard as the answer's `rows` and step `note` give it; only when they do not show it, call `shop_get_shop_state` once and say the standard as it now reads. A call that came back `failed` wrote nothing and says why: pass that on, fix it and call again. To put a change back, call `cabdesign_undo_change` with its `change_id`; it writes the document back as it was."
     },
     {
       "old": "company-standards",

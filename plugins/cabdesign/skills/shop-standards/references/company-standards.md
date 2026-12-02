@@ -102,7 +102,7 @@ Never stand in for a shop standard with a change to one project, one cabinet, on
 1. Call `shop_get_shop_state` once so you can say what it is now. For a label change, it also gives the label's `blocks` and its `template_id`.
 2. Call the tool for that standard ("Changing a standard"), with only what the person said. Rounding, Countertops, Glue-Ups and a label default reach every project at once: when the person gave the value and asked for the change, make it; when they only wondered about it, say what it would reach and ask first.
 3. Say what was made, from what to what in the shop's unit, from the answer's rows. Say what follows the change ("The six sections"): Cabinet Defaults and StackDesign Defaults reach new projects and new jobs only.
-4. On `applied`, call `shop_get_shop_state` once and say the standard as it now reads. A call that came back `failed` wrote nothing and says why: pass that on, fix it and call again. To put a change back, call `cabdesign_undo_change` with its `change_id`; it writes the document back as it was.
+4. On `applied`, say the standard as the answer's `rows` and step `note` give it; only when they do not show it, call `shop_get_shop_state` once and say the standard as it now reads. A call that came back `failed` wrote nothing and says why: pass that on, fix it and call again. To put a change back, call `cabdesign_undo_change` with its `change_id`; it writes the document back as it was.
 
 ### 3. A job that is already built
 

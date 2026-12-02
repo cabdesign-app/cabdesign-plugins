@@ -84,7 +84,7 @@ Say what the answer says was made, and pass on every line of `warnings`.
 
 Check the answer: its `status`, its steps' notes and its `warnings`.
 
-- `applied`: say what each step's note says. A new part's hardware_id is in its step of the answer. Then `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again.
+- `applied`: say what each step's note says. A new part's hardware_id is in its step of the answer. Then check the answer's `rows`, the part as it was written; only when it has none, `hardware_search_hardware` once by its SKU or one word of its name, and say what the library holds now. If the read still shows the old values, it may still be saving: say so, ask them to look on the Hardware Library page, and never send it again.
 - `failed`: nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold), fix that step and send the whole job again with a new key.
 
 ## Where to drill for a hinge
