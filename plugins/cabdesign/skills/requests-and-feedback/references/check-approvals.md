@@ -34,7 +34,7 @@ The house rules in SKILL.md apply.
 
 1. Find the `change_id`s in this conversation: each change you made was answered with one. With none in this conversation, or when the person did not say which, call `cabdesign_list_changes` once: it lists only this connection's own changes. The person also sees every change under "What your AI did" in AI Connections in account settings, each with Undo.
 2. Call `cabdesign_get_change` once for each change the person asked about (the latest ones when they did not say). Never call it twice for the same change in one turn.
-3. Say the outcome, by its `status`:
+3. Say the outcome, by its `status`, in one or two sentences: the outcome and what the change made, from its step `notes`.
 
 | `status` | What to say | Next |
 | --- | --- | --- |

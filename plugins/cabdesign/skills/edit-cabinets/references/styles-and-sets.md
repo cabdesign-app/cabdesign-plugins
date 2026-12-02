@@ -108,4 +108,4 @@ Construction methods and fronts, material assignments and hardware sets are also
 
 ## Done
 
-One sentence: what the job follows now. A method, a front style or a hardware set can change cut sizes, so offer the cut list next (`cut-list`).
+One sentence: what the job follows now. A method, a front style or a hardware set can change cut sizes, so offer the cut list next (`cut-list`). When the change set a construction method or a front style, say in that sentence that cut sizes can change.

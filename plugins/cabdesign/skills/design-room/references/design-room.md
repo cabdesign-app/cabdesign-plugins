@@ -200,7 +200,7 @@ For an island on its own: add one, size it, move it, turn it, rename it or take 
    - **Turn**: `designer_rotate_island` takes the angle it ends at, not the turn. To turn it by an amount, add the amount to `rot_deg` (past 359, take 360 off). A quarter turn is 90.
    - **Rename**: `designer_rename_island` with the name the person gave.
    - **Take out**: `designer_delete_island`. Every cabinet on both of its sides goes with it and leaves the cut list, so say how many in the same reply (the `sides` counts). If they want to keep those cabinets, do not send it.
-3. **Make it.** Changes to an island that is already there go out together in one reply. A new island goes alone first: its answer shows the new island, the one the first read did not have. Then make its size, place, turn and name together.
+3. **Make it.** Changes to an island that is already there go out together in one reply. A new island goes alone first: its answer shows the new island, the one the first read did not have. Then make its size, place, turn and name together. Together is one `cabdesign_run_steps` job (two sizes of a new island, or a size and a name, are two changes of one page).
 4. **Check the walkway.** After a move, a turn or a bigger size, ask the person to check the space around the island on the Designer's floor plan. No tool here measures it.
 5. **Read it back.** When the changes read `applied`, check the answer's `result` (one `designer_get_design_state` read when it has none) and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
 

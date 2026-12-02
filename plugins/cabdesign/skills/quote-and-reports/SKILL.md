@@ -1,6 +1,6 @@
 ---
 name: quote-and-reports
-description: "CabDesign estimates, quotes and reports: the estimate, a job's own rates and quote charges (design charge, discount, tax, shipping, installation), extra items and spare parts, shop rates and company details, saved quotes, and the Reports page (door list, vendor orders, bill of materials). Use when the person asks what a job costs, for an estimate, quote, rate, extra item, spare part or report."
+description: "CabDesign estimates, quotes and reports: the estimate, a job's rates and quote charges (design charge, discount, tax, shipping, install), extra items and spare parts for a job, shop rates and company details, saved quotes, and the Reports page (door list, vendor orders, bill of materials). Use when the person asks what a job costs, for an estimate, quote, rate, extra item, spare part or report."
 ---
 
 # Estimates, quotes and reports

@@ -518,7 +518,7 @@ Right after each change: check the answer.
 
 No tool does these yet. Say so in one sentence and name the place in StackDesign where the person does it:
 
-- **Uppers of their own width.** While the uppers are linked to the lowers, a change to the Lower cabinets width sets them back to it. On StackDesign the person clicks the chain button between Lower cabinets width and Upper cabinets width to unlink them. After that, `stack_set_setup_guide_field` with `wall-upper` sets the uppers alone.
+- **Uppers of their own width.** While the uppers are linked to the lowers, a change to the Lower cabinets width sets them back to it. On StackDesign the person clicks the chain button between Lower cabinets width and Upper cabinets width to unlink them. After that, `stack_set_setup_guide_field` with `wall-upper` sets the uppers alone. The uppers start linked and the read does not show the chain: when the person asks for an upper width of its own and has not said they unlinked them, do not send `wall-upper` yet. Tell them to unlink first, say the upper width can be set from here after that (or they type it there), and send nothing.
 - **The boards and the slide model on the setup guide** (Cabinet boxes, Lower back board, Upper back board, Pull-out trays, Edgebanding, Slide model): the guide lists no choices for them here, so the person picks them on StackDesign, in the setup guide's step Say what you are building with.
 - **A board the library does not have**: a short form, not one value. The person fills it in on the setup guide (Add it to my library), or the `set-materials` job adds it to the Materials library.
 - **Unlocking a cabinet** so its wall can be deleted: on StackDesign, on that cabinet.

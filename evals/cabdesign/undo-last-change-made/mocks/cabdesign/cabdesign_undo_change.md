@@ -1,0 +1,1 @@
+{"change_id": "{{input.change_id}}", "status": "undone", "written": true, "undid": {"summary": "Claude Code: add cabinet", "note": "Put back: the base cabinet added to the Sink wall is gone again."}, "says": "Undone in CabDesign: the base cabinet that was added to the Sink wall is gone again. The change is put back as a new version. An open CabDesign page shows it now."}

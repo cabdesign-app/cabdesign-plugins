@@ -239,7 +239,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "- `applied`: for a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`. For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why, from `outcome`, and give one next action.\n- `waiting`: still waiting for their Yes in CabDesign, and nothing has changed.",
-      "now": "- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
+      "now": "- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
     },
     {
       "old": "cabinet-hardware",
@@ -1547,7 +1547,7 @@
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "jobs (StackDesign opens that one first, and it stays saved). It starts from the shop's own defaults, and its setup guide opens. With no StackDesign job yet this cannot be sent from here:",
-      "now": "jobs. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses,"
+      "now": "jobs. Send the `id` every time, not only when there is a job to start from. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses,"
     },
     {
       "old": "manage-projects",

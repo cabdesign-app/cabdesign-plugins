@@ -1,0 +1,5 @@
+---
+expect:
+  json_text: string
+---
+{"change_id": "5b8e2c47-3d9a-4f16-b7e5-1a0c6f4d8e29", "status": "applied", "written": true, "idempotency_key": "auto-5b8e2c47", "summary": "Claude Code: add materials from json", "steps": [{"n": 1, "tool": "materials_add_materials_from_json", "ok": true, "note": "Made: added 1 material from the file to the library: Rift White Oak Ply. 1 was skipped because the library already has it (White Melamine 2S, same id). Nothing already in the library was changed."}], "warnings": [], "undo": "cabdesign_undo_change with this change_id", "says": "Made in CabDesign: added 1 material from the file to the library: Rift White Oak Ply. 1 was skipped because the library already has it (White Melamine 2S, same id). Nothing already in the library was changed. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back.", "rows": [{"id": "m-rift-oak", "name": "Rift White Oak Ply", "type": "sheet", "thickness_mm": 19.05, "nearest_rows": ["3/4\" Maple Ply"]}], "answer": {"ok": true, "added": 1, "skipped": 1, "skipped_names": ["White Melamine 2S"]}}

@@ -212,7 +212,7 @@ When the person named the project and gave every name the change needs, make it 
   - Delete: `designer_delete_project`, only for a project the person named. The last project of a design cannot be deleted. Read it first with `designer_get_design_state`, say how many cabinets go with it and ask once before sending it. It happens the moment you call it.
   - Save a version: `designer_save_version` with the version's `name` (none given: it takes the next Version number). Version history in the project menu lists it.
   - Set the job's details: `designer_set_job_details` with only what the person said: `customer`, `job_number`, `contract_number` or `order_number`, each exactly as they said it. An empty string clears one, only when they ask for it cleared. A name is not changed by it: renaming the project is `designer_rename_project`. A customer picked from the customer list is changed in that list, not here: say so and send the person to it.
-- **A new StackDesign job:** `stack_new_project` with the `title` and the `id` of any one of their StackDesign jobs. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses, say to start the first one at the top of StackDesign, **Project** menu, **+ New project**.
+- **A new StackDesign job:** `stack_new_project` with the `title` and the `id` of any one of their StackDesign jobs. Send the `id` every time, not only when there is a job to start from. It starts from the shop's own defaults. With no StackDesign job yet, call it with the `title` alone; if CabDesign refuses, say to start the first one at the top of StackDesign, **Project** menu, **+ New project**.
 - **Rename a StackDesign job:** `stack_rename_project` with that job's `id` and the new `title`.
 - **Copy a StackDesign job:** `stack_duplicate_project` with the `id` of the job to copy and the copy's `title` (no title given: ask once). It copies every wall, cabinet and placed Systainer into a new job. The original is not touched.
 - **Delete a StackDesign job:** `stack_delete_project` with that job's `id`, and only for a job the person named. It deletes the job with all its cabinets and placed Systainers and takes it off their project list; the Systainers the shop owns stay in its inventory. When `list_projects` shows it is their only StackDesign job, do not send it: say StackDesign keeps at least one job, so they start another one first. Otherwise read the job first with `stack_get_stack_state` and its `id`, and in your reply say how many cabinets go with it (the lower and upper cabinets counted together) and ask once before sending it.
@@ -223,13 +223,13 @@ The call makes the change at once: read the answer next (step 4).
 
 Check the answer against what was asked.
 
-- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.
+- `applied`: for a Designer rename, copy, delete or version, say what the answer's step `note` reports. For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.
 - `failed`: nothing was written; say the step and its `error.message`, and give one next action.
 - A job details change (`applied`): say what the step `note` reports, with the customer or number as the person gave it.
 
 ## Done
 
-One sentence: the project or job by its name as CabDesign reads it, and what happened to it. Offer one next job: for a new Designer project, the room (`design-room`); for a new or copied StackDesign job, its cabinets (`stack-cabinet`).
+One sentence: the project or job by its name as CabDesign reads it, and what happened to it. Say it was made in CabDesign (a StackDesign job is part of CabDesign). Offer one next job: for a new Designer project, the room (`design-room`); for a new or copied StackDesign job, its cabinets (`stack-cabinet`).
 
 # references/onboard.md
 

@@ -73,4 +73,4 @@ Undo puts a change back as a new revision in the person's account, whether or no
 
 ## Done
 
-One sentence: what passed, what fails and its fix, or what the undo changed. Offer one next job: the fix, or the cut list (`cut-list`).
+One sentence: what passed, what fails and its fix, or what the undo changed. Offer one next job: the fix, or the cut list (`cut-list`). For an undo, stop after that sentence: do not list the other changes or say what Undo cannot do unless `changed_since` came back or the person asks.

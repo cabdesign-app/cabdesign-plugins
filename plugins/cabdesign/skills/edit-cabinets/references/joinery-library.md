@@ -60,7 +60,7 @@ A joint's own numbers (its connector, where the connectors go, how far apart) ar
 
 ### Which jobs use a type
 
-- **One job:** the same `joinery` block says the type the project (`project`), each cabinet group (`rooms`) and each cabinet (`cabinets`) ends up on. That job uses the type when any of them names it.
+- **One job:** the same `joinery` block says the type the project (`project`), each cabinet group (`rooms`) and each cabinet (`cabinets`) ends up on. That job uses the type when any of them names it. A project whose type reads Shop Standard (level `shop`) has no joinery type of its own: it follows the joints of its construction method.
 - **Every job at once:** `shop_get_joinery_library` says which projects and how many cabinets use each type, where the designs are read. It is the Used By card of the Joinery Library page; never read every design one by one to stand in for it.
 
 ## What has no tool yet
@@ -79,6 +79,8 @@ All of these are on the Joinery Library page (Joinery Library in the left menu),
 ## Steps
 
 ### 1. Read the library
+
+For the shop's own types (which types it has, what a type puts at each place, which projects use a type, whether one can be deleted), call `shop_get_joinery_library` first: it needs no design id, and its `used_by` names the projects and their cabinet counts. For one job's own joinery (the type it uses and where that comes from), read the design as follows.
 
 Call `list_projects` when no design's id is known yet. Use the CabDesign design the person named; when they named none, the newest CabDesign one (`tool` cabinet-designer, never a StackDesign job). Then call `designer_get_design_state` and keep its `joinery` block, `cabinetGroups`, and each cabinet's `id`, tag and `displayName`.
 
