@@ -445,7 +445,12 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_delete_hardware` | `find_tools` with `hardware_delete_hardware`, then `run_change` |
 | `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
+| `hardware_duplicate_hardware` | `find_tools` with `hardware_duplicate_hardware`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
+| `hardware_set_hardware_specs` | `find_tools` with `hardware_set_hardware_specs`, then `run_change` |
+| `hardware_attach_hardware_picture` | `find_tools` with `hardware_attach_hardware_picture`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `hardware_add_hardware_from_csv` | `find_tools` with `hardware_add_hardware_from_csv`, then `run_change` |
 
 The Hardware Library in CabDesign holds every part the shop buys, each with its name, type, maker, SKU, price and specs. Hardware sets and the Cabinet Editor pick parts from it. This job finds parts and adds, changes, hides and deletes them.
 
@@ -497,7 +502,7 @@ When the person named the part and every value and asked for the change, make it
 
 - **Add a part**: search first by its SKU and by one word of its name, so the library does not get the same part twice. Two empty searches here mean the part is not there yet: go on and add it.
   - Already there as the shop's own: change that one instead (below).
-  - Already there as a built-in part: say so and that it can be used as it is. A price or a name of their own needs a copy first (see "What no tool does yet").
+  - Already there as a built-in part: say so and that it can be used as it is. A price or a name of their own needs a copy first: `hardware_duplicate_hardware` (below).
   - Not there: `hardware_add_hardware` with `name` and hardware_type, plus `manufacturer`, `sku`, `unit_price` and `product_url` only when the person gave them. Write the name the way the person said it, or the way their own rows are named; the maker's part number goes in `sku`.
   - For a slide, say once that its lengths, clearances and depth are typed in its drawer on the Hardware Library page.
   - A price for a box or a pack: ask once for the price of one piece (of a pair, for a slide).
@@ -506,6 +511,10 @@ When the person named the part and every value and asked for the change, make it
 - **A price as a step of a Designer job**: `designer_set_hardware_price` with `item_id` (the part's id from `hardware_search_hardware`) and `price` sets a shop-owned part's price inside a `cabdesign_run_steps` job that also changes a design (for example putting the part on the cabinets and pricing it in the same all-or-nothing job, with the design's `id` once at the top). A price change on its own is `hardware_update_hardware` with `unit_price`. Both take only the number the person gave (a slide's is for a pair) and both refuse a built-in part: copy it first ("What no tool does yet").
 - **Hide a part, or show it again**: `hardware_set_hardware_hidden` with hardware_id and `hidden` true to hide it, false to show it again. Only the shop's own parts, and check the row's `hidden` first: a part already hidden, or already shown, is refused. When the person wants a part out of the way but may need it again, hide it rather than delete it. To show a part again you need its hardware_id, and the reads from here do not list hidden parts: use the id from a hide earlier in this conversation, or else the person does it on the page (see "What no tool does yet").
 - **Delete a part**: `hardware_delete_hardware` with hardware_id, one change per part. Name the part with its maker and SKU and ask once before sending, unless the person already named it. Only the shop's own parts.
+- **A part's spec numbers** (a hinge's cup depth and boring distance, a slide's lengths, clearances and depth, a pull's hole centers): `hardware_set_hardware_specs` with hardware_id and `spec`, holding only the numbers the person or the maker's sheet gave, by the names of that part's type, lengths in millimeters and weights in kilograms. `null` clears one. Never a number the maker did not print. Only the shop's own parts (copy a built-in one first).
+- **A part's picture**: `hardware_attach_hardware_picture` with hardware_id and either `image_url` (the maker's own product picture, a .jpg, .png or .webp file) or `image_base64` with `media_type`. CabDesign fetches it and makes the square swatch. Only the shop's own parts, and `cabdesign_undo_change` puts the old picture back.
+- **Copy a part, or change a built-in part's price or name**: `hardware_duplicate_hardware` with hardware_id (a built-in part too): the copy is the shop's own, keeps the numbers and is named with (copy) unless `name` is given. Change the copy with this job. `cabdesign_undo_change` puts the copy aside.
+- **Import a list of parts from a CSV the person gives**: `hardware_add_hardware_from_csv` with `csv` the whole text exactly as given, header row first, and the kind of part (hardware_type) for rows with no type column. It adds every row in one write and answers the rows added, skipped (already there) and refused with the importer's reason: say each. `cabdesign_undo_change` removes every row added.
 
 Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`. A change to a part you just added needs that part's id, which the add's answer gives (its step's `ids`): make the add first, then the change.
 
@@ -531,12 +540,10 @@ What is left out takes the page's starting values, and `inputs_used` lists every
 
 Say in one sentence that it cannot be done from here yet, and name the place in CabDesign below. Never send another change in its place.
 
-- **A part's spec numbers** (a hinge's cup and boring distance, a slide's lengths, clearances and depth, a pull's hole centers), **its markup** or **its picture**: open the part on the Hardware Library page and type them in its drawer. Never fill in a number the maker did not print.
-- **Copy a part, or change a built-in part's price or name**: open the part on the Hardware Library page and press Duplicate As Mine, then change the copy with this job.
+- **A part's markup**: open the part on the Hardware Library page and type it in its drawer. Never fill in a number the maker did not print.
 - **Hide a built-in part**: open it on the Hardware Library page and press Hide For This Shop. Show Hidden brings a hidden part back into view, and Unhide (Unhide For This Shop on a built-in part) shows it again.
 - **Delete a built-in part from this shop's library**: open it on the Hardware Library page; a built-in starter part has Delete there. Any other built-in part can only be hidden.
 - **Add a Lift-Up Mechanism, a Drawer Box System, a Closet Rod or a Rod Support**: Add Hardware on the Hardware Library page.
-- **Import a list of parts from a CSV file**: Import CSV on the Hardware Library page. Its template download lists the columns for each kind of hardware.
 - **Make a hardware set, copy one, add a row to one, or change a set other than the part one of its rows holds**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). The part one row of a saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.
 - **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).
 - **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.

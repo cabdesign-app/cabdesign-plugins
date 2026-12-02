@@ -177,21 +177,21 @@
     },
     {
       "old": "styles-and-sets",
-      "why": "designer_set_hardware_set_part is served",
+      "why": "designer_set_hardware_set_part is served; CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet.",
-      "now": "Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet, except the part one row of a saved hardware set holds."
+      "now": "Save, copy or change a construction method, front style, material assignment, hardware set or saved connection of the shop's, each made at once; putting a job on a material assignment stays on the page."
     },
     {
       "old": "styles-and-sets",
-      "why": "designer_set_hardware_set_part is served",
+      "why": "designer_set_hardware_set_part is served; CabDesign card P4530 lane p4530-shop-sets put the shop saves on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "Saving, copying or changing one is done in CabDesign.",
-      "now": "Saving, copying or changing one is done in CabDesign, except the part one row of a saved hardware set holds, which is changed from here."
+      "now": "Saving, copying or changing one is done from here, each made at once, except putting a job on a material assignment and deleting or hiding a set, which are done in CabDesign."
     },
     {
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.",
-      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
+      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
     },
     {
       "old": "styles-and-sets",
@@ -203,13 +203,13 @@
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "Never send another change in its place.",
-      "now": "Never send another change in its place. The one exception is the part one row of a saved hardware set holds: step 3 changes it."
+      "now": ""
     },
     {
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "| Make, copy or change a hardware set | Project Setup, Hardware Sets: + New Hardware Set. CabDesign's own AI chat on the Designer can also change the part one row of a saved set holds.",
-      "now": "| Make, copy or change a hardware set, other than the part one of its rows holds | Project Setup, Hardware Sets: + New Hardware Set"
+      "now": ""
     },
     {
       "old": "manage-projects",
@@ -3324,6 +3324,60 @@
       "why": "CabDesign card P4552 lane 10 took designer_set_view_mode off the connector's list: the view is the person's own screen, and its old name answers unlisted only until 12/31/2026",
       "was": "- The view: `designer_set_view_mode`",
       "now": "- The view: no tool; it is the person's own screen (step 2)"
+    },
+    {
+      "old": "laminated-panel",
+      "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
+      "was": "| Build or make a laminated panel from a face, a core and a back, or what one costs a sheet | No tool yet. Read the library (step 2) so you can name the layers they have, add any layer that is missing, then send them to the builder (step 5). |",
+      "now": "| Build or make a laminated panel from a face, a core and a back, or what one costs a sheet | Step 5, `materials_build_laminated_panel`. Read the library (step 2) so you can name the layers they have, and add any layer that is missing first. |"
+    },
+    {
+      "old": "laminated-panel",
+      "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
+      "was": "### 5. Send them to the builder\n\nNo tool builds a laminated panel from here yet. Say so in one sentence, then give these steps in CabDesign, naming the layers by the names their library gives them:",
+      "now": "### 5. Build the panel\n\nCall `materials_build_laminated_panel` with `face_material_id` (a laminate or veneer sheet), `core_material_id` (a sheet) and `back_material_id` (left out for one good side), each an id from `materials_get_materials_state`, and `name` only when the person gave one. It saves the panel as a new sheet in the library, with the thickness and the price the Builder works out from the three rows' sizes and prices: say them as the answer gives them, never add them up yourself. A layer with no price leaves the panel Not priced: say so and name the layer. `cabdesign_undo_change` removes the row. The Builder's other choices (a Panel Size or a piece instead of a whole sheet, glue, labor, added costs, Override) are set on the page; when the person wants one, give these steps in CabDesign, naming the layers by the names their library gives them:"
+    },
+    {
+      "old": "laminated-panel",
+      "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
+      "was": "- **Build a laminated panel from its layers, with its thickness and price worked out**: Tools, Laminated Panel Builder (step 5).",
+      "now": "- **A layer's Panel Size or piece, glue, labor, added costs or Override while building**: Tools, Laminated Panel Builder (step 5)."
+    },
+    {
+      "old": "hardware-library",
+      "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
+      "was": "- **A part's spec numbers** (a hinge's cup and boring distance, a slide's lengths, clearances and depth, a pull's hole centers), **its markup** or **its picture**: open the part on the Hardware Library page and type them in its drawer. Never fill in a number the maker did not print.\n- **Copy a part, or change a built-in part's price or name**: open the part on the Hardware Library page and press Duplicate As Mine, then change the copy with this job.\n",
+      "now": "- **A part's markup**: open the part on the Hardware Library page and type it in its drawer. Never fill in a number the maker did not print.\n"
+    },
+    {
+      "old": "hardware-library",
+      "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
+      "was": "- **Import a list of parts from a CSV file**: Import CSV on the Hardware Library page. Its template download lists the columns for each kind of hardware.\n",
+      "now": ""
+    },
+    {
+      "old": "hardware-library",
+      "why": "CabDesign card P4530 lane p4530-library-tools put hardware_duplicate_hardware on the connector (merge 743a60accc, 12/02/2026): copying a built-in part is a call now",
+      "was": "A price or a name of their own needs a copy first (see \"What no tool does yet\").",
+      "now": "A price or a name of their own needs a copy first: `hardware_duplicate_hardware` (below)."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
+      "was": "- **A material assignment** names which material each part is made from. No tool puts a job on one from here yet.",
+      "now": "- **A material assignment** names which material each part is made from. `shop_save_material_set` makes or changes one; no tool puts a job on one from here yet (Follow an assignment, on the page)."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
+      "was": "- **A saved connection** is a named way of joining the case corners. A construction method points at one, and naming a connection changes no cut until a method does. No tool works on connections from here yet.",
+      "now": "- **A saved connection** is a named way of joining the case corners. A construction method points at one, and naming a connection changes no cut until a method does. `shop_save_connection` makes or changes one."
+    },
+    {
+      "old": "styles-and-sets",
+      "why": "CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
+      "was": "### 5. Saving or changing a saved set: done in CabDesign\n\nNo tool saves, copies or changes a construction method, front style, material assignment, hardware set or saved connection from outside CabDesign yet, and none puts a job on a material assignment. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. \n\n| They want to | Where in CabDesign, on the Designer |\n| --- | --- |\n| Save this job's construction as a method, start a new one, or copy or change one | Project Setup, Saved Construction Methods: Save this project as a method, New method, or the method's own row |\n| Add or change a front style | Project Setup, Front Styles: New front style, or the style's own row |\n| Save which part gets which material as a set, change one, or put the job on one | Project Setup, Material Assignments: + New assignment, the set's own row, or Follow an assignment |\n |\n| Add or change a saved connection | Project Setup, Saved Connections: New connection, or the connection's own row |\n\nConstruction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this job's parts now, without a saved set, use `set-materials`.\n\n",
+      "now": "### 5. Saving or changing a saved set\n\nStep 3 saves or changes a construction method, front style, material assignment, hardware set or saved connection. What it does not do stays on the page: put a job on a material assignment, delete or hide a saved set, and rename or reorder the rows of one. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. Send no other change in its place.\n\n| They want to | Where in CabDesign, on the Designer |\n| --- | --- |\n| Put the job on a material assignment | Project Setup, Material Assignments: Follow an assignment |\n| Delete or hide a construction method, a front style, a material assignment, a hardware set or a saved connection | The set's own row in Project Setup (Saved Construction Methods, Front Styles, Material Assignments, Hardware Sets, Saved Connections) |\n\nConstruction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this job's parts now, without a saved set, use `set-materials`.\n\n"
     }
   ]
 }

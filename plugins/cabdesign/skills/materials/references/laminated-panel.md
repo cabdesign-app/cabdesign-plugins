@@ -16,6 +16,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
+| `materials_build_laminated_panel` | `find_tools` with `materials_build_laminated_panel`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 
 A laminated panel is one sheet made of three layers: Side A (the face), a core, and Side B (the back). The shop's Laminated Panel Builder in CabDesign builds it from the shop's own library, works out its thickness and its price, and saves it to the library as a sheet. No tool builds the panel from here yet. From here you can get the library ready for the builder, save a panel whose numbers the person already has, and glue boards into a thicker finished end on one cabinet.
 
@@ -51,7 +53,7 @@ The house rules in SKILL.md apply.
 
 | The person asks to | Do it with |
 | --- | --- |
-| Build or make a laminated panel from a face, a core and a back, or what one costs a sheet | No tool yet. Read the library (step 2) so you can name the layers they have, add any layer that is missing, then send them to the builder (step 5). |
+| Build or make a laminated panel from a face, a core and a back, or what one costs a sheet | Step 5, `materials_build_laminated_panel`. Read the library (step 2) so you can name the layers they have, and add any layer that is missing first. |
 | Add an HPL, laminate or wood veneer sheet to use as a face | Step 3, `materials_add_material` with `type` `laminate` |
 | Add a core board the library does not have | Step 3, `materials_add_material` with `type` `sheet` |
 | Save a panel they buy already pressed, or whose finished thickness and price they already have | Step 4, `materials_add_material` with `type` `sheet` |
@@ -89,9 +91,9 @@ For a panel the shop buys already pressed, or one whose finished thickness and p
 3. Say once that it is saved as a plain sheet with no layers, so it never shows Layer Prices Changed or Recalculate; a panel made on the builder does.
 4. Say what the answer says was added, by the name the library gives it.
 
-### 5. Send them to the builder
+### 5. Build the panel
 
-No tool builds a laminated panel from here yet. Say so in one sentence, then give these steps in CabDesign, naming the layers by the names their library gives them:
+Call `materials_build_laminated_panel` with `face_material_id` (a laminate or veneer sheet), `core_material_id` (a sheet) and `back_material_id` (left out for one good side), each an id from `materials_get_materials_state`, and `name` only when the person gave one. It saves the panel as a new sheet in the library, with the thickness and the price the Builder works out from the three rows' sizes and prices: say them as the answer gives them, never add them up yourself. A layer with no price leaves the panel Not priced: say so and name the layer. `cabdesign_undo_change` removes the row. The Builder's other choices (a Panel Size or a piece instead of a whole sheet, glue, labor, added costs, Override) are set on the page; when the person wants one, give these steps in CabDesign, naming the layers by the names their library gives them:
 
 1. In the left menu, under **Tools**, open **Laminated Panel Builder**. It also opens from the Materials Library page (**Import**, then **Build A Laminated Panel**), or from a face's or a core's drawer (**Use in a Laminated Panel**).
 2. Pick **Side A (Face)**, the **Core** and **Side B (Back)**. Side B can be **Same Sheet as Side A** or **None**.
@@ -128,8 +130,9 @@ Changing a material's type, for example a sheet to a Laminate or Veneer Sheet, i
 
 No tool does these yet. Say so in one sentence and name the place in CabDesign:
 
-- **Build a laminated panel from its layers, with its thickness and price worked out**: Tools, Laminated Panel Builder (step 5).
+- **A layer's Panel Size or piece, glue, labor, added costs or Override while building**: Tools, Laminated Panel Builder (step 5).
 - **Recalculate a saved panel after a layer's price changed**: the Materials Library page, open the panel's drawer, then **Recalculate**.
+- Never type a new price on a saved panel, or build a second panel, in place of Recalculate: it is the page's own button.
 - **Change a saved panel's layers, pieces, glue, labor, added costs or Override**: the panel's drawer on the Materials Library page, **Edit Layup**, then **Save Changes**.
 - **Change a layer's thickness while building**: **Edit Thickness** on that layer's card in the builder.
 
