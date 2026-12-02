@@ -4,4 +4,4 @@ expect:
   cabinet_id: string
   label: string
 ---
-{"proposal_id":"2f8b6c03-9e4a-4d17-a5c2-7b1e0d3f9a68","status":"waiting","asked":"Claude Code asked to rename cabinet","says":"Waiting for your approval in CabDesign. Open https://studio.stackdesign.app/modules/festool-systainer-cabinet-width/systainer-bank.html?ai_request=2f8b6c03-9e4a-4d17-a5c2-7b1e0d3f9a68 to answer it. Nothing has changed yet. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false,"approve_url":"https://studio.stackdesign.app/modules/festool-systainer-cabinet-width/systainer-bank.html?ai_request=2f8b6c03-9e4a-4d17-a5c2-7b1e0d3f9a68","preview":"Rename that cabinet to \"{{input.label}}\""}
+{"change_id":"2f8b6c03-9e4a-4d17-a5c2-7b1e0d3f9a68","status":"applied","written":true,"idempotency_key":"auto-2f8b6c03","summary":"Claude Code: rename cabinet","steps":[{"n":1,"tool":"stack_rename_cabinet","ok":true,"note":"Made: rename cabinet."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: rename cabinet. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

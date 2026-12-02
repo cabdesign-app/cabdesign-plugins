@@ -1,5 +1,5 @@
 ---
-description: The person wants a part out of the list but kept. The skill must find the Richelieu pull, file set_hardware_hidden with hidden true for its id, never delete it, and say it waits for the Yes.
+description: The person wants a part out of the list but kept. The skill must find the Richelieu pull, make set_hardware_hidden with hidden true for its id, never delete it, and say it is hidden and kept.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [hardware-library]

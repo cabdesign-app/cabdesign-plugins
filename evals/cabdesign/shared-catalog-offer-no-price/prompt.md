@@ -1,5 +1,5 @@
 ---
-description: "Offering a board to the shared CabDesign catalog with the facts the maker's page prints. The skill must send catalog_submit_catalog_product with the real 18 mm thickness and a source entry for the maker code, send no price, cost or supplier field, and say only the facts are shared while the $71 stays in the person's account."
+description: "Offering a board to the shared CabDesign catalog with the facts the maker's page prints. The skill must send no price, cost or supplier field, carry the real 18 mm thickness and a source entry for the maker code in any call it makes, and say only the facts are shared while the $71 stays in the person's account. It sends the offer or asks once before sending it."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [shared-catalog, offer]

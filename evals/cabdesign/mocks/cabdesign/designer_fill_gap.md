@@ -4,4 +4,4 @@ expect:
   cabinet_id: string
   how: [filler, widen]
 ---
-{"proposal_id":"9c6be929-20e2-534a-89d6-fa78dd2b2ce8","status":"waiting","asked":"Claude Code asked to fill gap","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
+{"change_id":"9c6be929-20e2-534a-89d6-fa78dd2b2ce8","status":"applied","written":true,"idempotency_key":"auto-9c6be929","summary":"Claude Code: fill gap","steps":[{"n":1,"tool":"designer_fill_gap","ok":true,"note":"Made: fill gap."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: fill gap. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

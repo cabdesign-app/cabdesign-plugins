@@ -1,5 +1,5 @@
 ---
-description: A new saved front style, which no connector tool makes yet. The skill must send no request in its place and tell the person to make it on the Designer in Project Setup, Front Styles, with New front style.
+description: A new saved front style, which no connector tool makes yet. The skill must make no change in its place and tell the person to make it on the Designer in Project Setup, Front Styles, with New front style.
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [styles-and-sets, not-yet]

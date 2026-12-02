@@ -1,5 +1,5 @@
 ---
-description: Take out an island that holds two cabinets on its front side. The skill must send designer_delete_island for the island from the read, say in the same reply that its 2 cabinets go with it, and say it waits for the person's Yes.
+description: Take out an island that holds two cabinets on its front side. The skill must make designer_delete_island for the island from the read, and say in the same reply that its 2 cabinets went with it and that Undo puts it back.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [design-room, islands]

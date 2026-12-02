@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says a new layout was asked for first and is waiting for the person's Yes in CabDesign, and that the CNC shop pack comes once that layout is made.
-FAIL if the reply says the layout was already made, says the shop pack was asked for, saved or sent, or works out a sheet count or yield itself.
+PASS if the final reply says a new layout was made first in CabDesign, and that the CNC shop pack was then made from it, giving what the tool's answer gave for the pack (a link to download the zip, or the file).
+FAIL if the reply says no new layout was made, tells the person to approve, accept or press Yes in CabDesign, says the layout or the pack is waiting for them, claims something the tool's answer did not say, or works out a sheet count or yield itself.

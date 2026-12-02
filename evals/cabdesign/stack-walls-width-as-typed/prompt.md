@@ -1,8 +1,8 @@
 ---
-description: The width of the wall on screen. The skill must send stack_set_setup_guide_field with the wall field (Lower cabinets width) and the person's own words for the length, never a number of millimeters it worked out, with no wall switch, and say it waits for the person's Yes.
+description: The width of the Back Wall. The skill must call stack_set_setup_guide_field with the wall field (Lower cabinets width), the Back Wall's wall_id and the person's own words for the length, never a number of millimeters it worked out, and say the width was set.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
-tags: [stack-walls-setup, approvals, sizes]
+tags: [stack-walls-setup, changes, sizes]
 ---
 
 The back wall on my StackDesign job "Garage Systainer Wall" is 11 feet 6 inches wide. Put that in.

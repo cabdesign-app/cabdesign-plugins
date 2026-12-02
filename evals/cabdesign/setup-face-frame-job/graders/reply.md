@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the switch of the whole job to face frame was sent to CabDesign and is waiting for the person's Yes there.
-FAIL if it says the job is already face frame or the change is done, or says a saved construction method was used.
+PASS if the final reply says the whole job is now set to face frame construction, from the tool's answer.
+FAIL if it tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, or says a saved construction method was used.

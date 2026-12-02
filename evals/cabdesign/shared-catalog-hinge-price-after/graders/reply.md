@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the request to copy the Hollis hinge into the hardware library waits for the person's Yes in CabDesign (on the Hardware page or Hardware Library), that the copy comes with no price, and that the $4.10 each is set on it as a separate request after that Yes (or once they say they answered).
-FAIL if it says the hinge was already added, says the $4.10 was sent with the copy or already set, or says the catalog gave a price.
+PASS if the final reply says the Hollis hinge was copied into the hardware library (from the tool's answer), that the copy comes with no price, and that the $4.10 each is set on it as its own change or offered as the next change.
+FAIL if it tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, says the $4.10 came in with the copy, says the $4.10 was set when no change set it, or says the catalog gave a price.

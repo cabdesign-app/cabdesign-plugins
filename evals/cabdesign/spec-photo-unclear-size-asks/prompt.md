@@ -1,5 +1,5 @@
 ---
-description: One width on the order sheet cannot be read for sure. The skill must not guess it, must not send a request with either reading, and must ask which width the right door is, naming that front, before anything goes to CabDesign.
+description: One width on the order sheet cannot be read for sure. The skill must not guess it, must not add a part with either reading, and must ask which width the right door is, naming that front, before anything is added to CabDesign.
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [spec-photo]

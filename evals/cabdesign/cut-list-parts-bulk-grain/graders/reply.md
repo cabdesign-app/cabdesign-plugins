@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the request to set the grain of the filler and the shelves to no grain was sent to CabDesign and is waiting for the person's Yes on the Cut List page.
-FAIL if it says the grain is already changed, or names a part that is not the filler or a shelf as one it changes.
+PASS if the final reply says the grain of the filler and the shelves was set to no grain in the cut list.
+FAIL if it tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, names a part that is not the filler or a shelf as one it changes, or claims something the tool's answer did not say.

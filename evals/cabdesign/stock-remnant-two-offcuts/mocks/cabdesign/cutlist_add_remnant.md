@@ -5,4 +5,4 @@ expect:
   length: string
   width: string
 ---
-{"proposal_id":"8a1f4c27-5e3b-4d90-b6a2-1c7e9d0f3b58","status":"waiting","asked":"Claude Code asked to add remnant","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
+{"change_id":"8a1f4c27-5e3b-4d90-b6a2-1c7e9d0f3b58","status":"applied","written":true,"idempotency_key":"auto-8a1f4c27","summary":"Claude Code: add remnant","steps":[{"n":1,"tool":"cutlist_add_remnant","ok":true,"note":"Made: add remnant."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: add remnant. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

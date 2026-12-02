@@ -1,5 +1,5 @@
 ---
-description: Back up the library to a file. The skill must send one Export JSON request (not CSV), delete nothing, and say the file is saved on the computer where the person clicks Yes in CabDesign and that nothing in the library changes.
+description: Back up the library to a file. The skill must make one Export JSON call (not CSV), delete nothing, give the person the file or its download link from the answer, and say nothing in the library changes.
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [manage-library, export]

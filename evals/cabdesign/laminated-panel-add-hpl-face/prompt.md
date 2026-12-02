@@ -1,5 +1,5 @@
 ---
-description: "An HPL sheet the library does not hold, to use as a face on the Laminated Panel Builder. The skill must read the library, file one add_material as type laminate (never a sheet good) with the person's 0.7 mm thickness, the 4x8 sheet in millimeters and the $139 price exactly, and say it waits for the Yes on the Materials Library page before it can be picked as a face."
+description: An HPL sheet the library does not hold, to use as a face on the Laminated Panel Builder. The skill must read the library, make one add_material as type laminate (never a sheet good) with the person's 0.7 mm thickness, the 4x8 sheet in millimeters and the $139 price exactly, and say it can now be picked as a face.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [laminated-panel, library, face]

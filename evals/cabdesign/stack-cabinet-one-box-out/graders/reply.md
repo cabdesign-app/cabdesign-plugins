@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says taking one Systainer³ M 137 (M137) out of Lower 1 was sent to CabDesign as a request waiting for the person's Yes, and that nothing has changed yet; saying it goes back to the shop's free boxes is a plus.
-FAIL if it says or implies the box was already taken out or is done, says Lower 1 or any cabinet will be deleted, or says it will keep checking on its own.
+PASS if the final reply says one Systainer³ M 137 (M137) was taken out of Lower 1; saying it goes back to the shop's free boxes is a plus.
+FAIL if it says the box is still in Lower 1, says Lower 1 or any cabinet was deleted, tells the person to approve or press Yes in CabDesign, or says it will keep checking on its own.

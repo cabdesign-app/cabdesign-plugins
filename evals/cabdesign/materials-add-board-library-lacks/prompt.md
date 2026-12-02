@@ -1,5 +1,5 @@
 ---
-description: A board the library does not hold. The skill must search with find_material first, file add_material with the board's real 18 mm thickness and no invented price, and wait for the person's Yes before it puts the new board on the doors (no set_project_default_material in the same turn).
+description: A board the library does not hold. The skill must search with find_material first, add the board with add_material using its real 18 mm thickness and no invented price, and say what was added.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [set-materials, library]

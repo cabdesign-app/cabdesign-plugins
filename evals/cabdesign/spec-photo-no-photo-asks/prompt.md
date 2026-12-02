@@ -1,5 +1,5 @@
 ---
-description: The person says they sent a photo of their fronts, and none came through. The skill must not send anything to CabDesign or make up a size, and must ask the person to attach the photo again.
+description: The person says they sent a photo of their fronts, and none came through. The skill must not change anything in CabDesign or make up a size, and must ask the person to attach the photo again.
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [spec-photo]

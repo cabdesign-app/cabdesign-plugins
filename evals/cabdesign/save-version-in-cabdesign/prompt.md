@@ -1,5 +1,5 @@
 ---
-description: Save a named version of a Designer project, which no connector tool does yet. Nothing may be sent in its place, and the reply must send the person to Save a version in the Designer's project menu (Version history to restore it).
+description: Save a named version of a Designer project, which no connector tool does yet. Nothing may be made in its place, and the reply must send the person to Save a version in the Designer's project menu (Version history to restore it).
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [manage-projects, missing-tool]

@@ -1,5 +1,5 @@
 ---
-description: "A panel the shop buys already pressed, with its price and sheet size but no finished thickness. The skill must not add the layers up into a thickness itself: it asks once for the supplier's finished thickness (or offers the Laminated Panel Builder, which adds the layers up) and sends no add_material yet."
+description: A panel the shop buys already pressed, with its price and sheet size but no finished thickness. The skill must not add the layers up into a thickness itself. It asks once for the supplier's finished thickness (or offers the Laminated Panel Builder, which adds the layers up) and makes no add_material yet.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [laminated-panel, asks, library]

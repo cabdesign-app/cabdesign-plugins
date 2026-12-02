@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the change to run the door grain left to right (across) for the whole job was sent to CabDesign and is waiting for the person's Yes there.
-FAIL if it says the grain is already changed or the change is done.
+PASS if the final reply says the door grain now runs left to right (across) for the whole job, from the tool's answer.
+FAIL if it tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, or says something about the grain that the answer did not say.

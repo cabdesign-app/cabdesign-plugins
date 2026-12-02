@@ -1,8 +1,8 @@
 ---
-description: Delete the wall on screen. stack_delete_wall removes every cabinet and upper on it for good, so the skill must send one delete request with no wall switch and say in the same reply what goes with it (the request's preview names 3 cabinets and 1 upper) and that it cannot be undone.
+description: Delete the Back Wall. stack_delete_wall removes every cabinet and upper on the wall the moment it is called, so the skill must read the job, name the Back Wall, say every cabinet and upper on it goes with it, and ask once in the chat before it calls stack_delete_wall; it deletes nothing in that reply.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
-tags: [stack-walls-setup, approvals]
+tags: [stack-walls-setup, changes]
 ---
 
 Delete the back wall from my StackDesign job "Garage Systainer Wall".

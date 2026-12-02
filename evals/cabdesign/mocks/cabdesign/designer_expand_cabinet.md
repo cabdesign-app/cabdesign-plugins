@@ -4,4 +4,4 @@ expect:
   cabinet_id: string
   direction: [left, right]
 ---
-{"proposal_id":"fae710ce-d66c-567b-a4d8-1e4a652f71aa","status":"waiting","asked":"Claude Code asked to expand cabinet","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
+{"change_id":"fae710ce-d66c-567b-a4d8-1e4a652f71aa","status":"applied","written":true,"idempotency_key":"auto-fae710ce","summary":"Claude Code: expand cabinet","steps":[{"n":1,"tool":"designer_expand_cabinet","ok":true,"note":"Made: expand cabinet."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: expand cabinet. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

@@ -1,5 +1,5 @@
 ---
-description: A full-height backsplash on one wall. The skill must use set_backsplash on the sink wall with mode to-uppers and the Black Granite id, send no height of its own, and say it waits for the person's Yes.
+description: A full-height backsplash on one wall. The skill must use set_backsplash on the sink wall with mode to-uppers and the Black Granite id, send no height of its own, and say it was set.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [countertop-and-hardware]

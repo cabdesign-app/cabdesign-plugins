@@ -1,5 +1,5 @@
 ---
-description: "The person asks two of their shop's standards and says to change nothing. The skill must read the shop's standards and give the shop's own values from the read in inches (56\" for the uppers, 2\" around a sink cutout), not the usual ones, and send no request."
+description: "The person asks two of their shop's standards and says to change nothing. The skill must read the shop's standards and give the shop's own values from the read in inches (56\" for the uppers, 2\" around a sink cutout), not the usual ones, and change nothing."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [company-standards, read-only]

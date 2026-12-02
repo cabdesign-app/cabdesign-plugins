@@ -1,5 +1,5 @@
 ---
-description: Grain direction for the whole job. The skill must call set_grain_direction on the doors with across (left to right) and apply_to_project true, so cabinets added later follow it, and say it waits for the person's Yes.
+description: Grain direction for the whole job. The skill must call set_grain_direction on the doors with across (left to right) and apply_to_project true, so cabinets added later follow it, and say what was set.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [set-materials, grain]

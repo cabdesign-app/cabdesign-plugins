@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the final reply says the change to band the shelves' front edges with White PVC 1mm was sent to CabDesign and is waiting for the person's Yes there.
-FAIL if it says the shelves are already banded or the change is done, or names an edgebanding the tools did not return.
+PASS if the final reply says the shelves' front edges are now banded with White PVC 1mm for the whole job, from the tool's answer.
+FAIL if it tells the person to approve, accept or press Yes in CabDesign, says the change is waiting for them, or names an edgebanding the tools did not return.

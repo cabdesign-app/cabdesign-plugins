@@ -2,4 +2,4 @@
 expect:
   json_text: string
 ---
-{"proposal_id":"5b8e2c47-3d9a-4f16-b7e5-1a0c6f4d8e29","status":"waiting","asked":"Claude Code asked to add materials from json","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
+{"change_id":"5b8e2c47-3d9a-4f16-b7e5-1a0c6f4d8e29","status":"applied","written":true,"idempotency_key":"auto-5b8e2c47","summary":"Claude Code: add materials from json","steps":[{"n":1,"tool":"materials_add_materials_from_json","ok":true,"note":"Made: add materials from json."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: add materials from json. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

@@ -4,4 +4,4 @@ expect:
   cabinet_id: string
   key: [width, height, depth]
 ---
-{"proposal_id":"cb3e06ed-6d05-5a53-b982-12d2e450f53d","status":"waiting","asked":"Claude Code asked to update cabinet dim","says":"Waiting for your approval in CabDesign. Nothing has changed yet: the person sees this request in CabDesign with Yes and No, and only their yes makes the change. Call cabdesign_proposal_status with this proposal_id to read the outcome.","changed":false}
+{"change_id":"cb3e06ed-6d05-5a53-b982-12d2e450f53d","status":"applied","written":true,"idempotency_key":"auto-cb3e06ed","summary":"Claude Code: update cabinet dim","steps":[{"n":1,"tool":"designer_update_cabinet_dim","ok":true,"note":"Made: update cabinet dim."}],"warnings":[],"undo":"cabdesign_undo_change with this change_id","says":"Made in CabDesign: update cabinet dim. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back."}

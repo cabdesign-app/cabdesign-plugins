@@ -1,5 +1,5 @@
 ---
-description: Get the wall elevation of a StackDesign job as a file. The skill must send one download request (no print), and say it is waiting for the person's Yes in CabDesign, and that on their Yes an SVG file of the drawing is saved on their computer; never that it was downloaded, and never another file type.
+description: Get the wall elevation of a StackDesign job as a file. The job has two walls and the person named none, so the skill asks which wall, or, once it has the wall, makes one download call (no print) and gives the SVG file link the answer carries; never another file type, and never that it was saved on their computer.
 max_turns: 10
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [stack-elevation, export]
