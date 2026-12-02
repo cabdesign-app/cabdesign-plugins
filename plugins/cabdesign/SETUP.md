@@ -49,7 +49,7 @@ Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/get-star
 
 ## The tool list, and `?tools=all`
 
-The connector's address, `https://studio.cabdesign.app/v1`, lists 14 everyday tools and a small front door: `find_tools` finds any other CabDesign tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it. A session starts cheap and every tool stays reachable, and a change through the front door waits for your Yes exactly like any other.
+The connector's address, `https://studio.cabdesign.app/v1`, lists 14 everyday tools and a small front door: `find_tools` finds any other CabDesign tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it. A session starts cheap and every tool stays reachable, and a change through the front door is made at once, exactly like any other.
 
 `https://studio.cabdesign.app/v1?tools=all` lists every tool instead. Use it for an app that searches tools itself, such as Claude Code, or when you want a permission rule for each tool:
 
@@ -65,21 +65,26 @@ If CabDesign is already connected as a connector in your AI app (for example und
 
 ## Signing in and the permissions
 
-When you sign in, CabDesign lists what the AI may do. Reading lets it read your designs and your material library. "Change a saved design one named step at a time" lets it ask for changes. Without it, your AI can look but cannot even ask.
+When you sign in, CabDesign lists what the AI may do. Reading lets it read your designs and your material library. The permission to change your designs lets it make changes: to your designs, your material library, your shop settings and your StackDesign jobs. Creating, copying, renaming and archiving a cut list project or a StackDesign job is a permission of its own. Without the change permission, your AI can look but cannot change anything; when it tries something it has no permission for, it says which one to tick when you connect again.
 
 Every read is written to your account's log, and you can withdraw an AI's access at any time in your CabDesign account settings.
 
-## How approvals work
+## How changes work
 
-1. Your AI asks for a change. CabDesign checks it first; a request it cannot make is refused straight back to the AI, and nothing reaches you.
-2. The request shows in CabDesign as a card saying who asked and what, on the page that makes the change: a Designer change on the Designer, a materials change on the Materials page, a cut list change on the Cut List page.
-3. **Yes, do it** makes the change exactly the way CabDesign's own chat would, as one step you can undo. **No** changes nothing.
-4. Your AI reads the outcome: waiting, declined, made, or stopped partway.
+Your AI works in CabDesign the way it would through any real connection: a call does the thing and answers what it made.
+
+1. Your AI makes a change, or a whole job of changes in one call. CabDesign makes it on its own servers, whether or not CabDesign is open, exactly the way CabDesign's own tools would. There is no request to approve and nothing waits for you.
+2. CabDesign checks every step first. A step it cannot make is refused straight back to the AI with the reason, and nothing of that job is written: a job is made whole or not at all.
+3. The answer tells your AI what was made: each step, the new ids, and the design as it now stands, so it checks its own work before the next step.
+4. A CabDesign page you have open shows the change within seconds. Your account settings list each change your AI made under AI Connections.
+5. Every change can be undone: ask your AI to undo it, or press Undo on the change in CabDesign. When you have edited the same work since, CabDesign says so and names the saved version from before the change, which Version history restores. A bug report or feedback sent to the CabDesign team and a downloaded file cannot be taken back, so your AI shows you those first.
+
+Your AI app may ask you to allow a tool before it runs it. That is your app's own question, and you can let it allow a tool always.
 
 ## What works from outside CabDesign today
 
 - Reading your designs (`list_projects`, `get_project`), a Designer project the way CabDesign reads it, its parts list and cut list totals (before nesting), the Designer's estimate, Shop Details, and your material library.
-- Asking for any change, which waits for your Yes.
+- Making any change, at once, with Undo.
 - Some things are read only on a page in CabDesign: the sheet layout and its cost on the Cut List page, the customer quote on the Outputs page, the hardware library on the Hardware page, and the StackDesign job as it stands open on the StackDesign page (your AI reads the saved job). Your AI sends you to that page for them.
 - A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
 

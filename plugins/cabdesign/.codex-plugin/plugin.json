@@ -1,7 +1,7 @@
 {
   "name": "cabdesign",
-  "version": "0.2.0",
-  "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Every change waits for your Yes in CabDesign.",
+  "version": "0.3.0",
+  "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Changes are made at once, and any change can be undone.",
   "author": {
     "name": "CabDesign",
     "email": "support@cabdesign.app",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "CabDesign",
     "shortDescription": "Cabinet design and cut lists",
-    "longDescription": "Design cabinets from pictures and words, set materials by role, add a supplier quote to your material library, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Every change your AI asks for waits for your Yes in CabDesign.",
+    "longDescription": "Design cabinets from pictures and words, set materials by role, add a supplier quote to your material library, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Your AI makes each change at once, and any change can be undone.",
     "developerName": "CabDesign",
     "category": "Productivity",
     "capabilities": [

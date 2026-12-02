@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 230 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Every change your AI asks for goes to CabDesign as a request with **Yes** and **No**, and nothing changes until you say yes there.
+The connector gives an AI app CabDesign's tools: 230 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -10,8 +10,8 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 
 | Skill | The jobs | Its references |
 | --- | --- | --- |
-| `get-started` | First run: check the connection, explain approvals, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; set a project up like earlier ones | onboard, manage-projects, setup-from-earlier |
-| `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, appliances and sinks; the rooms of a job; what the Designer shows; the Designer's Catalog; check a design, undo and redo | design-room, designer-facts, room-items, job-rooms, designer-show, designer-catalog, check-design |
+| `get-started` | First run: check the connection, explain how changes and Undo work, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; set a project up like earlier ones | onboard, manage-projects, setup-from-earlier |
+| `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, appliances and sinks; the rooms of a job; what the Designer shows; the Designer's Catalog; check a design, undo a change | design-room, designer-facts, room-items, job-rooms, designer-show, designer-catalog, check-design |
 | `edit-cabinets` | A cabinet already in the design (fronts, drawers, shelves, finished ends, handles, sink base, its box); how the job is built; saved styles and sets; joinery and the Joinery Library | edit-cabinet, setup-construction, styles-and-sets, set-joinery, joinery-library |
 | `materials` | The job's boards, edgebanding and grain; a supplier price list into your library; tidy or back up the library; Shop Sheet Stock and offcuts; laminated panels; the shared CabDesign catalog | set-materials, import-supplier-pricing, manage-library, sheet-stock, laminated-panel, shared-catalog |
 | `hardware` | A maker's hinge, slide, pull, knob, leg or lift on cabinets; the Hardware Library; Gola; the countertop, backsplash, hardware finish and hardware set | cabinet-hardware, hardware-library, gola-profiles, countertop-and-hardware |
@@ -19,7 +19,7 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `quote-and-reports` | The Designer's estimate, a project's own rates and charges, the shop rates and company details; saved quotes; the Reports page | quote |
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details, and the shop's pricing tables | company-standards |
-| `requests-and-feedback` | What happened to a request; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+| `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
 ## Quick start
 
@@ -31,19 +31,19 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 
    [SETUP.md](SETUP.md) has the steps for Claude, Claude Code, Codex and the Gemini CLI.
 2. Start a new chat and run `/cabdesign:get-started`.
-3. Sign in to CabDesign when your AI app asks, and allow the permissions you want. To let your AI ask for changes, allow "Change a saved design one named step at a time".
-4. Answer each request in CabDesign with **Yes, do it** or **No**.
+3. Sign in to CabDesign when your AI app asks, and allow the permissions you want. To let your AI make changes, allow the permission to change your designs.
+4. Ask for the work. Your AI makes it in CabDesign, says what it built, and undoes any change you want back.
 
 ## Design principles
 
-- **Ask before changing.** Every change is a request you answer in CabDesign. The skills never say a change is done until CabDesign says it was made.
+- **Build, then check.** Your AI makes each change at once and reads back what CabDesign answered before the next one. It names what a removal takes out and asks you first, and any change can be undone.
 - **Only real values.** Sizes, prices, ids and catalog codes come from CabDesign or from you, never from a guess. A size seen only in a picture is asked for.
 - **Your unit, your settings.** Sizes are said in your project's unit, and your own project defaults, shop rates and material names come first.
 - **Short and one step at a time.** Replies are a sentence or two, with one next job.
 
 ## Tested with
 
-Measured with `claude plugin eval` (see `evals/cabdesign/` at the repository root) on Claude Sonnet, 11/11/2026, Claude Code 2.1.322: 5 of 5 cases pass with the plugin (overall score 1.0), answered from mocks of the CabDesign tools with no account connected. The cases check that a change is reported as waiting for your Yes, that sizes go out in millimeters and come back in your unit, that a missing size is asked for, that a request's status is read once, and that the job's material uses the job default. The skills are written for Claude Sonnet or Opus; a smaller model may skip steps.
+Measured with `claude plugin eval` (see `evals/cabdesign/` at the repository root) on Claude Sonnet, 11/11/2026, Claude Code 2.1.322: 5 of 5 cases pass with the plugin (overall score 1.0), answered from mocks of the CabDesign tools with no account connected. Those cases checked that a change was reported as waiting for your Yes, that sizes go out in millimeters and come back in your unit, that a missing size is asked for, that a request's status is read once, and that the job's material uses the job default. Version 0.3.0 rewrote the cases for changes made at once (a change reported as made, a job of several changes as one call, Undo by its change id); they are measured once the connector serves its new tool names. The skills are written for Claude Sonnet or Opus; a smaller model may skip steps.
 
 ## Support
 
