@@ -77,17 +77,17 @@ Your AI works in CabDesign the way it would through any real connection: a call 
 2. CabDesign checks every step first. A step it cannot make is refused straight back to the AI with the reason, and nothing of that job is written: a job is made whole or not at all.
 3. The answer tells your AI what was made: each step, the new ids, and the design as it now stands, so it checks its own work before the next step.
 4. A CabDesign page you have open shows the change within seconds. Your account settings list each change your AI made under AI Connections.
-5. Every change can be undone: ask your AI to undo it, or press Undo on the change in CabDesign. When you have edited the same work since, CabDesign says so and names the saved version from before the change, which Version history restores. A bug report or feedback sent to the CabDesign team and a downloaded file cannot be taken back, so your AI shows you those first.
+5. Every change can be undone: ask your AI to undo it, or press Undo on the change in CabDesign. When you have edited the same work since, CabDesign says so and names the saved version from before the change. For a Designer project your AI can restore that version: CabDesign keeps the project as it is first as a safety copy, so one Undo puts it back. A bug report or feedback sent to the CabDesign team and a downloaded file cannot be taken back, so your AI shows you those first.
 
 Your AI app may ask you to allow a tool before it runs it. That is your app's own question, and you can let it allow a tool always.
 
 ## What works from outside CabDesign today
 
-Your AI reaches every page of CabDesign and StackDesign that a connection can reach: your projects and their versions, your account, the Designer (walls, cabinets, the catalog, floating shelves, plan colors, the Problems list, drawing sheets), the shop's styles, sets and joinery types, your materials and hardware libraries, the cut list and the CNC shop pack, StackDesign jobs and their inventory, the estimate, quotes and every report. It reads what a page shows, makes any change at once, and undoes it on request.
+Your AI reaches every page of CabDesign and StackDesign that a connection can reach: your projects and their versions (including restoring one), your account, the Designer (walls, cabinets, the catalog, floating shelves, plan colors, the Problems list, drawing sheets), the shop's styles, sets and joinery types, your materials and hardware libraries, the cut list and the CNC shop pack, StackDesign jobs and their inventory, the estimate, quotes and every report. It reads what a page shows, makes any change at once, and undoes it on request.
 
 - Reading: your projects, a Designer project the way CabDesign reads it, its parts list and cut list totals, the estimate, quotes and reports, Shop Details, your material library and your hardware library.
 - Making any change, at once, with Undo.
-- A few steps stay yours, on the page, and your AI sends you to them: restoring a saved version (Version history), printing the shop floor labels or the customer quote from the report's Print button, the 3D page of the print packet, the Project Intake form, and placing a saved named cabinet from the Catalog's Saved Cabinets.
+- A few steps stay yours, on the page, and your AI sends you to them: restoring a version as a new design (Version history) or a StackDesign job's version (its Versions button), printing the shop floor labels or the customer quote from the report's Print button, the 3D page of the print packet, the Project Intake form, and placing a saved named cabinet from the Catalog's Saved Cabinets.
 - A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
 - A file your AI asks for (the CNC shop pack, an export, a drawing sheet, a printed report) comes back in the answer, or, when it is over 40 KB, as a download link that works for one hour.
 

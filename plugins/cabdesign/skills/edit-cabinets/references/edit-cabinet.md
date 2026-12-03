@@ -30,6 +30,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
 
 Change what a cabinet is and how it is built, the way the person would in CabDesign: select the cabinet on the Designer, then **Open editor** on its panel. Its size and its place on the wall belong to `design-room`.
 
@@ -126,7 +127,7 @@ The call answers at once with what it made.
 - `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and compare the cabinet with what was asked, field by field. Then one sentence on what the cabinet has now, in the project's unit.
 - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
 - `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key).
-- To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
+- To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 
 Pass on every line of `warnings` and every note an answer carried: a door past the hinged door size, an Out Of Spec lift, a rod close under a shelf, an applied panel's thickness and the box's new width, a handle that shortens the door.
 

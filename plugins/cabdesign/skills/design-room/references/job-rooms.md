@@ -16,6 +16,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_rename_project` | `find_tools` with `designer_rename_project`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 One CabDesign job can hold several rooms, as the Designer's Rooms list (Rooms in this job) does. Each room has its own walls, cabinets, islands and room items. The job's materials, project settings and pricing are shared by every room.
@@ -41,7 +42,7 @@ The house rules in SKILL.md apply.
 - **Names.** A room name is at most 80 characters. A name the job already uses gets a number ("Pantry 2"). Capitals do not matter when a room is named in a call.
 - **A new room starts empty**, with the ceiling and upper heights of the room it was added from. With `copy_current` true it starts as a copy of the room the design has open: its walls, cabinets, islands and room items, with new ids.
 - **Deleting a room removes its walls and cabinets.** `cabdesign_undo_change` puts them back until the work is edited. The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.
-- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which Version history in CabDesign restores.
+- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy).
 - **Which room a change is for.** Every change takes the room's `room_id`, as the read does, and is made in that room, whichever room is open in CabDesign.
 - **Walls and cabinets inside a room.** `design-room` builds in a job of several rooms too. Read the room with `designer_get_design_state` and its `room_id`, then give that `room_id` with every change. A room just added is listed, with its `room_id`, by the next read.
 

@@ -215,7 +215,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "copy, open or delete a project in CabDesign, each as a request the person approves in CabDesign: a new Designer project, or a StackDesign job started, renamed, copied, opened or deleted. For what has no tool yet (renaming, copying or deleting a Designer project, and saving or restoring a version) it says where in CabDesign to do it.",
-      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and restoring a version) it says where in CabDesign to do it."
+      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and a StackDesign job's versions) it says where in CabDesign to do it."
     },
     {
       "old": "manage-projects",
@@ -233,7 +233,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "| Rename, copy or delete a Designer project | No tool yet. In the Designer, click the project's name at the top to open the project menu: **Rename this project** or **Duplicate** work on the project that is open; the trash can beside a project in the list deletes it. |\n| Open another Designer project in the Designer | No tool yet. Pick it in the same project menu. |\n| Save a version of a Designer project, see the saved ones, or restore one | No tool yet. The same project menu: **Save a version**, then **Version history** to restore one, as a new design or in place.",
-      "now": "| Open another Designer project in the Designer | No tool yet. In the Designer, click the project's name at the top to open the project menu, and pick it there. |\n| See the saved versions of a Designer project | `designer_list_versions` |\n| Restore a saved version of a Designer project | No tool: the person restores it. The same project menu: **Version history** restores one, as a new design or in place."
+      "now": "| Open another Designer project in the Designer | No tool yet. In the Designer, click the project's name at the top to open the project menu, and pick it there. |\n| See the saved versions of a Designer project | `designer_list_versions` |\n| Restore a saved version of a Designer project | `designer_restore_version`: puts the version back in place, keeps the project as it is now as a safety copy first, and one Undo puts it back. Restoring it as a new design, beside the project, stays on the project menu: **Version history**. |"
     },
     {
       "old": "manage-projects",
@@ -809,7 +809,7 @@
       "old": "check-design",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "the newest change on the Designer the person has open, whoever made it. If they changed something there after the change they want back, that newer change goes first. A Designer just opened, or one that has just switched rooms, has nothing to undo yet. When the change they want back is not the newest, offer to change it back with its own request instead (`design-room` for a cabinet or a wall).\n4. Say \"waiting for your Yes in CabDesign\" on the Designer they already have open, and end the turn.",
-      "now": "that one change. When the work was edited since, by the person or by a later change that touched the same things, it answers `changed_since` and writes nothing: say so, and name the saved version it gives, which Version history in CabDesign restores. Or offer to change it back with its own change instead (`design-room` for a cabinet or a wall).\n4. An open CabDesign page picks the undo up within seconds."
+      "now": "that one change. When the work was edited since, by the person or by a later change that touched the same things, it answers `changed_since` and writes nothing: say so, and name the saved version it gives, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy, and one Undo puts it back). Or offer to change it back with its own change instead (`design-room` for a cabinet or a wall).\n4. An open CabDesign page picks the undo up within seconds."
     },
     {
       "old": "check-design",
@@ -1157,7 +1157,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "cabinets, and it cannot be undone.** The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.\n- **Undo.** Adding, switching or deleting a room clears Undo in CabDesign.\n- **No preview.** A room request's card in CabDesign says \"CabDesign works this out when you say yes\".\n- **Which room is open.** From here you cannot tell which room is open in CabDesign. A change for a job of several rooms is made in the room open in CabDesign when the person says Yes.",
-      "now": "cabinets.** `cabdesign_undo_change` puts them back until the work is edited. The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.\n- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which Version history in CabDesign restores.\n- **Which room a change is for.** Every change takes the room's `room_id`, as the read does, and is made in that room, whichever room is open in CabDesign."
+      "now": "cabinets.** `cabdesign_undo_change` puts them back until the work is edited. The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.\n- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy).\n- **Which room a change is for.** Every change takes the room's `room_id`, as the read does, and is made in that room, whichever room is open in CabDesign."
     },
     {
       "old": "job-rooms",
@@ -1379,7 +1379,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "An answer that the design changed after the request: read the design again and send that step again on the version it is at now.",
-      "now": "To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores."
+      "now": "To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button)."
     },
     {
       "old": "edit-cabinet",
@@ -2687,7 +2687,7 @@
       "old": "check-approvals",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "change** once: a Designer change with `designer_get_design_state`, a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` in `outcome` and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.",
-      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say Version history in CabDesign restores it. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
+      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
     },
     {
       "old": "feedback",
@@ -2879,7 +2879,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**A request still waiting**: nothing has changed yet. The person answers No on it in CabDesign; send no undo and no opposite request.\n- **Undo or redo** (\"undo that\", \"put it back\"): `stack_undo_change`, or `stack_redo_change`, once. The undo history is kept by the StackDesign tab the person has open, so from here it answers \"Nothing left to undo\" (or \"Nothing to redo\"). Pass that on and tell them to press Cmd+Z (Ctrl+Z on Windows) on the StackDesign planner, or Cmd+Shift+Z (Ctrl+Shift+Z) to redo. If it files a request instead, say \"waiting for your Yes in CabDesign\".",
-      "now": "**Undo** (\"undo that\", \"put it back\"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that Version history in CabDesign restores that version. There is no redo: make the change again."
+      "now": "**Undo** (\"undo that\", \"put it back\"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that the Versions button at the top of StackDesign restores that version (no tool restores a StackDesign job's version). There is no redo: make the change again."
     },
     {
       "old": "stack-cabinet",

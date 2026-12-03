@@ -95,7 +95,7 @@ Say what was made, from the answer, then check its `result`, the job as it stand
 
 ### 4. Take a change back
 
-- **Undo** ("undo that", "put it back"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that Version history in CabDesign restores that version. There is no redo: make the change again.
+- **Undo** ("undo that", "put it back"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that the Versions button at the top of StackDesign restores that version (no tool restores a StackDesign job's version). There is no redo: make the change again.
 - **A change of yours the person wants done differently**: make the opposite change once they say so. A box put in: `stack_remove_box_from_cabinet`. A box taken out: `stack_add_boxes_to_cabinet`. A new name: `stack_rename_cabinet` with the old one. A cabinet added or copied: `stack_remove_cabinet`.
 
 ### 5. The cut list

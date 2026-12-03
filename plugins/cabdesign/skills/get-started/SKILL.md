@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: "Start with CabDesign and manage projects: check the connection, explain Undo, open a project, start, rename, copy or delete a project or StackDesign job, save or list versions, set job details, set one up like earlier projects, explain Account Settings (plan, renewal, email updates). Use on first run, what can CabDesign do, new project, rename, copy, versions, customer, plan, renewal, my last job."
+description: "Start with CabDesign and manage projects: check the connection, explain Undo, open a project, start, rename, copy or delete a project or StackDesign job, save, list or restore versions, set job details, set one up like earlier projects, explain Account Settings (plan, renewal). Use on first run, what can CabDesign do, new project, rename, copy, versions, customer, plan, renewal, my last job."
 ---
 
 # Get started and projects
@@ -17,6 +17,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
 | `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `get_project` | directly (on your list) |
@@ -38,7 +39,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
 - **Read it back.** Before the next change, check what the answer shows against what was asked: its `result` (the design or job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
-- **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
+- **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
 - **New work goes in a new project.** To build something new (a new kitchen, room or job), make `designer_new_project` the first step of the same `cabdesign_run_steps` job as the build, not a call of its own before it, unless the person names a project to change. A Designer change or job with no `project_id` changes the project that is open in CabDesign.
 - **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
@@ -53,7 +54,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | First run: check the connection, say how changes work, open a project, offer one next job | [references/onboard.md](references/onboard.md) | `list_projects`, `get_project`, `designer_get_design_state` |
-| Start, rename, copy, open or delete a Designer project or a StackDesign job; save, list or restore a version; set the customer and the job, contract and order numbers | [references/manage-projects.md](references/manage-projects.md) | `list_projects`, `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_save_version`, `designer_list_versions`, `designer_set_job_details`, `stack_get_stack_state`, `stack_new_project` |
+| Start, rename, copy, open or delete a Designer project or a StackDesign job; save, list or restore a version; set the customer and the job, contract and order numbers | [references/manage-projects.md](references/manage-projects.md) | `list_projects`, `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_save_version`, `designer_list_versions`, `designer_restore_version`, `designer_set_job_details`, `stack_get_stack_state`, `stack_new_project` |
 | Set a project up like their earlier projects, or like one project they name | [references/setup-from-earlier.md](references/setup-from-earlier.md) | `list_projects`, `designer_get_account_setup`, `designer_apply_setup_changes` |
 | Which account, email, workspace or plan they are on, when it renews or ends, email updates, which assistants are connected; how to change or cancel any of it (a link, never a change) | [references/account.md](references/account.md) | `account_get_account` |
 

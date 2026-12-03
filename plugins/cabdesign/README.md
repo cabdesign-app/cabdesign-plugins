@@ -23,9 +23,9 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 
 ## What is new in 0.4.0
 
-- **Every page of both sites has a skill.** The 10 skills now teach all 260 tools: your projects and their versions, your account, the Designer (walls, cabinets, your own catalog, named cabinets, floating shelves, plan colors, guide lines, the Problems list, drawing sheets), the shop's styles, material sets, hardware sets, connections and joinery types, your materials and hardware libraries, finish colors, the cut list, StackDesign jobs and their inventory, the estimate, quotes and every report.
+- **Every page of both sites has a skill.** The 10 skills now teach all 260 tools: your projects and their versions (your AI can restore one, with a safety copy of the project kept first and one Undo), your account, the Designer (walls, cabinets, your own catalog, named cabinets, floating shelves, plan colors, guide lines, the Problems list, drawing sheets), the shop's styles, material sets, hardware sets, connections and joinery types, your materials and hardware libraries, finish colors, the cut list, StackDesign jobs and their inventory, the estimate, quotes and every report.
 - **Changes are made at once, and any change can be undone.** Your AI says what it made, reads it back, and offers Undo. A job of several changes is one call, made whole or not at all.
-- **A few steps stay yours, on the page.** Restoring a saved version, the print button of the shop floor labels and the customer quote, the 3D page of the print packet and the Project Intake form are on the page, and your AI sends you there. [COVERAGE.md](COVERAGE.md) lists every page, its tools and its skill.
+- **A few steps stay yours, on the page.** Restoring a version as a new design or a StackDesign job's version, the print button of the shop floor labels and the customer quote, the 3D page of the print packet and the Project Intake form are on the page, and your AI sends you there. [COVERAGE.md](COVERAGE.md) lists every page, its tools and its skill.
 
 ## Quick start
 

@@ -17,6 +17,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
 
 Read CabDesign's own checks of the design and say what fails, in its words, with the fix it names. Take a change back with `cabdesign_undo_change`, when the person asks for it.
 
@@ -67,7 +68,7 @@ Undo puts a change back as a new revision in the person's account, whether or no
    - `undone`: it is already back; say so.
    - `applied`: go on.
 2. **Make it.** `cabdesign_undo_change` with the `change_id`, once for each change to take back, newest first.
-3. **Say what it takes back, in the same reply.** Undo takes back that one change. When the work was edited since, by the person or by a later change that touched the same things, it answers `changed_since` and writes nothing: say so, and name the saved version it gives, which Version history in CabDesign restores. Or offer to change it back with its own change instead (`design-room` for a cabinet or a wall).
+3. **Say what it takes back, in the same reply.** Undo takes back that one change. When the work was edited since, by the person or by a later change that touched the same things, it answers `changed_since` and writes nothing: say so, and name the saved version it gives, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy, and one Undo puts it back). Or offer to change it back with its own change instead (`design-room` for a cabinet or a wall).
 4. An open CabDesign page picks the undo up within seconds.
 5. `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.
 6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), and a download.

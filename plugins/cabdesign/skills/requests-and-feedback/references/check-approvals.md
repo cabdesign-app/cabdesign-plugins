@@ -13,6 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
 
 Every CabDesign change is made in the same call and answers with its own result. This skill lists what this connection changed, reads one change, puts one back, and says it plainly.
 
@@ -44,6 +45,6 @@ The house rules in SKILL.md apply.
 | `undone` | It was put back as a new revision. | Read it back (below), then go on with the job. |
 
 4. **Read back an applied or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.
-5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say Version history in CabDesign restores it. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so.
+5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so.
 
 When this skill was loaded by another job (design-room, set-materials, cut-list, cnc-pack, quote or stack-cabinet), go back to that job's next step after the read-back.
