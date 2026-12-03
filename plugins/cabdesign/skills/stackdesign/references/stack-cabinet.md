@@ -23,6 +23,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `stack_set_inventory_qty` | `find_tools` with `stack_set_inventory_qty`, then `run_change` |
 | `stack_set_inventory_quantities` | `find_tools` with `stack_set_inventory_quantities`, then `run_change` |
 | `stack_send_to_cut_list` | `find_tools` with `stack_send_to_cut_list`, then `run_change` |
+| `stack_add_obstruction` | `find_tools` with `stack_add_obstruction`, then `run_change` |
+| `stack_move_obstruction` | `find_tools` with `stack_move_obstruction`, then `run_change` |
+| `stack_set_setup_guide_field` | `find_tools` with `stack_set_setup_guide_field`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 StackDesign sizes every cabinet from what goes in it. You choose the boxes and their order; its engine works out the cabinet height, the tray positions and whether the stack fits. You never send a dimension.
@@ -39,7 +42,7 @@ Call only these CabDesign tools:
 - The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`
 - The cut list: `stack_send_to_cut_list`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. In one `cabdesign_run_steps` job (`surface` `stack`) the job's `id` goes once at the top, never inside a step; each step keeps its own `wall_id` or `cabinet_id`. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take an optional `wall_id` (its `id` in the read's `page.walls`); every other tool that works on a wall acts on the job's active wall. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. In one `cabdesign_run_steps` job (`surface` `stack`) the job's `id` goes once at the top, never inside a step; each step keeps its own `wall_id` or `cabinet_id`. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
 
 ## House rules
 
@@ -58,7 +61,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the job
 
-Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall you give as `wall_id`; ask which when the job has several and the person did not say).
+Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall that is `active`; no cabinet tool takes a wall, so for another wall the person picks it in the Wall box at the top of StackDesign first).
 
 ### 2. Turn the person's words into boxes and cabinets
 
@@ -79,7 +82,7 @@ Call `stack_search_catalog` with `query`, the distinctive part of the person's w
 
 Each change is made in the person's account in the same call, on the server, whether or not CabDesign is open. Two or more go as ONE `cabdesign_run_steps` job (a new cabinet and the boxes for it, for one), so they are made together and undone together.
 
-- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): plan it with the person in the chat (the `band`, `lower` or `upper`, the boxes in the order they gave them, the label when they named it), ask once "build this in CabDesign?" unless they already asked you to build exactly that, then `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ "$ref": "c1.cabinet_id" }` carries the id of the cabinet the step with `ref` `c1` adds.
+- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): work out the `band` (`lower` or `upper`), the boxes in the order they gave them and the label when they named it from what they said, and build it at once: `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ "$ref": "c1.cabinet_id" }` carries the id of the cabinet the step with `ref` `c1` adds. Say in the same reply what was made (the cabinet, its boxes and its label) and that Undo puts it back. Ask only for what their words leave open (which boxes, or lower or upper), and never for permission to build.
 - **An empty cabinet**: `stack_add_cabinet` with `band` and their `label` when they named it. It has no size until boxes go in. The answer's `steps` give the new cabinet's id; then put boxes in with `stack_add_boxes_to_cabinet`.
 - **Boxes into a cabinet on the job**: `stack_add_boxes_to_cabinet` with `cabinet_id` and `boxes` (each `code`, with `qty` for several). When a code has no free copy, say so when you ask: when it is made, StackDesign places it anyway and raises the owned count to cover it (see "Counts StackDesign raised itself").
 - **One box out**: `stack_remove_box_from_cabinet` with `cabinet_id` and `code`. The last one of that code in the cabinet comes out and goes back to the shop's free boxes; what the shop owns does not change. One call per box.

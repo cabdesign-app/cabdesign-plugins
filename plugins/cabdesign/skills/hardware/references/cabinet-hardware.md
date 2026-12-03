@@ -10,6 +10,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
+| `designer_get_hardware_options` | `find_tools` with `designer_get_hardware_options`, then `run_read` |
+| `designer_get_hardware_library` | `find_tools` with `designer_get_hardware_library`, then `run_read` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
@@ -26,7 +28,7 @@ Put real parts from the shop's Hardware Library on the cabinets, the way the Cab
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_design_state`
+- Reading: `list_projects`, `designer_get_design_state`, `designer_get_hardware_options`, `designer_get_hardware_library`
 - The hardware the job buys, with prices: `outputs_get_buy_list`
 - The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`
 - A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`
@@ -55,9 +57,17 @@ The house rules in SKILL.md apply.
 
 `list_projects` for the design's id, then `designer_get_design_state`. Keep each cabinet's `id`, `displayName`, `type`, its front (doors, drawers or a lift-up), its `handle_type`, and any part already picked on that cabinet, which the read shows inside the cabinet's `front.hardware` with the part's name, maker and part number.
 
-The read does not say which part a cabinet takes from its hardware set or its construction method. When the person asks, see What has no tool yet.
+The design read does not say which part a cabinet takes from its hardware set or its construction method: `designer_get_hardware_options` does (step 1b).
 
 If it answers that the project has more than one room, the answer names the rooms: ask which one the person means when they did not say, and read again with that `room_id`. Give that `room_id` with every change, as with the read, and say which room you changed.
+
+### 1b. Read what each cabinet takes
+
+`designer_get_hardware_options` reads the hardware each cabinet takes, as the cabinet editor and the buy list work it out. It takes `id` (the saved design's id), an optional `project_id`, `room_id` on a project of more than one room, and `cabinet_id` for one cabinet; left out, every cabinet in the room. It changes nothing. Read it before a hardware change and again after it.
+
+- For each cabinet: each door's hinge, each drawer bank's slide, the pull and any legs, each as the part or Auto, and `from`, where the answer comes from. First answer wins: `door` (that door's own pick), `cabinet` (the cabinet's or its compartment's own pick), `set` (the hardware set its group, room or project follows), `method` (nothing picked: the construction method's part).
+- Also the project's hardware set (hardware_set) and `buy_list`, the buy list the cost chip prices for that cabinet or the room: each line with its `kind`, `label`, `qty`, `unit`, `part`, `price_each` and `price_total`. Repeat every quantity and money text as given and never add up. A line with no price is never 0. Lines of kind `extra` are free-standing items added to the job; read narrowed to one cabinet, the answer says it left them out.
+- Say which part each cabinet takes and where it comes from in plain words ("the hardware set Blum Soft-Close", "its own pick"). Never name a part the answer did not give.
 
 ### 2. Find the real part
 
@@ -68,6 +78,8 @@ Turn the person's words into one part of their Hardware Library with `hardware_s
 - **None fits:** search once more with another single word. Still none: say it is not in their Hardware Library and never name a part the search did not return. When `hiddenCount` is more than 0, say some parts are hidden and a hidden part is not offered for a cabinet: the person shows it again on the Hardware Library page. A part the library does not hold is added to the library first (`hardware-library`), then picked here.
 
 To list what the shop has of one kind ("what hinges do I have?"), call `hardware_get_hardware_state` and keep that `hardwareType`. When it says the list was cut short, search by a maker or a part number for the rest.
+
+To read the library from a design, with the leg sizes that fit one cabinet: `designer_get_hardware_library` with `id`, hardware_type (slide, hinge, hinge_plate, pull, knob, leg, shelf_pin, connector, channel_profile, channel_cap, drawer_box_system, lift_system, rod or rod_support), `source` (all, builtin or mine), `search` (words of the name, maker or SKU), `include_hidden`, and `cabinet_id` to mark the leg sizes that fit that cabinet. Each part has its id, type, maker, SKU, printed price, spec line and whether it is built in or the shop's own. It answers one page: when it says `more`, call again with `rows_from`. `shownCount` is what matched and `libraryTotal` is what the library holds, so never say a part does not exist when a filter hid it. Never invent a part number or a price: say only what a row gives.
 
 ### 3. Make the change
 
@@ -114,7 +126,6 @@ Say in one sentence that it cannot be done from here yet, name the place in CabD
 
 | What the person wants | Where in CabDesign |
 | --- | --- |
-| Which hinge, slide or pull each cabinet takes now from its hardware set or construction method | On the Designer, select the cabinet and press Open editor (or double-click it) to open the Cabinet Editor: its Hinge, Drawer Guide and Pull pickers each show the part it takes now and where that comes from. |
 | Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole job at a saved set, use `countertop-and-hardware`. |
 | A part the Hardware Library does not hold, or a hidden one | Add or change it with `hardware-library`; a hidden part is shown again on the Hardware Library page. |
 

@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: "Start with CabDesign and manage projects: check the connection, explain Undo, open a project, start, rename, copy or delete a project or StackDesign job, save a version, set job details, set one up like earlier projects, explain Account Settings (plan, renewal, email updates). Use on first run, what can CabDesign do, a new project, rename, copy, versions, customer, plan, renewal, or my last job."
+description: "Start with CabDesign and manage projects: check the connection, explain Undo, open a project, start, rename, copy or delete a project or StackDesign job, save or list versions, set job details, set one up like earlier projects, explain Account Settings (plan, renewal, email updates). Use on first run, what can CabDesign do, new project, rename, copy, versions, customer, plan, renewal, my last job."
 ---
 
 # Get started and projects
@@ -24,6 +24,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_rename_project` | `find_tools` with `designer_rename_project`, then `run_add` |
 | `designer_duplicate_project` | `find_tools` with `designer_duplicate_project`, then `run_add` |
 | `designer_save_version` | `find_tools` with `designer_save_version`, then `run_add` |
+| `designer_list_versions` | `find_tools` with `designer_list_versions`, then `run_read` |
 | `designer_set_job_details` | `find_tools` with `designer_set_job_details`, then `run_add` |
 | `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
 | `stack_new_project` | `find_tools` with `stack_new_project`, then `run_change` |
@@ -52,7 +53,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | First run: check the connection, say how changes work, open a project, offer one next job | [references/onboard.md](references/onboard.md) | `list_projects`, `get_project`, `designer_get_design_state` |
-| Start, rename, copy, open or delete a Designer project or a StackDesign job; save, list or restore a version; set the customer and the job, contract and order numbers | [references/manage-projects.md](references/manage-projects.md) | `list_projects`, `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_save_version`, `designer_set_job_details`, `stack_get_stack_state`, `stack_new_project` |
+| Start, rename, copy, open or delete a Designer project or a StackDesign job; save, list or restore a version; set the customer and the job, contract and order numbers | [references/manage-projects.md](references/manage-projects.md) | `list_projects`, `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_save_version`, `designer_list_versions`, `designer_set_job_details`, `stack_get_stack_state`, `stack_new_project` |
 | Set a project up like their earlier projects, or like one project they name | [references/setup-from-earlier.md](references/setup-from-earlier.md) | `list_projects`, `designer_get_account_setup`, `designer_apply_setup_changes` |
 | Which account, email, workspace or plan they are on, when it renews or ends, email updates, which assistants are connected; how to change or cancel any of it (a link, never a change) | [references/account.md](references/account.md) | `account_get_account` |
 

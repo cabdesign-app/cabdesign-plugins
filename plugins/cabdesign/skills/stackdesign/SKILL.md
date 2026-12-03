@@ -31,6 +31,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `stack_download_wall_elevation` | `find_tools` with `stack_download_wall_elevation`, then `run_add` |
 | `stack_inventory_get_stack_inventory_state` | `find_tools` with `stack_inventory_get_stack_inventory_state`, then `run_read` |
 | `list_projects` | directly (on your list) |
+| `stack_move_obstruction` | `find_tools` with `stack_move_obstruction`, then `run_change` |
 
 ## House rules
 
@@ -61,7 +62,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Find the job's `id` with `list_projects`, then read it once with `stack_get_stack_state` before any change.
 2. Find a box's code with `stack_search_catalog`; never guess one. StackDesign sizes every cabinet from its contents.
-3. Make the change the reference names with the job's `id` (and the `wall_id` of the wall it is for), and say what was made, in the job's unit.
+3. Make the change the reference names with the job's `id` (and, for `stack_add_obstruction`, `stack_move_obstruction` or `stack_set_setup_guide_field`, the `wall_id` of the wall it is for; every other tool acts on the job's active wall), and say what was made, in the job's unit.
 4. Check the answer's `steps` and `warnings`, and its `result`: the job as `stack_get_stack_state` reads it after the change. Only when `result` is null (its `result_note` says so), read the job back once with `stack_get_stack_state`.
 
 Starting, renaming, copying or deleting a StackDesign job is the `get-started` skill; it needs the connection's `projects:manage` permission.

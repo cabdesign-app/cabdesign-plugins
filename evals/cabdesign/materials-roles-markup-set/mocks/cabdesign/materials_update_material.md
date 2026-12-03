@@ -1,0 +1,5 @@
+---
+expect:
+  material_id: string
+---
+{"change_id": "b4f728d1-5c8b-4f13-b6a0-2e9c4d7f1b85", "status": "applied", "written": true, "idempotency_key": "auto-b4f728d1", "summary": "Claude Code: materials update material", "steps": [{"n": 1, "tool": "materials_update_material", "ok": true, "note": "Made: 3/4\" White Melamine 2S builds carcass and back only, with its own markup of 12%."}], "warnings": [], "undo": "cabdesign_undo_change with this change_id", "says": "Made in CabDesign: the 3/4\" White Melamine 2S builds carcass and back only, with its own markup of 12%. An open CabDesign page shows it now; cabdesign_undo_change with this change_id puts it back.", "rows": [{"id": "mat-white-mel", "name": "3/4\" White Melamine 2S", "type": "sheet", "roles": ["carcass", "back"], "markup_pct": 12}], "surface": "materials"}

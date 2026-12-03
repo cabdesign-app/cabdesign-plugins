@@ -215,7 +215,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "copy, open or delete a project in CabDesign, each as a request the person approves in CabDesign: a new Designer project, or a StackDesign job started, renamed, copied, opened or deleted. For what has no tool yet (renaming, copying or deleting a Designer project, and saving or restoring a version) it says where in CabDesign to do it.",
-      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and seeing or restoring a version) it says where in CabDesign to do it."
+      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and restoring a version) it says where in CabDesign to do it."
     },
     {
       "old": "manage-projects",
@@ -233,7 +233,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "| Rename, copy or delete a Designer project | No tool yet. In the Designer, click the project's name at the top to open the project menu: **Rename this project** or **Duplicate** work on the project that is open; the trash can beside a project in the list deletes it. |\n| Open another Designer project in the Designer | No tool yet. Pick it in the same project menu. |\n| Save a version of a Designer project, see the saved ones, or restore one | No tool yet. The same project menu: **Save a version**, then **Version history** to restore one, as a new design or in place.",
-      "now": "| Open another Designer project in the Designer | No tool yet. In the Designer, click the project's name at the top to open the project menu, and pick it there. |\n| See the saved versions of a Designer project, or restore one | No tool yet. The same project menu: **Version history** restores one, as a new design or in place."
+      "now": "| Open another Designer project in the Designer | No tool yet. In the Designer, click the project's name at the top to open the project menu, and pick it there. |\n| See the saved versions of a Designer project | `designer_list_versions` |\n| Restore a saved version of a Designer project | No tool: the person restores it. The same project menu: **Version history** restores one, as a new design or in place."
     },
     {
       "old": "manage-projects",
@@ -1343,7 +1343,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "waits for it. Drawer heights wait until the new drawer count reads `applied`, and a section's shelf heights wait for its sections. Say what comes next and that it follows their Yes.",
-      "now": "comes after it. Drawer heights come after the new drawer count, and a section's shelf heights after its sections: in one job, put them in that order."
+      "now": "comes after it. Drawer heights come after the new drawer count, and a section's shelf heights after its sections: send the first, read its answer, then send the next as a call of its own."
     },
     {
       "old": "edit-cabinet",
@@ -2483,13 +2483,13 @@
       "old": "shared-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "3. **Send it.** `catalog_submit_catalog_product`",
-      "now": "3. **Ask, then send it.** Say that only the product's facts are shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead), and ask once. On their yes, `catalog_submit_catalog_product`"
+      "now": "3. **Send it.** The person asked for the offer, so send it at once: `catalog_submit_catalog_product`"
     },
     {
       "old": "shared-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Say it is waiting for their Yes in CabDesign on the Materials Library page (or the Hardware Library page), and that only the product's facts are shared, never their price. End the turn.",
-      "now": "It is sent at once, and the person's own library and price are never affected."
+      "now": "It is sent at once, and the person's own library and price are never affected. In the same reply, say that only the product's facts were shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead)."
     },
     {
       "old": "shared-catalog",
@@ -2501,13 +2501,13 @@
       "old": "shared-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "3. **Send it.** `catalog_suggest_catalog_correction`",
-      "now": "3. **Ask, then send it.** Say the facts you will change and ask once: it is sent at once. Then `catalog_suggest_catalog_correction`"
+      "now": "3. **Send it** at once: `catalog_suggest_catalog_correction`"
     },
     {
       "old": "shared-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "it is waiting for their Yes in CabDesign on the Materials Library page (or the Hardware Library page), and that the catalog curator decides: nothing published changes by itself. End the turn. When they say they answered: `cabdesign_proposal_status` once, and say what its outcome says.",
-      "now": "what the answer says, and that the catalog curator decides: nothing published changes by itself."
+      "now": "what the answer says, the facts that were changed, and that the catalog curator decides: nothing published changes by itself."
     },
     {
       "old": "shared-catalog",
@@ -2801,7 +2801,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stackdesign`). A change is refused without it;",
-      "now": "`stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`;"
+      "now": "`stackdesign`), and `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take an optional `wall_id` (its `id` in the read's `page.walls`); every other tool that works on a wall acts on the job's active wall. A change is refused without `id`;"
     },
     {
       "old": "stack-cabinet",
@@ -2819,7 +2819,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "marked `active`).",
-      "now": "you give as `wall_id`; ask which when the job has several and the person did not say)."
+      "now": "that is `active`; no cabinet tool takes a wall, so for another wall the person picks it in the Wall box at the top of StackDesign first)."
     },
     {
       "old": "stack-cabinet",
@@ -2837,7 +2837,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stack_propose_cabinet` with `band` (`lower` or `upper`), the `boxes` in the order the person gave them (each `code`, with `qty` for several), their `label` when they named it, and a one-line `summary`. On their Yes it lands as a suggestion under \"Waiting for you\" on the StackDesign planner, and it is built only when they press Accept there.",
-      "now": "plan it with the person in the chat (the `band`, `lower` or `upper`, the boxes in the order they gave them, the label when they named it), ask once \"build this in CabDesign?\" unless they already asked you to build exactly that, then `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ \"$ref\": \"c1.cabinet_id\" }` carries the id of the cabinet the step with `ref` `c1` adds."
+      "now": "work out the `band` (`lower` or `upper`), the boxes in the order they gave them and the label when they named it from what they said, and build it at once: `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ \"$ref\": \"c1.cabinet_id\" }` carries the id of the cabinet the step with `ref` `c1` adds. Say in the same reply what was made (the cabinet, its boxes and its label) and that Undo puts it back. Ask only for what their words leave open (which boxes, or lower or upper), and never for permission to build."
     },
     {
       "old": "stack-cabinet",
@@ -2963,13 +2963,13 @@
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`list_projects`.",
-      "now": "`list_projects`, and the drawing tools take the `wall_id` of the wall to draw."
+      "now": "`list_projects`, and the drawing tools draw the job's active wall and take no wall."
     },
     {
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "on screen.** Both tools draw the wall StackDesign shows when the person says Yes, one wall per request. The wall on screen is saved with the job.",
-      "now": "you name.** Both tools draw the wall whose `wall_id` you give, one wall per call. No wall is on screen to fall back on, and nothing is switched first."
+      "now": "active.** Both tools draw the job's active wall (`active` true in the read's `page.walls`), one wall per call, and take no `wall_id`. No tool switches the wall."
     },
     {
       "old": "stack-elevation",
@@ -3011,13 +3011,13 @@
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`name`) and the wall on screen (`active_wall_id`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is already the wall on screen, go to step 3. Otherwise send `stack_switch_wall` with `id` and that wall's `wall_id`, say \"waiting for your Yes in CabDesign\" (or they can pick it themselves in the Wall box), and end the turn. When they say they answered, `cabdesign_proposal_status` once; at `applied`, go to step 3.",
-      "now": "`name`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. Then go to step 3 with that wall's `id` as `wall_id`."
+      "now": "`name`; `stack_get_stack_state` marks the active wall `active` in `page.walls`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is the active wall, go to step 3. Otherwise do not call a drawing tool: say which wall is active, and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again."
     },
     {
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "wall at a time, in the order the person names them: put the wall on screen, then send its print or download.",
-      "now": "call per wall, in the order the person names them, each with its own `wall_id`."
+      "now": "wall at a time, in the order the person names them: the active wall first, and for each next wall the person picks it in the Wall box at the top of StackDesign, then asks again."
     },
     {
       "old": "stack-elevation",
@@ -3030,18 +3030,6 @@
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "send it without asking first: their Yes in CabDesign is the check.",
       "now": "make the call without asking first: it changes nothing in the job."
-    },
-    {
-      "old": "stack-elevation",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
-      "was": "`stack_print_wall_elevation` with `id`.",
-      "now": "`stack_print_wall_elevation` with `id` and `wall_id`."
-    },
-    {
-      "old": "stack-elevation",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
-      "was": "`id`.",
-      "now": "`id` and `wall_id`."
     },
     {
       "old": "stack-elevation",
@@ -3149,7 +3137,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stackdesign`).",
-      "now": "`stackdesign`), and a tool that works on a wall takes that wall's `wall_id`."
+      "now": "`stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the job's active wall."
     },
     {
       "old": "stack-walls-setup",
@@ -3161,37 +3149,37 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`name`, `active` (true for the wall on screen)",
-      "now": "`name`"
+      "now": "`name`, whether it is `active` (the wall the job is on now)"
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "acts on the wall on screen: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. The wall on screen is saved with the job.",
-      "now": "names its wall with `wall_id`, the wall's `id` in `page.walls`: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. No wall is on screen to fall back on."
+      "now": "acts on the job's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none."
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "starts with `stack_switch_wall` and that wall's `wall_id`, sent on its own. A change to something that is not on the wall on screen is refused, at once or on the Yes.\n- The person answers on StackDesign, with that job open: the answer's `approve_url` opens the request there.",
-      "now": "just names that wall's `wall_id`; nothing is switched first. A change to something that is not on the wall named by `wall_id` is refused with its reason."
+      "now": "with `stack_add_obstruction`, `stack_move_obstruction` or `stack_set_setup_guide_field` just names that wall's `wall_id`; nothing is switched first. A change to something that is not on the wall it acts on is refused with its reason.\n- No tool switches the active wall. A rename, a delete or a removal on a wall that is not the active one is not sent: say it acts on the active wall (name it), and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again."
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "given and puts it on screen. It has no width until one is set: after it reads `applied`, set its Lower cabinets width (`wall`).",
-      "now": "given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`."
+      "now": "given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`. The new wall is the active wall from then on."
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "wall on screen. A",
-      "now": "wall named by `wall_id`. A"
+      "now": "active wall. A"
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "on screen and every cabinet and upper on it, for good: it cannot be undone. The other walls keep theirs. The read does not say which wall a cabinet stands on; the answer's `preview` names what goes, so pass it on.",
-      "now": "named by `wall_id` and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went."
+      "now": "that is active (`active` true in `page.walls`) and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note`, which names what went."
     },
     {
       "old": "stack-walls-setup",
@@ -3215,7 +3203,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "on screen.",
-      "now": "named by `wall_id`."
+      "now": "that is active (`active` true in `page.walls`)."
     },
     {
       "old": "stack-walls-setup",
@@ -3227,7 +3215,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "shows the wall on screen:",
-      "now": "is for one wall, the `wall_id` you give:"
+      "now": "is for the wall in `wall_id`, or for the active wall when you give none:"
     },
     {
       "old": "stack-walls-setup",
@@ -3245,13 +3233,13 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Put the wall on screen first",
-      "now": "Name the wall with every change"
+      "now": "Name the wall"
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When the wall the person means is not `active`, send `stack_switch_wall` with its `wall_id` and nothing else. Say \"waiting for your Yes in CabDesign, on StackDesign\", say the change to that wall follows their Yes (or they can pick the wall themselves in the Wall box at the top of StackDesign), and end the turn. After it reads `applied`, read the job again: the `wall` step now shows that wall.",
-      "now": "Give each change the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and inside one `cabdesign_run_steps` job `{ \"$ref\": \"w1.wall_id\" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which."
+      "now": "Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` job `{ \"$ref\": \"w1.wall_id\" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first."
     },
     {
       "old": "stack-walls-setup",
@@ -3443,7 +3431,7 @@
       "old": "designer-show",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "### 5. Make it, then read the answer",
-      "now": "### 4b. The plan's colors, the grid and the dimension lines\n\nEach of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.\n\n- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `\"\"` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.\n- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.\n- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `\"\"` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.\n- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6\").\n\n### 5. Make it, then read the answer"
+      "now": "### 4b. The plan's colors, the grid and the dimension lines\n\nEach of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.\n\n- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `\"\"` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.\n- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.\n- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `\"\"` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.\n- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6\").\n\n### 4c. A line to lay out against\n\n`designer_add_line` adds a line with no thickness, as the Designer's guide and island lines do. It cuts nothing and changes no size, part or price.\n\n- **`kind`** is `guide` (no side takes cabinets: a line to lay out against) or `island` (cabinets sit on it).\n- **From a wall:** `wall_id` and `distance_mm` (how far into the room, in millimeters). The line runs parallel to that wall and as long as it, as that wall's Add Guide Line does; an `island` line turns the island's Front on.\n- **In the room:** with no `wall_id`, the line is the Build menu's island line across the middle of the room, or, with `x_mm`, `y_mm`, `heading_deg` and `length_mm`, the Island line tool's line from that point, that long, at that heading. Give these only as the person gave them or as a size the read gives.\n- A distance said in inches is converted exactly (inches times 25.4). Say what was made in the project's unit: which wall the line is parallel to and how far into the room.\n\n### 5. Make it, then read the answer"
     },
     {
       "old": "designer-show",
@@ -3473,25 +3461,25 @@
       "old": "room-items",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "have no tool yet: this skill sends the person to Room Items on the Designer for them.",
-      "now": "have no tool to add, move, turn, resize or lock them yet: this skill sends the person to Room Items on the Designer for those, and takes one off with `designer_delete_room_object`."
+      "now": "are stood on a wall by `designer_add_room_object`, moved, resized, turned or locked by `designer_update_room_object`, and taken off by `designer_delete_room_object`."
     },
     {
       "old": "room-items",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "no tool adds, moves, turns, resizes, locks or removes one from here yet.",
-      "now": "no tool adds, moves, turns, resizes or locks one from here yet; `designer_delete_room_object` takes one off."
+      "now": "three tools do it, each made the moment it is called. `designer_add_room_object` stands one against a wall: `wall_id` and `kind` (column, post, or a decorative kind the Room Items panel adds; any other kind is refused with the kinds it has), with `width_mm`, `depth_mm`, `height_mm` (0 is floor to ceiling) and `y_mm` (off the floor) as the person gave them. It lands in the wall's free run, as Room Items places it, and a shelf left unsized takes the page's own size. `designer_update_room_object` changes one: `x0_mm` along the wall from its start, `y_mm`, `width_mm`, `depth_mm`, `height_mm`, `turn` true for a quarter turn and `lock_size` true or false. To put a new one at a place along the wall, add it and then change it with `x0_mm`, taking its id from the answer or from `roomObjects` in a read."
     },
     {
       "old": "room-items",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "Turn It and Remove are in the same panel.",
-      "now": "Turn It is in the same panel. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists."
+      "now": "Turn It and Lock Size are `turn` and `lock_size` of `designer_update_room_object`. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists."
     },
     {
       "old": "room-items",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "- Sinks and faucets: `designer_set_sink_base`",
-      "now": "- Sinks and faucets: `designer_set_sink_base`\n- Taking a column, post or decorative item off: `designer_delete_room_object`"
+      "now": "- Sinks and faucets: `designer_set_sink_base`\n- Columns, posts and decorative items: `designer_add_room_object`, `designer_update_room_object`, `designer_delete_room_object`"
     },
     {
       "old": "spec-photo",
@@ -3510,6 +3498,126 @@
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\").",
       "now": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\"). A board the person says is 18 mm thick is `thickness_mm` 18; `thickness_printed` is for the sizes a maker prints on one board (3/4 and 19), never a replacement for the real thickness the person gave."
+    },
+    {
+      "old": "room-items",
+      "why": "the connector now serves designer_add_room_object and designer_update_room_object (card P4530, lane p4530-designer-setup-2), so a column, a post or a decorative item is stood on a wall and changed from here, and what was made is said in the same reply",
+      "was": "Say: \"I can't add a column from here yet. In CabDesign, open the Designer, open Room Items (under Designer in the left menu), and click Column under Columns And Posts for that wall (the panel asks which wall when none is picked). Type its real size and its place (From The Wall Start) in its panel on the right, then press Lock Size.\"",
+      "now": "Say what was made in the same reply (its kind, wall, place and size in the project's unit) and that Undo puts it back. A column's size and place come from the person: its real size and its place From The Wall Start. A size seen only in a picture is asked for."
+    },
+    {
+      "old": "design-room",
+      "why": "the connector now serves designer_add_line (card P4530, lane p4530-designer-catalog), the Add Guide Line and island line of the Designer",
+      "was": "- A guide line or an island line on the floor plan: the person does that in CabDesign, on the Designer: select the wall and use Add Guide Line, or the Build menu's + Add island line.",
+      "now": "**A guide line or an island line on the floor plan:** `designer_add_line` (`references/designer-show.md`, step 4c): `kind` guide or island, from a wall with `wall_id` and `distance_mm`, or the Build menu's island line across the room."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign",
+      "was": "- No tool reads it from here yet, so the ids of the person's own appliances, sinks, faucets and saved cabinets cannot be listed from here. Never guess one.",
+      "now": "- `designer_list_catalog` reads it, as the Catalog panel lists it: `kind` (appliance, sink, faucet, hood, named-cabinet, shelf or room-object) and `query` (words of the name), both optional. Each row has its `id`, `kind`, `name`, `version` and sizes in millimeters (say them in the project's unit). The ids of the person's own appliances, sinks, faucets and saved cabinets come from these rows only. Never guess one.\n- `designer_place_catalog_item` puts one of those rows in the room, as picking it in the Catalog panel does: catalog_id (the row's id) from `designer_list_catalog`, with `wall_id` for an appliance, a hood, a window or a door, or `cabinet_id` (a base cabinet) for a sink or a faucet. It lands where the panel's pick lands, and takes no place of its own: move it afterwards with the move tools. A floating shelf row is hung with `designer_shelf_place` (`references/floating-shelf.md`). A saved named cabinet's id is refused in words, because the Catalog's Saved Cabinets place it: say the place-a-saved-cabinet line below."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign",
+      "was": "- **Place a saved cabinet or one of the person's own catalog items**: say: \"In CabDesign, open the Designer and press Catalog on the left rail. Pick the wall in Add to where?, pick the heading (Cabinets, Appliances, Sinks and faucets), then click the item, or drag it onto the drawing.\" A saved cabinet wears Yours. A sink or a faucet needs its base cabinet selected on the drawing first.",
+      "now": "- **Place a saved cabinet** (a named cabinet): `designer_place_catalog_item` refuses its id, so say: \"In CabDesign, open the Designer and press Catalog on the left rail. Pick the wall in Add to where?, pick Cabinets, then click the saved cabinet, or drag it onto the drawing.\" A saved cabinet wears Yours. Any other catalog item is `designer_place_catalog_item`."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign",
+      "was": "- **A sink or a faucet from their catalog with no id**: say: \"I can't pick one of your own sinks from here yet. In CabDesign, open the Designer, select the base cabinet, and in its panel's Sink and faucet section press + From catalog..., then pick it under Sinks (or Faucets).\"",
+      "now": "- **A sink or a faucet from their catalog with no id**: read `designer_list_catalog` with `kind` sink or faucet (and the person's words as `query`) and take the id from its rows. Two rows that could fit: ask which, naming each. None: say the catalog holds no such sink or faucet, and where to add one is the appliance line above."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign",
+      "was": "- **See what is in the person's own catalog**: the Catalog on the Designer lists it.",
+      "now": "- **See what is in the person's own catalog**: `designer_list_catalog`, the same list the Catalog on the Designer shows."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign",
+      "was": "and say exactly where in CabDesign to add an appliance to their catalog, save a cabinet as a named cabinet, or place a saved cabinet or a catalog item on a wall.",
+      "now": "list what is in their catalog, put a catalog item on a wall or a base cabinet, save a cabinet as a named cabinet, and say exactly where in CabDesign to add an appliance to their catalog or place a saved cabinet on a wall."
+    },
+    {
+      "old": "check-design",
+      "why": "the connector now serves designer_get_problems (card P4530, lane p4530-designer-reads), which reads the Problems list from here",
+      "was": "- **The Problems list stays on the Designer.** The Problems button, the stop sign on the Designer's left menu, opens the full list: what will cut wrong, what will not build as drawn and what is worth knowing, each row naming its cabinets with a Take me there button to the fix. Only the open Designer works that list out, so from here `designer_check_design` puts it under `not_checked`, and no tool reads it yet. Never guess what it says. When the person asks what the list says, run the check below and tell them to open Problems on the Designer in CabDesign for the list itself.",
+      "now": "- **`designer_get_problems`** reads the Problems list the stop sign on the Designer's left menu opens, in the panel's own words: every warning, worst first (will cut wrong, will not build as drawn, worth knowing), each with the cabinets it names (`cabinets`, and `cabinet_ids` to act on). It answers `counts` (`will_cut_wrong`, `will_not_build`, `worth_knowing`, and `set_aside_by_the_person`, the ones the person set aside on the Designer) and `problems`, each with its `severity`, `message` and `count`. It changes nothing. Read it when the person asks what is wrong, and again after you change the design. Say the list as it comes: never add a problem it does not name, never say there are none when it lists some, and never read a problem's cabinets from anywhere else."
+    },
+    {
+      "old": "check-design",
+      "why": "the connector now serves designer_get_problems (card P4530, lane p4530-designer-reads), which reads the Problems list from here",
+      "was": "   - **Parts with no stock or a size problem, or cabinets left out:** the counts, and that Problems on the Designer names which cabinets and why.",
+      "now": "   - **Parts with no stock or a size problem, or cabinets left out:** the counts, and the Problems list's rows that name the cabinets and why."
+    },
+    {
+      "old": "check-design",
+      "why": "the connector now serves designer_get_problems (card P4530, lane p4530-designer-reads), which reads the Problems list from here",
+      "was": "4. With `pass` true and every count 0, say it passes the checks in `checked`, and that Problems on the Designer is the last look before cutting. Never say the design has no problems, is ready to cut or is done.",
+      "now": "4. With `pass` true, every count 0 and `problems` empty, say it passes the checks in `checked` and that the Problems list is empty. Never say the design is ready to cut or is done."
+    },
+    {
+      "old": "check-design",
+      "why": "the connector now serves designer_get_problems (card P4530, lane p4530-designer-reads), which reads the Problems list from here",
+      "was": "2. Call `designer_check_design` and `designer_get_cut_list_summary` together, once each.",
+      "now": "2. Call `designer_check_design`, `designer_get_problems` and `designer_get_cut_list_summary` together, once each."
+    },
+    {
+      "old": "check-design",
+      "why": "the connector now serves designer_get_problems (card P4530, lane p4530-designer-reads), which reads the Problems list from here",
+      "was": "   - **Every time:** the Problems list was not read from here; they read it under Problems on the Designer.\n",
+      "now": "   - **The Problems list:** the worst first, each with the cabinets it names, in its own words (`message`); then how many are worth knowing.\n"
+    },
+    {
+      "old": "company-standards",
+      "why": "the connector now serves shop_set_units (card P4530, lane p4530-designer-setup-2): the unit sizes show in is changed from here, at once",
+      "was": "and say where on Shop Details the few things no tool does are done (the unit sizes show in; deleting, hiding or showing a label).",
+      "now": "set the unit sizes show in, and say where on Shop Details the few things no tool does are done (deleting, hiding or showing a label)."
+    },
+    {
+      "old": "company-standards",
+      "why": "the connector now serves shop_set_units (card P4530, lane p4530-designer-setup-2): the unit sizes show in is changed from here, at once",
+      "was": "Two things have no tool. Say so",
+      "now": "A few things have no tool. Say so"
+    },
+    {
+      "old": "company-standards",
+      "why": "the connector now serves shop_set_units (card P4530, lane p4530-designer-setup-2): the unit sizes show in is changed from here, at once",
+      "was": "| The unit sizes show in | Shop Details, Cabinet Defaults, Show Sizes In |\n",
+      "now": ""
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "the connector now serves designer_get_hardware_options and designer_get_hardware_library (card P4530, lane p4530-designer-reads): what each cabinet takes, and the library with its leg sizes, are read from here",
+      "was": "The read does not say which part a cabinet takes from its hardware set or its construction method. When the person asks, see What has no tool yet.",
+      "now": "The design read does not say which part a cabinet takes from its hardware set or its construction method: `designer_get_hardware_options` does (step 1b)."
+    },
+    {
+      "old": "cabinet-hardware",
+      "why": "the connector now serves designer_get_hardware_options and designer_get_hardware_library (card P4530, lane p4530-designer-reads): what each cabinet takes, and the library with its leg sizes, are read from here",
+      "was": "| Which hinge, slide or pull each cabinet takes now from its hardware set or construction method | On the Designer, select the cabinet and press Open editor (or double-click it) to open the Cabinet Editor: its Hinge, Drawer Guide and Pull pickers each show the part it takes now and where that comes from. |\n",
+      "now": ""
+    },
+    {
+      "old": "designer-catalog",
+      "why": "the connector now serves designer_save_named_cabinet (card P4530, lane p4530-catalog-fix): a cabinet is saved as a named cabinet from here, at once, with Undo",
+      "was": "say: \"I can't save a named cabinet from here yet. In CabDesign, open the Designer, select the cabinet, press Open editor in its panel, then press Save as named cabinet at the bottom of the Cabinet editor. Type the name and press Save.\" It is kept in that project. To reuse it in every project: open the Catalog, pick Cabinets, and press ↑ Library on its row. Only a built box can be saved: fillers, end panels, appliances and corner cabinets cannot.",
+      "now": "`designer_save_named_cabinet`, made at once, as Save To Catalog does: `cabinet_id` from the design read, `code` (the catalog code the person gave, up to 24 characters; the page's own check judges it against what the cabinet is) and an optional `name`. A code already saved gets its next version. When the design has no such cabinet yet, say so first (that is not a fault) and ask what to build. Only a built box can be saved: fillers, end panels, appliances and corner cabinets cannot. Say what the answer says was saved and where it is kept, and that Undo puts it back; when it says the cabinet is kept in that project only, say that pressing ↑ Library on its row in the Catalog (Cabinets) lets every project use it."
+    },
+    {
+      "old": "set-materials",
+      "why": "the connector serves materials_update_material with roles, markup_pct and tax_rate_pct, and designer_set_finishes (card P4530, lanes p4530-library-tools and p4530-designer-setup): both are made from here",
+      "was": "- **Which parts a material may be used for, or a material's own markup or tax**: that material's drawer on the Materials page.",
+      "now": "**Which parts a material may be used for, or a material's own markup or tax**: `materials_update_material` with `roles`, `markup_pct` or `tax_rate_pct` in its `fields`, as that material's drawer does (`references/manage-library.md`). It changes the library row every project using the material follows."
+    },
+    {
+      "old": "set-materials",
+      "why": "the connector serves materials_update_material with roles, markup_pct and tax_rate_pct, and designer_set_finishes (card P4530, lanes p4530-library-tools and p4530-designer-setup): both are made from here",
+      "was": "- **The finish or paint color the client sees in 3D**: Project Setup, Finishes or Paint Colors. A finish changes no material and no cut.",
+      "now": "**The finish or paint color the client sees in 3D**: `designer_set_finishes` (`references/finishes.md`). A finish changes no material and no cut."
     }
   ]
 }

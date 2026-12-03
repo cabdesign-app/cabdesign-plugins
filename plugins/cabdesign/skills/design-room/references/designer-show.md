@@ -17,6 +17,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_colors` | `find_tools` with `designer_set_cabinet_colors`, then `run_add` |
 | `designer_set_plan_grid` | `find_tools` with `designer_set_plan_grid`, then `run_add` |
 | `designer_set_dimension_style` | `find_tools` with `designer_set_dimension_style`, then `run_add` |
+| `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
@@ -31,6 +32,7 @@ Call only these CabDesign tools:
 - The room's look in 3D: `designer_set_room_look`
 - Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`
 - The plan's colors, the grid and the dimension line style: `designer_set_cabinet_colors`, `designer_set_plan_grid`, `designer_set_dimension_style`
+- A line to lay out against, or an island line: `designer_add_line`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
@@ -75,6 +77,15 @@ Each of these is saved with the project and changes only how the drawing looks: 
 - **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.
 - **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `""` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.
 - Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6").
+
+### 4c. A line to lay out against
+
+`designer_add_line` adds a line with no thickness, as the Designer's guide and island lines do. It cuts nothing and changes no size, part or price.
+
+- **`kind`** is `guide` (no side takes cabinets: a line to lay out against) or `island` (cabinets sit on it).
+- **From a wall:** `wall_id` and `distance_mm` (how far into the room, in millimeters). The line runs parallel to that wall and as long as it, as that wall's Add Guide Line does; an `island` line turns the island's Front on.
+- **In the room:** with no `wall_id`, the line is the Build menu's island line across the middle of the room, or, with `x_mm`, `y_mm`, `heading_deg` and `length_mm`, the Island line tool's line from that point, that long, at that heading. Give these only as the person gave them or as a size the read gives.
+- A distance said in inches is converted exactly (inches times 25.4). Say what was made in the project's unit: which wall the line is parallel to and how far into the room.
 
 ### 5. Make it, then read the answer
 

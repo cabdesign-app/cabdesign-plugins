@@ -1,0 +1,5 @@
+---
+expect:
+  id: "6b0d2f4e-1c3a-4e8b-9f21-7a5c3d9e0b14"
+---
+{"design": {"id": "6b0d2f4e-1c3a-4e8b-9f21-7a5c3d9e0b14", "title": "Kitchen Remodel", "doc_version": 14}, "project_id": "p1", "unit": "in_frac", "answer": {"ok": true, "project": "Kitchen Remodel", "room": null, "job": {"customer": "Dana Whitfield"}, "shop": {"name": "Oak Ridge Cabinets"}, "sheets_asked": "all", "sheets": [{"sheet": 1, "of": 2, "label": "Sheet 1 of 2", "kind": "plan", "title": "Floor plan", "media_type": "image/svg+xml", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 850\"><text x=\"40\" y=\"40\">Kitchen Remodel - Floor Plan - Sheet 1 of 2</text></svg>"}, {"sheet": 2, "of": 2, "label": "Sheet 2 of 2", "kind": "elevation", "title": "Sink wall", "wall_id": "w-sink", "media_type": "image/svg+xml", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 850\"><text x=\"40\" y=\"40\">Kitchen Remodel - Sink wall - Sheet 2 of 2</text></svg>"}], "note": "Each sheet is the print packet's own drawing, as SVG text, numbered in the packet's order (the floor plan, then each wall). The 3D view is not in the packet: the server draws no 3D."}}

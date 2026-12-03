@@ -10,6 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `get_project` | directly (on your list) |
+| `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
 | `stack_print_wall_elevation` | `find_tools` with `stack_print_wall_elevation`, then `run_add` |
 | `stack_download_wall_elevation` | `find_tools` with `stack_download_wall_elevation`, then `run_add` |
 
@@ -19,10 +20,10 @@ The elevation is StackDesign's numbered drawing of one wall: the lower and upper
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `get_project`
+- Reading: `list_projects`, `get_project`, `stack_get_stack_state`
 - The drawing: `stack_print_wall_elevation`, `stack_download_wall_elevation`
 
-Every StackDesign tool takes `id`, the StackDesign job's id from `list_projects`, and the drawing tools take the `wall_id` of the wall to draw.
+Every StackDesign tool takes `id`, the StackDesign job's id from `list_projects`, and the drawing tools draw the job's active wall and take no wall.
 
 ## House rules
 
@@ -30,7 +31,7 @@ The house rules in SKILL.md apply.
 
 ## What StackDesign does
 
-- **One wall, the one you name.** Both tools draw the wall whose `wall_id` you give, one wall per call. No wall is on screen to fall back on, and nothing is switched first.
+- **One wall, the one active.** Both tools draw the job's active wall (`active` true in the read's `page.walls`), one wall per call, and take no `wall_id`. No tool switches the wall.
 - **The drawing comes back here.** The answer carries the SVG: inline when it is small (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
 - **A wall needs a cabinet.** A job with no cabinets is refused with its reason and no drawing. On a wall with no cabinets, StackDesign says to add a cabinet first and draws nothing.
 - **Paper and PDF** come from the person's side: the Print button above the elevation in StackDesign opens a print preview with a Paper box, an Orientation box (Landscape or Portrait) and a Layout box (One page, or Split across several sheets when the wall is too wide for one), then its own Print button. A PDF is saved from the browser's print window, by choosing to save as PDF there. None of these can be chosen from here: tell the person which to pick.
@@ -46,15 +47,15 @@ Call `list_projects` with `limit: 50`, and again with `next_offset` while it is 
 ### 2. The wall
 
 - **The person named no wall:** read the job as below. When it has one wall, use it; when it has several, ask which, naming the job's walls.
-- **The person named a wall:** read the job with `get_project`, calling again with `next_cursor` until it is null, and keep its walls (each wall's `id` and `name`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. Then go to step 3 with that wall's `id` as `wall_id`.
-- **Several walls:** one call per wall, in the order the person names them, each with its own `wall_id`.
+- **The person named a wall:** read the job with `get_project`, calling again with `next_cursor` until it is null, and keep its walls (each wall's `id` and `name`; `stack_get_stack_state` marks the active wall `active` in `page.walls`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is the active wall, go to step 3. Otherwise do not call a drawing tool: say which wall is active, and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again.
+- **Several walls:** one wall at a time, in the order the person names them: the active wall first, and for each next wall the person picks it in the Wall box at the top of StackDesign, then asks again.
 
 ### 3. Get the drawing
 
 When the person named the job and the wall is settled, make the call without asking first: it changes nothing in the job.
 
-- **On paper, or a PDF** ("print it", "a copy to hang in the shop", "a PDF"): `stack_print_wall_elevation` with `id` and `wall_id`.
-- **A file** ("download it", "an SVG", "a drawing file to send"): `stack_download_wall_elevation` with `id` and `wall_id`.
+- **On paper, or a PDF** ("print it", "a copy to hang in the shop", "a PDF"): `stack_print_wall_elevation` with `id`.
+- **A file** ("download it", "an SVG", "a drawing file to send"): `stack_download_wall_elevation` with `id`.
 - **Both:** make both calls.
 - **They named a paper size, a direction or one page:** make the print call, and tell them to choose it in the print preview's Paper, Orientation or Layout box when they print. Never say it is set.
 

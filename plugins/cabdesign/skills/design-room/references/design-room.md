@@ -54,6 +54,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_discard_sketch` | `find_tools` with `designer_discard_sketch`, then `run_add` |
 | `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
 
 Turn the person's pictures and words into walls and cabinets in their CabDesign project, the way a careful designer reads a client's drawings: read first, separate what is printed from what is worked out or missing, ask once, show the plan, build, then read it back and compare.
 
@@ -154,10 +155,11 @@ A soffit, a slope, the standoff, a thickness and the catch change the drawing on
 
 **Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `result` (one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer says each step did.
 
+**A guide line or an island line on the floor plan:** `designer_add_line` (`references/designer-show.md`, step 4c): `kind` guide or island, from a wall with `wall_id` and `distance_mm`, or the Build menu's island line across the room.
+
 **Not in CabDesign yet, or not from here:**
 
 - A curved or bowed wall: every wall in CabDesign is straight for now. Offer an angled corner (`designer_set_wall_turn`) or the curve built from short straight walls.
-- A guide line or an island line on the floor plan: the person does that in CabDesign, on the Designer: select the wall and use Add Guide Line, or the Build menu's + Add island line.
 
 ## Change cabinets on a wall
 

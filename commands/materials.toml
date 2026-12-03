@@ -24,6 +24,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_copy_project_materials` | `find_tools` with `designer_copy_project_materials`, then `run_change` |
 | `designer_add_material` | `find_tools` with `designer_add_material`, then `run_add` |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
+| `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_delete_material` | `find_tools` with `materials_delete_material`, then `run_change` |
 | `materials_duplicate_material` | `find_tools` with `materials_duplicate_material`, then `run_change` |
 | `materials_export_materials_csv` | `find_tools` with `materials_export_materials_csv`, then `run_add` |
@@ -36,6 +37,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 | `materials_cost_calculator` | `find_tools` with `materials_cost_calculator`, then `run_read` |
 | `shop_save_finish_collection` | `find_tools` with `shop_save_finish_collection`, then `run_change` |
+| `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 | `catalog_search_catalog` | `find_tools` with `catalog_search_catalog`, then `run_read` |
 | `catalog_get_catalog_product` | `find_tools` with `catalog_get_catalog_product`, then `run_read` |
 | `catalog_add_catalog_product` | `find_tools` with `catalog_add_catalog_product`, then `run_change` |
@@ -62,11 +64,11 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | --- | --- | --- |
 | A job's board for each part, its edgebanding and banded edges, the grain, another project's materials copied onto this one, a board or edgebanding the library lacks, one or two boards from a supplier quote | references/set-materials.md (below) | `designer_get_design_state`, `designer_find_material`, `designer_set_project_default_material`, `designer_copy_project_materials`, `designer_add_material`, `materials_get_materials_state`, `materials_add_batch` |
 | A whole supplier price list or several quotes into the library, priced by collection, group or tier; TFL, melamine, HPL or edgebanding pricing | references/import-supplier-pricing.md (below) | `materials_get_materials_state`, `materials_add_batch` |
-| Delete or copy a material, delete a swatch picture, save the library as CSV or JSON, bring a JSON backup back in | references/manage-library.md (below) | `materials_get_materials_state`, `materials_delete_material`, `materials_duplicate_material`, `materials_export_materials_csv` |
+| Delete or copy a material, delete a swatch picture, set the parts a material may build and its own markup or tax, save the library as CSV or JSON, bring a JSON backup back in | references/manage-library.md (below) | `materials_get_materials_state`, `materials_update_material`, `materials_delete_material`, `materials_duplicate_material`, `materials_export_materials_csv` |
 | Shop Sheet Stock and Shop Edgebanding: what is stocked, add sheets or offcuts, change or remove a row | references/sheet-stock.md (below) | `list_projects`, `cutlist_get_stock`, `cutlist_add_stock`, `cutlist_add_remnant` |
 | Laminated panels: build one from a face, a core and a back; face sheets and cores, a panel with known thickness and price, a thick end glued up from boards | references/laminated-panel.md (below) | `materials_get_materials_state`, `materials_build_laminated_panel`, `materials_add_material`, `designer_set_applied_panels` |
 | What a quantity of one library material costs: so many sheets, a list of parts by the piece, linear foot or board foot, or an amount of edgebanding off a roll | references/cost-calculator.md (below) | `materials_get_materials_state`, `materials_cost_calculator` |
-| The finish the client sees in 3D (boxes, doors and drawer fronts, interiors) and finish collections or paint colors: make or change a collection; where to pick a job's finish | references/finishes.md (below) | `shop_save_finish_collection` |
+| The finish the client sees in 3D (boxes, doors and drawer fronts, interiors) and finish collections or paint colors: make or change a collection; pick a job's finishes | references/finishes.md (below) | `shop_save_finish_collection`, `designer_set_finishes` |
 | The shared CabDesign catalog: find a maker's board, edgebanding or hardware, copy it into the library, offer or correct a product, take an offer back | references/shared-catalog.md (below) | `catalog_search_catalog`, `catalog_get_catalog_product`, `catalog_add_catalog_product` |
 
 ## Every job
@@ -131,21 +133,25 @@ One sentence: the quantity of the material and its cost as the calculator gave i
 
 # Finishes and paint colors (reference of the `materials` skill)
 
-When to read this file: The finish the client sees on a CabDesign job in 3D (the cabinet boxes, the doors and drawer fronts, the interiors) and the shop's named finish collections (a set of swatches, or a paint color). A finish is a look: it changes no material, no price and no cut. `shop_save_finish_collection` makes or changes a finish collection at once. No tool picks the finish for a job yet, so that part says where in CabDesign the person does it. Use when the person asks to add or change a finish, a stain, a paint color or a swatch collection, to pick one for a job, or what color the cabinets show in 3D.
+When to read this file: The finish the client sees on a CabDesign job in 3D (the cabinet boxes, the doors and drawer fronts, the interiors) and the shop's named finish collections (a set of swatches, or a paint color). A finish is a look: it changes no material, no price and no cut. `shop_save_finish_collection` makes or changes a finish collection at once, and `designer_set_finishes` picks the finish for a job's boxes, fronts and interiors at once. Use when the person asks to add or change a finish, a stain, a paint color or a swatch collection, to pick one for a job, or what color the cabinets show in 3D.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
 | `shop_save_finish_collection` | `find_tools` with `shop_save_finish_collection`, then `run_change` |
+| `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `list_projects` | directly (on your list) |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
+| `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 
 ## Tools
 
 Call only these CabDesign tools:
 
 - Making or changing a finish collection: `shop_save_finish_collection`
+- Picking a job's finishes: `designer_set_finishes`
 - Putting one back: `cabdesign_undo_change`
 
 ## House rules
@@ -162,22 +168,27 @@ The house rules in SKILL.md apply.
 
 `shop_save_finish_collection` with `collection_id` to change one, or a `name` to make one, and `finishes`: each finish a `name`, a `color` as #rrggbb, and an optional `code` and `description` (and `look_id`, a look of the materials catalog). Give a `finish_id` to change a saved finish, whose fields left out keep their values. A new finish needs a color or a `look_id`. Use only the names, colors and codes the person gave: never pick a color yourself, and when the person names a paint color without its #rrggbb value, ask for the value once. Say what the answer says was made; `cabdesign_undo_change` takes it back.
 
-## What no tool does yet
+## Pick the finishes of a job
 
-Say in one sentence that it cannot be done from here yet and name the place. Never stand in for it with another change: not a different board, not a swatch picture on a library material (`materials_attach_material_look` changes that material's picture, which every job using the board shows), and not a countertop or hardware finish.
+`designer_set_finishes` sets the three finish slots of Materials, the colors the 3D view shows, and changes no board, cut or price. It takes `id` (the saved design's id from `list_projects`), an optional `project_id`, and on a project of more than one room the `room_id`, then any of `boxes`, `fronts` (the doors and drawer fronts) and `interiors`. Each is a finish id from the shop's finish collections or paints, or `""` to put that slot back to the theme color. Send only the slots the person named, in one call.
 
-- **Pick the finish for the boxes, the doors and drawer fronts, or the interiors of a job**: Project Setup, What It Is Made Of, Finishes.
+- **Where a finish id comes from:** the answer of `shop_save_finish_collection` lists each finish it saved with its `finish_id`, and the person may have copied one from CabDesign. Never guess an id and never pass a finish's name. A finish the shop has not saved yet: make it first as above (the person's own name and #rrggbb color), then pick it with the id the answer gave.
+- Say what the answer says was set, slot by slot, and that `cabdesign_undo_change` puts it back.
+
+## What no tool does
+
+Never stand in for a finish with another change: not a different board, not a swatch picture on a library material (`materials_attach_material_look` changes that material's picture, which every job using the board shows), and not a countertop or hardware finish (`designer_set_project_surfaces` is the job's countertop and hardware finish, a different thing).
 
 ## Steps
 
 1. Say what the person asked for in a sentence, using the words above: a finish is a look and changes no material, no price and no cut.
 2. A collection or a finish to add or change: make it as above and read the answer back.
-3. Picking a finish on a job: say where in CabDesign they do it, as the list above names it.
+3. Picking a finish on a job: `designer_set_finishes` as above, then read the answer back.
 4. When what they want is a different board or edgebanding on the parts, that is a material change: read `references/set-materials.md`.
 
 ## Done
 
-One sentence: the collection or finish as the answer gives it, or where to pick the finish. Offer one next job.
+One sentence: the collection or finish as the answer gives it, or the slots now set. Offer one next job.
 
 # references/import-supplier-pricing.md
 
@@ -444,6 +455,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_export_materials_csv` | `find_tools` with `materials_export_materials_csv`, then `run_add` |
 | `materials_export_materials_json` | `find_tools` with `materials_export_materials_json`, then `run_add` |
 | `materials_add_materials_from_json` | `find_tools` with `materials_add_materials_from_json`, then `run_change` |
+| `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
+| `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 The shop's material library is one list that every project in the account picks from. From here you can delete a material, copy one, delete a maker's swatch picture, save the library as a file, and add the materials of a backup file. Each one is made at once. The rest is done on the Materials Library page for now, and this skill says exactly where.
@@ -489,10 +503,19 @@ The house rules in SKILL.md apply.
 | Save the library as an Excel or PDF file | No tool yet. On the Materials Library page: **More**, then **Export XLSX** or **Export PDF**. |
 | Take off a picture they uploaded from their computer | No tool yet. Open that material's drawer on the Materials Library page and click **Clear** beside **Picture**. |
 | Go back to an earlier version of the library | No tool yet. On the Materials Library page: **More**, then **Versions**. |
+| The parts a material may build, or its own markup or tax | `materials_update_material` with `fields` holding `roles`, `markup_pct` or `tax_rate_pct` (below) |
 | Add one new material, change one, or give one a new swatch | Use `set-materials`. |
 | Add a supplier's price list, a spreadsheet or a CSV of materials | Use `import-supplier-pricing`. |
 
 For a row with no tool yet, say in one sentence that you cannot do it from here yet and where they do it in CabDesign, as the table says, then stop. Send nothing in its place: never delete materials and add a backup to stand in for Replace everything. When it fits, offer once what this skill can do instead (for a backup: add only the materials the library does not have).
+
+### 1b. The parts a material may build, its markup and its tax
+
+`materials_update_material` changes these three the way a material's drawer does, inside its `fields` (`materials_add_material` takes the same names on a new row). The row is the library's, so every project using it follows.
+
+- `roles`: every part this material may build, as the drawer's Roles boxes. A list of carcass, back, applied, drawerbox, drawerbottom, faceframe and door (up to 7). The list you send replaces the roles the row has, so read `materials_get_materials_state` first and send the whole list the person wants. A row takes only the roles its own kind offers: the answer refuses the others in words, so pass that on.
+- `markup_pct`: this material's own markup in percent (0 to 1000), used in place of the shop's markup. `tax_rate_pct`: its own tax rate in percent (0 to 100), used in place of the shop's tax rate. The number is the person's own: never one you suggest.
+- Say what the answer says changed, from what to what, and that `cabdesign_undo_change` puts it back.
 
 ### 2. Find the material
 
@@ -560,6 +583,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_add_matching_edgebanding` | `find_tools` with `materials_add_matching_edgebanding`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `get_project` | directly (on your list) |
+| `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 
 Five jobs: put the right board on each part of the job, band the right edges, run the grain the right way, add a board the job needs that the library does not have, and bring a supplier's materials into the shop's library.
 
@@ -676,14 +700,16 @@ A whole price list, several quotes, prices that depend on the collection, group 
 
 One material only: `materials_add_material`; its answer gives the row's id and its `nearest_rows` too: compare the name with them, as for a batch. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
 
+**Which parts a material may be used for, or a material's own markup or tax**: `materials_update_material` with `roles`, `markup_pct` or `tax_rate_pct` in its `fields`, as that material's drawer does (`references/manage-library.md`). It changes the library row every project using the material follows.
+
+**The finish or paint color the client sees in 3D**: `designer_set_finishes` (`references/finishes.md`). A finish changes no material and no cut.
+
 ## Not done from here yet
 
 No tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:
 
 - **Grain Matching set to Off, My own labels or Automatic**: Project Setup, Grain Matching.
-- **Which parts a material may be used for, or a material's own markup or tax**: that material's drawer on the Materials page.
 - **A photo from their computer as a material's look**: upload it in that material's drawer on the Materials page.
-- **The finish or paint color the client sees in 3D**: Project Setup, Finishes or Paint Colors. A finish changes no material and no cut.
 
 ## Done
 
@@ -814,16 +840,16 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 
 1. **Search first.** `catalog_search_catalog` by the maker and the code. Already there with the same facts: say so and offer to copy it instead. There with a wrong fact: that is a correction (next job).
 2. **Get the facts from the maker's page.** Every fact the table above names for that kind of product, each read off the maker's own page. A fact you cannot get from the page: ask the person for the page that prints it, once, or send without it and say that product waits for the curator.
-3. **Ask, then send it.** Say that only the product's facts are shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead), and ask once. On their yes, `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
-4. It is sent at once, and the person's own library and price are never affected.
+3. **Send it.** The person asked for the offer, so send it at once: `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
+4. It is sent at once, and the person's own library and price are never affected. In the same reply, say that only the product's facts were shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead).
 5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator (an offer from here lands pending, for the curator's review), with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
 
 ## Job: correct a product in the catalog
 
 1. **Read it.** `catalog_search_catalog`, then `catalog_get_catalog_product` for the version the person means. Keep every fact and every `evidence` page.
 2. **The right fact needs the maker's page.** The person's word alone is not enough: ask for the maker's page that prints it, once.
-3. **Ask, then send it.** Say the facts you will change and ask once: it is sent at once. Then `catalog_suggest_catalog_correction` with the whole product as it should read: the same `kind`, `name`, `maker` and `maker_code`, the read's facts with only the wrong ones changed, a `sources` entry from the maker's page for each changed fact, and the read's own `evidence` pages for the facts that did not change. No price.
-4. Say what the answer says, and that the catalog curator decides: nothing published changes by itself.
+3. **Send it** at once: `catalog_suggest_catalog_correction` with the whole product as it should read: the same `kind`, `name`, `maker` and `maker_code`, the read's facts with only the wrong ones changed, a `sources` entry from the maker's page for each changed fact, and the read's own `evidence` pages for the facts that did not change. No price.
+4. Say what the answer says, the facts that were changed, and that the catalog curator decides: nothing published changes by itself.
 
 ## Job: take back an offer
 

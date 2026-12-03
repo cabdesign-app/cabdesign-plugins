@@ -24,6 +24,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_copy_project_materials` | `find_tools` with `designer_copy_project_materials`, then `run_change` |
 | `designer_add_material` | `find_tools` with `designer_add_material`, then `run_add` |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
+| `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_delete_material` | `find_tools` with `materials_delete_material`, then `run_change` |
 | `materials_duplicate_material` | `find_tools` with `materials_duplicate_material`, then `run_change` |
 | `materials_export_materials_csv` | `find_tools` with `materials_export_materials_csv`, then `run_add` |
@@ -36,6 +37,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 | `materials_cost_calculator` | `find_tools` with `materials_cost_calculator`, then `run_read` |
 | `shop_save_finish_collection` | `find_tools` with `shop_save_finish_collection`, then `run_change` |
+| `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 | `catalog_search_catalog` | `find_tools` with `catalog_search_catalog`, then `run_read` |
 | `catalog_get_catalog_product` | `find_tools` with `catalog_get_catalog_product`, then `run_read` |
 | `catalog_add_catalog_product` | `find_tools` with `catalog_add_catalog_product`, then `run_change` |
@@ -62,11 +64,11 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | --- | --- | --- |
 | A job's board for each part, its edgebanding and banded edges, the grain, another project's materials copied onto this one, a board or edgebanding the library lacks, one or two boards from a supplier quote | [references/set-materials.md](references/set-materials.md) | `designer_get_design_state`, `designer_find_material`, `designer_set_project_default_material`, `designer_copy_project_materials`, `designer_add_material`, `materials_get_materials_state`, `materials_add_batch` |
 | A whole supplier price list or several quotes into the library, priced by collection, group or tier; TFL, melamine, HPL or edgebanding pricing | [references/import-supplier-pricing.md](references/import-supplier-pricing.md) | `materials_get_materials_state`, `materials_add_batch` |
-| Delete or copy a material, delete a swatch picture, save the library as CSV or JSON, bring a JSON backup back in | [references/manage-library.md](references/manage-library.md) | `materials_get_materials_state`, `materials_delete_material`, `materials_duplicate_material`, `materials_export_materials_csv` |
+| Delete or copy a material, delete a swatch picture, set the parts a material may build and its own markup or tax, save the library as CSV or JSON, bring a JSON backup back in | [references/manage-library.md](references/manage-library.md) | `materials_get_materials_state`, `materials_update_material`, `materials_delete_material`, `materials_duplicate_material`, `materials_export_materials_csv` |
 | Shop Sheet Stock and Shop Edgebanding: what is stocked, add sheets or offcuts, change or remove a row | [references/sheet-stock.md](references/sheet-stock.md) | `list_projects`, `cutlist_get_stock`, `cutlist_add_stock`, `cutlist_add_remnant` |
 | Laminated panels: build one from a face, a core and a back; face sheets and cores, a panel with known thickness and price, a thick end glued up from boards | [references/laminated-panel.md](references/laminated-panel.md) | `materials_get_materials_state`, `materials_build_laminated_panel`, `materials_add_material`, `designer_set_applied_panels` |
 | What a quantity of one library material costs: so many sheets, a list of parts by the piece, linear foot or board foot, or an amount of edgebanding off a roll | [references/cost-calculator.md](references/cost-calculator.md) | `materials_get_materials_state`, `materials_cost_calculator` |
-| The finish the client sees in 3D (boxes, doors and drawer fronts, interiors) and finish collections or paint colors: make or change a collection; where to pick a job's finish | [references/finishes.md](references/finishes.md) | `shop_save_finish_collection` |
+| The finish the client sees in 3D (boxes, doors and drawer fronts, interiors) and finish collections or paint colors: make or change a collection; pick a job's finishes | [references/finishes.md](references/finishes.md) | `shop_save_finish_collection`, `designer_set_finishes` |
 | The shared CabDesign catalog: find a maker's board, edgebanding or hardware, copy it into the library, offer or correct a product, take an offer back | [references/shared-catalog.md](references/shared-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `catalog_add_catalog_product` |
 
 ## Every job

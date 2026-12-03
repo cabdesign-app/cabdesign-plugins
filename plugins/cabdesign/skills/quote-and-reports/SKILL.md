@@ -1,6 +1,6 @@
 ---
 name: quote-and-reports
-description: "CabDesign estimates, quotes and reports: the estimate, a job's rates and quote charges (design charge, discount, tax, shipping, install), extra items and spare parts, shop labor rate and job minimum, company details, saved quotes, Reports (door list, vendor orders, bill of materials). Use when the person asks what a job costs, for an estimate, quote, rate, extra item, spare part or report."
+description: "CabDesign estimates, quotes, reports and drawing prints: the estimate, a job's rates and quote charges (design charge, discount, tax, shipping), extra items and spare parts, shop labor rate and job minimum, company details, saved quotes, Reports (door list, vendor orders, bill of materials). Use for what a job costs, an estimate, quote, rate, extra item, spare part, report or print drawings."
 ---
 
 # Estimates, quotes and reports
@@ -35,6 +35,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `quotes_list_quotes` | `find_tools` with `quotes_list_quotes`, then `run_read` |
 | `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
 | `quotes_mark_quote` | `find_tools` with `quotes_mark_quote`, then `run_change` |
+| `designer_print_drawings` | `find_tools` with `designer_print_drawings`, then `run_read` |
 | `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
 | `outputs_print_report` | `find_tools` with `outputs_print_report`, then `run_read` |
 
@@ -61,7 +62,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | What a job costs, its estimate; the Outputs page's job estimate, customer quote (by job, room or cabinet) and quote settings; save the working quote as a version; one job's own rates and quote charges; the shop's pricing defaults; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `quotes_save_version`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
 | An accessory, a service or a charge on a job (a heater, crown molding, a field-measure charge): add, change or take off an extra item; a spare library part on the Buy List | [references/extra-items.md](references/extra-items.md) | `list_projects`, `designer_get_design_state`, `designer_add_extra_item`, `designer_update_extra_item`, `designer_add_buy_list_item` |
 | The saved quotes and drafts, one quote's lines, or marking a quote sent, accepted or declined | Saved quotes, below | `quotes_list_quotes`, `quotes_get_quote`, `quotes_mark_quote` |
-| Print a Designer project's drawings or its print packet (where in CabDesign to do it) | [references/print-drawings.md](references/print-drawings.md) | none |
+| Print a Designer project's drawings: the floor plan and one sheet for each wall with cabinets (the 3D page is not in it) | [references/print-drawings.md](references/print-drawings.md) | `designer_print_drawings` |
 | A report of the Reports page (Cabinet List, Assembly Report, Door List, Vendor Orders, Bill of Materials and the others it serves), read or printed as a file | Reports, below | `outputs_get_report`, `outputs_print_report` |
 
 ## Saved quotes
@@ -71,7 +72,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Reports
 
-1. Find the design's `id` with `list_projects`, then read the report once with `outputs_get_report`, with `report` set to one of the 15 its input schema lists: `cabinet-list`, `cut-list`, `assembly`, `door-list`, `door-summary`, `drawer-box-list`, `drawer-box-summary`, `vendor-orders`, `material-report`, `bom`, `labels`, `quote`, `shopping-list`, `cabinet-pricing` and `catalog-list`. To print one, call `outputs_print_report` with the same `id` and `report`: the answer is the print as an HTML file (inline when it fits, otherwise a download link that lasts one hour) with the paper, direction, margins and footer the report's Page Setup holds; say where the file is, never that it went to a printer. The labels and the customer quote print from the page: `outputs_print_report` answers `printed_from_the_page` with no file, so pass on its `says` and send the person to the report's Print button on the Reports page in CabDesign. A report longer than one answer (a big project's Catalog List) answers its head with `tables_in_file` and a `file`: give the person the link in `file.url`, which lasts one hour and holds every table cell for cell, and say so; never say the report is empty.
+1. Find the design's `id` with `list_projects`, then read the report once with `outputs_get_report`, with `report` set to one of the 15 its input schema lists: `cabinet-list`, `cut-list`, `assembly`, `door-list`, `door-summary`, `drawer-box-list`, `drawer-box-summary`, `vendor-orders`, `material-report`, `bom`, `labels`, `quote`, `shopping-list`, `cabinet-pricing` and `catalog-list`. To print one, call `outputs_print_report` with the same `id` and `report`: the answer is the print as an HTML file (inline when it fits, otherwise a download link that lasts one hour) with the paper, direction, margins and footer the report's Page Setup holds; say where the file is, never that it went to a printer. The labels and the customer quote print from the page: `outputs_print_report` answers `printed_from_the_page` with no file, so pass on its `says` and send the person to the report's Print button on the Reports page in CabDesign. A report longer than one answer (a big project's Catalog List) answers its head with `tables_in_file` and a `file`: give the person the link in `file.url`, which lasts one hour, and say the whole report is in that file, every row cell for cell. Never say the report is empty, too long or too big to read: the link is the answer.
 2. Say what the person asked from it in their unit. When it answers that a report is not served from outside, say so and name the Reports page.
 
 ## Every job

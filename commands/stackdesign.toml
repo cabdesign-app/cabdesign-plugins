@@ -31,6 +31,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `stack_download_wall_elevation` | `find_tools` with `stack_download_wall_elevation`, then `run_add` |
 | `stack_inventory_get_stack_inventory_state` | `find_tools` with `stack_inventory_get_stack_inventory_state`, then `run_read` |
 | `list_projects` | directly (on your list) |
+| `stack_move_obstruction` | `find_tools` with `stack_move_obstruction`, then `run_change` |
 
 ## House rules
 
@@ -61,7 +62,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Find the job's `id` with `list_projects`, then read it once with `stack_get_stack_state` before any change.
 2. Find a box's code with `stack_search_catalog`; never guess one. StackDesign sizes every cabinet from its contents.
-3. Make the change the reference names with the job's `id` (and the `wall_id` of the wall it is for), and say what was made, in the job's unit.
+3. Make the change the reference names with the job's `id` (and, for `stack_add_obstruction`, `stack_move_obstruction` or `stack_set_setup_guide_field`, the `wall_id` of the wall it is for; every other tool acts on the job's active wall), and say what was made, in the job's unit.
 4. Check the answer's `steps` and `warnings`, and its `result`: the job as `stack_get_stack_state` reads it after the change. Only when `result` is null (its `result_note` says so), read the job back once with `stack_get_stack_state`.
 
 Starting, renaming, copying or deleting a StackDesign job is the `get-started` skill; it needs the connection's `projects:manage` permission.
@@ -93,6 +94,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `stack_set_inventory_qty` | `find_tools` with `stack_set_inventory_qty`, then `run_change` |
 | `stack_set_inventory_quantities` | `find_tools` with `stack_set_inventory_quantities`, then `run_change` |
 | `stack_send_to_cut_list` | `find_tools` with `stack_send_to_cut_list`, then `run_change` |
+| `stack_add_obstruction` | `find_tools` with `stack_add_obstruction`, then `run_change` |
+| `stack_move_obstruction` | `find_tools` with `stack_move_obstruction`, then `run_change` |
+| `stack_set_setup_guide_field` | `find_tools` with `stack_set_setup_guide_field`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 StackDesign sizes every cabinet from what goes in it. You choose the boxes and their order; its engine works out the cabinet height, the tray positions and whether the stack fits. You never send a dimension.
@@ -109,7 +113,7 @@ Call only these CabDesign tools:
 - The Systainers the shop owns: `stack_set_inventory_qty`, `stack_set_inventory_quantities`
 - The cut list: `stack_send_to_cut_list`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id` (its `id` in the read's `page.walls`): no wall is on screen to fall back on. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. In one `cabdesign_run_steps` job (`surface` `stack`) the job's `id` goes once at the top, never inside a step; each step keeps its own `wall_id` or `cabinet_id`. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take an optional `wall_id` (its `id` in the read's `page.walls`); every other tool that works on a wall acts on the job's active wall. A change is refused without `id`; `stack_get_stack_state` without it reads the person's newest job. In one `cabdesign_run_steps` job (`surface` `stack`) the job's `id` goes once at the top, never inside a step; each step keeps its own `wall_id` or `cabinet_id`. `stack_search_catalog` takes no `id`: the catalog is the same for every shop.
 
 ## House rules
 
@@ -128,7 +132,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the job
 
-Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall you give as `wall_id`; ask which when the job has several and the person did not say).
+Find the StackDesign job with `list_projects` and confirm which one. Call `stack_get_stack_state` with its `id`. Keep the `unit`, each cabinet in `lower_cabinets` and `upper_cabinets` (its `id`, its `label`, the boxes in it by `code` and `model_name`, `fits`, and `locked_height_mm` when it is locked), `owned_systainers`, and `page.walls` (a new cabinet goes on the wall that is `active`; no cabinet tool takes a wall, so for another wall the person picks it in the Wall box at the top of StackDesign first).
 
 ### 2. Turn the person's words into boxes and cabinets
 
@@ -149,7 +153,7 @@ Call `stack_search_catalog` with `query`, the distinctive part of the person's w
 
 Each change is made in the person's account in the same call, on the server, whether or not CabDesign is open. Two or more go as ONE `cabdesign_run_steps` job (a new cabinet and the boxes for it, for one), so they are made together and undone together.
 
-- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): plan it with the person in the chat (the `band`, `lower` or `upper`, the boxes in the order they gave them, the label when they named it), ask once "build this in CabDesign?" unless they already asked you to build exactly that, then `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ "$ref": "c1.cabinet_id" }` carries the id of the cabinet the step with `ref` `c1` adds.
+- **A new cabinet with its boxes** ("a cabinet with two M 237s and an M 137"): work out the `band` (`lower` or `upper`), the boxes in the order they gave them and the label when they named it from what they said, and build it at once: `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ "$ref": "c1.cabinet_id" }` carries the id of the cabinet the step with `ref` `c1` adds. Say in the same reply what was made (the cabinet, its boxes and its label) and that Undo puts it back. Ask only for what their words leave open (which boxes, or lower or upper), and never for permission to build.
 - **An empty cabinet**: `stack_add_cabinet` with `band` and their `label` when they named it. It has no size until boxes go in. The answer's `steps` give the new cabinet's id; then put boxes in with `stack_add_boxes_to_cabinet`.
 - **Boxes into a cabinet on the job**: `stack_add_boxes_to_cabinet` with `cabinet_id` and `boxes` (each `code`, with `qty` for several). When a code has no free copy, say so when you ask: when it is made, StackDesign places it anyway and raises the owned count to cover it (see "Counts StackDesign raised itself").
 - **One box out**: `stack_remove_box_from_cabinet` with `cabinet_id` and `code`. The last one of that code in the cabinet comes out and goes back to the shop's free boxes; what the shop owns does not change. One call per box.
@@ -228,6 +232,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `list_projects` | directly (on your list) |
 | `get_project` | directly (on your list) |
+| `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
 | `stack_print_wall_elevation` | `find_tools` with `stack_print_wall_elevation`, then `run_add` |
 | `stack_download_wall_elevation` | `find_tools` with `stack_download_wall_elevation`, then `run_add` |
 
@@ -237,10 +242,10 @@ The elevation is StackDesign's numbered drawing of one wall: the lower and upper
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `get_project`
+- Reading: `list_projects`, `get_project`, `stack_get_stack_state`
 - The drawing: `stack_print_wall_elevation`, `stack_download_wall_elevation`
 
-Every StackDesign tool takes `id`, the StackDesign job's id from `list_projects`, and the drawing tools take the `wall_id` of the wall to draw.
+Every StackDesign tool takes `id`, the StackDesign job's id from `list_projects`, and the drawing tools draw the job's active wall and take no wall.
 
 ## House rules
 
@@ -248,7 +253,7 @@ The house rules in SKILL.md apply.
 
 ## What StackDesign does
 
-- **One wall, the one you name.** Both tools draw the wall whose `wall_id` you give, one wall per call. No wall is on screen to fall back on, and nothing is switched first.
+- **One wall, the one active.** Both tools draw the job's active wall (`active` true in the read's `page.walls`), one wall per call, and take no `wall_id`. No tool switches the wall.
 - **The drawing comes back here.** The answer carries the SVG: inline when it is small (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page, and nothing prints or saves by itself.
 - **A wall needs a cabinet.** A job with no cabinets is refused with its reason and no drawing. On a wall with no cabinets, StackDesign says to add a cabinet first and draws nothing.
 - **Paper and PDF** come from the person's side: the Print button above the elevation in StackDesign opens a print preview with a Paper box, an Orientation box (Landscape or Portrait) and a Layout box (One page, or Split across several sheets when the wall is too wide for one), then its own Print button. A PDF is saved from the browser's print window, by choosing to save as PDF there. None of these can be chosen from here: tell the person which to pick.
@@ -264,15 +269,15 @@ Call `list_projects` with `limit: 50`, and again with `next_offset` while it is 
 ### 2. The wall
 
 - **The person named no wall:** read the job as below. When it has one wall, use it; when it has several, ask which, naming the job's walls.
-- **The person named a wall:** read the job with `get_project`, calling again with `next_cursor` until it is null, and keep its walls (each wall's `id` and `name`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. Then go to step 3 with that wall's `id` as `wall_id`.
-- **Several walls:** one call per wall, in the order the person names them, each with its own `wall_id`.
+- **The person named a wall:** read the job with `get_project`, calling again with `next_cursor` until it is null, and keep its walls (each wall's `id` and `name`; `stack_get_stack_state` marks the active wall `active` in `page.walls`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is the active wall, go to step 3. Otherwise do not call a drawing tool: say which wall is active, and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again.
+- **Several walls:** one wall at a time, in the order the person names them: the active wall first, and for each next wall the person picks it in the Wall box at the top of StackDesign, then asks again.
 
 ### 3. Get the drawing
 
 When the person named the job and the wall is settled, make the call without asking first: it changes nothing in the job.
 
-- **On paper, or a PDF** ("print it", "a copy to hang in the shop", "a PDF"): `stack_print_wall_elevation` with `id` and `wall_id`.
-- **A file** ("download it", "an SVG", "a drawing file to send"): `stack_download_wall_elevation` with `id` and `wall_id`.
+- **On paper, or a PDF** ("print it", "a copy to hang in the shop", "a PDF"): `stack_print_wall_elevation` with `id`.
+- **A file** ("download it", "an SVG", "a drawing file to send"): `stack_download_wall_elevation` with `id`.
 - **Both:** make both calls.
 - **They named a paper size, a direction or one page:** make the print call, and tell them to choose it in the print preview's Paper, Orientation or Layout box when they print. Never say it is set.
 
@@ -405,7 +410,7 @@ Call only these CabDesign tools:
 - What is on the wall: `stack_add_obstruction`, `stack_move_obstruction`, `stack_remove_obstruction`
 - The setup guide: `stack_set_setup_guide_field`, `stack_run_setup_guide_action`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and a tool that works on a wall takes that wall's `wall_id`.
+Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the job's active wall.
 
 ## House rules
 
@@ -415,9 +420,10 @@ The house rules in SKILL.md apply.
 
 ### Which wall
 
-- A job has one wall or more. The read's `page.walls` lists each one: its `id`, its `name` and the `id`, `kind` and `label` of each thing on it.
-- Every change here names its wall with `wall_id`, the wall's `id` in `page.walls`: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. No wall is on screen to fall back on.
-- So a change to another wall just names that wall's `wall_id`; nothing is switched first. A change to something that is not on the wall named by `wall_id` is refused with its reason.
+- A job has one wall or more. The read's `page.walls` lists each one: its `id`, its `name`, whether it is `active` (the wall the job is on now) and the `id`, `kind` and `label` of each thing on it.
+- Every change here acts on the job's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none.
+- So a change to another wall with `stack_add_obstruction`, `stack_move_obstruction` or `stack_set_setup_guide_field` just names that wall's `wall_id`; nothing is switched first. A change to something that is not on the wall it acts on is refused with its reason.
+- No tool switches the active wall. A rename, a delete or a removal on a wall that is not the active one is not sent: say it acts on the active wall (name it), and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again.
 
 ### Lengths are typed, never worked out
 
@@ -427,9 +433,9 @@ The house rules in SKILL.md apply.
 
 ### Walls
 
-- `stack_add_wall` adds an empty wall with the `name` given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`.
-- `stack_rename_wall` renames the wall named by `wall_id`. A name moves and resizes nothing.
-- `stack_delete_wall` deletes the wall named by `wall_id` and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
+- `stack_add_wall` adds an empty wall with the `name` given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`. The new wall is the active wall from then on.
+- `stack_rename_wall` renames the active wall. A name moves and resizes nothing.
+- `stack_delete_wall` deletes the wall that is active (`active` true in `page.walls`) and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note`, which names what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
 
 ### What is on the wall
 
@@ -437,7 +443,7 @@ The house rules in SKILL.md apply.
 - `stack_add_obstruction` with `kind` puts one at the left end of the wall named by `wall_id`, at its kind's usual sizes. Its `id` is in the next read (and in the answer's `steps` when it gives one); then place it and set its sizes. Send the add alone, as its own call, before the job that places and sizes it: the new `id` comes back in its answer.
 - Its place is its left edge, measured from the left end of the wall: `stack_move_obstruction` with `obstruction_id` and `from_left`. A distance past the end of the wall is pulled back to the end, and the answer's `warnings` say so. A wall made narrower pulls back anything past its new end.
 - Its sizes, its type and its label are setup guide fields (below), one call each, or one `cabdesign_run_steps` job for several.
-- `stack_remove_obstruction` takes it off the wall named by `wall_id`.
+- `stack_remove_obstruction` takes it off the wall that is active (`active` true in `page.walls`).
 
 | Kind (`kind`) | Its fields on the setup guide | What the cabinets do |
 | --- | --- | --- |
@@ -455,7 +461,7 @@ The house rules in SKILL.md apply.
 - `stack_set_setup_guide_field` with `field_id` and `value` sets a text, length or choice field, the way typing it and pressing its Save button does. A choice field takes one of its `options` by its `id`, exactly (`masonry`, never "concrete").
 - `stack_run_setup_guide_action` with `action` presses a button: a field whose `kind` is `action`, by its `action`.
 - StackDesign checks a setup guide change when the call is made, and a refused one reads `failed`, writes nothing and gives the guide's own words. So send only a field `id`, a choice or an `action` the read lists right now, and pass any refusal on.
-- The guide's `wall` step (Set your lower cabinets width) is for one wall, the `wall_id` you give:
+- The guide's `wall` step (Set your lower cabinets width) is for the wall in `wall_id`, or for the active wall when you give none:
 
 | Field `id` | Label | It takes |
 | --- | --- | --- |
@@ -482,9 +488,9 @@ Call `list_projects` and find the StackDesign job; with several, confirm which b
 - A wall by its name in `page.walls`. None or two that could fit: ask which, naming the job's walls.
 - Something on a wall by its kind and label in `page.walls`. Its place and sizes are in the `wall` step, for the one wall you give `wall_id` for. Two that could fit: ask which, by place ("the outlet 8' 0" from the left end"). Something the wall does not have: say what it has, and offer to add it. Never guess an id.
 
-### 3. Name the wall with every change
+### 3. Name the wall
 
-Give each change the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and inside one `cabdesign_run_steps` job `{ "$ref": "w1.wall_id" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which.
+Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` job `{ "$ref": "w1.wall_id" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first.
 
 ### 4. Ask once for what is missing
 

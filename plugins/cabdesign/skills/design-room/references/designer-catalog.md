@@ -1,6 +1,6 @@
 # The Designer's Catalog (reference of the `design-room` skill)
 
-Formerly the `designer-catalog` skill; its command /cabdesign:designer-catalog is now /cabdesign:design-room. When to read this file: Work with the Designer's Catalog in CabDesign: look up a maker's appliance, sink, faucet or hood in the shared CabDesign catalog and read its real size and cutout from the maker's page, put a sink or faucet from the person's own catalog on a base cabinet, and say exactly where in CabDesign to add an appliance to their catalog, save a cabinet as a named cabinet, or place a saved cabinet or a catalog item on a wall. Use when the person invokes /designer-catalog, asks whether a maker's appliance, sink or faucet is in the CabDesign catalog or what its real size or cutout is, asks to add an appliance, sink or faucet to their catalog, to put a sink or faucet from their catalog on a cabinet, or to save, reuse or place a named (saved) cabinet. To put an appliance on a wall at a size use room-items; for walls and cabinets use design-room.
+Formerly the `designer-catalog` skill; its command /cabdesign:designer-catalog is now /cabdesign:design-room. When to read this file: Work with the Designer's Catalog in CabDesign: look up a maker's appliance, sink, faucet or hood in the shared CabDesign catalog and read its real size and cutout from the maker's page, put a sink or faucet from the person's own catalog on a base cabinet, list what is in their catalog, put a catalog item on a wall or a base cabinet, save a cabinet as a named cabinet, and say exactly where in CabDesign to add an appliance to their catalog or place a saved cabinet on a wall. Use when the person invokes /designer-catalog, asks whether a maker's appliance, sink or faucet is in the CabDesign catalog or what its real size or cutout is, asks to add an appliance, sink or faucet to their catalog, to put a sink or faucet from their catalog on a cabinet, or to save, reuse or place a named (saved) cabinet. To put an appliance on a wall at a size use room-items; for walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `room-items` is `design-room`, references/room-items.md.
 
@@ -14,6 +14,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `catalog_get_catalog_product` | `find_tools` with `catalog_get_catalog_product`, then `run_read` |
 | `catalog_add_catalog_product` | `find_tools` with `catalog_add_catalog_product`, then `run_change` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_list_catalog` | `find_tools` with `designer_list_catalog`, then `run_read` |
+| `designer_place_catalog_item` | `find_tools` with `designer_place_catalog_item`, then `run_add` |
+| `designer_save_named_cabinet` | `find_tools` with `designer_save_named_cabinet`, then `run_change` |
+| `designer_shelf_place` | `find_tools` with `designer_shelf_place`, then `run_add` |
 
 The Catalog is the list on the Designer's left rail of everything a person can place: Cabinets (their saved named cabinets among them), Appliances, Windows and doors, Sinks and faucets, and Floating Shelves. The shared CabDesign catalog is the maker products other accounts have already looked up: the facts and the maker's page each was read from, never a price.
 
@@ -24,6 +28,7 @@ Call only these CabDesign tools:
 - Reading: `list_projects`, `designer_get_design_state`
 - The shared CabDesign catalog: `catalog_search_catalog`, `catalog_get_catalog_product`, `catalog_add_catalog_product`
 - A sink or faucet from the person's catalog: `designer_set_sink_base`
+- The person's own catalog, its rows, putting one on a wall or a base, and saving a cabinet to it: `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`
 
 `designer_set_sink_base` takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and on a project of more than one room the `room_id`. The catalog tools take no design id.
 
@@ -46,7 +51,8 @@ The house rules in SKILL.md apply.
 ### The person's own catalog
 
 - The Designer's Catalog holds CabDesign's own cabinets and appliances at their usual sizes, the person's saved named cabinets (marked Yours), and their own appliances, sinks and faucets.
-- No tool reads it from here yet, so the ids of the person's own appliances, sinks, faucets and saved cabinets cannot be listed from here. Never guess one.
+- `designer_list_catalog` reads it, as the Catalog panel lists it: `kind` (appliance, sink, faucet, hood, named-cabinet, shelf or room-object) and `query` (words of the name), both optional. Each row has its `id`, `kind`, `name`, `version` and sizes in millimeters (say them in the project's unit). The ids of the person's own appliances, sinks, faucets and saved cabinets come from these rows only. Never guess one.
+- `designer_place_catalog_item` puts one of those rows in the room, as picking it in the Catalog panel does: catalog_id (the row's id) from `designer_list_catalog`, with `wall_id` for an appliance, a hood, a window or a door, or `cabinet_id` (a base cabinet) for a sink or a faucet. It lands where the panel's pick lands, and takes no place of its own: move it afterwards with the move tools. A floating shelf row is hung with `designer_shelf_place` (`references/floating-shelf.md`). A saved named cabinet's id is refused in words, because the Catalog's Saved Cabinets place it: say the place-a-saved-cabinet line below.
 
 ### A sink or faucet from their catalog
 
@@ -64,10 +70,10 @@ A board or a hardware part found in the shared catalog is copied into the Materi
 Say it plainly, name the place in CabDesign, and never stand in for the thing with something else (CabDesign's starting sink for one of theirs, a plain appliance for a model from their catalog, a new cabinet for a saved one).
 
 - **An appliance, sink, faucet or hood into the person's catalog**, from the shared catalog or from a maker's page: `catalog_add_catalog_product` refuses an appliance or any other room object from outside CabDesign, and nothing is made. Never send it for one. Say: "I can't add an appliance to your catalog from here yet. In CabDesign, open the Designer, press AI Designer at the top, and ask it to add the [maker and model] from the CabDesign catalog to your catalog. It asks you first, then it is under Appliances in the Catalog." Name the real maker and model. A sink or a faucet is then under Sinks and faucets.
-- **Save a cabinet as a named cabinet**: when the design has no such cabinet yet, say so first (that is not a fault), then say: "I can't save a named cabinet from here yet. In CabDesign, open the Designer, select the cabinet, press Open editor in its panel, then press Save as named cabinet at the bottom of the Cabinet editor. Type the name and press Save." It is kept in that project. To reuse it in every project: open the Catalog, pick Cabinets, and press ↑ Library on its row. Only a built box can be saved: fillers, end panels, appliances and corner cabinets cannot.
-- **Place a saved cabinet or one of the person's own catalog items**: say: "In CabDesign, open the Designer and press Catalog on the left rail. Pick the wall in Add to where?, pick the heading (Cabinets, Appliances, Sinks and faucets), then click the item, or drag it onto the drawing." A saved cabinet wears Yours. A sink or a faucet needs its base cabinet selected on the drawing first.
-- **A sink or a faucet from their catalog with no id**: say: "I can't pick one of your own sinks from here yet. In CabDesign, open the Designer, select the base cabinet, and in its panel's Sink and faucet section press + From catalog..., then pick it under Sinks (or Faucets)."
-- **See what is in the person's own catalog**: the Catalog on the Designer lists it.
+- **Save a cabinet as a named cabinet**: `designer_save_named_cabinet`, made at once, as Save To Catalog does: `cabinet_id` from the design read, `code` (the catalog code the person gave, up to 24 characters; the page's own check judges it against what the cabinet is) and an optional `name`. A code already saved gets its next version. When the design has no such cabinet yet, say so first (that is not a fault) and ask what to build. Only a built box can be saved: fillers, end panels, appliances and corner cabinets cannot. Say what the answer says was saved and where it is kept, and that Undo puts it back; when it says the cabinet is kept in that project only, say that pressing ↑ Library on its row in the Catalog (Cabinets) lets every project use it.
+- **Place a saved cabinet** (a named cabinet): `designer_place_catalog_item` refuses its id, so say: "In CabDesign, open the Designer and press Catalog on the left rail. Pick the wall in Add to where?, pick Cabinets, then click the saved cabinet, or drag it onto the drawing." A saved cabinet wears Yours. Any other catalog item is `designer_place_catalog_item`.
+- **A sink or a faucet from their catalog with no id**: read `designer_list_catalog` with `kind` sink or faucet (and the person's words as `query`) and take the id from its rows. Two rows that could fit: ask which, naming each. None: say the catalog holds no such sink or faucet, and where to add one is the appliance line above.
+- **See what is in the person's own catalog**: `designer_list_catalog`, the same list the Catalog on the Designer shows.
 - **Offer an appliance's facts to the shared CabDesign catalog**: not available from any chat yet.
 
 ## Steps

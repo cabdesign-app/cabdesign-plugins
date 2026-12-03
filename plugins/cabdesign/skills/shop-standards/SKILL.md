@@ -1,6 +1,6 @@
 ---
 name: shop-standards
-description: "The shop's CabDesign standards and pricing tables on Shop Details, read or changed at once: how high new projects hang uppers, where new StackDesign jobs start, rounding, countertop around a cutout, glue-up loss, label templates, pricing tables, which table prices a job. Use when the person asks what their shop's standards are or to change a default, rounding, label, glue-up or pricing table."
+description: "The shop's CabDesign standards and pricing tables on Shop Details, read or changed at once: units sizes show in, how high new projects hang uppers, where new StackDesign jobs start, rounding, countertop around a cutout, glue-up loss, label templates, pricing tables. Use when the person asks what their shop's standards are or to change a default, unit, rounding, label, glue-up or pricing table."
 ---
 
 # Shop standards and pricing tables
@@ -21,6 +21,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 | `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
 | `shop_set_stackdesign_defaults` | `find_tools` with `shop_set_stackdesign_defaults`, then `run_change` |
+| `shop_set_units` | `find_tools` with `shop_set_units`, then `run_change` |
 | `shop_set_rounding` | `find_tools` with `shop_set_rounding`, then `run_change` |
 | `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
 | `shop_set_glue_ups` | `find_tools` with `shop_set_glue_ups`, then `run_change` |
@@ -52,7 +53,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| The Company Standards: Cabinet Defaults, StackDesign Defaults, Rounding, Countertops, Glue-Ups, Label Templates | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
+| The Company Standards: Cabinet Defaults, StackDesign Defaults, the unit sizes show in, Rounding, Countertops, Glue-Ups, Label Templates | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
 | The shop's pricing tables: read them, add, change or remove one; price a project by a table | Pricing tables, below | `shop_get_pricing_tables`, `shop_add_pricing_table`, `shop_change_pricing_table`, `shop_remove_pricing_table`, `designer_set_project_pricing_method`, `cabdesign_undo_change` |
 
 ## Pricing tables

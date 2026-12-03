@@ -32,6 +32,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_add_matching_edgebanding` | `find_tools` with `materials_add_matching_edgebanding`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `get_project` | directly (on your list) |
+| `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 
 Five jobs: put the right board on each part of the job, band the right edges, run the grain the right way, add a board the job needs that the library does not have, and bring a supplier's materials into the shop's library.
 
@@ -148,14 +149,16 @@ A whole price list, several quotes, prices that depend on the collection, group 
 
 One material only: `materials_add_material`; its answer gives the row's id and its `nearest_rows` too: compare the name with them, as for a batch. A change to a row already in the library: `materials_update_material` (ask the person before every price change, every time). A picture for a row already in the library: `materials_attach_material_look`.
 
+**Which parts a material may be used for, or a material's own markup or tax**: `materials_update_material` with `roles`, `markup_pct` or `tax_rate_pct` in its `fields`, as that material's drawer does (`references/manage-library.md`). It changes the library row every project using the material follows.
+
+**The finish or paint color the client sees in 3D**: `designer_set_finishes` (`references/finishes.md`). A finish changes no material and no cut.
+
 ## Not done from here yet
 
 No tool does these yet. Say so in one sentence and name the place in CabDesign where the person does it:
 
 - **Grain Matching set to Off, My own labels or Automatic**: Project Setup, Grain Matching.
-- **Which parts a material may be used for, or a material's own markup or tax**: that material's drawer on the Materials page.
 - **A photo from their computer as a material's look**: upload it in that material's drawer on the Materials page.
-- **The finish or paint color the client sees in 3D**: Project Setup, Finishes or Paint Colors. A finish changes no material and no cut.
 
 ## Done
 

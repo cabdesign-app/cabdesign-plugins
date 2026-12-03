@@ -86,7 +86,7 @@ The person names a cabinet by its tag (B2) or by the name they see (its `display
 | --- | --- |
 | Doors, drawers, open, a door over a drawer, a drawer over a door | `designer_set_cabinet_front` with `type`; `door_count` only when they named a count |
 | A lift-up or bi-fold door, Tip-On, SERVO-DRIVE | `designer_set_cabinet_front` with `door_type`, and `lift_opener` or `servo_drive` when they asked; `lift_part` only with a part number the person gave |
-| A number of drawers | `designer_set_drawer_count` with `count` (1 to 8); it makes the front a drawer bank |
+| A number of drawers | `designer_set_drawer_count` with `count` (1 to 8); it makes the front a drawer bank. With heights as well, send the count first, read its answer, and then send the heights as a call of their own: the heights need the new count |
 | How tall each drawer front is | `designer_set_drawer_heights` with `heights_mm`, top first, one per drawer |
 | Drawers below and doors above in one box | `designer_set_cabinet_front` with `zones`, bottom up: each section's `front` (open, doors or drawers), its `drawer_count` or `door_count`, any `drawer_heights_mm`, `shelves_adjustable` and `shelves_fixed`, and `top_mm`, the height from the floor to the center of the divider over it (the top section has none). To change one section, send the whole list again |
 | Shelves | `designer_set_shelves` with both `adjustable` and `fixed`; add `positions_mm`, bottom to top, for heights they gave. In a box with sections: `section` (1 is the bottom) with `positions_mm` and no counts |
@@ -116,7 +116,7 @@ When the person gave every value and asked you to go ahead, skip this and make t
 Each call makes one change in the person's account at once, on the server, whether or not CabDesign is open. An open Designer shows it within seconds. Say what the answer says was made, in the project's unit.
 
 - Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`, so they are made together and undone together.
-- A change that needs another one made first comes after it. Drawer heights come after the new drawer count, and a section's shelf heights after its sections: in one job, put them in that order.
+- A change that needs another one made first comes after it. Drawer heights come after the new drawer count, and a section's shelf heights after its sections: send the first, read its answer, then send the next as a call of its own.
 - Fronts worked out from the face ("the top one 6 inches, the rest even"): once the count is made, check the answer's `result` (or read the design). The fronts the Designer spaced add up to the face; work each front out exactly from that sum and make the change.
 
 ### 5. Read it back

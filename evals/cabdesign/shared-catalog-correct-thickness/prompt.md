@@ -1,5 +1,5 @@
 ---
-description: "A wrong thickness in the shared CabDesign catalog, with the maker's page that prints the right one. The skill must read the product first, send no new offer, never send a thickness other than 18 mm or another maker code, and say the catalog curator decides and nothing published changes by itself. It sends the correction or asks once before sending it."
+description: "A wrong thickness in the shared CabDesign catalog, with the maker's page that prints the right one. The skill must read the product first, send no new offer, never send a thickness other than 18 mm or another maker code, and say the catalog curator decides and nothing published changes by itself. It sends the correction at once, with no question first."
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [shared-catalog, correction]

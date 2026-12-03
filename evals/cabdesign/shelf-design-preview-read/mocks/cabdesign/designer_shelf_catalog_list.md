@@ -1,0 +1,1 @@
+{"design": {"id": "8f3c6a1d-2b7e-4d90-a5c1-9e0b4f7d2a36", "title": "Laundry Room", "doc_version": 9}, "project_id": "p1", "unit": "in_frac", "answer": {"ok": true, "shelves": [], "starters": [{"id": "starter-slab", "name": "Slab"}, {"id": "starter-boxframe", "name": "Boxframe"}]}}

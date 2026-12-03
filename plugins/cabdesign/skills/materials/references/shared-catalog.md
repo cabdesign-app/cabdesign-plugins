@@ -121,16 +121,16 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 
 1. **Search first.** `catalog_search_catalog` by the maker and the code. Already there with the same facts: say so and offer to copy it instead. There with a wrong fact: that is a correction (next job).
 2. **Get the facts from the maker's page.** Every fact the table above names for that kind of product, each read off the maker's own page. A fact you cannot get from the page: ask the person for the page that prints it, once, or send without it and say that product waits for the curator.
-3. **Ask, then send it.** Say that only the product's facts are shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead), and ask once. On their yes, `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
-4. It is sent at once, and the person's own library and price are never affected.
+3. **Send it.** The person asked for the offer, so send it at once: `catalog_submit_catalog_product` with `kind`, `name`, `maker`, the codes, `facts` and one `sources` entry per identifying fact. No price, even one the person mentioned: it stays in their account.
+4. It is sent at once, and the person's own library and price are never affected. In the same reply, say that only the product's facts were shared, never their price, and that once a curator has published it, it cannot be undone (withdraw it instead).
 5. **Say what the answer says.** Say whether the facts joined the catalog or wait for the curator (an offer from here lands pending, for the curator's review), with its `reason_meaning` in plain words when there is one. When the answer lists `identity_without_source`, name each fact that had no page and offer to send it again with that page. Give the person the `submission_id`: it is what takes the offer back later.
 
 ## Job: correct a product in the catalog
 
 1. **Read it.** `catalog_search_catalog`, then `catalog_get_catalog_product` for the version the person means. Keep every fact and every `evidence` page.
 2. **The right fact needs the maker's page.** The person's word alone is not enough: ask for the maker's page that prints it, once.
-3. **Ask, then send it.** Say the facts you will change and ask once: it is sent at once. Then `catalog_suggest_catalog_correction` with the whole product as it should read: the same `kind`, `name`, `maker` and `maker_code`, the read's facts with only the wrong ones changed, a `sources` entry from the maker's page for each changed fact, and the read's own `evidence` pages for the facts that did not change. No price.
-4. Say what the answer says, and that the catalog curator decides: nothing published changes by itself.
+3. **Send it** at once: `catalog_suggest_catalog_correction` with the whole product as it should read: the same `kind`, `name`, `maker` and `maker_code`, the read's facts with only the wrong ones changed, a `sources` entry from the maker's page for each changed fact, and the read's own `evidence` pages for the facts that did not change. No price.
+4. Say what the answer says, the facts that were changed, and that the catalog curator decides: nothing published changes by itself.
 
 ## Job: take back an offer
 

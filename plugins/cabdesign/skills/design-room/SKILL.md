@@ -1,6 +1,6 @@
 ---
 name: design-room
-description: "Design or change a room in CabDesign: walls, soffits, sloped ceilings, cabinets, fillers, uppers, islands, windows, doors, appliances and sinks (catalog, named cabinets), a job's rooms (add, rename, delete), the plan's colors and grid, elevations, the Problems list, comparing a design with its plan, undoing a change. Use when the person sends a room photo, plan or sketch or asks to lay out or add."
+description: "Design or change a room in CabDesign: walls, soffits, cabinets, fillers, uppers, islands, windows, doors, appliances, sinks, columns, floating shelves, the person's own catalog, named cabinets, a job's rooms, plan colors, grid and lines, the Problems list, comparing a design with its plan, undoing a change. Use when the person sends a room photo, plan or sketch or asks to lay out, add or place."
 ---
 
 # Design a room
@@ -30,14 +30,26 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_update_opening` | `find_tools` with `designer_update_opening`, then `run_add` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
+| `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
 | `designer_add_room` | `find_tools` with `designer_add_room`, then `run_add` |
 | `designer_rename_room` | `find_tools` with `designer_rename_room`, then `run_add` |
 | `designer_delete_room` | `find_tools` with `designer_delete_room`, then `run_change` |
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
+| `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
+| `designer_shelf_catalog_list` | `find_tools` with `designer_shelf_catalog_list`, then `run_read` |
+| `designer_shelf_design_preview` | `find_tools` with `designer_shelf_design_preview`, then `run_read` |
+| `designer_shelf_catalog_save` | `find_tools` with `designer_shelf_catalog_save`, then `run_change` |
+| `designer_shelf_place` | `find_tools` with `designer_shelf_place`, then `run_add` |
+| `designer_shelf_update_version` | `find_tools` with `designer_shelf_update_version`, then `run_add` |
 | `catalog_search_catalog` | `find_tools` with `catalog_search_catalog`, then `run_read` |
 | `catalog_get_catalog_product` | `find_tools` with `catalog_get_catalog_product`, then `run_read` |
+| `designer_list_catalog` | `find_tools` with `designer_list_catalog`, then `run_read` |
+| `designer_place_catalog_item` | `find_tools` with `designer_place_catalog_item`, then `run_add` |
+| `designer_save_named_cabinet` | `find_tools` with `designer_save_named_cabinet`, then `run_change` |
 | `designer_check_design` | directly (on your list) |
+| `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
 | `designer_get_cut_list_summary` | directly (on your list) |
 | `designer_verify_design` | `find_tools` with `designer_verify_design`, then `run_read` |
 | `list_projects` | directly (on your list) |
@@ -63,12 +75,12 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
-| Windows, doors, appliances, the sink and faucet on a base | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base` |
+| Windows, doors, appliances, the sink and faucet on a base; columns, posts and decorative items (add, move, resize, turn, lock, take off) | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base`, `designer_add_room_object`, `designer_update_room_object` |
 | Add, rename, copy or delete a room of the job; work in one room of several | [references/job-rooms.md](references/job-rooms.md) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
-| The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension` |
-| A floating shelf: design it, save it to the catalog, place it on a wall (where in CabDesign to do it) | [references/floating-shelf.md](references/floating-shelf.md) | none |
-| A maker's appliance, sink or faucet from the catalog; a sink from their catalog on a base; named cabinets | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_set_sink_base` |
-| Check the design before anyone calls it done; compare with what was asked; undo a change | [references/check-design.md](references/check-design.md) | `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
+| The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation, a guide or island line | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension`, `designer_add_line` |
+| A floating shelf: design and save one, hang a saved one on a wall, see the saved ones, update a placed one to its newest version | [references/floating-shelf.md](references/floating-shelf.md) | `designer_shelf_catalog_list`, `designer_shelf_design_preview`, `designer_shelf_catalog_save`, `designer_shelf_place`, `designer_shelf_update_version` |
+| A maker's appliance, sink or faucet from the catalog; read the person's own catalog, put an item from it on a wall or a base; save a cabinet as a named cabinet | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`, `designer_set_sink_base` |
+| Check the design before anyone calls it done; compare with what was asked; undo a change | [references/check-design.md](references/check-design.md) | `designer_check_design`, `designer_get_problems`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
 
 ## Every job
 

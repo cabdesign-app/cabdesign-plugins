@@ -1,6 +1,6 @@
 # Company standards (reference of the `shop-standards` skill)
 
-Formerly the `company-standards` skill; its command /cabdesign:company-standards is now /cabdesign:shop-standards. When to read this file: Read the shop's Company Standards on CabDesign's Shop Details page and change them at once: Cabinet Defaults (how high new projects hang the uppers), StackDesign Defaults (where every new StackDesign job starts), Rounding, Countertops (the countertop kept around a sink or cooktop cutout), Glue-Ups and Label Templates (add or change a label, make it the default), and say where on Shop Details the few things no tool does are done (the unit sizes show in; deleting, hiding or showing a label). Use when the person invokes /company-standards, asks what their shop's standards or defaults are, how high new projects hang the uppers, how much countertop the shop keeps around a cutout, or asks to change where new projects or new StackDesign jobs start, the shop's rounding, the width a board loses before a glue-up, or the shop's label template. For one job's own heights use setup-construction; for the shop's name, contact, logo or pricing defaults use quote.
+Formerly the `company-standards` skill; its command /cabdesign:company-standards is now /cabdesign:shop-standards. When to read this file: Read the shop's Company Standards on CabDesign's Shop Details page and change them at once: Cabinet Defaults (how high new projects hang the uppers), StackDesign Defaults (where every new StackDesign job starts), Rounding, Countertops (the countertop kept around a sink or cooktop cutout), Glue-Ups and Label Templates (add or change a label, make it the default), set the unit sizes show in, and say where on Shop Details the few things no tool does are done (deleting, hiding or showing a label). Use when the person invokes /company-standards, asks what their shop's standards or defaults are, how high new projects hang the uppers, how much countertop the shop keeps around a cutout, or asks to change where new projects or new StackDesign jobs start, the shop's rounding, the width a board loses before a glue-up, or the shop's label template. For one job's own heights use setup-construction; for the shop's name, contact, logo or pricing defaults use quote.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `quote` is `quote-and-reports`, references/quote.md; `setup-construction` is `edit-cabinets`, references/setup-construction.md.
 
@@ -13,6 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
 | `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
 | `shop_set_stackdesign_defaults` | `find_tools` with `shop_set_stackdesign_defaults`, then `run_change` |
+| `shop_set_units` | `find_tools` with `shop_set_units`, then `run_change` |
 | `shop_set_rounding` | `find_tools` with `shop_set_rounding`, then `run_change` |
 | `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
 | `shop_set_glue_ups` | `find_tools` with `shop_set_glue_ups`, then `run_change` |
@@ -27,7 +28,7 @@ The shop's standing settings are on the Shop Details page in CabDesign, in six s
 Call only these CabDesign tools:
 
 - Reading: `shop_get_shop_state` (the shop's saved standards; leave `id` out to read the person's own shop), `cabdesign_get_change`, and `materials_get_materials_state` only to find a library board's id for the StackDesign boards
-- Changing: `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`
+- Changing: `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`
 - Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
 ## House rules
@@ -67,6 +68,7 @@ Each change is one call. Send only what the person said, exactly as they said it
 | --- | --- |
 | How high the uppers hang in new projects | `shop_set_cabinet_defaults` with `upper_mount_height` |
 | Where new StackDesign jobs start | `shop_set_stackdesign_defaults` with only the fields that change: `gap_lower`, `gap_upper`, `toe_kick`, `tray_wall` (the drawer box side height), `tray_bottom` (the tray side and shelf thickness), `tray_fit_gap`, `slide_type` (`side` or `under`), `nailer` (`on` or `off`), and the boards `carcass_board_id`, `back_board_id`, `tray_board_id`, `upper_back_board_id` |
+| The unit sizes show in (Show Sizes In) | `shop_set_units` with `unit`: `mm`, `cm`, `in` (decimal inches) or `in_frac` (fractional inches) |
 | How finely sizes round | `shop_set_rounding` with `row` (`cutlist`, `thickness`, `cnc` or `account`) and `denominator` (8, 16, 32 or 64), or `use_default` true |
 | The countertop kept around a sink or cooktop cutout | `shop_set_countertop_standards` with `cutout_edge_min` |
 | The width a board loses before a glue-up | `shop_set_glue_ups` with `joint_loss` |
@@ -74,6 +76,7 @@ Each change is one call. Send only what the person said, exactly as they said it
 
 - **A length** is the person's own words with the unit written: `4"`, `4 in` or `102 mm`. A bare number is read in the shop's unit; when the person gave none, ask once. Send it as text, never as millimeters. A size the page cannot read, or one past its ceiling, is refused in the page's own words: pass that on.
 - **Empty text** clears the shop's own standard, so designs and new jobs use the usual one. It is not 0. `0` is a real answer for a glue-up.
+- **The unit** (`shop_set_units`) is the person's own setting, saved to their account and used by every tool, not the Company Standards document. It changes how sizes read, never a size: nothing built changes. Read `shop_get_shop_state` first, change it only when the person named the unit, and from the next read say every length in the new unit. A unit that is none of the four is not sent: say which four there are. Rounding below applies only while sizes show in fractional inches.
 - **Rounding** is the person's own unit setting, not the Company Standards document, and a row that is not in use under their unit is refused with the page's own reason: pass it on. Say the row by its name from the read ("Cut Lists And Bills Of Materials"), and the denominator as a fraction of an inch (16 is 1/16").
 - **The StackDesign boards** are library board ids, never a name the person typed. Read `materials_get_materials_state` once and take the `id` of the sheet board they named; when none matches, say so and ask which. All the lengths are checked before anything is saved: one refusal and nothing changes.
 - **A label.** To change one, give its `template_id` from the read; to add one, leave `template_id` out and give a `name`. Give only what changes: `name`, `width`, `height`, `margin`, `clearance` (lengths), `layout` (`sheet` or `roll`), `blocks`, `small_template_id` and `make_default`. The `blocks` you send replace the old rows, so read the label's current `blocks` first and send them all with the change. A block is `text` (with its `text`, `size` s, m or l, `weight` normal or bold, and `align`), `barcode`, `qr`, `edgeband-key` or `rule`. A label must name the cabinet, the part and something that identifies the part, or the page refuses it: pass that on in its words.
@@ -81,11 +84,10 @@ Each change is one call. Send only what the person said, exactly as they said it
 
 ## Not done from here
 
-Two things have no tool. Say so in one sentence and name the place in CabDesign where the person does it:
+A few things have no tool. Say so in one sentence and name the place in CabDesign where the person does it:
 
 | The person wants | Where in CabDesign |
 | --- | --- |
-| The unit sizes show in | Shop Details, Cabinet Defaults, Show Sizes In |
 | To delete, hide or show a label | Shop Details, Label Templates, on that label |
 | A different label on one project | The Designer, Project Setup, Name And Customer, Label for this project |
 

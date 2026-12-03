@@ -11,6 +11,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `designer_check_design` | directly (on your list) |
+| `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
 | `designer_get_cut_list_summary` | directly (on your list) |
 | `designer_verify_design` | `find_tools` with `designer_verify_design`, then `run_read` |
 | `designer_get_design_state` | directly (on your list) |
@@ -23,7 +24,7 @@ Read CabDesign's own checks of the design and say what fails, in its words, with
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_check_design`, `designer_get_cut_list_summary`, `designer_verify_design`, `designer_get_design_state`, `cabdesign_list_changes`, `cabdesign_get_change`
+- Reading: `list_projects`, `designer_check_design`, `designer_get_problems`, `designer_get_cut_list_summary`, `designer_verify_design`, `designer_get_design_state`, `cabdesign_list_changes`, `cabdesign_get_change`
 - Undo: `cabdesign_undo_change`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, a check's first answer names the rooms: ask which one and give its `room_id`.
@@ -36,18 +37,18 @@ The house rules in SKILL.md apply.
 
 - **`designer_check_design`** checks the saved design: every run fits its wall, no two cabinets in a run overlap, nothing collides at a corner, an island or a wall, and each box in sections has its dividers inside the box. It answers `pass`, each failure's `what` and `fix`, what it `checked` and what it did not (`not_checked`), and the `room` as it stands now: the ceiling, and each wall's length and height. It changes nothing.
 - **`designer_get_cut_list_summary`** counts the parts with no stock (`pieces_with_no_stock`), the parts with a size problem (`pieces_with_a_size_problem`) and the cabinets left out of the cut list (`cabinets_left_out_rows`). It gives counts, not which cabinets.
-- **The Problems list stays on the Designer.** The Problems button, the stop sign on the Designer's left menu, opens the full list: what will cut wrong, what will not build as drawn and what is worth knowing, each row naming its cabinets with a Take me there button to the fix. Only the open Designer works that list out, so from here `designer_check_design` puts it under `not_checked`, and no tool reads it yet. Never guess what it says. When the person asks what the list says, run the check below and tell them to open Problems on the Designer in CabDesign for the list itself.
+- **`designer_get_problems`** reads the Problems list the stop sign on the Designer's left menu opens, in the panel's own words: every warning, worst first (will cut wrong, will not build as drawn, worth knowing), each with the cabinets it names (`cabinets`, and `cabinet_ids` to act on). It answers `counts` (`will_cut_wrong`, `will_not_build`, `worth_knowing`, and `set_aside_by_the_person`, the ones the person set aside on the Designer) and `problems`, each with its `severity`, `message` and `count`. It changes nothing. Read it when the person asks what is wrong, and again after you change the design. Say the list as it comes: never add a problem it does not name, never say there are none when it lists some, and never read a problem's cabinets from anywhere else.
 
 ## Job: check the design
 
 1. Find the design's `id` with `list_projects`.
-2. Call `designer_check_design` and `designer_get_cut_list_summary` together, once each.
+2. Call `designer_check_design`, `designer_get_problems` and `designer_get_cut_list_summary` together, once each.
 3. Say what came back, in a few short sentences:
    - **Each failure:** its `what`, then its `fix`, in CabDesign's own words. Their lengths are already in the project's unit.
-   - **Parts with no stock or a size problem, or cabinets left out:** the counts, and that Problems on the Designer names which cabinets and why.
+   - **The Problems list:** the worst first, each with the cabinets it names, in its own words (`message`); then how many are worth knowing.
+   - **Parts with no stock or a size problem, or cabinets left out:** the counts, and the Problems list's rows that name the cabinets and why.
    - **The room:** where a wall's length or the ceiling in `room` differs from what the person told you, say so.
-   - **Every time:** the Problems list was not read from here; they read it under Problems on the Designer.
-4. With `pass` true and every count 0, say it passes the checks in `checked`, and that Problems on the Designer is the last look before cutting. Never say the design has no problems, is ready to cut or is done.
+4. With `pass` true, every count 0 and `problems` empty, say it passes the checks in `checked` and that the Problems list is empty. Never say the design is ready to cut or is done.
 5. Offer one fix at a time, the one a failure names. Make it only on the person's word, as its own change, with the job that owns it (`design-room` for a cabinet's size or place). Check again once that change reads `applied`.
 
 ## Job: compare with what was asked for

@@ -16,6 +16,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_export_materials_csv` | `find_tools` with `materials_export_materials_csv`, then `run_add` |
 | `materials_export_materials_json` | `find_tools` with `materials_export_materials_json`, then `run_add` |
 | `materials_add_materials_from_json` | `find_tools` with `materials_add_materials_from_json`, then `run_change` |
+| `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
+| `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 The shop's material library is one list that every project in the account picks from. From here you can delete a material, copy one, delete a maker's swatch picture, save the library as a file, and add the materials of a backup file. Each one is made at once. The rest is done on the Materials Library page for now, and this skill says exactly where.
@@ -61,10 +64,19 @@ The house rules in SKILL.md apply.
 | Save the library as an Excel or PDF file | No tool yet. On the Materials Library page: **More**, then **Export XLSX** or **Export PDF**. |
 | Take off a picture they uploaded from their computer | No tool yet. Open that material's drawer on the Materials Library page and click **Clear** beside **Picture**. |
 | Go back to an earlier version of the library | No tool yet. On the Materials Library page: **More**, then **Versions**. |
+| The parts a material may build, or its own markup or tax | `materials_update_material` with `fields` holding `roles`, `markup_pct` or `tax_rate_pct` (below) |
 | Add one new material, change one, or give one a new swatch | Use `set-materials`. |
 | Add a supplier's price list, a spreadsheet or a CSV of materials | Use `import-supplier-pricing`. |
 
 For a row with no tool yet, say in one sentence that you cannot do it from here yet and where they do it in CabDesign, as the table says, then stop. Send nothing in its place: never delete materials and add a backup to stand in for Replace everything. When it fits, offer once what this skill can do instead (for a backup: add only the materials the library does not have).
+
+### 1b. The parts a material may build, its markup and its tax
+
+`materials_update_material` changes these three the way a material's drawer does, inside its `fields` (`materials_add_material` takes the same names on a new row). The row is the library's, so every project using it follows.
+
+- `roles`: every part this material may build, as the drawer's Roles boxes. A list of carcass, back, applied, drawerbox, drawerbottom, faceframe and door (up to 7). The list you send replaces the roles the row has, so read `materials_get_materials_state` first and send the whole list the person wants. A row takes only the roles its own kind offers: the answer refuses the others in words, so pass that on.
+- `markup_pct`: this material's own markup in percent (0 to 1000), used in place of the shop's markup. `tax_rate_pct`: its own tax rate in percent (0 to 100), used in place of the shop's tax rate. The number is the person's own: never one you suggest.
+- Say what the answer says changed, from what to what, and that `cabdesign_undo_change` puts it back.
 
 ### 2. Find the material
 
