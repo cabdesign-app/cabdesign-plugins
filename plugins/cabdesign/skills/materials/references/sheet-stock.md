@@ -68,7 +68,7 @@ Say sizes as the read gives them, in the page's unit. Match the row the person m
 To add a sheet or a remnant, call `materials_get_materials_state` with the cut list project's `id`, `type` `"sheet"`, and `search` with the person's words for the material. Keep each row's `id`, `name`, its thickness (`thickness_display`, else `thickness_mm`) and its sheet size (`sheet_size_display`, else `sheet_l_mm` by `sheet_w_mm`).
 
 - **Several rows fit** and differ in thickness, core, faces or maker: ask which, naming them.
-- **None fits**: say the library has no such sheet and that stock comes only from the library. Offer to add it to the library first (`set-materials`), then stock it once it is added. Never stock another board in its place.
+- **None fits**: say the library has no such sheet and that stock comes only from the library. Offer to add it to the library first (`set-materials`), then stock it once it is added. Make the offer in one sentence and ask for its size and price only when they say yes; never suggest a size, a price or a thickness of your own (the shop's numbers are theirs). Never stock another board in its place.
 - **The row has no thickness**: CabDesign refuses to stock it. Do not stock it yet. Ask for the thickness, then call `materials_update_material` as step 4 says, and stock the sheet after it.
 - **A full sheet and the row has no sheet size** (no `sheet_l_mm` and `sheet_w_mm`): CabDesign refuses a full sheet with no sheet size. Do not stock it yet. Ask for the sheet size, then call `materials_update_material` as step 4 says, and stock the sheet after it. A remnant needs no sheet size, since its size is its own.
 

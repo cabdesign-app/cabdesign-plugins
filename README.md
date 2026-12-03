@@ -1,6 +1,6 @@
 # CabDesign plugins
 
-The official CabDesign plugin for AI apps. It teaches Claude, Codex and the Gemini CLI how to use CabDesign through its MCP connector: design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details. The AI makes each change in CabDesign at once, like any real connection, and any change can be undone.
+The official CabDesign plugin for AI apps. It teaches Claude, Codex and the Gemini CLI how to use CabDesign through its MCP connector: design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details. The AI makes each change in CabDesign at once, like any real connection, and any change can be undone. Version 0.4.0 teaches every page of CabDesign and StackDesign that a connection can reach: all 260 of the connector's tools, in 10 skills.
 
 The connector is one hosted address, `https://studio.cabdesign.app/v1`. The plugin's skills point at the same address, so a person who has both sees one set of tools.
 
@@ -10,7 +10,7 @@ That address lists a small front door: 14 everyday tools, `find_tools` to search
 
 | Plugin | What it does |
 | --- | --- |
-| [**cabdesign**](plugins/cabdesign) | Ten skills over the CabDesign connector, one per job a shop does: get-started, design-room, edit-cabinets, materials, hardware, cut-list, quote-and-reports, stackdesign, shop-standards and requests-and-feedback |
+| [**cabdesign**](plugins/cabdesign) | Ten skills over the CabDesign connector, one per job a shop does: get-started, design-room, edit-cabinets, materials, hardware, cut-list, quote-and-reports, stackdesign, shop-standards and requests-and-feedback. [COVERAGE.md](plugins/cabdesign/COVERAGE.md) lists every page of both sites with its tools and its skill |
 
 See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the jobs and [plugins/cabdesign/SETUP.md](plugins/cabdesign/SETUP.md) for setup in each app.
 

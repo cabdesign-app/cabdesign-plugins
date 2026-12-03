@@ -55,7 +55,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the job
 
-Call `list_projects` for the design's id when you do not have it, then `designer_get_design_state`. On a project of several rooms the answer names the rooms: read again with the `room_id` of the room the person means. Keep:
+Call `list_projects` for the design's id when you do not have it, then `designer_get_design_state`; the read is refused without `id`. When the person names no project, take the newest CabDesign project: the shop's saved methods, styles and sets are the same in every project. On a project of several rooms the answer names the rooms: read again with the `room_id` of the room the person means. Keep:
 
 - `constructionMethods`: the shop's saved methods, by name.
 - `frontStyles`: each saved front style's `id`, `name` and `panelStyle` (`slab`, `shaker`, `raised-panel`, `5-piece` or `glass`). In `defaults`, `frontStyleId` is the style the job follows (empty: none) and `frontStyleIdUpper` is the uppers' own (empty: they follow the job).

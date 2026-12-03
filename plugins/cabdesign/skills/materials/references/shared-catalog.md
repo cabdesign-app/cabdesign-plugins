@@ -136,7 +136,7 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 
 1. **Find the `submission_id`**: from the answer of the offer or correction in this conversation, or the id the person gives. None: say so (above) and stop.
 2. **Send it.** `catalog_withdraw_catalog_contribution` with that `submission_id`.
-3. Say what it does: an offer not yet published is withdrawn at once and never joins; one already published is a request to the catalog curator to take it out; their own library copy stays either way. Then say, from the answer, whether it was withdrawn or the curator was asked.
+3. Say what it does: an offer not yet published is withdrawn at once and never joins; one already published is a request to the catalog curator to take it out; their own library copy stays either way. Then say, from the answer, whether it was withdrawn or the curator was asked. Say both cases in the reply; the answer may say only that the offer is withdrawn, so never say which one it was unless the answer does.
 
 ## Done
 

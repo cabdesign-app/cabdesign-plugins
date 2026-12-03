@@ -1,6 +1,6 @@
 ---
 name: shop-standards
-description: "The shop's CabDesign standards and pricing tables on Shop Details, read or changed at once: units sizes show in, how high new projects hang uppers, where new StackDesign jobs start, rounding, countertop around a cutout, glue-up loss, label templates, pricing tables. Use when the person asks what their shop's standards are or to change a default, unit, rounding, label, glue-up or pricing table."
+description: "The shop's CabDesign standards and pricing tables on Shop Details, read or changed: units sizes show in, how high new projects hang uppers, StackDesign start values, rounding, countertop cutout, glue-up loss, label templates, pricing tables, pricing a job by a table. Use when the person asks for a shop standard, default, unit, rounding, label, glue-up or pricing table, or to price a job with one."
 ---
 
 # Shop standards and pricing tables

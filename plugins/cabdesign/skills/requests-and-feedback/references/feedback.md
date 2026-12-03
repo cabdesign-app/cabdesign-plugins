@@ -81,7 +81,7 @@ Read them with `feedback_list_my_submissions` (`kind` `bug` or `feedback` to nar
 
 No tool does these. Say so in one sentence and name the place:
 
-- **Change or take back a report already sent**: a sent report stays as it was sent. Offer to write a new bug report or feedback that says what changed; the team reads both.
+- **Change or take back a report already sent**: a sent report stays as it was sent. Offer to write a new bug report or feedback that says what changed; the team reads both. Say all three in the reply: it cannot be deleted or changed, you can write a new report or note saying what changed (send it only when they say so), and the team reads both the old report and the new one.
 - **How they hear back about a report already sent**: on the Feedback page, under that report, How should we update you?: Email Me Updates, or Updates On cabdesign.app Only.
 - **Acknowledge a report, make a task from it or mark it fixed**: the CabDesign team does that, and each step shows on the Feedback page as it happens.
 

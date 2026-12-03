@@ -6,7 +6,7 @@ The guided jobs come only with the plugin. Connecting the CabDesign connector on
 
 ## What you need
 
-- A CabDesign account with at least one saved project. No tool creates a project from outside CabDesign yet, so create and save one in CabDesign first.
+- A CabDesign account. Your AI can start a Designer project or a StackDesign job itself, or work in one you already have.
 - An AI app that can add an MCP server: Claude (claude.ai, the desktop app, Cowork), Claude Code, Codex, or the Gemini CLI.
 
 ## Install the plugin
@@ -83,11 +83,15 @@ Your AI app may ask you to allow a tool before it runs it. That is your app's ow
 
 ## What works from outside CabDesign today
 
-- Reading your designs (`list_projects`, `get_project`), a Designer project the way CabDesign reads it, its parts list and cut list totals (before nesting), the Designer's estimate, Shop Details, and your material library.
+Your AI reaches every page of CabDesign and StackDesign that a connection can reach: your projects and their versions, your account, the Designer (walls, cabinets, the catalog, floating shelves, plan colors, the Problems list, drawing sheets), the shop's styles, sets and joinery types, your materials and hardware libraries, the cut list and the CNC shop pack, StackDesign jobs and their inventory, the estimate, quotes and every report. It reads what a page shows, makes any change at once, and undoes it on request.
+
+- Reading: your projects, a Designer project the way CabDesign reads it, its parts list and cut list totals, the estimate, quotes and reports, Shop Details, your material library and your hardware library.
 - Making any change, at once, with Undo.
-- Some things are read only on a page in CabDesign: the sheet layout and its cost on the Cut List page, the customer quote on the Outputs page, the hardware library on the Hardware page, and the StackDesign job as it stands open on the StackDesign page (your AI reads the saved job). Your AI sends you to that page for them.
+- A few steps stay yours, on the page, and your AI sends you to them: restoring a saved version (Version history), printing the shop floor labels or the customer quote from the report's Print button, the 3D page of the print packet, the Project Intake form, and placing a saved named cabinet from the Catalog's Saved Cabinets.
 - A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
-- A file your AI asks for (the CNC shop pack, an export, a wall drawing) comes back in the answer, or, when it is over 40 KB, as a download link that works for one hour.
+- A file your AI asks for (the CNC shop pack, an export, a drawing sheet, a printed report) comes back in the answer, or, when it is over 40 KB, as a download link that works for one hour.
+
+[COVERAGE.md](COVERAGE.md) lists every page, the tools and skill for it, and what is left for you to do on the page.
 
 ## Tested with
 

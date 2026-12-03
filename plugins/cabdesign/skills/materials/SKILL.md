@@ -1,6 +1,6 @@
 ---
 name: materials
-description: "CabDesign materials and the library: a job's boards, edgebanding and grain, another project's materials, a board the library lacks, a supplier price list, backing up materials, what a quantity costs, Shop Sheet Stock, Shop Edgebanding, laminated panels, finish collections, the shared catalog (copy a board or hinge, offer it). Use when the person names a material, sheet, edgebanding or price list."
+description: "CabDesign materials and the library: a job's boards, edgebanding and grain, another project's materials, a board the library lacks, a supplier price list, backing up materials, what a quantity costs, Shop Sheet Stock, Shop Edgebanding, laminated panels, finish collections, the shared catalog (copy, offer, withdraw an offer). Use when the person names a material, sheet, edgebanding or price list."
 ---
 
 # Materials and the library
