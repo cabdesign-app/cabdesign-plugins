@@ -10,7 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | --- | --- |
 | `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
 | `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
-| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_add` |
+| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_change` |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_opening` | `find_tools` with `designer_add_opening`, then `run_add` |

@@ -21,6 +21,11 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.3
+
+- **The delete tool is marked destructive.** `designer_delete_room_object` now tells your AI app it removes something, so apps that confirm destructive tools ask first. The deletion can still be undone with `cabdesign_undo_change`.
+- **The wall hints are fixed.** The connector's wall wording now says which wall tools take a wall, and its ask-first card names boards. The tool list is still 267 tools.
+
 ## What is new in 0.4.2
 
 - **The working quote has verbs.** Your AI can read the open quote on the Quotes page (`quotes_get_open_quote`), explain any figure in it (`quotes_explain_figure`), try a change on a copy first (`quotes_what_if`), and change it (`quotes_change_quote`). It reads and changes Pricing Setup the same way (`quotes_get_pricing_setup`, `quotes_change_pricing_setup`).

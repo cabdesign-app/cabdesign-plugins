@@ -15,7 +15,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_shelf_update_version` | `find_tools` with `designer_shelf_update_version`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
-| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_add` |
+| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_change` |
 
 ## Tools
 
