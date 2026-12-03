@@ -45,7 +45,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 ## House rules
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
-- **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
+- **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
 - **Read it back.** Before the next change, check what the answer shows against what was asked: its `result` (the design or job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
@@ -340,7 +340,7 @@ For a change to cabinets that are already there, or a corner cabinet: a size, a 
    - **A new upper or top box over a cabinet**: `designer_add_cabinet` with `above_cabinet_id`, no `wall_id`, and its own sizes.
    - **A corner cabinet**: `designer_add_corner_cabinet`, `type` `cornerBase` (on the floor) or `cornerWall` (an upper), `corner_type` `blind` (the default), `diagonal` or `diagonalClipped`, and `wall_id`, the wall that STARTS at that corner (the corner is where it meets the wall before it). The first wall has no corner at its start, and the room needs two walls that meet. It is anchored to its corner, so add it before the other cabinets of the two runs it joins. It takes no size: set its sizes once it is there. Its blind panel width, door side or lazy susan: `edit-cabinet`.
    - **A cabinet on every empty wall**, to start a room fast: `designer_add_cabinet_to_each_wall` with `type` `base`, `wall`, `tall` or `shelving`. A wall that already has a cabinet is left alone. It takes no size: set each one's sizes once they are there.
-   - **Take one out**: `designer_delete_cabinet`, only for a cabinet the person named. Say its `displayName` and ask once before you send it, so they know which box the call removes.
+   - **Take one out**: `designer_delete_cabinet`, only for a cabinet the person named. Send it, and say its `displayName` in the same reply, so they know which box the call removes.
 3. **Make it.** One change by its own tool; several as one `cabdesign_run_steps` job, as step 5 says. A corner cabinet goes before the runs it joins. A refusal comes back in CabDesign's own words (`failed`, and nothing was written): say the reason in plain words and offer one change that fits.
 4. **Read it back.** Check the answer's `result` (one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`.
 
@@ -361,7 +361,7 @@ For an island on its own: add one, size it, move it, turn it, rename it or take 
    - **Move**: `designer_move_island` takes where its middle goes, not a distance. To move it by a distance, add the distance to the read's `x_mm` (to the right on the floor plan) or `y_mm` (down the page) and send both numbers. A move toward a wall or a window: ask which way that is on the floor plan, unless the person said.
    - **Turn**: `designer_rotate_island` takes the angle it ends at, not the turn. To turn it by an amount, add the amount to `rot_deg` (past 359, take 360 off). A quarter turn is 90.
    - **Rename**: `designer_rename_island` with the name the person gave.
-   - **Take out**: `designer_delete_island`. Every cabinet on both of its sides goes with it and leaves the cut list, so say how many in the same reply (the `sides` counts). If they want to keep those cabinets, do not send it. Asking to take the island out, with one island and no word about keeping its cabinets, is the go-ahead: send it in that turn, then say how many cabinets went with it and that Undo puts them back. This is the house rule Name what goes first, kept in the reply that makes the change: CabDesign acts at once and has no Yes step, so never ask "shall I take it out?" first and never wait for a go-ahead; name the cabinets that went in the same reply.
+   - **Take out**: `designer_delete_island`. Every cabinet on both of its sides goes with it and leaves the cut list, so say how many in the same reply (the `sides` counts). If they want to keep those cabinets, do not send it. Asking to take the island out, with one island and no word about keeping its cabinets, is the go-ahead: send it in that turn, then say how many cabinets went with it and that Undo puts them back. This is the house rule Name what went, kept in the reply that makes the change: CabDesign acts at once and has no Yes step, so never ask "shall I take it out?" first and never wait for a go-ahead; name the cabinets that went in the same reply.
 3. **Make it.** Changes to an island that is already there go out together in one reply. A new island goes alone first: its answer shows the new island, the one the first read did not have. Then make its size, place, turn and name together. Together is one `cabdesign_run_steps` job (two sizes of a new island, or a size and a name, are two changes of one page).
 4. **Check the walkway.** After a move, a turn or a bigger size, ask the person to check the space around the island on the Designer's floor plan. No tool here measures it.
 5. **Read it back.** When the changes read `applied`, check the answer's `result` (one `designer_get_design_state` read when it has none) and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
@@ -551,7 +551,7 @@ When the read shows `sketchQuestions`, a sketch the person uploaded in CabDesign
 
 # Show the design (reference of the `design-room` skill)
 
-Formerly the `designer-show` skill; its command /designer-show is now /design-room. When to read this file: Change what the CabDesign Designer shows: point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call. Use when the person invokes /designer-show, asks to see a view, to change the floor or door colors in 3D, to add a dimension or measurement to an elevation, to move a dimension row or to take one off. Cabinet Colors, the grid size and the dimension line style have no tool yet: this skill sends the person to the Designer's Show menu for them.
+Formerly the `designer-show` skill; its command /designer-show is now /design-room. When to read this file: Change what the CabDesign Designer shows: point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call. Use when the person invokes /designer-show, asks to see a view, to change the floor or door colors in 3D, to add a dimension or measurement to an elevation, to move a dimension row or to take one off. Cabinet Colors, the grid size and the dimension line style are each set by their own call; the other switches of the Show menu stay on the person's screen.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -565,6 +565,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_move_dimension` | `find_tools` with `designer_move_dimension`, then `run_add` |
 | `designer_remove_dimension` | `find_tools` with `designer_remove_dimension`, then `run_change` |
+| `designer_set_cabinet_colors` | `find_tools` with `designer_set_cabinet_colors`, then `run_add` |
+| `designer_set_plan_grid` | `find_tools` with `designer_set_plan_grid`, then `run_add` |
+| `designer_set_dimension_style` | `find_tools` with `designer_set_dimension_style`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
@@ -578,6 +581,7 @@ Call only these CabDesign tools:
 - The view: no tool; it is the person's own screen (step 2)
 - The room's look in 3D: `designer_set_room_look`
 - Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`
+- The plan's colors, the grid and the dimension line style: `designer_set_cabinet_colors`, `designer_set_plan_grid`, `designer_set_dimension_style`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
@@ -614,6 +618,15 @@ If it answers that the project has more than one room, it names the rooms (each 
 - **Move a row:** `designer_move_dimension` moves a row of measurements, as dragging it does; no number changes. `row` is `lower` (the base cabinets' row), `upper` (the uppers' row), `wall` (the wall length line), or `redLower` and `redUpper` (the base cabinets' and the uppers' Gaps and joins rows in the all walls view). `offset_mm` is how far below its own place the row is drawn; a minus number draws it above. `reset` `true` puts it back in its own place. Give one of the two, never both. A row goes at most 1500 mm either way, and the answer's note says when it was held at that limit.
 - **Take one off:** `designer_remove_dimension` with `wall_id` and the measurement's `number`. Use a number only from a wall's `measurements` in the read or from the note of the change that added it ("Added measurement 2 to the elevation of ..."). A read from outside CabDesign does not list the measurements on a wall yet, so without that note never guess a number: tell the person to take it off on that wall's Elevation in CabDesign, with the circled x beside the measurement. The other measurements keep their numbers, and `cabdesign_undo_change` brings a removed one back.
 
+### 4b. The plan's colors, the grid and the dimension lines
+
+Each of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.
+
+- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `""` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.
+- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.
+- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `""` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.
+- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6").
+
 ### 5. Make it, then read the answer
 
 Make the change. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
@@ -622,11 +635,11 @@ The answer says `applied` (say what the step's note says in one sentence; for a 
 
 ## What has no tool yet
 
-No tool does these from outside CabDesign yet. Say so in one sentence and send the person to the place. Never send another tool in its place: a material is not a color on the plan, and the Room Look is not the cabinets.
+The first three below are set by their own tool (step 4b). For the others no tool does it from outside CabDesign yet: say so in one sentence and send the person to the place. Never send another tool in its place: a material is not a color on the plan, and the Room Look is not the cabinets.
 
-- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project): the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors.
-- **The floor plan grid's size:** the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit).
-- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight Thin, Normal or Thick, and the color): the Show menu, Dimension line style.
+- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project) are set with `designer_set_cabinet_colors`; their menu is the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors.
+- **The floor plan grid's size** is set with `designer_set_plan_grid`; its menu is the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit).
+- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight, and the color) is set with `designer_set_dimension_style`; its menu is the Show menu, Dimension line style.
 - **Every other switch of the Show menu** (showing the uppers or the grid on the floor plan, how much of the measurements to show): the same menu.
 - **A picture of the view:** no tool draws one from here; the person looks at it in the Designer.
 
@@ -737,7 +750,7 @@ On a job of one room, a rename or delete has nothing to work on. Send nothing. S
 - **Add a room** ("add a pantry"): `designer_add_room` with `name` in the person's words. It starts empty, as the Rooms list's + Add room does. Send `copy_current` true only when they ask for a copy of the room they have ("copy this room", "same layout", "try another layout").
 - **Work in another room** ("switch to the laundry"): no call is needed. Read that room with `designer_get_design_state` and its `room_id`, and give that `room_id` with each change for it.
 - **Rename a room**: `designer_rename_room` with `name` (its name now) and `new_name`.
-- **Delete a room**: `designer_delete_room` with `name`. Name the room and say its walls and cabinets go with it, and ask once before you send it, unless the person already named it. `cabdesign_undo_change` puts them back until the work is edited.
+- **Delete a room**: `designer_delete_room` with `name`. Send it, and in the same reply name the room and say its walls and cabinets went with it. `cabdesign_undo_change` puts them back until the work is edited.
 - **Rename the project, and so the room of a job of one room**: `designer_rename_project` with `name`, the project's new name. The room of a job of one room is named by the project, so its name follows.
 
 Changes that do not depend on each other go as one `cabdesign_run_steps` job with a new `idempotency_key`. One that does waits for the one before it to read `applied`: on a job of one room, renaming the first room ("call the first one Kitchen") waits for the added room, because the first room is "Main room" only from then.
@@ -766,7 +779,7 @@ One sentence: the job's rooms by name. Offer one next job: in a job of one room,
 
 # Room items (reference of the `design-room` skill)
 
-Formerly the `room-items` skill; its command /room-items is now /design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool yet: this skill sends the person to Room Items on the Designer for them. For walls and cabinets use design-room.
+Formerly the `room-items` skill; its command /room-items is now /design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool to add, move, turn, resize or lock them yet: this skill sends the person to Room Items on the Designer for those, and takes one off with `designer_delete_room_object`. For walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md.
 
@@ -774,6 +787,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
+| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_add` |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_opening` | `find_tools` with `designer_add_opening`, then `run_add` |
@@ -793,6 +807,7 @@ Call only these CabDesign tools:
 - Windows and doors: `designer_add_opening`, `designer_update_opening`, `designer_delete_opening`
 - Appliances: `designer_add_appliance`
 - Sinks and faucets: `designer_set_sink_base`
+- Taking a column, post or decorative item off: `designer_delete_room_object`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
@@ -834,7 +849,7 @@ The house rules in SKILL.md apply.
 
 Say it plainly, name the place in CabDesign, and never stand in for the item with something else (a custom appliance, a filler or a doorway), because each of those is a different thing on the drawings and the lists.
 
-- **A column, a post or a decorative item** (Plant, Rug, Table And Chairs, Stool, Wall Picture, Person For Scale): no tool adds, moves, turns, resizes, locks or removes one from here yet. Say: "I can't add a column from here yet. In CabDesign, open the Designer, open Room Items (under Designer in the left menu), and click Column under Columns And Posts for that wall (the panel asks which wall when none is picked). Type its real size and its place (From The Wall Start) in its panel on the right, then press Lock Size." A column or a post holds its width floor to ceiling, so the cabinets beside it fit to it. A decorative item is For Looks Only: it never changes a cabinet, a cut or a price. Turn It and Remove are in the same panel.
+- **A column, a post or a decorative item** (Plant, Rug, Table And Chairs, Stool, Wall Picture, Person For Scale): no tool adds, moves, turns, resizes or locks one from here yet; `designer_delete_room_object` takes one off. Say: "I can't add a column from here yet. In CabDesign, open the Designer, open Room Items (under Designer in the left menu), and click Column under Columns And Posts for that wall (the panel asks which wall when none is picked). Type its real size and its place (From The Wall Start) in its panel on the right, then press Lock Size." A column or a post holds its width floor to ceiling, so the cabinets beside it fit to it. A decorative item is For Looks Only: it never changes a cabinet, a cut or a price. Turn It is in the same panel. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists.
 - What is already there can still be read: `designer_get_design_state` lists columns, posts and decorative items under `roomObjects`, each with its kind, wall, place and size. Read them before planning cabinets on that wall.
 - **A placed appliance** is resized, moved, removed or changed to another kind on the Designer: select it and use its panel (its Appliance type for the kind).
 - **A sink or a faucet** is resized or moved on the Designer, from the cabinet's own panel (its Sink and faucet section).

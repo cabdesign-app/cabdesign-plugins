@@ -112,7 +112,7 @@ Make the change and say what the answer says was set, in the person's unit.
 Make this job's boards, edgebanding and countertop the same as another project's: `designer_copy_project_materials` copies them onto this project, each role's old board to the new one. It copies only what the job is made of. Heights, construction and the rest of Project Setup are the `get-started` skill (references/setup-from-earlier.md).
 
 1. Name both projects. The source is the project the person named, by its title as `list_projects` and `get_project` list it (a design's projects come from `get_project`). The target is the project open in CabDesign unless the person names another one. Two rows that could fit, or none: ask which, naming the real ones.
-2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in your reply and ask once before you send it, unless the person already named both projects and asked for the copy.
+2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in the same reply that makes the copy.
 3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` for this design. Leave `target_design_id` and `target_title` out for the project open now; give one only when the person named a different target.
 4. Say what the answer says was copied, in the person's unit. A board this shop's library does not have, and a role the source sets no board for, are not copied: name each one. For a board the library lacks, offer "Job: a board the library does not have" (below), and put it on the job once it is there.
 5. Check the answer's `result`, or read the job once with `designer_get_design_state`, and say which board each role follows now.
@@ -124,7 +124,7 @@ For a board this job needs.
 1. Call `designer_find_material` first. When the project or the library has it, use it ("Job: the job's boards"). When it is there with a wrong fact (its name, thickness, core, faces or code), correct it with `designer_update_material`: a second add makes a second row.
 2. Read how the person names their boards of that kind (the names `designer_find_material` and `materials_get_materials_state` return), then call `designer_add_material` with:
    - `name` in their style, and `type` sheet or hardwood.
-   - `thickness_mm`, the board's own real thickness from the person or the maker, never the thickness of another board in the job. `thickness_nominal` only when it is called another size (an 18 mm board called 3/4").
+   - `thickness_mm`, the board's own real thickness from the person or the maker, never the thickness of another board in the job. `thickness_nominal` only when it is called another size (an 18 mm board called 3/4"). A board the person says is 18 mm thick is `thickness_mm` 18; `thickness_printed` is for the sizes a maker prints on one board (3/4 and 19), never a replacement for the real thickness the person gave.
    - The maker's or product code in `sku`, never in the name.
    - `finish_sides`, `core_type`, the sheet size and every other fact only when the person or the maker's page gave it. A price only when the person gave it.
    - `color` (#rrggbb) only when you know it. With no color and no picture, the board shows as oak tan until its color is set on the Materials page: say so.

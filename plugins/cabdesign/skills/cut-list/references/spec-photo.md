@@ -100,7 +100,7 @@ In the reply, put each front on one line (its name, its width by its length as w
 
 Say from the answer how many fronts were added to which cut list. A change that failed wrote nothing and says why: pass that on.
 
-The new fronts have no board and no edgebanding yet, and the sheets are not laid out again on their own. Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.
+The new fronts have no board and no edgebanding yet, and the sheets are not laid out again on their own. In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.
 
 ## Not done from here yet
 

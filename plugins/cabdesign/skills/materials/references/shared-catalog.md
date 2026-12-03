@@ -115,6 +115,7 @@ No tool does these yet. Say so in one sentence, and name the place in CabDesign 
 3. **Read it.** `catalog_get_catalog_product` with the match's `product_id` and `version_no`. Check `availability`. Say the product in a few short lines in the person's unit (name, maker, code, the facts that matter to them) and the maker page they were read from. No price.
 4. **Make the copy.** `catalog_add_catalog_product` with that `product_id`, `version_no` and `kind`. Say it is in their Materials Library (or Hardware Library), and that the copy comes with no price. A price the person already gave is not sent with it: set it after the copy is made (step 5).
 5. **Say what the answer says.** Say the outcome by its `status` (the table above). Then offer their own price as the next change: on a board or edgebanding, the set-materials job; on a hardware part, `hardware_update_hardware` with the `library_id` from the answer as its hardware_id, and `unit_price`, the person's own price for one piece. Never a price they did not give.
+   When you then set the person's own price, the final reply still says the copy came with no price and that the price is the person's own, set on it as its own change.
 
 ## Job: offer a product to the catalog
 

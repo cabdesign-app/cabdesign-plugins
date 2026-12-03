@@ -56,7 +56,7 @@ The house rules in SKILL.md apply.
 
 - `stack_add_wall` adds an empty wall with the `name` given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`.
 - `stack_rename_wall` renames the wall named by `wall_id`. A name moves and resizes nothing.
-- `stack_delete_wall` deletes the wall named by `wall_id` and every cabinet and upper on it the moment you call it, so name the wall, say its cabinets and uppers go with it and ask once first; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
+- `stack_delete_wall` deletes the wall named by `wall_id` and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
 
 ### What is on the wall
 
@@ -131,7 +131,7 @@ Each is made in the same call and answers `applied` with each step's `note`. Say
 - A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:
   - a new wall's width needs the new wall's `wall_id`;
   - a new thing's place, sizes and type need its `id`, which the next read gives once it is added;
-- Deleting a wall: only the wall the person named, and before you send it say what goes with it (every cabinet and upper on it) and ask once. Removing something from a wall: name it by its kind and place, and ask once unless they named it.
+- Deleting a wall: only the wall the person named; send it, and in the same reply say what went with it (every cabinet and upper on it). Removing something from a wall: name it by its kind and place in the same reply.
 - A call that fails comes back `failed` with `error.message`: nothing was written. Say the reason in plain words and offer one fix.
 
 ### 6. Read it back

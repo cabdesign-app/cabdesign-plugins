@@ -35,7 +35,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 ## House rules
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
-- **Name what goes first.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it: name what goes and ask once, unless the person already named it.
+- **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
 - **Read it back.** Before the next change, check what the answer shows against what was asked: its `result` (the design or job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which Version history in CabDesign restores.
@@ -141,7 +141,7 @@ Find the StackDesign job with `list_projects` and confirm which one. Call `stack
 Call `stack_search_catalog` with `query`, the distinctive part of the person's words (the tool name, model, Festool order number or brand: "DF 700", not "my Domino case"), and `footprint` (`S`, `M`, `L` or `XXL`) only when they gave a size. Leave `limit` out unless you need more than 15. The answer's `matches` each give `code`, `model_name`, `footprint`, `height_mm`, `brand` and `is_tool`; `total_in_catalog` is how many boxes the catalog holds.
 
 - **One match**: use its `code`, and say its `model_name` back so the person can see it is the box they meant.
-- **Several**: ask which, naming up to five by `model_name`, footprint and height in the job's `unit` ("the DF 700 EQ-Plus case, M, 437 mm, or an assortment"). Never pick one yourself.
+- **Several**: ask which, naming up to five by `model_name`, footprint and height in the job's `unit` ("the DF 700 EQ-Plus case, M, 437 mm, or an assortment"). Say more than one case fits and that nothing was changed yet. Never pick one yourself.
 - **None**: try once with fewer words. When it still finds nothing, say the catalog has no such box, and never guess a code: StackDesign counts only the boxes in its catalog, so it cannot be added anywhere in StackDesign yet. Offer to ask for the box's catalog code if the person has it.
 - **A match is not what the shop owns.** Owned counts come from `stack_get_stack_state`'s `owned_systainers`; a box that is not listed there is owned 0 until a count is set.
 
@@ -156,7 +156,7 @@ Each change is made in the person's account in the same call, on the server, whe
 - **Let StackDesign fill cabinets with what the shop owns**: `stack_place_systainers`, with `band` `upper` for the uppers (left out, it fills the lowers). The arrangement is StackDesign's; report what it did from the read afterwards.
 - **A copy of a cabinet**: `stack_duplicate_cabinet` with `cabinet_id`. The copy lands beside it, named "<name> copy". It carries the same Systainers only when the shop has enough free copies of every box in it; otherwise it starts empty and the answer names the boxes that ran short. Say which it will be before you send it.
 - **A new name**: `stack_rename_cabinet` with `cabinet_id` and `label`; an empty `label` puts back its automatic name (Lower 1, Upper 2). A name moves, resizes and refills nothing.
-- **Delete a cabinet** and everything in it: `stack_remove_cabinet` with `cabinet_id`. Name the cabinet and how many boxes are in it and ask once before you send it; `cabdesign_undo_change` puts it back.
+- **Delete a cabinet** and everything in it: `stack_remove_cabinet` with `cabinet_id`. Delete it, and in the same reply name the cabinet and how many boxes are in it; `cabdesign_undo_change` puts it back.
 
 Say what was made, from the answer, then check its `result`, the job as it stands after the change; only when `result` is null, call `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key.
 
@@ -429,7 +429,7 @@ The house rules in SKILL.md apply.
 
 - `stack_add_wall` adds an empty wall with the `name` given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`.
 - `stack_rename_wall` renames the wall named by `wall_id`. A name moves and resizes nothing.
-- `stack_delete_wall` deletes the wall named by `wall_id` and every cabinet and upper on it the moment you call it, so name the wall, say its cabinets and uppers go with it and ask once first; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
+- `stack_delete_wall` deletes the wall named by `wall_id` and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
 
 ### What is on the wall
 
@@ -504,7 +504,7 @@ Each is made in the same call and answers `applied` with each step's `note`. Say
 - A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:
   - a new wall's width needs the new wall's `wall_id`;
   - a new thing's place, sizes and type need its `id`, which the next read gives once it is added;
-- Deleting a wall: only the wall the person named, and before you send it say what goes with it (every cabinet and upper on it) and ask once. Removing something from a wall: name it by its kind and place, and ask once unless they named it.
+- Deleting a wall: only the wall the person named; send it, and in the same reply say what went with it (every cabinet and upper on it). Removing something from a wall: name it by its kind and place in the same reply.
 - A call that fails comes back `failed` with `error.message`: nothing was written. Say the reason in plain words and offer one fix.
 
 ### 6. Read it back

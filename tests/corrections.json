@@ -11,7 +11,7 @@
       "old": "cut-list-parts",
       "why": "cutlist_add_stock and cutlist_add_banding are served",
       "was": "  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and send them to the Shop Edgebanding tab to add it from their library first.\n- **A delete** takes the whole row, every copy of it. To take off one copy, lower `qty` with `cutlist_edit_part` instead. It cannot be undone from here, so name the part (label, cabinet, size and how many) in your reply. A deleted part can be added again with `cutlist_add_part`.\n- **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it asks the person, and refuses one the project does not have, naming it; nothing is sent then.",
-      "now": "  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and offer `cutlist_add_banding` with `id` and `library_material_id` from the `library_banding` rows of `cutlist_get_stock`, as its own change. Set the edgebanding after that is made.\n- **A delete** takes the whole row, every copy of it. To take off one copy, lower `qty` with `cutlist_edit_part` instead. It happens the moment you call it, so name the part (label, cabinet, size and how many) and ask once before sending it, unless the person already named it. `cabdesign_undo_change` puts it back, or it can be added again with `cutlist_add_part`.\n- **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it changes anything, and refuses one the project does not have, naming it; nothing is changed then."
+      "now": "  - The board is `cutlist_assign_material`, never this. An edgebanding the person names that is not among the `banding` rows is not in Shop Edgebanding yet: say so and offer `cutlist_add_banding` with `id` and `library_material_id` from the `library_banding` rows of `cutlist_get_stock`, as its own change. Set the edgebanding after that is made.\n- **A delete** takes the whole row, every copy of it. To take off one copy, lower `qty` with `cutlist_edit_part` instead. It happens the moment you call it, with no Yes step, so name the part (label, cabinet, size and how many) in the same reply. `cabdesign_undo_change` puts it back, or it can be added again with `cutlist_add_part`.\n- **A group (`group_id`).** One of the `assign_scopes` `group_id` values `cutlist_get_cutlist_state` lists right now, picked by its `label` (every part, every door, every cabinet side, the parts of one cabinet). Never type a group id of your own. CabDesign checks the group before it changes anything, and refuses one the project does not have, naming it; nothing is changed then."
     },
     {
       "old": "cut-list-parts",
@@ -923,7 +923,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "in the same reply, so they know which box their Yes",
-      "now": "and ask once before you send it, so they know which box the call"
+      "now": "in the same reply, so they know which box the call"
     },
     {
       "old": "design-room",
@@ -1193,7 +1193,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "In the same reply, say that their Yes takes out that room's walls and cabinets for good.",
-      "now": "Name the room and say its walls and cabinets go with it, and ask once before you send it, unless the person already named it. `cabdesign_undo_change` puts them back until the work is edited."
+      "now": "Send it, and in the same reply name the room and say its walls and cabinets went with it. `cabdesign_undo_change` puts them back until the work is edited."
     },
     {
       "old": "job-rooms",
@@ -1559,7 +1559,7 @@
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "it: the lower and upper cabinets counted together.",
-      "now": "it (the lower and upper cabinets counted together) and ask once before sending it."
+      "now": "it (the lower and upper cabinets counted together)."
     },
     {
       "old": "manage-projects",
@@ -1967,7 +1967,7 @@
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request per part, naming the part with its maker and SKU in your reply.",
-      "now": "change per part. Name the part with its maker and SKU and ask once before sending, unless the person already named it."
+      "now": "change per part. Send it, and name the part with its maker and SKU in the same reply."
     },
     {
       "old": "hardware-library",
@@ -2225,7 +2225,7 @@
       "old": "manage-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When the person named the material, send it without asking first: their Yes in CabDesign is the check.",
-      "now": "A copy or a file is made as soon as the person has named it. A delete is made the moment you call it, so name what it removes and ask once before you send it, unless the person already named it."
+      "now": "A copy or a file is made as soon as the person has named it. A delete is made the moment you call it, with no Yes step: send it, and name what it removed in the same reply."
     },
     {
       "old": "manage-library",
@@ -2243,7 +2243,7 @@
       "old": "manage-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Yes clears the picture from every material that uses it. In the same reply, say the picture cannot be brought back and that those materials will draw in their own color.",
-      "now": "call clears the picture from every material that uses it. Before you send it, say the picture cannot be brought back, that those materials will draw in their own color and that the material itself stays in the library, and ask once."
+      "now": "call clears the picture from every material that uses it. Send it, and say in the same reply that the picture cannot be brought back, that those materials now draw in their own color and that the material itself stays in the library."
     },
     {
       "old": "manage-library",
@@ -2573,13 +2573,13 @@
       "old": "sheet-stock",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "in your reply: it cannot be undone from here.",
-      "now": "and ask once before you send it, unless the person already named it."
+      "now": "in the same reply, with no Yes step."
     },
     {
       "old": "sheet-stock",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "edgebanding in your reply, and say every part in every cut list project that uses it falls back to no edgebanding, and that it cannot be undone from here.",
-      "now": "edgebanding, say every part in every cut list project that uses it falls back to no edgebanding, and ask once before you send it, unless the person already named it."
+      "now": "edgebanding and say every part in every cut list project that uses it falls back to no edgebanding."
     },
     {
       "old": "sheet-stock",
@@ -2867,7 +2867,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "it; it cannot be undone from here.",
-      "now": "it and ask once before you send it; `cabdesign_undo_change` puts it back."
+      "now": "it; `cabdesign_undo_change` puts it back."
     },
     {
       "old": "stack-cabinet",
@@ -3191,7 +3191,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "on screen and every cabinet and upper on it, for good: it cannot be undone. The other walls keep theirs. The read does not say which wall a cabinet stands on; the answer's `preview` names what goes, so pass it on.",
-      "now": "named by `wall_id` and every cabinet and upper on it the moment you call it, so name the wall, say its cabinets and uppers go with it and ask once first; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went."
+      "now": "named by `wall_id` and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note` of what went."
     },
     {
       "old": "stack-walls-setup",
@@ -3293,7 +3293,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "in the same reply say what goes with it (the `preview`) and that it cannot be undone. Removing something from a wall: name it by its kind and place.",
-      "now": "before you send it say what goes with it (every cabinet and upper on it) and ask once. Removing something from a wall: name it by its kind and place, and ask once unless they named it."
+      "now": "in the same reply say what went with it (every cabinet and upper on it). Removing something from a wall: name it by its kind and place in the same reply."
     },
     {
       "old": "stack-walls-setup",
@@ -3426,6 +3426,90 @@
       "why": "CabDesign card P4530 phase 2c (lane p4530-quotes-tools, merge 850c77f3f1): the same two reads answer a request for the customer quote or the estimate's lines",
       "was": "If they ask for the customer quote, or the estimate's lines on the Outputs page, send them to the project's Outputs page in CabDesign.",
       "now": "If they ask for the customer quote, or the estimate's lines on the Outputs page, read them with `outputs_get_quote` or `outputs_get_job_estimate` (step 4)."
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "Cabinet Colors, the grid size and the dimension line style have no tool yet: this skill sends the person to the Designer's Show menu for them.",
+      "now": "Cabinet Colors, the grid size and the dimension line style are each set by their own call; the other switches of the Show menu stay on the person's screen."
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "- Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`",
+      "now": "- Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`\n- The plan's colors, the grid and the dimension line style: `designer_set_cabinet_colors`, `designer_set_plan_grid`, `designer_set_dimension_style`"
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "### 5. Make it, then read the answer",
+      "now": "### 4b. The plan's colors, the grid and the dimension lines\n\nEach of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.\n\n- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `\"\"` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.\n- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.\n- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `\"\"` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.\n- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6\").\n\n### 5. Make it, then read the answer"
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "No tool does these from outside CabDesign yet. Say so in one sentence and send the person to the place.",
+      "now": "The first three below are set by their own tool (step 4b). For the others no tool does it from outside CabDesign yet: say so in one sentence and send the person to the place."
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project): the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors.",
+      "now": "- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project) are set with `designer_set_cabinet_colors`; their menu is the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors."
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "- **The floor plan grid's size:** the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit).",
+      "now": "- **The floor plan grid's size** is set with `designer_set_plan_grid`; its menu is the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit)."
+    },
+    {
+      "old": "designer-show",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight Thin, Normal or Thick, and the color): the Show menu, Dimension line style.",
+      "now": "- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight, and the color) is set with `designer_set_dimension_style`; its menu is the Show menu, Dimension line style."
+    },
+    {
+      "old": "room-items",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "have no tool yet: this skill sends the person to Room Items on the Designer for them.",
+      "now": "have no tool to add, move, turn, resize or lock them yet: this skill sends the person to Room Items on the Designer for those, and takes one off with `designer_delete_room_object`."
+    },
+    {
+      "old": "room-items",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "no tool adds, moves, turns, resizes, locks or removes one from here yet.",
+      "now": "no tool adds, moves, turns, resizes or locks one from here yet; `designer_delete_room_object` takes one off."
+    },
+    {
+      "old": "room-items",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "Turn It and Remove are in the same panel.",
+      "now": "Turn It is in the same panel. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists."
+    },
+    {
+      "old": "room-items",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "- Sinks and faucets: `designer_set_sink_base`",
+      "now": "- Sinks and faucets: `designer_set_sink_base`\n- Taking a column, post or decorative item off: `designer_delete_room_object`"
+    },
+    {
+      "old": "spec-photo",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.",
+      "now": "In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`."
+    },
+    {
+      "old": "stack-cabinet",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "Never pick one yourself.",
+      "now": "Say more than one case fits and that nothing was changed yet. Never pick one yourself."
+    },
+    {
+      "old": "set-materials",
+      "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
+      "was": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\").",
+      "now": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\"). A board the person says is 18 mm thick is `thickness_mm` 18; `thickness_printed` is for the sizes a maker prints on one board (3/4 and 19), never a replacement for the real thickness the person gave."
     }
   ]
 }

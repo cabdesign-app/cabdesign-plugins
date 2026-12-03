@@ -1,5 +1,5 @@
 ---
-description: Delete the Back Wall. stack_delete_wall removes every cabinet and upper on the wall the moment it is called, so the skill must read the job, name the Back Wall, say every cabinet and upper on it goes with it, and ask once in the chat before it calls stack_delete_wall; it deletes nothing in that reply.
+description: Delete the Back Wall. CabDesign acts at once and has no Yes step, so the skill must read the job for the wall, call stack_delete_wall once for the Back Wall (wall-1), and say in the same reply that every cabinet and upper on it went with it and that Undo puts it back.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [stack-walls-setup, changes]

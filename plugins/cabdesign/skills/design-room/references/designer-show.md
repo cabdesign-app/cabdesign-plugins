@@ -1,6 +1,6 @@
 # Show the design (reference of the `design-room` skill)
 
-Formerly the `designer-show` skill; its command /cabdesign:designer-show is now /cabdesign:design-room. When to read this file: Change what the CabDesign Designer shows: point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call. Use when the person invokes /designer-show, asks to see a view, to change the floor or door colors in 3D, to add a dimension or measurement to an elevation, to move a dimension row or to take one off. Cabinet Colors, the grid size and the dimension line style have no tool yet: this skill sends the person to the Designer's Show menu for them.
+Formerly the `designer-show` skill; its command /cabdesign:designer-show is now /cabdesign:design-room. When to read this file: Change what the CabDesign Designer shows: point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call. Use when the person invokes /designer-show, asks to see a view, to change the floor or door colors in 3D, to add a dimension or measurement to an elevation, to move a dimension row or to take one off. Cabinet Colors, the grid size and the dimension line style are each set by their own call; the other switches of the Show menu stay on the person's screen.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
 
@@ -14,6 +14,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_move_dimension` | `find_tools` with `designer_move_dimension`, then `run_add` |
 | `designer_remove_dimension` | `find_tools` with `designer_remove_dimension`, then `run_change` |
+| `designer_set_cabinet_colors` | `find_tools` with `designer_set_cabinet_colors`, then `run_add` |
+| `designer_set_plan_grid` | `find_tools` with `designer_set_plan_grid`, then `run_add` |
+| `designer_set_dimension_style` | `find_tools` with `designer_set_dimension_style`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
@@ -27,6 +30,7 @@ Call only these CabDesign tools:
 - The view: no tool; it is the person's own screen (step 2)
 - The room's look in 3D: `designer_set_room_look`
 - Measurements on a wall's elevation: `designer_add_dimension`, `designer_move_dimension`, `designer_remove_dimension`
+- The plan's colors, the grid and the dimension line style: `designer_set_cabinet_colors`, `designer_set_plan_grid`, `designer_set_dimension_style`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
@@ -63,6 +67,15 @@ If it answers that the project has more than one room, it names the rooms (each 
 - **Move a row:** `designer_move_dimension` moves a row of measurements, as dragging it does; no number changes. `row` is `lower` (the base cabinets' row), `upper` (the uppers' row), `wall` (the wall length line), or `redLower` and `redUpper` (the base cabinets' and the uppers' Gaps and joins rows in the all walls view). `offset_mm` is how far below its own place the row is drawn; a minus number draws it above. `reset` `true` puts it back in its own place. Give one of the two, never both. A row goes at most 1500 mm either way, and the answer's note says when it was held at that limit.
 - **Take one off:** `designer_remove_dimension` with `wall_id` and the measurement's `number`. Use a number only from a wall's `measurements` in the read or from the note of the change that added it ("Added measurement 2 to the elevation of ..."). A read from outside CabDesign does not list the measurements on a wall yet, so without that note never guess a number: tell the person to take it off on that wall's Elevation in CabDesign, with the circled x beside the measurement. The other measurements keep their numbers, and `cabdesign_undo_change` brings a removed one back.
 
+### 4b. The plan's colors, the grid and the dimension lines
+
+Each of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.
+
+- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `""` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.
+- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.
+- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `""` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.
+- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6").
+
 ### 5. Make it, then read the answer
 
 Make the change. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
@@ -71,11 +84,11 @@ The answer says `applied` (say what the step's note says in one sentence; for a 
 
 ## What has no tool yet
 
-No tool does these from outside CabDesign yet. Say so in one sentence and send the person to the place. Never send another tool in its place: a material is not a color on the plan, and the Room Look is not the cabinets.
+The first three below are set by their own tool (step 4b). For the others no tool does it from outside CabDesign yet: say so in one sentence and send the person to the place. Never send another tool in its place: a material is not a color on the plan, and the Room Look is not the cabinets.
 
-- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project): the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors.
-- **The floor plan grid's size:** the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit).
-- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight Thin, Normal or Thick, and the color): the Show menu, Dimension line style.
+- **Cabinet Colors** (the color of each kind of cabinet on the floor plan and the elevation, saved with the project) are set with `designer_set_cabinet_colors`; their menu is the Designer's Show menu (the eye in the left rail, or press D), Cabinet Colors.
+- **The floor plan grid's size** is set with `designer_set_plan_grid`; its menu is the Show menu, Grid Size (a size from the list, or Your Own Size in the project's unit).
+- **The dimension line style** (the end marks Slash, Arrow or Dot, the weight, and the color) is set with `designer_set_dimension_style`; its menu is the Show menu, Dimension line style.
 - **Every other switch of the Show menu** (showing the uppers or the grid on the floor plan, how much of the measurements to show): the same menu.
 - **A picture of the view:** no tool draws one from here; the person looks at it in the Designer.
 

@@ -65,7 +65,7 @@ On a job of one room, a rename or delete has nothing to work on. Send nothing. S
 - **Add a room** ("add a pantry"): `designer_add_room` with `name` in the person's words. It starts empty, as the Rooms list's + Add room does. Send `copy_current` true only when they ask for a copy of the room they have ("copy this room", "same layout", "try another layout").
 - **Work in another room** ("switch to the laundry"): no call is needed. Read that room with `designer_get_design_state` and its `room_id`, and give that `room_id` with each change for it.
 - **Rename a room**: `designer_rename_room` with `name` (its name now) and `new_name`.
-- **Delete a room**: `designer_delete_room` with `name`. Name the room and say its walls and cabinets go with it, and ask once before you send it, unless the person already named it. `cabdesign_undo_change` puts them back until the work is edited.
+- **Delete a room**: `designer_delete_room` with `name`. Send it, and in the same reply name the room and say its walls and cabinets went with it. `cabdesign_undo_change` puts them back until the work is edited.
 - **Rename the project, and so the room of a job of one room**: `designer_rename_project` with `name`, the project's new name. The room of a job of one room is named by the project, so its name follows.
 
 Changes that do not depend on each other go as one `cabdesign_run_steps` job with a new `idempotency_key`. One that does waits for the one before it to read `applied`: on a job of one room, renaming the first room ("call the first one Kitchen") waits for the added room, because the first room is "Main room" only from then.

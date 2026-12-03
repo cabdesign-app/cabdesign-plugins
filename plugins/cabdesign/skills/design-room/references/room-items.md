@@ -1,6 +1,6 @@
 # Room items (reference of the `design-room` skill)
 
-Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool yet: this skill sends the person to Room Items on the Designer for them. For walls and cabinets use design-room.
+Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) have no tool to add, move, turn, resize or lock them yet: this skill sends the person to Room Items on the Designer for those, and takes one off with `designer_delete_room_object`. For walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md.
 
@@ -8,6 +8,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 | Tool | How to call it |
 | --- | --- |
+| `designer_delete_room_object` | `find_tools` with `designer_delete_room_object`, then `run_add` |
 | `list_projects` | directly (on your list) |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_opening` | `find_tools` with `designer_add_opening`, then `run_add` |
@@ -27,6 +28,7 @@ Call only these CabDesign tools:
 - Windows and doors: `designer_add_opening`, `designer_update_opening`, `designer_delete_opening`
 - Appliances: `designer_add_appliance`
 - Sinks and faucets: `designer_set_sink_base`
+- Taking a column, post or decorative item off: `designer_delete_room_object`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
@@ -68,7 +70,7 @@ The house rules in SKILL.md apply.
 
 Say it plainly, name the place in CabDesign, and never stand in for the item with something else (a custom appliance, a filler or a doorway), because each of those is a different thing on the drawings and the lists.
 
-- **A column, a post or a decorative item** (Plant, Rug, Table And Chairs, Stool, Wall Picture, Person For Scale): no tool adds, moves, turns, resizes, locks or removes one from here yet. Say: "I can't add a column from here yet. In CabDesign, open the Designer, open Room Items (under Designer in the left menu), and click Column under Columns And Posts for that wall (the panel asks which wall when none is picked). Type its real size and its place (From The Wall Start) in its panel on the right, then press Lock Size." A column or a post holds its width floor to ceiling, so the cabinets beside it fit to it. A decorative item is For Looks Only: it never changes a cabinet, a cut or a price. Turn It and Remove are in the same panel.
+- **A column, a post or a decorative item** (Plant, Rug, Table And Chairs, Stool, Wall Picture, Person For Scale): no tool adds, moves, turns, resizes or locks one from here yet; `designer_delete_room_object` takes one off. Say: "I can't add a column from here yet. In CabDesign, open the Designer, open Room Items (under Designer in the left menu), and click Column under Columns And Posts for that wall (the panel asks which wall when none is picked). Type its real size and its place (From The Wall Start) in its panel on the right, then press Lock Size." A column or a post holds its width floor to ceiling, so the cabinets beside it fit to it. A decorative item is For Looks Only: it never changes a cabinet, a cut or a price. Turn It is in the same panel. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists.
 - What is already there can still be read: `designer_get_design_state` lists columns, posts and decorative items under `roomObjects`, each with its kind, wall, place and size. Read them before planning cabinets on that wall.
 - **A placed appliance** is resized, moved, removed or changed to another kind on the Designer: select it and use its panel (its Appliance type for the kind).
 - **A sink or a faucet** is resized or moved on the Designer, from the cabinet's own panel (its Sink and faucet section).
