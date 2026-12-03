@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 | `materials_build_laminated_panel` | `find_tools` with `materials_build_laminated_panel`, then `run_change` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_find_material` | `find_tools` with `designer_find_material`, then `run_read` |
 
 A laminated panel is one sheet made of three layers: Side A (the face), a core, and Side B (the back). The shop's Laminated Panel Builder in CabDesign builds it from the shop's own library, works out its thickness and its price, and saves it to the library as a sheet. No tool builds the panel from here yet. From here you can get the library ready for the builder, save a panel whose numbers the person already has, and glue boards into a thicker finished end on one cabinet.
 
@@ -105,10 +106,10 @@ The builder is in CabDesign, not StackDesign. After they save, offer to put the 
 
 ### 6. A finished end glued up from layers on one cabinet
 
-1. Call `list_projects` for the design's `id`, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag, and keep its `id`, its `applied_panels` and the `materials` and `library` ids.
+1. Call `list_projects` for the design's `id`, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag, and keep its `id`, its `applied_panels` and the `materials` ids (a library board's id comes from `designer_find_material`).
 2. "Subside panel" means two things in CabDesign: a finished panel on the outside of the box, or the Subside Panel, the hidden inner side under one. When the person's words could mean either, ask which before you send anything.
 3. Call `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 to 4.
-   - The first layer is the face, cut from the job's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `library`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the job's applied panel material first (`set-materials`).
+   - The first layer is the face, cut from the job's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `designer_find_material`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the job's applied panel material first (`set-materials`).
    - `joined` true bands the stack with one strip, so that edgebanding must be wider than the stack: say so in the same reply. `joined` false bands each layer on its own. Give it only as the person said it. `edgebanding_material_id` only when they named an edgebanding; left out, the cabinet's or the job's applied panel edgebanding is used.
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.
    - Each panel you give is set whole: carry over every field it already has in `applied_panels` that the person did not ask to change.

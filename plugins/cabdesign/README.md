@@ -21,6 +21,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.1
+
+- **The design read is slim.** `designer_get_design_state` answers in about 2.4k characters: the shop's library and edgebanding come back as counts, and `designer_find_material` finds those rows with their ids. The materials skill says so.
+- **Plinth setbacks.** `designer_set_project_defaults` now says how the plinth setback (`toeKickRecess` from `toeKickRecessFrom`) and the flush plinth (`toeKickFlush`) are set.
+- **Restoring a version keeps its name, folder and thumbnail.** The tool list is still 261 tools.
+
 ## What is new in 0.4.0
 
 - **Every page of both sites has a skill.** The 10 skills now teach all 261 tools: your projects and their versions (your AI can restore one, with a safety copy of the project kept first and one Undo), your account, the Designer (walls, cabinets, your own catalog, named cabinets, floating shelves, plan colors, guide lines, the Problems list, drawing sheets), the shop's styles, material sets, hardware sets, connections and joinery types, your materials and hardware libraries, finish colors, the cut list, StackDesign jobs and their inventory, the estimate, quotes and every report.

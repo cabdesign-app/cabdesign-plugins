@@ -69,7 +69,7 @@ Some tool descriptions name `"$step:N"` for a board an earlier step adds. That w
 
 ## Job: the job's boards
 
-1. Call `designer_get_design_state`. Keep its `materials` (each project material's `id`, name, type, and the parts it is the job's default for in `defaultFor`), its `library` (the shop's materials beyond the project), its `edgebanding`, and each cabinet's id, `displayName` and `materials`.
+1. Call `designer_get_design_state`. Keep its `materials` (each project material's `id`, name, type, and the parts it is the job's default for in `defaultFor`), its `library_count` and `edgebanding_count` (how many rows the shop's library holds beyond the project; `designer_find_material` finds those rows and their ids), and each cabinet's id, `displayName` and `materials`.
 2. Find the board the person named with `designer_find_material`: their words in `words` with no size in them, the size in `thickness` (`"16 mm"` finds a 5/8" board), and the kind in `type`. Matches that differ only in core, faces or maker are different boards: ask which, naming them. When nothing matches, say so, offer the closest it lists, and never use another board without asking first. When neither the project nor the library has it, go to "Job: a board the library does not have".
 3. Pick the right tool:
    - **The whole job** ("all the boxes in white melamine", "make the doors walnut"): `designer_set_project_default_material` with `role`, or `roles` for several parts at once. Every cabinet that has no hand-picked board follows it, and so does every cabinet added later. It also takes a `library` id and adds that material to the project. List every part the person named: a part that follows this board and is not listed is set back to the board it was cut from. Its answer names every part the board now sets; read it rather than guess.
@@ -79,9 +79,9 @@ Some tool descriptions name `"$step:N"` for a board an earlier step adds. That w
 
 ## Job: the job's edgebanding
 
-Find the edgebanding the person named with `designer_find_material` (`type` banding) or in the read's `materials` and `edgebanding`, then:
+Find the edgebanding the person named with `designer_find_material` (`type` banding) or in the read's `materials`, then:
 
-- **The edgebanding for the whole job**: `designer_set_project_banding_default` with an edgebanding's id from `materials` or `edgebanding`; `""` clears it. A cabinet that has its own keeps it.
+- **The edgebanding for the whole job**: `designer_set_project_banding_default` with an edgebanding's id from `materials` or from `designer_find_material`; `""` clears it. A cabinet that has its own keeps it.
 - **Which edges get banded, for the whole job**: `designer_set_project_banded_edges` with `parts` and `edges` (each edge key `true` or `false`). Send only the edges the person named; an edge left out keeps what it has. A cabinet that has its own keeps it.
 
   | The parts | `parts` | Edge keys |

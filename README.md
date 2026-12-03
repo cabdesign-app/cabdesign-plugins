@@ -1,6 +1,6 @@
 # CabDesign plugins
 
-The official CabDesign plugin for AI apps. It teaches Claude, Codex and the Gemini CLI how to use CabDesign through its MCP connector: design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details. The AI makes each change in CabDesign at once, like any real connection, and any change can be undone. Version 0.4.0 teaches every page of CabDesign and StackDesign that a connection can reach: all 261 of the connector's tools, in 10 skills.
+The official CabDesign plugin for AI apps. It teaches Claude, Codex and the Gemini CLI how to use CabDesign through its MCP connector: design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details. The AI makes each change in CabDesign at once, like any real connection, and any change can be undone. Version 0.4.1 teaches every page of CabDesign and StackDesign that a connection can reach: all 261 of the connector's tools, in 10 skills.
 
 The connector is one hosted address, `https://studio.cabdesign.app/v1`. The plugin's skills point at the same address, so a person who has both sees one set of tools.
 
