@@ -221,10 +221,16 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `outputs_get_quote_settings` | `find_tools` with `outputs_get_quote_settings`, then `run_read` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
+| `quotes_get_open_quote` | `find_tools` with `quotes_get_open_quote`, then `run_read` |
+| `quotes_explain_figure` | `find_tools` with `quotes_explain_figure`, then `run_read` |
+| `quotes_what_if` | `find_tools` with `quotes_what_if`, then `run_read` |
+| `quotes_get_pricing_setup` | `find_tools` with `quotes_get_pricing_setup`, then `run_read` |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
 | `shop_set_company_identity` | `find_tools` with `shop_set_company_identity`, then `run_change` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
 | `quotes_save_version` | `find_tools` with `quotes_save_version`, then `run_add` |
+| `quotes_change_quote` | `find_tools` with `quotes_change_quote`, then `run_add` |
+| `quotes_change_pricing_setup` | `find_tools` with `quotes_change_pricing_setup`, then `run_add` |
 | `quotes_get_quote` | `find_tools` with `quotes_get_quote`, then `run_read` |
 | `shop_get_pricing_tables` | `find_tools` with `shop_get_pricing_tables`, then `run_read` |
 | `shop_add_pricing_table` | `find_tools` with `shop_add_pricing_table`, then `run_change` |
@@ -240,8 +246,8 @@ Report the estimate CabDesign works out, never a price of your own, and change t
 
 Call only these CabDesign tools:
 
-- Reading: `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `shop_get_shop_state`, `cabdesign_get_change`
-- Changing: `shop_set_shop_rates`, `shop_set_company_identity`, `designer_set_project_pricing`, `quotes_save_version`
+- Reading: `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `shop_get_shop_state`, `cabdesign_get_change`, `quotes_get_open_quote`, `quotes_explain_figure`, `quotes_what_if`, `quotes_get_pricing_setup`
+- Changing: `shop_set_shop_rates`, `shop_set_company_identity`, `designer_set_project_pricing`, `quotes_save_version`, `quotes_change_quote`, `quotes_change_pricing_setup`
 
 ## House rules
 
@@ -325,6 +331,21 @@ Find the project with `list_projects`, then read, each with the design's `id` (a
 - **The pricing table and quote settings** (`outputs_get_quote_settings`): the pricing table the project is priced by (its name, version and each charge with its type and unit, the charges priced by linear foot flagged), or the shop's own labor, overhead and markup numbers when no table is picked; the quote's level of detail and whether the person, the shop or the page chose it; the shop's payment schedule and tax switches; the Show Linear-Foot Rate switch; and whether labor is in the total. Read it before answering about linear foot, labor in the total or the quote's level of detail, and pass on its `says`, which tells where the project's unit is set. The payment schedule is the shop's own: never suggest one.
 
 To keep the working quote as the next version, read the design once with `designer_get_design_state` when you do not have its `project_id` (the answer gives it), then call `quotes_save_version` with that `project_id`, never the design's own `id` in its place, and the design's `id`, and a one-line `note` when the person gave a reason. It saves what the Quotes page's Save Version saves, priced with the shop's pricing tables and the package, add-ons, terms and valid-until day chosen on that quote, as a draft version (a change order when the quote was accepted), and it sends nothing to anyone. Say its label, its version and its saved total (the answer gives the total in cents: divide by 100 exactly, and say it in dollars and cents). Undo (`cabdesign_undo_change`) removes the version while it is still the newest and has not been marked sent; offer it once.
+
+### 5. The working quote and Pricing Setup (the Quotes page's own verbs)
+
+The working quote is the draft the Quotes page has open for a design, and Pricing Setup is that page's screen of the shop's rates. Six verbs read and change them, each with the design's `project_id` (the answer of `designer_get_design_state` gives it; the design's `id` only when the person names a saved design). Every figure is the page's own: repeat it as given, a figure that reads Not Priced Yet or Not Set is said that way with its reason, and never work one out yourself.
+
+- **Read the quote:** `quotes_get_open_quote` answers the number, version and state, whether it is locked (a sent version is), the packages with their prices, the add-ons, the money ladder (direct cost, overhead recovered, break-even, price, profit, net margin, customer total), the lines by category, the open Scope Check rows, the firing Profit Guard rows and each sending switch. It is the read to make before any change.
+- **Explain a figure:** `quotes_explain_figure` with `kind` (`quote`, `pkg`, `cat`, `cab`, `line`, `addon` or `guard`) and the `figure_id` the read gave. It answers the rows behind the figure and where each rate comes from and is set. Use it for "why is this the price".
+- **Try it first:** `quotes_what_if` takes the same `steps` as `quotes_change_quote` and runs them on a copy: it saves nothing and answers what each step changed and the money before and after. Use it for "what if I raised the discount", and say it was not applied.
+- **Change the quote:** `quotes_change_quote` with `steps`, each an `action` and its `args`, run in order as one change. The steps are the page's own: offer or recommend a package, name a package, offer or pre-tick an add-on and type its price, answer a Scope Check row, add or take off an extra or an allowance, edit a line or add, change or take off the shop's own line, set the price (with its reason), the discount, the tariff surcharge, the payment schedule, the site difficulty, the proposal's words, the job type, the customer or the units, answer Profit Guard, reach a price, use a setup, or revise a sent version into the next draft. A refused step puts back the steps before it, keeps nothing and says why in the page's words: pass that on. A sent version cannot change except by `revise`.
+- **Read Pricing Setup:** `quotes_get_pricing_setup` answers Your Shop Rate (overhead, productive hours, wage, target margin, how overhead is recovered and labor counted), My Pace, the quote setups and the defaults, the rate cards with each category's rate, the measuring rules, and the controls drawn off, with why.
+- **Change Pricing Setup:** `quotes_change_pricing_setup` with `steps`, run in order as one change: Your Shop Rate, My Pace, a rate card's rates and categories, a new or copied rate card, a setup's settings, a new setup, removing a setup the shop made, the default setup, a measuring rule, or this job's rate on the draft.
+
+Both change verbs apply at once and answer what changed, the money before and after (the quote) and a `change_id`. Say in one sentence what changed, with the new price and profit as given, and offer Undo: `cabdesign_undo_change` with the `change_id` takes any of them back, a quote change included. Every rate, price, discount and setting is the person's own number: send only what they said, never suggest one or pick one, and ask once when a number is missing.
+
+Nothing here is ever sent. No step sends, presents, signs, charges or orders anything, or writes to the customer; the quote reaches a customer only when the person sends it on the Quotes page. Say so when asked, and do not offer to send it.
 
 ## Done
 

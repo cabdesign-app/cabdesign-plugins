@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 261 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 267 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -20,6 +20,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.2
+
+- **The working quote has verbs.** Your AI can read the open quote on the Quotes page (`quotes_get_open_quote`), explain any figure in it (`quotes_explain_figure`), try a change on a copy first (`quotes_what_if`), and change it (`quotes_change_quote`). It reads and changes Pricing Setup the same way (`quotes_get_pricing_setup`, `quotes_change_pricing_setup`).
+- **Changes apply at once and can be undone.** `cabdesign_undo_change` now also takes back a quote or Pricing Setup change. Nothing is ever sent: no step sends, presents, signs, charges or orders anything, or writes to your customer.
+- 267 tools in all; the default list is unchanged. The quote-and-reports skill teaches the six verbs.
 
 ## What is new in 0.4.1
 
