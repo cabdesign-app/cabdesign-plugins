@@ -30,7 +30,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
-| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
 
 Change what a cabinet is and how it is built, the way the person would in CabDesign: select the cabinet on the Designer, then **Open editor** on its panel. Its size and its place on the wall belong to `design-room`.
 

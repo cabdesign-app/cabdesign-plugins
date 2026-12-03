@@ -17,7 +17,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_design_state` | directly (on your list) |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `cabdesign_get_change` | directly (on your list) |
-| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
 
 Read CabDesign's own checks of the design and say what fails, in its words, with the fix it names. Take a change back with `cabdesign_undo_change`, when the person asks for it.
 

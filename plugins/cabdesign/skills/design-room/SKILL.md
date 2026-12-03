@@ -17,7 +17,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
-| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
 | `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_wall` | directly (on your list) |

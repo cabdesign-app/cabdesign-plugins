@@ -13,7 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `materials_get_materials_state` | `find_tools` with `materials_get_materials_state`, then `run_read` |
-| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
 
 Every CabDesign change is made in the same call and answers with its own result. This skill lists what this connection changed, reads one change, puts one back, and says it plainly.
 

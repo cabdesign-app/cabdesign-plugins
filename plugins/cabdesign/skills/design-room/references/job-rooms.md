@@ -16,7 +16,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_rename_project` | `find_tools` with `designer_rename_project`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
-| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_change` |
+| `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 One CabDesign job can hold several rooms, as the Designer's Rooms list (Rooms in this job) does. Each room has its own walls, cabinets, islands and room items. The job's materials, project settings and pricing are shared by every room.
