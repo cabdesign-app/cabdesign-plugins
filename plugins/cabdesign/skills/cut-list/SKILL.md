@@ -1,6 +1,6 @@
 ---
 name: cut-list
-description: "The CabDesign cut list and CNC: send a design to the cut list, lay out the sheets, report the parts, totals, yield, layout cost and what to buy, edit parts by hand or from a photo of fronts, the CNC shop pack, DXF, SVG and CSV exports, labels and prints as files to download. Use when the person asks for a cut list, parts list, buy list, what to buy, sheets, nesting, CNC files, DXF or labels."
+description: "The CabDesign cut list and CNC: send a design to the cut list, lay out the sheets, report parts, totals, yield, layout cost and what to buy, edit parts or add fronts from a photo, the Cut List report (read or print), the CNC shop pack, DXF, SVG and CSV exports, labels as files. Use when the person asks for a cut list, parts list, buy list, what to buy, sheets, nesting, CNC files, DXF or labels."
 ---
 
 # The cut list and CNC

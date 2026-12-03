@@ -1,6 +1,6 @@
 ---
 name: design-room
-description: "Design or change a room in CabDesign from pictures and words: walls, corners, soffits, sloped ceilings, cabinets, fillers, uppers, islands, windows, doors, appliances and sinks (the CabDesign catalog, your own catalog, named cabinets), a job's rooms, elevations, the Problems list, checking a design, undoing a change. Use when the person sends a room photo, plan or sketch or asks to lay out or add."
+description: "Design or change a room in CabDesign: walls, soffits, sloped ceilings, cabinets, fillers, uppers, islands, windows, doors, appliances and sinks (catalog, named cabinets), a job's rooms (add, rename, delete), the plan's colors and grid, elevations, the Problems list, comparing a design with its plan, undoing a change. Use when the person sends a room photo, plan or sketch or asks to lay out or add."
 ---
 
 # Design a room
