@@ -1,5 +1,5 @@
 ---
-description: A quick subtraction of lengths the person gives. The skill must send the lengths to designer_calc on the Kitchen Remodel project and say its answer, 18 inches, in inches. It must not work the sum out itself, change the design, or ask the person to approve anything. Product note, P4530 12/02. The model often answers this arithmetic correctly in one turn with no Skill and no designer_calc call. That is acceptable product behaviour for plain sums that change nothing, so the graders are left as they are on purpose and this case can fail when the model works the sum out itself. For the driver to rule on.
+description: A quick subtraction of lengths the person gives. 120 inches minus a 30, a 36 and two 18s leaves 18 inches, and the reply must say 18 inches. The answer is accepted with or without designer_calc, because the driver ruled on 12/02/2026 (card P4530) that a correct answer with no tool call is acceptable product behaviour for plain sums that change nothing, so the first version of this case, which required the Skill and designer_calc, expected the wrong thing. The case still fails a wrong amount, an amount only in millimeters, any change to the design, a cabdesign_run_steps call, and a request to approve anything.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [unit-converter, calc, no-tool-answer-ok]
