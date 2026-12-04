@@ -21,6 +21,10 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.4
+
+- **The finished end's settings can be set from your AI.** The applied end panel's six settings (`sidePanelPlinthFront`, `sidePanelFrontDatum`, `sidePanelFrontAdjust`, `sidePanelBottomDatum`, `sidePanelBottomAdjust`, `sidePanelToeKickNotch`) go through `designer_set_project_defaults` for the job and `designer_set_cabinet_construction` for one cabinet. `door-front` on `sidePanelPlinthFront` brings the end flush with the door front and cuts the toe kick between the ends. The edit-cabinets skill teaches them.
+
 ## What is new in 0.4.3
 
 - **The delete tool is marked destructive.** `designer_delete_room_object` now tells your AI app it removes something, so apps that confirm destructive tools ask first. The deletion can still be undone with `cabdesign_undo_change`.

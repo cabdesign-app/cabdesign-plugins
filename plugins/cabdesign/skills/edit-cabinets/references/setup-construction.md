@@ -46,6 +46,14 @@ The house rules in SKILL.md apply.
   - `construction`: `frameless` or `face-frame`.
   - `backMethod`: how the back goes on (`dado`, `rabbet` or `applied`).
   - `revealTop`, `revealBottom`, `revealLeft`, `revealRight`, `betweenReveal`: the gaps around the doors and drawer fronts, and between them.
+  - The finished end (the applied end panel), six keys, all also settable on one cabinet:
+    - `sidePanelPlinthFront`: `as-set` (the end stays where the settings above put it) or `door-front` (the end comes forward flush with the door front by that cabinet's own door thickness, and the toe kick is cut to fit between the ends). It acts only when the plinth setback is flush with the door front on a toe kick and legs base and the end runs down to the floor.
+    - `sidePanelFrontDatum`: where the end stops at the front, `cabinet-front` or `subside` (set back to the box side behind it).
+    - `sidePanelFrontAdjust`: moves that front edge, in millimeters from -300 to 300; positive pushes it forward, negative sets it back.
+    - `sidePanelBottomDatum`: where the end stops at the bottom, `floor`, `case-bottom` (level with the underside of the box) or `subside` (as long as the box side behind it).
+    - `sidePanelBottomAdjust`: moves that bottom edge, in millimeters from -300 to 300; positive lifts it and shortens the end, negative drops it.
+    - `sidePanelToeKickNotch`: `auto` (notched when the cabinet has a toe kick recess the end runs down past), `notch` or `full` (never notched).
+    A value outside its choices or its range is refused in words and nothing is written. Never clamp it yourself; say the range and ask.
 - **Lengths go in millimeters.** A number outside its safe range is moved into the range: when the answer says so, tell the person the number it will be.
 - **A part is as thick as its board.** When the read has `thickness_from_boards`, the parts it names are cut at their board's thickness. To make them thicker or thinner, change the board (`set-materials`); never send a thickness setting to match a board.
 - **A saved construction method** is a named set of the shop's build rules. The read lists the shop's methods by name in `constructionMethods`. Using one makes every construction setting of the job follow it, which can change cut sizes across the whole job; what is set on one cabinet stays.
@@ -53,7 +61,7 @@ The house rules in SKILL.md apply.
   - `construction`: `frameless`, `face-frame`, or `inherit` to follow the job again.
   - `back`: `full` (held in the sides), `applied` (screwed to the outside, so it comes off to reach the plumbing behind a sink) or `none`.
   - `nailers`, the mounting cleats: 0 none, 1 top only, 2 top and bottom.
-  - `settings`: this cabinet's own value for any job setting, by its `defaults` key and in millimeters; `null` puts one back to what the cabinet follows.
+  - `settings`: this cabinet's own value for any job setting, by its `defaults` key and in millimeters (a choice as the read writes it, for example `sidePanelPlinthFront` `door-front` on this cabinet only); `null` puts one back to what the cabinet follows.
   - A filler, an end panel and an appliance have no box, so they take none of this. The read shows a cabinet's own build as `back`, `nailers` and `construction_settings`.
 - **Cabinet groups** share construction settings: a cabinet in a group follows the group's settings unless it has its own. The read lists the groups in `cabinetGroups`, each with its id, and shows each cabinet's group as `group_id`.
 - **A job of several rooms** shares its construction settings, but each room keeps its own ceiling height and its own height for the upper cabinets.
