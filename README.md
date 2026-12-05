@@ -19,15 +19,15 @@ See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the jobs and 
 **Claude Code**
 
 ```
-/plugin marketplace add BespokeWoodcraftStudio/cabdesign-plugins
+/plugin marketplace add cabdesign-app/cabdesign-plugins
 /plugin install cabdesign@cabdesign
 ```
 
-**Claude (claude.ai, the desktop app, Cowork):** **Customize > Plugins > Add > Add marketplace**, enter `BespokeWoodcraftStudio/cabdesign-plugins`, and enable **CabDesign**.
+**Claude (claude.ai, the desktop app, Cowork):** **Customize > Plugins > Add > Add marketplace**, enter `cabdesign-app/cabdesign-plugins`, and enable **CabDesign**.
 
 **Codex:** open this repository in Codex; it finds `.agents/plugins/marketplace.json`. Choose the **CabDesign** marketplace and install **cabdesign**.
 
-**Gemini CLI:** `gemini extensions install https://github.com/BespokeWoodcraftStudio/cabdesign-plugins`. This repository's root is the extension: `gemini-extension.json`, `GEMINI.md` and `commands/`.
+**Gemini CLI:** `gemini extensions install https://github.com/cabdesign-app/cabdesign-plugins`. This repository's root is the extension: `gemini-extension.json`, `GEMINI.md` and `commands/`.
 
 ## Layout
 

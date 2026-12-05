@@ -71,7 +71,7 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 1. Install the plugin. In Claude Code:
 
    ```
-   /plugin install cabdesign --marketplace BespokeWoodcraftStudio/cabdesign-plugins
+   /plugin install cabdesign --marketplace cabdesign-app/cabdesign-plugins
    ```
 
    [SETUP.md](SETUP.md) has the steps for Claude, Claude Code, Codex and the Gemini CLI.

@@ -14,14 +14,14 @@ The guided jobs come only with the plugin. Connecting the CabDesign connector on
 ### Claude Code
 
 ```
-/plugin marketplace add BespokeWoodcraftStudio/cabdesign-plugins
+/plugin marketplace add cabdesign-app/cabdesign-plugins
 /plugin install cabdesign@cabdesign
 ```
 
 Or from your shell:
 
 ```bash
-claude plugin marketplace add BespokeWoodcraftStudio/cabdesign-plugins
+claude plugin marketplace add cabdesign-app/cabdesign-plugins
 claude plugin install cabdesign@cabdesign
 ```
 
@@ -30,7 +30,7 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 ### Claude (claude.ai, the desktop app and Cowork)
 
 1. Open **Customize > Plugins**.
-2. Choose **Add > Add marketplace** and enter `BespokeWoodcraftStudio/cabdesign-plugins`, then enable **CabDesign**.
+2. Choose **Add > Add marketplace** and enter `cabdesign-app/cabdesign-plugins`, then enable **CabDesign**.
 3. Start a **new** chat or Cowork task. A conversation that is already open keeps the skills it started with.
 4. Type `/` and check that the ten `/cabdesign:` commands are listed, `/cabdesign:get-started` first to try.
 
@@ -42,7 +42,7 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/BespokeWoodcraftStudio/cabdesign-plugins
+gemini extensions install https://github.com/cabdesign-app/cabdesign-plugins
 ```
 
 Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/get-started`, `/design-room`, `/edit-cabinets`, `/materials`, `/hardware`, `/cut-list`, `/quote-and-reports`, `/stackdesign`, `/shop-standards` and `/requests-and-feedback`.
