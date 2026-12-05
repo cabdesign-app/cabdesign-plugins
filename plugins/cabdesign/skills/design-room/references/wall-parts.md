@@ -40,7 +40,7 @@ A wall part belongs to the wall, not to a cabinet. It is placed the way a side f
 - **Top Filler** (`kind` `top_filler`): one band along the top of a run, across cabinets and side fillers. Left out, it sits on the highest cabinet top on the wall, fits to the ceiling, runs the widest free run at that height, is flush with the fronts, uses the fronts' board, is banded on its bottom edge and splits itself to fit the sheet.
 - **Wall Panel** (`kind` `wall_panel`): a panel on the wall. Left out, it starts at the floor, runs floor to ceiling along the widest free run, sits on the wall and is banded on its four edges.
 - **Not this:** one cabinet's own strip on its top is `designer_set_cabinet_field` with `top_filler` (`edit-cabinet`), and it is unchanged by wall parts. `designer_add_room_object` and `designer_update_room_object` refuse a wall part by name and point here.
-- Room Items on the Designer lists the wall parts under Fillers And Panels.
+- Room Items on the Designer lists the wall parts under Fillers And Panels. Its Wall Panel row places the panel over a selected cabinet, else along the widest floor to ceiling run, else in the largest open space, and the answer says where it went.
 
 ## Steps
 

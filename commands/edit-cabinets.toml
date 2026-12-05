@@ -111,6 +111,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
 | `designer_set_mount_height` | `find_tools` with `designer_set_mount_height`, then `run_add` |
 | `designer_split_filler` | `find_tools` with `designer_split_filler`, then `run_add` |
+| `designer_set_filler_return` | `find_tools` with `designer_set_filler_return`, then `run_add` |
 | `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
@@ -132,6 +133,7 @@ Call only these CabDesign tools:
 - Handles on every cabinet, or on every cabinet of one kind: `designer_set_all_handle_type`
 - One cabinet's own settings and build: `designer_set_cabinet_field`, `designer_set_cabinet_construction`, `designer_set_sink_base`
 - A filler or end panel hung in the upper row, and a floor filler split in two: `designer_set_mount_height`, `designer_split_filler`
+- A return behind a filler's end: `designer_set_filler_return`
 - A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part
 - A drawer box joint and where its connectors go: `designer_set_cabinet_joint`
 - What every new cabinet of the job starts from: `designer_set_project_defaults`
@@ -147,6 +149,7 @@ The house rules in SKILL.md apply.
 
 - **Only a cabinet has these.** A filler, an end panel and an appliance have no front, drawers, shelves, rod, handle, holes or box to build. A filler takes only its scribe and its board (`designer_set_cabinet_field`). Say so instead of making a change.
 - **A hung filler or end panel moves like an upper.** One hung in the upper row (the read gives it `run` `upper` and `mount_height_mm`) moves with `designer_set_mount_height` and `value_mm`, its bottom from the floor; one standing on the floor has no mount height and is refused. A floor filler that should stop below a window and start again above it is split with `designer_split_filler` (`to_neighbours` true, `lower_top_mm` with `upper_bottom_mm`, or `at_mm`): the filler keeps its id as the lower piece and the upper piece is a new filler with its own id, each its own filler from then on. The `design-room` skill (references/design-room.md) has the steps.
+- **A filler's return is a strip, not an applied panel.** `designer_set_filler_return` takes `cabinet_id` and `ends` (`none`, `bottom`, `top` or `both`): a flat strip of the filler's own board behind that end, as wide as the filler, back to the wall. `bottom` closes the gap under a hung filler, flush with the upper beside it; `top` is for a floor filler, which takes only `top`. The upper never gets an applied bottom instead. Read `filler_return` back from `designer_get_design_state`. The `design-room` skill (references/design-room.md) has the steps.
 - **A refused change comes back at once.** CabDesign works most changes out on the saved design before it makes them. A change it refuses comes back right away in its own words, and nothing is written: pass the reason on.
 - **Doors.** Left out, `door_count` follows the Designer's own count for the width. A hinged door is at most 610 mm wide and 2134 mm tall (say it in the project's unit); the answer notes a door past that, and you pass the note on. One door on a box wider than 610 mm needs the person's yes in writing: then send `door_count` 1 with `wide_door_accepted` true.
 - **Doors that lift.** A lift-up is one door that flips up; a bi-fold is one front of two panels that fold up. Neither has a hinge side or a door count, and neither goes on a corner cabinet or on a front that shares a drawer. A box outside its lift's range is still built, with an Out Of Spec warning in the maker's words: pass it on.
