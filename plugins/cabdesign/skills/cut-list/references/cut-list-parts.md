@@ -61,6 +61,8 @@ A bought item (a hinge, a slide) is not a cut part and is not listed.
 
 The reads do not give which edgebanding a part has on which edge now: CabDesign's answer says what changed, and the Edgebanding box on a part's row shows what it has.
 
+A Designer top or bottom applied panel that runs past its cabinet's end (set in the Designer, never on the cut list) is cut at the longer length: its Face Layer and Core Layer rows are the cabinet's width plus each end's extension along the cabinet, the depth unchanged, and the Face Layer's edgebanding runs once along that longer front edge (the core is never banded). An applied side panel whose back edge is set forward of the case back is cut that much shallower, banded on the same front edge. To change either, change the design in the Designer and send it to the cut list again.
+
 - **Sizes you say.** Say each size as the read gives it, in the page's unit.
 - **Sizes you send.** The changes take a length as text, read the way the page reads its own box: a bare number is in the page's unit. Always write the unit: `17 1/2"`, `17 1/2 in` or `445 mm`. When the person gave a size with no unit, ask once.
 
@@ -104,6 +106,8 @@ One change per call. When the person asked for several changes, make them as ONE
 ### 4. Read it back
 
 Call `cutlist_get_parts` again and say the part as it now reads, in the page's unit. A change that failed wrote nothing and says why: pass that on.
+
+A filler split in two in the Designer (the `design-room` skill) is two fillers, so once the design is sent to the cut list again it has two Filler Panel rows, one per piece: the lower piece at its new height and the upper piece at its own (for example 36 x 442 and 36 x 379 in place of one 36 x 2429), each cut that much wider for the filler's scribe when it has one. A wall part (a Top Filler band along a run, or a Wall Panel) comes as one row per piece (TF1 piece 1 of 2 and 2 of 2), cut at its cut height. Change their sizes on the Designer design, never by editing the cut list rows, so the design and the cut list agree.
 
 The sheets are not laid out again on their own. Offer `cut-list` to lay out the sheets again. A change the design itself should build goes on the Designer design (`design-room`, `set-materials`), and the design is sent to the cut list again.
 

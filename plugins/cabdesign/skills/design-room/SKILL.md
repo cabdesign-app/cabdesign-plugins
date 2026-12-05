@@ -36,6 +36,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_add_room` | `find_tools` with `designer_add_room`, then `run_add` |
 | `designer_rename_room` | `find_tools` with `designer_rename_room`, then `run_add` |
 | `designer_delete_room` | `find_tools` with `designer_delete_room`, then `run_change` |
+| `designer_add_wall_part` | `find_tools` with `designer_add_wall_part`, then `run_add` |
+| `designer_update_wall_part` | `find_tools` with `designer_update_wall_part`, then `run_add` |
+| `designer_delete_wall_part` | `find_tools` with `designer_delete_wall_part`, then `run_change` |
+| `designer_copy_standards` | `find_tools` with `designer_copy_standards`, then `run_change` |
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
@@ -75,9 +79,11 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
+| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); a filler or end panel hung in the upper row, a floor filler split in two; a tall's shelf kept level with the upper beside it; islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
 | Windows, doors, appliances, the sink and faucet on a base; columns, posts and decorative items (add, move, resize, turn, lock, take off) | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base`, `designer_add_room_object`, `designer_update_room_object` |
 | Add, rename, copy or delete a room of the job; work in one room of several | [references/job-rooms.md](references/job-rooms.md) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
+| A Top Filler band along the top of a run (across cabinets and side fillers, to the ceiling, cut where the shop chooses) or a Wall Panel between cabinets: place, change, take off | [references/wall-parts.md](references/wall-parts.md) | `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part` |
+| Set a room or project up like another one: the construction standards groups the person picks, copied once | The `edit-cabinets` skill, references/setup-construction.md | `designer_copy_standards` (`dry_run` first) |
 | The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation, a guide or island line | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension`, `designer_add_line` |
 | A floating shelf: design and save one, hang a saved one on a wall, see the saved ones, update a placed one to its newest version | [references/floating-shelf.md](references/floating-shelf.md) | `designer_shelf_catalog_list`, `designer_shelf_design_preview`, `designer_shelf_catalog_save`, `designer_shelf_place`, `designer_shelf_update_version` |
 | A maker's appliance, sink or faucet from the catalog; read the person's own catalog, put an item from it on a wall or a base; save a cabinet as a named cabinet | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`, `designer_set_sink_base` |

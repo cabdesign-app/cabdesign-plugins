@@ -36,6 +36,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_add_room` | `find_tools` with `designer_add_room`, then `run_add` |
 | `designer_rename_room` | `find_tools` with `designer_rename_room`, then `run_add` |
 | `designer_delete_room` | `find_tools` with `designer_delete_room`, then `run_change` |
+| `designer_add_wall_part` | `find_tools` with `designer_add_wall_part`, then `run_add` |
+| `designer_update_wall_part` | `find_tools` with `designer_update_wall_part`, then `run_add` |
+| `designer_delete_wall_part` | `find_tools` with `designer_delete_wall_part`, then `run_change` |
+| `designer_copy_standards` | `find_tools` with `designer_copy_standards`, then `run_change` |
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `designer_add_dimension` | `find_tools` with `designer_add_dimension`, then `run_add` |
 | `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
@@ -75,9 +79,11 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); islands | references/design-room.md (below), and references/designer-facts.md (below) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
+| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); a filler or end panel hung in the upper row, a floor filler split in two; a tall's shelf kept level with the upper beside it; islands | references/design-room.md (below), and references/designer-facts.md (below) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
 | Windows, doors, appliances, the sink and faucet on a base; columns, posts and decorative items (add, move, resize, turn, lock, take off) | references/room-items.md (below) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base`, `designer_add_room_object`, `designer_update_room_object` |
 | Add, rename, copy or delete a room of the job; work in one room of several | references/job-rooms.md (below) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
+| A Top Filler band along the top of a run (across cabinets and side fillers, to the ceiling, cut where the shop chooses) or a Wall Panel between cabinets: place, change, take off | references/wall-parts.md (below) | `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part` |
+| Set a room or project up like another one: the construction standards groups the person picks, copied once | The `edit-cabinets` skill, references/setup-construction.md | `designer_copy_standards` (`dry_run` first) |
 | The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation, a guide or island line | references/designer-show.md (below) | `designer_set_room_look`, `designer_add_dimension`, `designer_add_line` |
 | A floating shelf: design and save one, hang a saved one on a wall, see the saved ones, update a placed one to its newest version | references/floating-shelf.md (below) | `designer_shelf_catalog_list`, `designer_shelf_design_preview`, `designer_shelf_catalog_save`, `designer_shelf_place`, `designer_shelf_update_version` |
 | A maker's appliance, sink or faucet from the catalog; read the person's own catalog, put an item from it on a wall or a base; save a cabinet as a named cabinet | references/designer-catalog.md (below) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`, `designer_set_sink_base` |
@@ -133,6 +139,7 @@ The house rules in SKILL.md apply.
 ## What you can check from here
 
 - **`designer_check_design`** checks the saved design: every run fits its wall, no two cabinets in a run overlap, nothing collides at a corner, an island or a wall, and each box in sections has its dividers inside the box. Its failures include every Problems row that will not build or will cut wrong and the hardware fit rows, worked out on the server the same as `designer_get_problems`. It answers `pass`, each failure's `what` and `fix`, what it `checked` and what it did not (`not_checked`), and the `room` as it stands now: the ceiling, and each wall's length and height. It changes nothing.
+- **A hardware fit row** of `designer_check_design` (its `kind` reads "hardware_fit") names its `check`: `slide_depth`, `slide_mount` (a runner on a face frame rear socket the maker does not allow, a socket that will not reach the back, the rear socket load, an inset figure derived from the maker's figures, a pick that holds no socket figure), `side_thickness` (a drawer side thinner than the maker's smallest printed side), `lift_clearance`, `lift_weight` or "hardware_region" (a picked part not sold in the shop's region, and the one that is). Its `label` is `Out Of Spec` only for a real out-of-spec row; a row that only informs reads `Information`. None of them blocks: the part is used as picked, because the shop decides. Say each with its label as given.
 - **`designer_get_cut_list_summary`** counts the parts with no stock (`pieces_with_no_stock`), the parts with a size problem (`pieces_with_a_size_problem`) and the cabinets left out of the cut list (`cabinets_left_out_rows`). It gives counts, not which cabinets.
 - **`designer_get_problems`** reads the Problems list the stop sign on the Designer's left menu opens, in the panel's own words: every warning, worst first (will cut wrong, will not build as drawn, worth knowing), each with the cabinets it names (`cabinets`, and `cabinet_ids` to act on). It answers `counts` (`will_cut_wrong`, `will_not_build`, `worth_knowing`, and `set_aside_by_the_person`, the ones the person set aside on the Designer) and `problems`, each with its `severity`, `message` and `count`. It changes nothing. Read it when the person asks what is wrong, and again after you change the design. Say the list as it comes: never add a problem it does not name, never say there are none when it lists some, and never read a problem's cabinets from anywhere else.
 
@@ -220,6 +227,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_merge_cabinets` | `find_tools` with `designer_merge_cabinets`, then `run_change` |
 | `designer_rename_cabinet` | `find_tools` with `designer_rename_cabinet`, then `run_add` |
 | `designer_set_mount_height` | `find_tools` with `designer_set_mount_height`, then `run_add` |
+| `designer_split_filler` | `find_tools` with `designer_split_filler`, then `run_add` |
+| `designer_set_shelves` | `find_tools` with `designer_set_shelves`, then `run_add` |
+| `designer_set_applied_panels` | `find_tools` with `designer_set_applied_panels`, then `run_add` |
 | `designer_add_island` | `find_tools` with `designer_add_island`, then `run_add` |
 | `designer_set_island_dim` | `find_tools` with `designer_set_island_dim`, then `run_add` |
 | `designer_move_island` | `find_tools` with `designer_move_island`, then `run_add` |
@@ -244,7 +254,7 @@ Call only these CabDesign tools:
 - Lengths and runs, read only: `designer_calc`, `designer_layout_run`
 - A whole job as one call: `cabdesign_run_steps`
 - Cabinets: `designer_add_cabinet`, `designer_add_cabinet_to_each_wall`, `designer_add_corner_cabinet`, `designer_update_cabinet_dim`, `designer_set_drawer_count`, `designer_delete_cabinet`
-- Cabinets already on a wall: `designer_set_cabinet_gap`, `designer_move_cabinet`, `designer_center_cabinet`, `designer_expand_cabinet`, `designer_fill_gap`, `designer_duplicate_cabinet`, `designer_merge_cabinets`, `designer_rename_cabinet`, `designer_set_mount_height`
+- Cabinets already on a wall: `designer_set_cabinet_gap`, `designer_move_cabinet`, `designer_center_cabinet`, `designer_expand_cabinet`, `designer_fill_gap`, `designer_duplicate_cabinet`, `designer_merge_cabinets`, `designer_rename_cabinet`, `designer_set_mount_height`, `designer_split_filler`; a tall's shelf kept level with an upper: `designer_set_shelves`; a top or bottom panel run past a cabinet's end: `designer_set_applied_panels`
 - Islands: `designer_add_island`, `designer_set_island_dim`, `designer_move_island`, `designer_rotate_island`, `designer_rename_island`, `designer_delete_island`
 - A sketch already waiting in CabDesign (`sketchQuestions` in the read): `designer_answer_open_question`, `designer_accept_proposal`, `designer_discard_sketch`
 
@@ -289,7 +299,7 @@ One change goes by its own tool. Two or more go as ONE `cabdesign_run_steps` job
 
 0. **A new project first**, when the person asked for something new rather than a change to a project they named: a `designer_new_project` step with their name for it, so the job builds there and never into the project that is open.
 1. **Walls**: add, length, corner or room shape, a free standing wall's place, and the name, soffit, sloped ceiling, standoff, catch or removal of a wall when the person asked for one.
-2. **Corner cabinets** first (`designer_add_corner_cabinet`), then **floor units** on each wall from its left end, then **uppers and top boxes** with `above_cabinet_id`, then **fillers and end panels**.
+2. **Corner cabinets** first (`designer_add_corner_cabinet`), then **floor units** on each wall from its left end, then **uppers and top boxes** with `above_cabinet_id`, then **fillers and end panels**. A filler or end panel that hangs (above a base, beside an upper, up to the ceiling) is `designer_add_cabinet` with `mount_height_mm`, its bottom from the floor: it goes in the upper row with the uppers, and `above_cabinet_id` lines it up over a floor cabinet as it does an upper. Without `mount_height_mm` it stands on the floor.
 
 A step uses what an earlier step adds through that step's `ref`: `{ "$ref": "w3.wall_id" }` is the wall the step with ref `w3` adds, `{ "$ref": "b1.cabinet_id" }` the cabinet. Every other id comes from the read. A refused step comes back with its step number and the reason, and nothing of the job is written: fix that step and send the whole job again with a new `idempotency_key`.
 
@@ -350,10 +360,13 @@ For a change to cabinets that are already there, or a corner cabinet: a size, a 
    - **Center it** on a window, a door, a range or the middle of the wall: `designer_center_cabinet` with `center_on` in its Center on menu's words: `window`, `window #2`, `door`, `range` or `middle of the wall`. It slides the box by changing the gap before it, so the cabinets after it in that row move with it: say so. The menu's middle of the wall leaves out what is kept at the wall's ends (a corner cabinet's leg), so it can differ from the middle of the whole wall. A place where the box would be drawn through something is refused with the places the menu does offer: give those to the person.
    - **Widen it into the open space beside it** ("stretch it to the wall"): `designer_expand_cabinet`, `direction` `left` or `right`. It grows to the next cabinet, window, door or wall end on that side. A filler, end panel or appliance keeps its width and is refused.
    - **Fill a gap**: `designer_fill_gap` on the cabinet AFTER the gap, with `how`: `filler` (a filler strip as wide as the gap, stopping at a window or door) or `widen` (the cabinet before the gap grows to close it; a refrigerator or an end panel never does). The person did not say which: ask. The space the plan keeps clear beside a refrigerator is not a gap.
+   - **A base under a window beside a side filler**, whose top should run over the filler to the wall (a glued-up top on a closet base): build the base and the filler first, then `designer_set_applied_panels` on the base, face `top` with `extend_to_wall` `right` (or `left`). The top runs over the filler and stops at the wall; the base keeps its width. A filler that runs floor to ceiling rises through the top: the answer says so, and the person chooses whether to split the filler under the top (below) or lower it. A cabinet or appliance in the way is refused by name with the most that fits: pass that on. The `edit-cabinets` skill (references/edit-cabinet.md) has the panel's own settings.
    - **A copy** ("two more just like it"): `designer_duplicate_cabinet` puts a copy right after it in its row, with the same type, sizes, front, inside and materials. Each copy is its own change. A copy that would run past the wall's end is refused.
    - **Two into one** ("make the two 18s one 36"): `designer_merge_cabinets` on the first of the two, the one nearer the wall's left end, with the other right after it. Both must be the same type, height and depth. The first keeps its settings and takes both widths; the second is removed.
    - **A name** ("call it Pantry"): `designer_rename_cabinet` with `name`; `""` gives back the automatic name. A name changes no size and no cut: it is what the drawings, the cut list and the labels call the box. Its tag (B1, U2) stays.
-   - **How high an upper hangs** ("raise the upper over the window to 60 inches"): `designer_set_mount_height` with `value_mm`, the height of its bottom from the floor. Only uppers hang; a floor cabinet is refused. To sit a box on a tall or a base instead (a top box on a pantry, doors over a drawer base), give `on_cabinet_id` in place of `value_mm`: its bottom is then that cabinet's top, and it follows that cabinet's height.
+   - **How high an upper hangs** ("raise the upper over the window to 60 inches"): `designer_set_mount_height` with `value_mm`, the height of its bottom from the floor. Only uppers hang; a floor cabinet is refused. A filler or end panel hung in the upper row (the read gives it `run` `upper` and its `mount_height_mm`) hangs the same way and moves with `value_mm`; one standing on the floor is refused. To sit a box on a tall or a base instead (a top box on a pantry, doors over a drawer base), give `on_cabinet_id` in place of `value_mm`: its bottom is then that cabinet's top, and it follows that cabinet's height.
+   - **Split a floor filler in two** ("the filler beside the window should stop under the base top and start again at the upper"): `designer_split_filler` with `cabinet_id` and one of: `to_neighbours` true (the lower piece runs from the floor to the top of the floor cabinet beside it, or under that cabinet's top panel where the panel reaches over the filler; the upper piece hangs from the bottom of the upper beside it to the filler's top), `lower_top_mm` with `upper_bottom_mm`, or `at_mm` (the two pieces meet there). The filler keeps its id and becomes the lower piece; the upper piece is a new filler in the upper row (its id is in the answer's `ids`), with the same width, depth, board and scribe. Each piece is its own filler from then on: `designer_set_mount_height` moves the upper one. A piece under 3 mm, an upper row already taken at the filler, or a window the upper piece would cover is refused, and nothing is written. Example: a 36 mm filler from the floor to a 2429 mm ceiling beside a window, next to a 480 mm base whose top runs over it (underside 442 mm) and an upper hung at 2050 mm: `to_neighbours` true makes it 36 x 442 from the floor and a new 36 x 379 hung from 2050 mm to the ceiling, so the window stays clear between them. Say both pieces in the project's unit.
+   - **A tall beside an upper reads as one line** ("make the closet shelf line up with the upper"): `designer_set_shelves` on the tall with `align_to_cabinet_id`, the upper's id. The tall's top shelf (or `align_shelf`, 1 is the bottom) is kept level with the upper's inside floor (its hang height plus its bottom panel), so both read as one line when the doors are open, and it follows the upper whenever the upper is moved or resized (`designer_set_mount_height` included). Only an upper can be the target. The `edit-cabinets` skill (references/edit-cabinet.md) has the shelf's own steps and the closet rods under it.
    - **A new upper or top box over a cabinet**: `designer_add_cabinet` with `above_cabinet_id`, no `wall_id`, and its own sizes.
    - **A corner cabinet**: `designer_add_corner_cabinet`, `type` `cornerBase` (on the floor) or `cornerWall` (an upper), `corner_type` `blind` (the default), `diagonal` or `diagonalClipped`, and `wall_id`, the wall that STARTS at that corner (the corner is where it meets the wall before it). The first wall has no corner at its start, and the room needs two walls that meet. It is anchored to its corner, so add it before the other cabinets of the two runs it joins. It takes no size: set its sizes once it is there. Its blind panel width, door side or lazy susan: `edit-cabinet`.
    - **A cabinet on every empty wall**, to start a room fast: `designer_add_cabinet_to_each_wall` with `type` `base`, `wall`, `tall` or `shelving`. A wall that already has a cabinet is left alone. It takes no size: set each one's sizes once they are there.
@@ -920,6 +933,8 @@ The house rules in SKILL.md apply.
 
 - **A column, a post or a decorative item** (Plant, Rug, Table And Chairs, Stool, Wall Picture, Person For Scale): three tools do it, each made the moment it is called. `designer_add_room_object` stands one against a wall: `wall_id` and `kind` (column, post, or a decorative kind the Room Items panel adds; any other kind is refused with the kinds it has), with `width_mm`, `depth_mm`, `height_mm` (0 is floor to ceiling) and `y_mm` (off the floor) as the person gave them. It lands in the wall's free run, as Room Items places it, and a shelf left unsized takes the page's own size. `designer_update_room_object` changes one: `x0_mm` along the wall from its start, `y_mm`, `width_mm`, `depth_mm`, `height_mm`, `turn` true for a quarter turn and `lock_size` true or false. To put a new one at a place along the wall, add it and then change it with `x0_mm`, taking its id from the answer or from `roomObjects` in a read. Say what was made in the same reply (its kind, wall, place and size in the project's unit) and that Undo puts it back. A column's size and place come from the person: its real size and its place From The Wall Start. A size seen only in a picture is asked for. A column or a post holds its width floor to ceiling, so the cabinets beside it fit to it. A decorative item is For Looks Only: it never changes a cabinet, a cut or a price. Turn It and Lock Size are `turn` and `lock_size` of `designer_update_room_object`. Taking one off is `designer_delete_room_object`: `id` is the design's id and `target_id` is the room object's own `id` from `roomObjects` in the read (it is named `target_id` because `id` names the design). It happens the moment you call it, with no Yes step: name the object by its kind and place in the same reply, and say Undo puts it back. Two objects that could fit: ask which. None: say what `roomObjects` lists.
 
+- **A Top Filler or a Wall Panel** (Room Items lists them under Fillers And Panels) is a wall part, not a room item: references/wall-parts.md has its steps. The room item tools refuse one by name.
+
 ## What has no tool yet
 
 Say it plainly, name the place in CabDesign, and never stand in for the item with something else (a custom appliance, a filler or a doorway), because each of those is a different thing on the drawings and the lists.
@@ -973,6 +988,88 @@ Each answer says `applied` or `failed`.
 - `conflict`: nothing changed; send the same call again with the same key.
 
 Then one sentence on what is now on the wall, in the project's unit, and offer one next job, usually the cabinets on that wall (`design-room`).
+
+# references/wall-parts.md
+
+# Wall parts: a Top Filler along a run, a Wall Panel (reference of the `design-room` skill)
+
+When to read this file: Place a part that belongs to a wall and to no cabinet in a CabDesign project: a Top Filler, one band along the top of a run across cabinets and side fillers (to the ceiling, flush with the fronts, cut in pieces where the shop chooses), or a Wall Panel, a panel on the wall (for example in the open space between two talls); change one, or take one off. Use when the person asks for a filler along the top of the run, a band to the ceiling over several cabinets, or a panel on the wall between cabinets. One cabinet's own strip on its top is `edit-cabinet`'s job (`designer_set_cabinet_field` `top_filler`).
+
+Other jobs this file names, and where each one is now: `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md; `cut-list` is `cut-list`, references/cut-list.md.
+
+How to call each tool this file names (the rule is in SKILL.md, under Tools):
+
+| Tool | How to call it |
+| --- | --- |
+| `designer_set_cabinet_field` | directly (on your list) |
+| `list_projects` | directly (on your list) |
+| `designer_get_design_state` | directly (on your list) |
+| `designer_add_wall_part` | `find_tools` with `designer_add_wall_part`, then `run_add` |
+| `designer_update_wall_part` | `find_tools` with `designer_update_wall_part`, then `run_add` |
+| `designer_delete_wall_part` | `find_tools` with `designer_delete_wall_part`, then `run_change` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
+| `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
+
+## Tools
+
+Call only these CabDesign tools:
+
+- Reading: `list_projects`, `designer_get_design_state`
+- Placing, changing and removing a wall part: `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part`
+- Two or more changes as one job: `cabdesign_run_steps`; putting one back: `cabdesign_undo_change`
+
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does (references/job-rooms.md).
+
+## House rules
+
+The house rules in SKILL.md apply.
+
+## What a wall part is
+
+A wall part belongs to the wall, not to a cabinet. It is placed the way a side filler is placed: on a wall, from the wall's start, at a height. It draws in the plan, the elevation and the 3D, and its pieces go on the cut list, the labels, the buy list and the price.
+
+- **Top Filler** (`kind` `top_filler`): one band along the top of a run, across cabinets and side fillers. Left out, it sits on the highest cabinet top on the wall, fits to the ceiling, runs the widest free run at that height, is flush with the fronts, uses the fronts' board, is banded on its bottom edge and splits itself to fit the sheet.
+- **Wall Panel** (`kind` `wall_panel`): a panel on the wall. Left out, it starts at the floor, runs floor to ceiling along the widest free run, sits on the wall and is banded on its four edges.
+- **Not this:** one cabinet's own strip on its top is `designer_set_cabinet_field` with `top_filler` (`edit-cabinet`), and it is unchanged by wall parts. `designer_add_room_object` and `designer_update_room_object` refuse a wall part by name and point here.
+- Room Items on the Designer lists the wall parts under Fillers And Panels.
+
+## Steps
+
+### 1. Read the design first
+
+Call `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, length and height, the cabinets on the wall with their tops and fronts, and `roomObjects`: a wall part already there is the row whose kind is `top_filler` or `wall_panel`, with its id and its `part` block.
+
+### 2. Get what the person gave, then ask once
+
+Lengths go in millimeters. Send only what the person gave; everything left out takes the defaults above.
+
+- **Where:** `wall_id` (required), `x0_mm` (from the wall's start), `width_mm`, `y_mm` (its bottom from the floor), and `height_mm` or `fit_to_ceiling` true.
+- **Its face:** `front`: `doors` (flush with the door and drawer fronts), `box` (flush with the box front), `setback` with `setback_mm`, or `wall`.
+- **Its board and edges:** `scribe_mm`, `material_id` (`""` is the fronts' board), `edgebanding` `{ top, bottom, left, right }` (true or false for each edge), `edgebanding_material_id`.
+- **Its pieces:** `joints_mm`, the joint positions from the wall's start (`[]` clears them), or `auto_split` true to cut it in pieces that fit the sheet.
+- `name`, when the person named it.
+
+A size seen only in a picture is asked for, once, in one short numbered list with your recommendation first. When the person gave every value and asked you to build it, build: the read back is the check, and Undo is one call.
+
+### 3. Make it
+
+- **Add:** `designer_add_wall_part` with `wall_id`, `kind` and the fields above.
+- **Change:** `designer_update_wall_part` with `target_id`, the part's id from `roomObjects`, and only the fields that change. `fit_to_ceiling` true sets its height from its bottom to the ceiling, with the scribe allowance on the top edge.
+- **Remove:** `designer_delete_wall_part` with `target_id`. Its pieces leave the cut list and the price. Send it, and name the part (its kind, wall and place) in the same reply, and say Undo puts it back.
+
+Every field is judged before anything is written: a refusal says why in CabDesign's own words and changes nothing. Pass the reason on and offer one change that fits. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
+
+### 4. Read it back
+
+Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). The part's row in `roomObjects` has a `part` block: `front`, `setback_mm`, `scribe_mm`, `material_id` and name, `thickness_mm`, `edgebanding`, `joints_mm`, `auto_split`, `cut_height_mm`, `pieces_mm` and `face_mm`. Say its pieces and its cut height from there, in the project's unit; never work a size out.
+
+An example to check against: a band 2304 to 2429 mm high on a 3573 mm wall with 50 mm side fillers, flush with the door fronts, a 3 mm scribe and one joint at 1786.5 mm: two pieces of 1736.5 mm, cut 128 mm high (125 plus the scribe).
+
+## Done
+
+One sentence: what was placed or changed, on which wall, its pieces and its height, in the project's unit. Offer one next job, usually the cut list (`cut-list`).
 
 The person's request: {{args}}
 '''

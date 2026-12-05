@@ -29,7 +29,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.",
-      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
+      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the maker's table gives, by its real US part number. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
     },
     {
       "old": "cut-list",
@@ -3624,6 +3624,12 @@
       "why": "CabDesign card P4665 (lane p4665-hardware-duplicates, merge cb84d8bfa9, plugin 0.4.5): hardware_set_hardware_hidden hides a built-in part for the shop, so the line sending the person to the page's Hide For This Shop is corrected; what stays on the page after a connector merge (moving a job's picks to the kept row) takes its place",
       "was": "- **Hide a built-in part**: open it on the Hardware Library page and press Hide For This Shop. Show Hidden brings a hidden part back into view, and Unhide (Unhide For This Shop on a built-in part) shows it again.",
       "now": "- **Move a job's picks to the kept row after a merge**: the Merge Duplicates button on the Hardware Library page. A merge from here leaves a cabinet's pick and a job's hardware line naming the copy it had."
+    },
+    {
+      "old": "shared-catalog",
+      "why": "catalog_submit_catalog_product takes a hardware spec in facts.spec, by the hardware spec's keys (P4680 and P4681 added the runner and plate keys)",
+      "was": "A hardware part's spec numbers cannot be sent either; they stay in the person's own library.",
+      "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), and only what the maker's page prints; a fact the page does not state is left out."
     }
   ]
 }

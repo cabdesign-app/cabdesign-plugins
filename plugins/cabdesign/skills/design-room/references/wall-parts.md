@@ -1,0 +1,79 @@
+# Wall parts: a Top Filler along a run, a Wall Panel (reference of the `design-room` skill)
+
+When to read this file: Place a part that belongs to a wall and to no cabinet in a CabDesign project: a Top Filler, one band along the top of a run across cabinets and side fillers (to the ceiling, flush with the fronts, cut in pieces where the shop chooses), or a Wall Panel, a panel on the wall (for example in the open space between two talls); change one, or take one off. Use when the person asks for a filler along the top of the run, a band to the ceiling over several cabinets, or a panel on the wall between cabinets. One cabinet's own strip on its top is `edit-cabinet`'s job (`designer_set_cabinet_field` `top_filler`).
+
+Other jobs this file names, and where each one is now: `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md; `cut-list` is `cut-list`, references/cut-list.md.
+
+How to call each tool this file names (the rule is in SKILL.md, under Tools):
+
+| Tool | How to call it |
+| --- | --- |
+| `designer_set_cabinet_field` | directly (on your list) |
+| `list_projects` | directly (on your list) |
+| `designer_get_design_state` | directly (on your list) |
+| `designer_add_wall_part` | `find_tools` with `designer_add_wall_part`, then `run_add` |
+| `designer_update_wall_part` | `find_tools` with `designer_update_wall_part`, then `run_add` |
+| `designer_delete_wall_part` | `find_tools` with `designer_delete_wall_part`, then `run_change` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
+| `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
+
+## Tools
+
+Call only these CabDesign tools:
+
+- Reading: `list_projects`, `designer_get_design_state`
+- Placing, changing and removing a wall part: `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part`
+- Two or more changes as one job: `cabdesign_run_steps`; putting one back: `cabdesign_undo_change`
+
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does (references/job-rooms.md).
+
+## House rules
+
+The house rules in SKILL.md apply.
+
+## What a wall part is
+
+A wall part belongs to the wall, not to a cabinet. It is placed the way a side filler is placed: on a wall, from the wall's start, at a height. It draws in the plan, the elevation and the 3D, and its pieces go on the cut list, the labels, the buy list and the price.
+
+- **Top Filler** (`kind` `top_filler`): one band along the top of a run, across cabinets and side fillers. Left out, it sits on the highest cabinet top on the wall, fits to the ceiling, runs the widest free run at that height, is flush with the fronts, uses the fronts' board, is banded on its bottom edge and splits itself to fit the sheet.
+- **Wall Panel** (`kind` `wall_panel`): a panel on the wall. Left out, it starts at the floor, runs floor to ceiling along the widest free run, sits on the wall and is banded on its four edges.
+- **Not this:** one cabinet's own strip on its top is `designer_set_cabinet_field` with `top_filler` (`edit-cabinet`), and it is unchanged by wall parts. `designer_add_room_object` and `designer_update_room_object` refuse a wall part by name and point here.
+- Room Items on the Designer lists the wall parts under Fillers And Panels.
+
+## Steps
+
+### 1. Read the design first
+
+Call `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, length and height, the cabinets on the wall with their tops and fronts, and `roomObjects`: a wall part already there is the row whose kind is `top_filler` or `wall_panel`, with its id and its `part` block.
+
+### 2. Get what the person gave, then ask once
+
+Lengths go in millimeters. Send only what the person gave; everything left out takes the defaults above.
+
+- **Where:** `wall_id` (required), `x0_mm` (from the wall's start), `width_mm`, `y_mm` (its bottom from the floor), and `height_mm` or `fit_to_ceiling` true.
+- **Its face:** `front`: `doors` (flush with the door and drawer fronts), `box` (flush with the box front), `setback` with `setback_mm`, or `wall`.
+- **Its board and edges:** `scribe_mm`, `material_id` (`""` is the fronts' board), `edgebanding` `{ top, bottom, left, right }` (true or false for each edge), `edgebanding_material_id`.
+- **Its pieces:** `joints_mm`, the joint positions from the wall's start (`[]` clears them), or `auto_split` true to cut it in pieces that fit the sheet.
+- `name`, when the person named it.
+
+A size seen only in a picture is asked for, once, in one short numbered list with your recommendation first. When the person gave every value and asked you to build it, build: the read back is the check, and Undo is one call.
+
+### 3. Make it
+
+- **Add:** `designer_add_wall_part` with `wall_id`, `kind` and the fields above.
+- **Change:** `designer_update_wall_part` with `target_id`, the part's id from `roomObjects`, and only the fields that change. `fit_to_ceiling` true sets its height from its bottom to the ceiling, with the scribe allowance on the top edge.
+- **Remove:** `designer_delete_wall_part` with `target_id`. Its pieces leave the cut list and the price. Send it, and name the part (its kind, wall and place) in the same reply, and say Undo puts it back.
+
+Every field is judged before anything is written: a refusal says why in CabDesign's own words and changes nothing. Pass the reason on and offer one change that fits. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
+
+### 4. Read it back
+
+Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). The part's row in `roomObjects` has a `part` block: `front`, `setback_mm`, `scribe_mm`, `material_id` and name, `thickness_mm`, `edgebanding`, `joints_mm`, `auto_split`, `cut_height_mm`, `pieces_mm` and `face_mm`. Say its pieces and its cut height from there, in the project's unit; never work a size out.
+
+An example to check against: a band 2304 to 2429 mm high on a 3573 mm wall with 50 mm side fillers, flush with the door fronts, a 3 mm scribe and one joint at 1786.5 mm: two pieces of 1736.5 mm, cut 128 mm high (125 plus the scribe).
+
+## Done
+
+One sentence: what was placed or changed, on which wall, its pieces and its height, in the project's unit. Offer one next job, usually the cut list (`cut-list`).

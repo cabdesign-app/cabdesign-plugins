@@ -244,6 +244,8 @@ A bought item (a hinge, a slide) is not a cut part and is not listed.
 
 The reads do not give which edgebanding a part has on which edge now: CabDesign's answer says what changed, and the Edgebanding box on a part's row shows what it has.
 
+A Designer top or bottom applied panel that runs past its cabinet's end (set in the Designer, never on the cut list) is cut at the longer length: its Face Layer and Core Layer rows are the cabinet's width plus each end's extension along the cabinet, the depth unchanged, and the Face Layer's edgebanding runs once along that longer front edge (the core is never banded). An applied side panel whose back edge is set forward of the case back is cut that much shallower, banded on the same front edge. To change either, change the design in the Designer and send it to the cut list again.
+
 - **Sizes you say.** Say each size as the read gives it, in the page's unit.
 - **Sizes you send.** The changes take a length as text, read the way the page reads its own box: a bare number is in the page's unit. Always write the unit: `17 1/2"`, `17 1/2 in` or `445 mm`. When the person gave a size with no unit, ask once.
 
@@ -287,6 +289,8 @@ One change per call. When the person asked for several changes, make them as ONE
 ### 4. Read it back
 
 Call `cutlist_get_parts` again and say the part as it now reads, in the page's unit. A change that failed wrote nothing and says why: pass that on.
+
+A filler split in two in the Designer (the `design-room` skill) is two fillers, so once the design is sent to the cut list again it has two Filler Panel rows, one per piece: the lower piece at its new height and the upper piece at its own (for example 36 x 442 and 36 x 379 in place of one 36 x 2429), each cut that much wider for the filler's scribe when it has one. A wall part (a Top Filler band along a run, or a Wall Panel) comes as one row per piece (TF1 piece 1 of 2 and 2 of 2), cut at its cut height. Change their sizes on the Designer design, never by editing the cut list rows, so the design and the cut list agree.
 
 The sheets are not laid out again on their own. Offer `cut-list` to lay out the sheets again. A change the design itself should build goes on the Designer design (`design-room`, `set-materials`), and the design is sent to the cut list again.
 
@@ -388,7 +392,7 @@ For "what do I need to buy", "how many sheets", "how much lumber", "how many rol
 
 Take the design's `id` from `list_projects`. A StackDesign job (its `tool` is stackdesign) is not read here: offer `stack-cabinet`, which sends it to the cut list.
 
-Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.
+Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the maker's table gives, by its real US part number. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.
 
 - `available` false: the cut list is not open to this account. Pass on its `note` in its own words and stop.
 - A `note` that there are no pieces yet: there is nothing to buy yet. Offer `design-room`. When the note says every cabinet is left out of the cut list, say so, and that the Problems list on the Designer says why.
@@ -442,7 +446,7 @@ For the report itself as the Reports page lays it out, in the shop's own columns
 
 ### 2. Say it
 
-Answer what the person asked from those rows, in CabDesign's own words: the part, the material, the quantity, and the length and width from the CSV's columns in the project's unit (the inch columns for an inch project). Pass on a row's note when it tells the bench something, such as a notch or a mirrored pair. A note is written for this job: a drawer part's runner note names the runner the cabinet takes and its own length (when the box keeps the cabinet's length because the maker prints no box rule, the note says so), and a Top Applied Panel says it sits under the countertop only on a base that has one. Say a note in its own words, never a note of your own. Give the rows in the order and the words they came in. Never regroup them by grain, sort them or add them up yourself: that is the report's job, on the page.
+Answer what the person asked from those rows, in CabDesign's own words: the part, the material, the quantity, and the length and width from the CSV's columns in the project's unit (the inch columns for an inch project). Pass on a row's note when it tells the bench something, such as a notch or a mirrored pair (Salice's notch figure is a maximum, 13 mm, so a Progressa drawer side is cut with no notch; its rear hook bore is 6 mm wide and 10 deep, 7 mm in from the side's inside face and 11 mm above the bottom's underside). A note is written for this job: a drawer part's runner note names the runner the cabinet takes and its own length (when the box keeps the cabinet's length because the maker prints no box rule, the note says so), and a Top Applied Panel says it sits under the countertop only on a base that has one. Say a note in its own words, never a note of your own. Give the rows in the order and the words they came in. Never regroup them by grain, sort them or add them up yourself: that is the report's job, on the page.
 
 Then say the report itself, ready to print, is on Reports, Cut List in CabDesign.
 

@@ -94,6 +94,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
+| `designer_copy_standards` | `find_tools` with `designer_copy_standards`, then `run_change` |
 
 The shop's standing settings are on the Shop Details page in CabDesign, in six sections: Cabinet Defaults, StackDesign Defaults, Rounding, Countertops, Glue-Ups and Label Templates. From here you read all six and change each of them: the height for uppers, the countertop kept around a cutout, the width a board loses before a glue-up, how finely sizes round, where new StackDesign jobs start, and the shop's label templates. Every change is made at once, on the server, and Undo writes the document back as it was. Two things stay on the page, named under "Not done from here".
 
@@ -165,6 +167,10 @@ A few things have no tool. Say so in one sentence and name the place in CabDesig
 | To delete, hide or show a label | Shop Details, Label Templates, on that label |
 | A different label on one project | The Designer, Project Setup, Name And Customer, Label for this project |
 | The shop's face frame door style (Full Overlay, Partial Overlay or Inset) for every new project | The Designer, Project Setup, Save these as my shop standards (it saves the open job's whole setup as the shop's). A new shop starts on Full Overlay; once the shop saves a style, every new project starts on it, Inset included. Saved projects never change. One job's style is `designer_set_project_defaults` with `ffDoorStyle` (`edit-cabinets`) |
+| The shop's Face Frame Runner Mount (Filler Behind The Frame or Rear Socket), how a face frame cabinet hangs an undermount drawer runner | Shop Details, the face frame section. Filler Behind The Frame is the factory answer, because it is the one mount Salice allows for every Progressa runner. One job's is `designer_set_project_defaults` with `ffRunnerMount` (`filler` or `rear-socket`), and one cabinet's its own (`edit-cabinets`) |
+| The shop's Region (United States, Canada or International) | Shop Details, Company Details, Region. Unset reads United States, so every shop starts there. The Designer's pickers offer only the built-in hardware sold in the shop's region; a shop's own parts are never hidden (the `hardware` skill) |
+
+**A standard, a method or a copy.** The shop's Company Standards are where every new project starts. A saved construction method (`designer_use_construction_method`) is a named whole set that a project keeps following. `designer_copy_standards` brings one project to another's standard for the groups the person picks, once, after a `dry_run` that shows each group from now to new; it never changes the shop's standards or the source project (the `edit-cabinets` skill, references/setup-construction.md, has its steps).
 
 ## Steps
 
