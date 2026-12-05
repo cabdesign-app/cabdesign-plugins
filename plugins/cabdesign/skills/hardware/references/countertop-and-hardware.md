@@ -90,7 +90,7 @@ Say what the answer says was made, in the project's unit, and pass on every line
 
 ### 4. Read it back
 
-Check the answer: its `status`, its steps' notes and its `result`.
+Check the answer: its `status`, its steps' notes and its `changes` (or `result`).
 
 - `applied`: say what each step's note says. The read's `defaults` show the job's countertop and finish; a run's own top and a wall's backsplash are not in the read, so the step's note is the read-back. The shop's cutout standard reads back from `shop_get_shop_state`; a saved set's row part is not in the design read, so the step's note is the read-back.
 - `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.

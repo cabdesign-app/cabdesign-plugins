@@ -19,6 +19,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
 | `designer_set_cabinet_field` | directly (on your list) |
+| `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
 
@@ -45,8 +46,8 @@ The house rules in SKILL.md apply.
 ## What CabDesign does with hardware
 
 - **Where a cabinet's part comes from, first answer wins:** a door's own pick, then the cabinet's own (or one side's, on a split cabinet), then the hardware set its group, room or job follows, then the construction method's part. A pick made here is the cabinet's own. A door that has its own hinge keeps it.
-- **What each part changes.** A hinge sets the hinge and plate that are bought and the boring of each door, and never changes a part size. A drawer slide sets the runner that is bought, and the maker's numbers size each drawer box, so the drawer box parts on the cut list can change. A pull, a knob and a leg go on the buy list. Each part is priced as the library holds it.
-- **Which cabinets take which part.** Side-hinged doors take hinges. Drawers and roll-outs take slides. A lift-up door takes a lift-up mechanism and no hinges. Only a cabinet that stands on legs takes legs (step 3 puts one on legs). A bought pull goes only on a cabinet whose handle style is bar pull or cup pull, and a knob only on one whose handle style is knob. Gola, J-pull, edge pull, push to open and touch latch take no pull.
+- **What each part changes.** A hinge sets the hinge and plate that are bought and the boring of each door, and never changes a part size. A drawer slide sets the runner that is bought, and the maker's numbers size each drawer box, so the drawer box parts on the cut list can change. A picked runner's fit is judged only by its maker's printed Minimum Inside Cabinet Depth for that length (`min_inside_depth_mm` in the library); a runner whose row prints none is used as picked everywhere (the box, the buy list, the 3D and the cut list's note), and the Problems list asks for the maker's figure: offer to add it from the maker's sheet (`hardware-library`). The inside depth is the space from the inside of the front to the face of the back, or of the cleat behind it, as the cut list places them. A pull, a knob and a leg go on the buy list. Each part is priced as the library holds it.
+- **Which cabinets take which part.** Side-hinged doors take hinges. Drawers and roll-outs take slides. A lift-up door takes a lift-up mechanism and no hinges. Only a cabinet that stands on legs takes legs (step 3 puts one on legs): a frameless cabinet on the floor whose base is `legs` or `toe-kick-legs`. A face frame cabinet and an upper never take legs; a cabinet on a plain toe kick takes them once `base` puts it on legs. CabDesign works this out from the design on the server, the same as the Legs And Feet picker. A bought pull goes only on a cabinet whose handle style is bar pull or cup pull, and a knob only on one whose handle style is knob. Gola, J-pull, edge pull, push to open and touch latch take no pull.
 - **The handle style comes first.** CabDesign checks each call against the design as it is saved now, so a knob does not go on cabinets that still have bar pulls until the handle style change is made: named cabinets are refused, and with every cabinet they are left out. Gola, J-pull and edge pull shorten the door at its grip edge, so the door sizes change.
 - **A cabinet added later** takes the job's hardware set, not a pick made here.
 - **A refused call writes nothing.** CabDesign works each call out on the saved design before it writes anything. A part that is not in the library, a part of the wrong kind, a cabinet that takes no such part or a door the cabinet does not have comes back at once with the reason, and nothing is written. Say the reason and offer the fix.
@@ -55,7 +56,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the design
 
-`list_projects` for the design's id, then `designer_get_design_state`. Keep each cabinet's `id`, `displayName`, `type`, its front (doors, drawers or a lift-up), its `handle_type`, and any part already picked on that cabinet, which the read shows inside the cabinet's `front.hardware` with the part's name, maker and part number.
+`list_projects` for the design's id, then `designer_get_design_state`. Keep each cabinet's `id`, `displayName`, `type`, its front (doors, drawers or a lift-up), its `handle_type`, and any part already picked on that cabinet, which the read shows inside the cabinet's `front.hardware` with the part's name, maker and part number (a short ref: its id, name, `sku` and `manufacturer`; the part's whole spec is once under the read's hardware_specs, by that id).
 
 The design read does not say which part a cabinet takes from its hardware set or its construction method: `designer_get_hardware_options` does (step 1b).
 
@@ -66,7 +67,7 @@ If it answers that the project has more than one room, the answer names the room
 `designer_get_hardware_options` reads the hardware each cabinet takes, as the cabinet editor and the buy list work it out. It takes `id` (the saved design's id), an optional `project_id`, `room_id` on a project of more than one room, and `cabinet_id` for one cabinet; left out, every cabinet in the room. It changes nothing. Read it before a hardware change and again after it.
 
 - For each cabinet: each door's hinge, each drawer bank's slide, the pull and any legs, each as the part or Auto, and `from`, where the answer comes from. First answer wins: `door` (that door's own pick), `cabinet` (the cabinet's or its compartment's own pick), `set` (the hardware set its group, room or project follows), `method` (nothing picked: the construction method's part).
-- Also the project's hardware set (hardware_set) and `buy_list`, the buy list the cost chip prices for that cabinet or the room: each line with its `kind`, `label`, `qty`, `unit`, `part`, `price_each` and `price_total`. Repeat every quantity and money text as given and never add up. A line with no price is never 0. Lines of kind `extra` are free-standing items added to the job; read narrowed to one cabinet, the answer says it left them out.
+- Also the project's hardware set (hardware_set) and `buy_list`, the buy list the cost chip prices for that cabinet or the room: each line with its `kind`, `label`, `qty`, `unit`, `part`, `price_each` and `price_total`. Repeat every quantity and money text as given and never add up. A line with no price is never 0. A `plate` line also gives the plate's `sku`, `plate_height_mm`, `fixing` and `setback_mm`: the same plate the cut list's hardware row names, picked for the carcass board's thickness. Lines of kind `extra` are free-standing items added to the job; read narrowed to one cabinet, the answer says it left them out.
 - Say which part each cabinet takes and where it comes from in plain words ("the hardware set Blum Soft-Close", "its own pick"). Never name a part the answer did not give.
 
 ### 2. Find the real part
@@ -90,7 +91,7 @@ To read the library from a design, with the leg sizes that fit one cabinet: `des
 - **One door's hinge:** `door` (1 is the leftmost) with that one cabinet in `cabinet_ids`. Only a hinge is picked door by door.
 - **One side of a split cabinet's hinges or slides:** `compartment` (`left` or `right`) with that one cabinet. A pull, a lift-up mechanism and legs go on the whole cabinet.
 - **Taking a pick off,** so the cabinet follows its hardware set or construction method again: `item_id` `""`. A lift-up mechanism is never taken off: name another lift.
-- **A cabinet on legs, or its leg height:** `slot` `leg` with the cabinets named as above, `base` (`legs` or `toe-kick-legs`) and `leg_height_mm` in millimeters, only what the person gave. `own_leg` is the Legs And Feet picker's Add Your Own Leg form, an object of its fields: send it instead of `item_id`, never with it. CabDesign judges the numbers: pass a refusal's reason on.
+- **A cabinet on legs, or its leg height:** `slot` `leg` with the cabinets named as above, `base` (`legs` or `toe-kick-legs`) and `leg_height_mm` in millimeters, only what the person gave. `own_leg` is the Legs And Feet picker's Add Your Own Leg form, an object of its fields: send it instead of `item_id`, never with it. CabDesign judges the numbers: pass a refusal's reason on. A picked foot whose adjust range does not reach the leg height a cabinet stands at is still set, and the Problems list gets one line naming the cabinets and a size of the same family that does (`designer_get_problems` reads it): pass it on and offer that size.
 - **A cabinet's hardware markup:** `markup_pct` (0 to 1000; `null` clears it) with the slot and the cabinet in `cabinet_ids`. With `door`, it is that door's hinge. `item_id` can be left out. Send it in a call of its own, never with `base`, `leg_height_mm` or `own_leg`.
 
 **The handle style:** for every cabinet or one type of cabinet, `designer_set_all_handle_type` with `handle_type` and `scope` (`all`, `base`, `wall` for the uppers, `tall`, `shelving`). For one cabinet, `designer_set_cabinet_field` with `cabinet_id` and `handle_type`. `inherit` puts a cabinet back on the job's handle style. A new handle style and the pull or knob for it are two calls: make the handle style change, and pick the part after its answer reads `applied`.
@@ -99,7 +100,7 @@ To read the library from a design, with the leg sizes that fit one cabinet: `des
 
 - `hinge_side` (`left`, `right` or `auto`) and `hinge_count` (0 for the automatic count), on a cabinet with doors.
 - `slide_type` (`auto`, `movento`, `tandem`, `sidemount`): the Blum slide family the cabinet's drawer boxes are sized for. A slide part picked on the cabinet comes first; the family comes before the hardware set's slide.
-- `slide_length_mm`, only a length the person gave (0 for the automatic length, the longest the box depth fits), on a cabinet with drawers.
+- `slide_length_mm`, only a length the person gave (0 for the automatic length, the longest the box depth fits by the maker's printed minimum inside depth), on a cabinet with drawers.
 - `compartment` (`left` or `right`) for one side of a split cabinet.
 
 **The part one row of a saved hardware set holds:** `designer_set_hardware_set_part` with `part` (`hinge_overlay`, `hinge_inset`, `hinge_plate`, `lift_system`, `drawer_guide`, `door_pull`, `drawer_pull`, `leg`, `shelf_pin`, `rod` or `rod_support`), `item_id` (found as in step 2, or `""` for the Shop Standard) and the hardware_set field, the set's name as the read's `hardwareSets` lists it (left out, this project's). It changes the set's row, so every cabinet that follows the set takes the new part; a cabinet or a door with its own pick keeps it. Making a new set, copying one or adding a row is not here (see What has no tool yet).
@@ -110,7 +111,7 @@ Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_
 
 Check the answer: its `status`, its steps' notes and every line of `warnings`.
 
-- `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.
+- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.
 - `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.
 - `conflict`: nothing changed; send the same call again (same key).
 

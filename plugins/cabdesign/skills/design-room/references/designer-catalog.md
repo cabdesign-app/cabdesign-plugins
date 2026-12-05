@@ -91,7 +91,7 @@ Say it plainly, name the place in CabDesign, and never stand in for the thing wi
 1. **The id first.** Use only an id a CabDesign answer gave in this conversation, or one the person copied from CabDesign. None: say the no-id line above and stop, with no read and no change. Never send CabDesign's starting sink instead.
 2. **Read the design.** `list_projects` when the design's id is not known yet, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag. Not there, or not a base: say so, naming the real base cabinets, and ask which.
 3. **Make it.** `designer_set_sink_base` with the `cabinet_id` and the id.
-4. **Read it back.** Check the answer's `result` (one `designer_get_design_state` read when it has none).
+4. **Read it back.** Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none).
    - `applied`: check `appliances` lists it with `hostCabinetId` of that cabinet. Say its cutout in the project's unit, and any fit note.
    - `failed` with the sinks and faucets their appliances hold: nothing was written; say them by name and ask which. Make it once more with the id given beside the one they pick.
    - `conflict`: nothing changed; send the same call again with the same key.

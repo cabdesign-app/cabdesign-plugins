@@ -20,6 +20,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_set_label_template` | `find_tools` with `shop_set_label_template`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 
 The shop's standing settings are on the Shop Details page in CabDesign, in six sections: Cabinet Defaults, StackDesign Defaults, Rounding, Countertops, Glue-Ups and Label Templates. From here you read all six and change each of them: the height for uppers, the countertop kept around a cutout, the width a board loses before a glue-up, how finely sizes round, where new StackDesign jobs start, and the shop's label templates. Every change is made at once, on the server, and Undo writes the document back as it was. Two things stay on the page, named under "Not done from here".
 
@@ -90,6 +91,7 @@ A few things have no tool. Say so in one sentence and name the place in CabDesig
 | --- | --- |
 | To delete, hide or show a label | Shop Details, Label Templates, on that label |
 | A different label on one project | The Designer, Project Setup, Name And Customer, Label for this project |
+| The shop's face frame door style (Full Overlay, Partial Overlay or Inset) for every new project | The Designer, Project Setup, Save these as my shop standards (it saves the open job's whole setup as the shop's). A new shop starts on Full Overlay; once the shop saves a style, every new project starts on it, Inset included. Saved projects never change. One job's style is `designer_set_project_defaults` with `ffDoorStyle` (`edit-cabinets`) |
 
 ## Steps
 

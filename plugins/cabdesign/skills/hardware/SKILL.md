@@ -1,6 +1,6 @@
 ---
 name: hardware
-description: "CabDesign hardware, Gola and countertops: put a named maker's hinge, slide, pull, knob, leg or lift on cabinets or all uppers; keep the shop's Hardware Library (add, price, specs, picture, copy, CSV, hide, delete), where to drill a hinge; handleless Gola and its profile lengths; a job's countertop, backsplash, hardware finish and hardware set. Use when the person names these."
+description: "CabDesign hardware, Gola and countertops: put a named maker's hinge, slide, pull, knob, leg or lift on cabinets or all uppers; keep the shop's Hardware Library (add, price, specs, picture, copy, CSV, hide, merge duplicates, delete), where to drill a hinge; handleless Gola and its profile lengths; a job's countertop, backsplash, hardware finish and hardware set. Use when the person names these."
 ---
 
 # Hardware, Gola and countertops
@@ -25,6 +25,10 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
 | `hardware_get_hardware_state` | `find_tools` with `hardware_get_hardware_state`, then `run_read` |
+| `hardware_get_item` | `find_tools` with `hardware_get_item`, then `run_read` |
+| `hardware_find_duplicates` | `find_tools` with `hardware_find_duplicates`, then `run_read` |
+| `hardware_merge_duplicates` | `find_tools` with `hardware_merge_duplicates`, then `run_change` |
+| `hardware_set_hardware_hidden` | `find_tools` with `hardware_set_hardware_hidden`, then `run_change` |
 | `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
 | `designer_set_hardware_price` | `find_tools` with `designer_set_hardware_price`, then `run_change` |
@@ -45,7 +49,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
-- **Read it back.** Before the next change, check what the answer shows against what was asked: its `result` (the design or job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
+- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
@@ -62,7 +66,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | The person wants | Read | The main tools |
 | --- | --- | --- |
 | A real part (hinge, slide, pull, knob, leg, lift) from the Hardware Library on every cabinet, some cabinets, one door or one side; take a pick off; which part a cabinet takes now | [references/cabinet-hardware.md](references/cabinet-hardware.md) | `designer_get_design_state`, `designer_get_hardware_options`, `designer_get_hardware_library`, `hardware_search_hardware`, `designer_apply_hardware` |
-| The shop's Hardware Library: find a part and its price, add, change, hide, show or delete one; a part's spec numbers, picture, copy or a CSV of parts; where to drill for a hinge (the Hinge Calculator) | [references/hardware-library.md](references/hardware-library.md) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_add_hardware`, `hardware_update_hardware`, `designer_set_hardware_price`, `hardware_set_hardware_specs`, `hardware_attach_hardware_picture`, `hardware_duplicate_hardware`, `hardware_add_hardware_from_csv`, `hardware_hinge_calculator` |
+| The shop's Hardware Library: find a part and its price, read one part whole, add, change, hide, show or delete one (a built-in part too, hidden for the shop); the same part held twice, merged into one row; a part's spec numbers, note, family, picture, copy or a CSV of parts; where to drill for a hinge (the Hinge Calculator) | [references/hardware-library.md](references/hardware-library.md) | `hardware_search_hardware`, `hardware_get_hardware_state`, `hardware_get_item`, `hardware_find_duplicates`, `hardware_merge_duplicates`, `hardware_set_hardware_hidden`, `hardware_add_hardware`, `hardware_update_hardware`, `designer_set_hardware_price`, `hardware_set_hardware_specs`, `hardware_attach_hardware_picture`, `hardware_duplicate_hardware`, `hardware_add_hardware_from_csv`, `hardware_hinge_calculator` |
 | Gola, handleless, the channel, C, L or top profiles: put it on or take it off; the profile lengths and what to buy | [references/gola-profiles.md](references/gola-profiles.md) | `designer_set_all_handle_type`, `designer_set_cabinet_field`, `outputs_get_gola_profiles` |
 | The job's countertop, one run's or the island's top, a backsplash, the hardware finish, the hardware set the job follows | [references/countertop-and-hardware.md](references/countertop-and-hardware.md) | `designer_set_project_surfaces`, `designer_set_countertop`, `designer_set_backsplash` |
 
@@ -71,6 +75,6 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 1. Find the design's `id` with `list_projects` and read it once with `designer_get_design_state`; find a part in the library with `hardware_search_hardware` before naming it.
 2. Match the person's words to real rows; never name a part the reads did not return.
 3. Make the change the reference names. When the person gave every size and part and asked for it, make it without asking first; otherwise ask once. Then say what the answer says was made, in the project's unit.
-4. Check the answer's `result` against what was asked (one `designer_get_design_state` read when it has none).
+4. Check the answer's `changes`, what moved (`result` when you sent `return` `full`), against what was asked (one `designer_get_design_state` read when it has none).
 
 A handle style alone, a hinge side or a hinge count is the `edit-cabinets` skill; a maker's part from the shared catalog is `materials` (its shared catalog job).

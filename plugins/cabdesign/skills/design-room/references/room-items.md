@@ -120,7 +120,7 @@ A refused call comes back `failed` with a sentence in `error.message`: nothing w
 
 Each answer says `applied` or `failed`.
 
-- `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.
+- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.
 - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
 - `conflict`: nothing changed; send the same call again with the same key.
 

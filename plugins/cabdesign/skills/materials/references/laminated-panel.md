@@ -114,7 +114,7 @@ The builder is in CabDesign, not StackDesign. After they save, offer to put the 
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.
    - Each panel you give is set whole: carry over every field it already has in `applied_panels` that the person did not ask to change.
 4. In the same reply, say once that a thicker side panel makes the box between them narrower, unless the project keeps the box size.
-5. Say the panel's thickness as the answer's `result` (or `designer_get_design_state`) gives it, never your own sum of the boards.
+5. Say the panel's thickness as the answer's `changes` or `result` (or `designer_get_design_state`) gives it, never your own sum of the boards.
 
 A corner cabinet, an appliance, a filler or an end panel takes no applied panel: say so and send nothing.
 
@@ -122,7 +122,7 @@ A corner cabinet, an appliance, a filler or an end panel takes no applied panel:
 
 Read each answer's `status`.
 
-- `applied`: a new layer or panel: say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `result` reads it (one `designer_get_design_state` read when it has none).
+- `applied`: a new layer or panel: say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `changes` or `result` reads it (one `designer_get_design_state` read when it has none).
 - `failed`: nothing was written. Say what stopped and why, from `error.message`, and give one next action.
 
 ## Not done from here yet

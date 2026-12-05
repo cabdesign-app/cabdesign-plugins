@@ -44,6 +44,7 @@ The house rules in SKILL.md apply.
   - `ceilingHeight_mm`: floor to ceiling. Every wall runs to it unless that wall has its own height.
   - `toeKickHeight`: how tall the toe kick is.
   - `construction`: `frameless` or `face-frame`.
+  - `ffDoorStyle`: how a face frame door sits, `full` (Full Overlay, it covers the frame), `partial` (Partial Overlay, it laps the frame edge by the `ffOverlay` amount) or `inset` (inside the frame opening). A new project starts on `full` unless the shop's Shop Standard sets another style. A project saved without a style keeps `inset`, the style it was always cut with: never change a saved job's door style unless the person asks, since it changes the doors, drawer fronts, hinges and price. One cabinet takes its own through `settings`.
   - `backMethod`: how the back goes on (`dado`, `rabbet` or `applied`).
   - `revealTop`, `revealBottom`, `revealLeft`, `revealRight`, `betweenReveal`: the gaps around the doors and drawer fronts, and between them.
   - The finished end (the applied end panel), six keys, all also settable on one cabinet:
@@ -104,13 +105,13 @@ When the person gave every value and asked you to make it, skip this step: the r
 - **A method**: `designer_use_construction_method` with `method_name` exactly as the read lists it. Say once that every construction setting of the job follows it now, that cut sizes can change across the job, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back.
 - **One cabinet**: `designer_set_cabinet_construction` with `cabinet_id` and only the fields asked for. Several cabinets: one change each, all in one `cabdesign_run_steps` job with a new `idempotency_key`.
 - **A group**: `designer_set_cabinet_group` with `cabinet_id` and `group_id`.
-- **A new group**: `designer_add_cabinet_group` with `name` (80 characters or fewer, one the project does not have yet) and, only when the person gave them, `settings`: the construction values its cabinets share, by `designer_set_project_defaults`' names, lengths in millimeters, only what the group's editor offers. Putting a cabinet in the new group comes after it, because `designer_set_cabinet_group` needs the new group's `group_id`: take it from `cabinetGroups` in the answer's `result` (or the read).
+- **A new group**: `designer_add_cabinet_group` with `name` (80 characters or fewer, one the project does not have yet) and, only when the person gave them, `settings`: the construction values its cabinets share, by `designer_set_project_defaults`' names, lengths in millimeters, only what the group's editor offers. Putting a cabinet in the new group comes after it, because `designer_set_cabinet_group` needs the new group's `group_id`: take it from `cabinetGroups` in the answer's `changes` (its `added` row) or `result` (or the read).
 
 Say what the answer says was made, with every length in the project's unit. A refused change comes back with its reason and nothing is written: say the reason and offer a change that fits.
 
 ### 5. Read it back
 
-Check the answer's `result` (one `designer_get_design_state` read when it has none). Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group.
+Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). Check that the `defaults` key, or the cabinet's `back`, `nailers`, `construction_settings` or `group_id`, now reads what was asked, or that `cabinetGroups` lists the new group.
 
 `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key. `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key). Pass on every line of `warnings`.
 

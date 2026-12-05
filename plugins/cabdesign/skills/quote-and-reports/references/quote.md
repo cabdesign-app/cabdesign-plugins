@@ -112,7 +112,7 @@ If they ask: sales tax is charged on the cabinets, the design charge and the tar
 
 Say in one sentence what the answer reports. After a rate change, `designer_get_estimate` once gives the new estimate. Quote charges are not part of the estimate: they go on the customer quote, which the person sees on the project's Outputs page in CabDesign.
 
-A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is made at once.
+A job priced by one of the shop's pricing tables does not use the four rates. Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `""` for the shop's own labor, overhead and markup numbers. It is made at once. The job's `pricing_method` in the design read says `in_shop` false, with a note, only when the shop's tables were read and its table is not among them; say that note as given, and nothing about the table when the read gives no `in_shop` and no name.
 
 ### 4. The Outputs page's job estimate, customer quote and quote settings
 

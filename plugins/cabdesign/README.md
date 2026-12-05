@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 267 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 270 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -20,6 +20,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.5
+
+- **A change answers only what changed.** A Designer change (and a `cabdesign_run_steps` job of Designer steps) now answers `changes`: each touched cabinet, wall or other row with only its changed fields, and what was added or removed, plus each step's note, ids, `change_id` and warnings. Send `return` `full` with a change for the whole design in `result`. A design read gives each picked part as a short ref, its whole spec once under hardware_specs. Every skill reads the smaller answer back.
+- **One part, one row in the Hardware Library.** `hardware_find_duplicates` lists the parts held more than once (the same maker and SKU); `hardware_merge_duplicates` merges one group, with a `dry_run` that shows the comparison and changes nothing, and Undo takes a merge back. A built-in part can be hidden for the shop with `hardware_set_hardware_hidden`, an add of a maker and SKU already held answers `existing_hardware_id` and fills that row with `fill_existing`, `hardware_get_item` reads one part whole, `hardware_update_hardware` sets a part's `family`, and `hardware_set_hardware_specs` takes the part's `note` and a leg's numbers. The hardware skill teaches them.
+- **Legs, runners and plates.** Legs go on cabinets from your AI, which cabinets stand on legs is worked out on the server, and a foot that does not adjust to the leg height gets a Problems line naming one that does. A picked runner is judged only by its maker's minimum inside depth, and the inside depth counts the cleat behind the back. A hinge plate line names the same plate on the cut list and the buy list.
+- **Cabinets.** The top filler (flush, box or set back) and its height, setback, scribe and board; a filler's depth and its set back from the fronts; a box in sections reports only its sections' shelves; the 3D views draw closet rods and shelves at their real heights; the suggested finished end notice explained. The edit-cabinets skill teaches them.
+- **Face frame doors start on full overlay.** A new project's face frame doors are Full Overlay unless the shop saved another style; a saved job keeps its own. `ffDoorStyle` (`full`, `partial`, `inset`) is taught for the job and one cabinet, and the shop-standards skill says where the shop saves its style.
+- **Pricing and notes.** A job's pricing method says a table is not in the shop only when the shop's tables were read; cut list notes fit the job and name the picked runner's length. `designer_check_design` now checks the Problems list's rows on the server too.
 
 ## What is new in 0.4.4
 

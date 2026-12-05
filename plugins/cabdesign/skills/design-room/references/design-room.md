@@ -122,7 +122,7 @@ The answer lists what each step did and every new id it made (`ids`): say what w
 
 ### 6. Read it back
 
-When the last change reads `applied`, compare the answer's `result` (one `designer_get_design_state` read when it has none) piece by piece with the plan. Fix only the piece that differs, with its own change. Then a few short sentences: what differs from the plan and why, and only what truly needs the person. Offer one next job, usually the job's materials (`set-materials`).
+When the last change reads `applied`, compare the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) piece by piece with the plan. Fix only the piece that differs, with its own change. Then a few short sentences: what differs from the plan and why, and only what truly needs the person. Offer one next job, usually the job's materials (`set-materials`).
 
 ## Change a wall
 
@@ -153,7 +153,7 @@ A soffit, a slope, the standoff, a thickness and the catch change the drawing on
 
 **Let CabDesign do the sums.** A chain of lengths along a wall, what is left of a wall, a wall split into equal parts: `designer_calc` with the lengths in the person's own words ("144 in - 36 in - 24 in"), then say its answer. One length on its own needs no call.
 
-**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `result` (one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer says each step did.
+**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer says each step did.
 
 **A guide line or an island line on the floor plan:** `designer_add_line` (`references/designer-show.md`, step 4c): `kind` guide or island, from a wall with `wall_id` and `distance_mm`, or the Build menu's island line across the room.
 
@@ -182,7 +182,7 @@ For a change to cabinets that are already there, or a corner cabinet: a size, a 
    - **A cabinet on every empty wall**, to start a room fast: `designer_add_cabinet_to_each_wall` with `type` `base`, `wall`, `tall` or `shelving`. A wall that already has a cabinet is left alone. It takes no size: set each one's sizes once they are there.
    - **Take one out**: `designer_delete_cabinet`, only for a cabinet the person named. Send it, and say its `displayName` in the same reply, so they know which box the call removes.
 3. **Make it.** One change by its own tool; several as one `cabdesign_run_steps` job, as step 5 says. A corner cabinet goes before the runs it joins. A refusal comes back in CabDesign's own words (`failed`, and nothing was written): say the reason in plain words and offer one change that fits.
-4. **Read it back.** Check the answer's `result` (one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`.
+4. **Read it back.** Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`.
 
 Not here yet. Say so, and send the person to CabDesign, on the Designer:
 
@@ -204,7 +204,7 @@ For an island on its own: add one, size it, move it, turn it, rename it or take 
    - **Take out**: `designer_delete_island`. Every cabinet on both of its sides goes with it and leaves the cut list, so say how many in the same reply (the `sides` counts). If they want to keep those cabinets, do not send it. Asking to take the island out, with one island and no word about keeping its cabinets, is the go-ahead: send it in that turn, then say how many cabinets went with it and that Undo puts them back. This is the house rule Name what went, kept in the reply that makes the change: CabDesign acts at once and has no Yes step, so never ask "shall I take it out?" first and never wait for a go-ahead; name the cabinets that went in the same reply.
 3. **Make it.** Changes to an island that is already there go out together in one reply. A new island goes alone first: its answer shows the new island, the one the first read did not have. Then make its size, place, turn and name together. Together is one `cabdesign_run_steps` job (two sizes of a new island, or a size and a name, are two changes of one page).
 4. **Check the walkway.** After a move, a turn or a bigger size, ask the person to check the space around the island on the Designer's floor plan. No tool here measures it.
-5. **Read it back.** When the changes read `applied`, check the answer's `result` (one `designer_get_design_state` read when it has none) and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
+5. **Read it back.** When the changes read `applied`, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and say the island's size and place in their unit. Offer one next job, usually its cabinets: each side's `ref` is the `wall_id` for `designer_add_cabinet`.
 
 Not here yet. Send the person to CabDesign, on the Designer, with the island selected on the floor plan:
 

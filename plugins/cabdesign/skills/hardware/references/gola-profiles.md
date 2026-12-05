@@ -80,7 +80,7 @@ In the reply, say once that the channel shortens each door at its grip edge (the
 
 Check the answer: its `status`, its steps' notes and every line of `warnings`.
 
-- `applied`: check the answer's `result` (call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.
+- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.
 - `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.
 - `conflict`: nothing changed; send the same call again (same key).
 

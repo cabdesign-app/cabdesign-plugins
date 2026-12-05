@@ -91,7 +91,7 @@ A name or an id that is not one of the shop's comes back refused with the real o
 
 The call answers at once with what it made.
 
-- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `result` (one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.
+- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.
 - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
 - `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key).
 

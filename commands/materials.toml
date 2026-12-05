@@ -47,7 +47,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
-- **Read it back.** Before the next change, check what the answer shows against what was asked: its `result` (the design or job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
+- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
@@ -77,7 +77,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 1. Read before any change: the library with `materials_get_materials_state`, a job's materials with `designer_get_design_state` (its `id` from `list_projects`), as the reference says.
 2. Name new rows the way the person's own rows are named, and check the library for duplicates first.
 3. Make the change the reference names, and say what the answer says was made, in the person's unit.
-4. Check the answer's `result` (a job's materials) or its rows (the library) against what was asked, and read back once with the read you started from only when the answer does not show it.
+4. Check the answer's `changes` or `result` (a job's materials) or its rows (the library) against what was asked, and read back once with the read you started from only when the answer does not show it.
 
 An appliance, sink or faucet from the catalog is the `design-room` skill; laying out the sheets is `cut-list`; a hardware part in the Hardware Library is `hardware`.
 
@@ -410,7 +410,7 @@ The builder is in CabDesign, not StackDesign. After they save, offer to put the 
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.
    - Each panel you give is set whole: carry over every field it already has in `applied_panels` that the person did not ask to change.
 4. In the same reply, say once that a thicker side panel makes the box between them narrower, unless the project keeps the box size.
-5. Say the panel's thickness as the answer's `result` (or `designer_get_design_state`) gives it, never your own sum of the boards.
+5. Say the panel's thickness as the answer's `changes` or `result` (or `designer_get_design_state`) gives it, never your own sum of the boards.
 
 A corner cabinet, an appliance, a filler or an end panel takes no applied panel: say so and send nothing.
 
@@ -418,7 +418,7 @@ A corner cabinet, an appliance, a filler or an end panel takes no applied panel:
 
 Read each answer's `status`.
 
-- `applied`: a new layer or panel: say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `result` reads it (one `designer_get_design_state` read when it has none).
+- `applied`: a new layer or panel: say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `changes` or `result` reads it (one `designer_get_design_state` read when it has none).
 - `failed`: nothing was written. Say what stopped and why, from `error.message`, and give one next action.
 
 ## Not done from here yet
@@ -628,7 +628,7 @@ Some tool descriptions name `"$step:N"` for a board an earlier step adds. That w
    - **The whole job** ("all the boxes in white melamine", "make the doors walnut"): `designer_set_project_default_material` with `role`, or `roles` for several parts at once. Every cabinet that has no hand-picked board follows it, and so does every cabinet added later. It also takes a `library` id and adds that material to the project. List every part the person named: a part that follows this board and is not listed is set back to the board it was cut from. Its answer names every part the board now sets; read it rather than guess.
    - **When they said all and a cabinet has its own board for that part** (its `materials` in the read): ask once whether to keep that cabinet's board or stamp the new one on it too.
    - **An exception on existing cabinets only** ("just the uppers in a contrasting door"): `designer_assign_all_material` with `role` and `scope` (all, base, wall for the uppers, tall or shelving). It covers cabinets only, never a filler, an end panel or an appliance. Say once that a stamped cabinet stops following the job's material from then on.
-4. Make the change and say what the answer's `result` shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `result`).
+4. Make the change and say what the answer's `changes` (or `result`) shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `changes` or `result`).
 
 ## Job: the job's edgebanding
 
@@ -669,7 +669,7 @@ Make this job's boards, edgebanding and countertop the same as another project's
 2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in the same reply that makes the copy.
 3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` for this design. Leave `target_design_id` and `target_title` out for the project open now; give one only when the person named a different target.
 4. Say what the answer says was copied, in the person's unit. A board this shop's library does not have, and a role the source sets no board for, are not copied: name each one. For a board the library lacks, offer "Job: a board the library does not have" (below), and put it on the job once it is there.
-5. Check the answer's `result`, or read the job once with `designer_get_design_state`, and say which board each role follows now.
+5. Check the answer's `changes` (or `result`), or read the job once with `designer_get_design_state`, and say which board each role follows now.
 
 ## Job: a board the library does not have
 

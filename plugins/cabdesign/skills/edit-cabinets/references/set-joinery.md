@@ -117,7 +117,7 @@ Find the cabinet's `id` by its tag or `displayName`, then call `designer_get_cab
 2. Match the type they named to `joinery.library` by name. Not there: say the shop has no type of that name, list the real ones, and offer a new type on the Joinery Library page. Hidden: say it is hidden in the library and is shown again on the Joinery Library page.
 3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level ("use Dowel in the kitchen"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`.
 4. The call answers at once with what it made.
-   - `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.
+   - `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.
    - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
    - To put a change back, call `cabdesign_undo_change` with its `change_id`.
 5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.

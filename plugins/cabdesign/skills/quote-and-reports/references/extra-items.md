@@ -55,7 +55,7 @@ Two or more changes to one job go as one `cabdesign_run_steps` job with a new `i
 
 ### 3. Read it back
 
-Check the answer: `applied`, the step notes and `warnings`. Say what each note says was made. Check the answer's `result` against what was asked, or read `extraItems` once with `designer_get_design_state` when it shows none. A `failed` answer made nothing: say its `error.message` in plain words and fix that one thing.
+Check the answer: `applied`, the step notes and `warnings`. Say what each note says was made. Check the answer's `changes` (or `result`) against what was asked, or read `extraItems` once with `designer_get_design_state` when it shows none. A `failed` answer made nothing: say its `error.message` in plain words and fix that one thing.
 
 ## What this does not do
 

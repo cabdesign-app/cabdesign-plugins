@@ -29,7 +29,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.",
-      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
+      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
     },
     {
       "old": "cut-list",
@@ -155,7 +155,7 @@
       "old": "set-joinery",
       "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served; CabDesign card P4530 lane p4530-shop-sets put shop_get_joinery_library and shop_save_joinery_type on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "3. Say plainly that it cannot be changed from here yet, and give the exact place from **What has no tool yet**, or the AI Designer chat in CabDesign.\n4. When they say they changed it, call `designer_get_design_state` once and confirm the new type and its level. The read is of the saved design, so a change that is not saved yet does not show.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or where to change it. Offer one next job, usually the cut list (`cut-list`).",
-      "now": "3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level (\"use Dowel in the kitchen\"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`.\n4. The call answers at once with what it made.\n   - `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.\n   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n   - To put a change back, call `cabdesign_undo_change` with its `change_id`.\n5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next job, usually the cut list (`cut-list`)."
+      "now": "3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level (\"use Dowel in the kitchen\"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`.\n4. The call answers at once with what it made.\n   - `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.\n   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n   - To put a change back, call `cabdesign_undo_change` with its `change_id`.\n5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next job, usually the cut list (`cut-list`)."
     },
     {
       "old": "setup-construction",
@@ -197,7 +197,7 @@
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "- `applied`: say what the outcome says each step did. For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id.\n- `declined`: nothing changed; ask what to change.\n- `failed`: say which step stopped and why.\n- An answer that the design changed after the request: read the design again and send that step again.",
-      "now": "- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `result` (one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key)."
+      "now": "- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key)."
     },
     {
       "old": "styles-and-sets",
@@ -239,7 +239,7 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "- `applied`: for a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`. For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why, from `outcome`, and give one next action.\n- `waiting`: still waiting for their Yes in CabDesign, and nothing has changed.",
-      "now": "- `applied`: for a Designer rename, copy, delete, version or restore, say what the answer's step `note` reports (a restore also says its `version`, its `safety_copy` and its `change_id`, as the step above says; the project's name is the one the answer's `result` reads as `projectName`). For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds. When the answer's `rows` already give its cabinet count, say that and skip the read.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
+      "now": "- `applied`: for a Designer rename, copy, delete, version or restore, say what the answer's step `note` reports (a restore also says its `version`, its `safety_copy` and its `change_id`, as the step above says; the project's name is the one the answer's `changes` or `result` reads as `projectName`). For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `changes` or `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds. When the answer's `rows` already give its cabinet count, say that and skip the read.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
     },
     {
       "old": "cabinet-hardware",
@@ -251,7 +251,7 @@
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "Only a cabinet that stands on legs takes legs.",
-      "now": "Only a cabinet that stands on legs takes legs (step 3 puts one on legs)."
+      "now": "Only a cabinet that stands on legs takes legs (step 3 puts one on legs): a frameless cabinet on the floor whose base is `legs` or `toe-kick-legs`. A face frame cabinet and an upper never take legs; a cabinet on a plain toe kick takes them once `base` puts it on legs. CabDesign works this out from the design on the server, the same as the Legs And Feet picker."
     },
     {
       "old": "cabinet-hardware",
@@ -269,7 +269,7 @@
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "- `applied`: `designer_get_design_state` once, and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why.\n- An answer that the design changed after the request: read the design again and send the request again on the version it is at now.",
-      "now": "- `applied`: check the answer's `result` (one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
+      "now": "- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
     },
     {
       "old": "cabinet-hardware",
@@ -815,7 +815,7 @@
       "old": "check-design",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When they say they answered, `cabdesign_proposal_status` once. `applied`: read `designer_get_design_state` and say in one sentence what is back the way it was. `failed` because there was nothing to undo or redo: say so, and offer to change it back with its own request instead.",
-      "now": "`applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.\n6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), and a download."
+      "now": "`applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.\n6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), and a download."
     },
     {
       "old": "check-design",
@@ -905,13 +905,13 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "requests read `applied`, call `designer_get_design_state` and compare it piece by piece with the plan. Fix only the piece that differs, with its own request.",
-      "now": "change reads `applied`, compare the answer's `result` (one `designer_get_design_state` read when it has none) piece by piece with the plan. Fix only the piece that differs, with its own change."
+      "now": "change reads `applied`, compare the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) piece by piece with the plan. Fix only the piece that differs, with its own change."
     },
     {
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**Send and read back.** As in step 5: one change by its own tool, several as one `cabdesign_propose_steps` request with the name, soffit, slope, standoff, catch and delete steps last. Say it is waiting for their Yes in CabDesign on the Designer and end the turn. When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`, and compare each wall with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answered request",
-      "now": "**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `result` (one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer"
+      "now": "**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer"
     },
     {
       "old": "design-room",
@@ -935,7 +935,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`, and say where the cabinet is now and its size, from the read in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have.",
-      "now": "Check the answer's `result` (one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`."
+      "now": "Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and say where the cabinet is now and its size, in their unit. A new box (a copy, a filler strip, a corner cabinet) is the one the first read did not have; its id is in the answer's `ids`."
     },
     {
       "old": "design-room",
@@ -965,7 +965,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "requests read `applied`, call `designer_get_design_state` once",
-      "now": "changes read `applied`, check the answer's `result` (one `designer_get_design_state` read when it has none)"
+      "now": "changes read `applied`, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none)"
     },
     {
       "old": "design-room",
@@ -1019,7 +1019,7 @@
       "old": "designer-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When the person says they answered: `cabdesign_proposal_status` once.",
-      "now": "Check the answer's `result` (one `designer_get_design_state` read when it has none)."
+      "now": "Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none)."
     },
     {
       "old": "designer-catalog",
@@ -1277,7 +1277,7 @@
       "old": "room-items",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`designer_get_design_state` once. Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.",
-      "now": "check the answer's `result` (one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key."
     },
     {
       "old": "room-items",
@@ -1349,7 +1349,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "read the design. The fronts the Designer spaced add up to the face; work each front out exactly from that sum and send the list.",
-      "now": "check the answer's `result` (or read the design). The fronts the Designer spaced add up to the face; work each front out exactly from that sum and make the change."
+      "now": "check the answer's `changes` or `result` (or read the design). The fronts the Designer spaced add up to the face; work each front out exactly from that sum and make the change."
     },
     {
       "old": "edit-cabinet",
@@ -1361,7 +1361,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`applied`: call `designer_get_design_state` and",
-      "now": "`applied`: check the answer's `result` (one `designer_get_design_state` read when it has none) and"
+      "now": "`applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and"
     },
     {
       "old": "edit-cabinet",
@@ -1451,7 +1451,7 @@
       "old": "setup-construction",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When the person says they answered: `cabdesign_proposal_status` once for each `proposal_id`, then `designer_get_design_state`.",
-      "now": "Check the answer's `result` (one `designer_get_design_state` read when it has none)."
+      "now": "Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none)."
     },
     {
       "old": "setup-construction",
@@ -1817,7 +1817,7 @@
       "old": "countertop-and-hardware",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When they say they answered, `cabdesign_proposal_status` once for each `proposal_id`.",
-      "now": "Check the answer: its `status`, its steps' notes and its `result`."
+      "now": "Check the answer: its `status`, its steps' notes and its `changes` (or `result`)."
     },
     {
       "old": "countertop-and-hardware",
@@ -1901,7 +1901,7 @@
       "old": "gola-profiles",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "call `designer_get_design_state` and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.",
-      "now": "check the answer's `result` (call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "check the answer's `changes` (`result` when you sent `return` `full`; call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key."
     },
     {
       "old": "gola-profiles",
@@ -1997,7 +1997,7 @@
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "say which step stopped and why, in its own words (a built-in part, a part already hidden, an id the library does not hold).",
-      "now": "nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold), fix that step and send the whole job again with a new key."
+      "now": "nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold, a maker and SKU the library already holds with its `existing_hardware_id`), fix that step and send the whole job again with a new key."
     },
     {
       "old": "hardware-library",
@@ -2147,7 +2147,7 @@
       "old": "laminated-panel",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "\"waiting for your Yes in CabDesign\" on the Designer and end the turn. After the Yes, say the panel's thickness as the answer or `designer_get_design_state`",
-      "now": "the panel's thickness as the answer's `result` (or `designer_get_design_state`)"
+      "now": "the panel's thickness as the answer's `changes` or `result` (or `designer_get_design_state`)"
     },
     {
       "old": "laminated-panel",
@@ -2159,7 +2159,7 @@
       "old": "laminated-panel",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "call `materials_get_materials_state` once and say in one sentence what was added, by the name the library gives it. A glued-up end: read `designer_get_design_state` once and say the panel as it reads.\n- `declined`: nothing changed. Ask what to change.",
-      "now": "say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `result` reads it (one `designer_get_design_state` read when it has none)."
+      "now": "say in one sentence what was added, by the name the library gives it, from the answer's rows (one `materials_get_materials_state` read when it does not show it). A glued-up end: say the panel as the answer's `changes` or `result` reads it (one `designer_get_design_state` read when it has none)."
     },
     {
       "old": "laminated-panel",
@@ -2321,7 +2321,7 @@
       "old": "set-materials",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Send the request, say \"waiting for your Yes in CabDesign\" on the Designer, and end the turn. When they say they answered, `cabdesign_proposal_status` once, then `designer_get_design_state` to confirm the parts now follow the board.",
-      "now": "Make the change and say what the answer's `result` shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `result`)."
+      "now": "Make the change and say what the answer's `changes` (or `result`) shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `changes` or `result`)."
     },
     {
       "old": "set-materials",
@@ -2687,7 +2687,7 @@
       "old": "check-approvals",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "change** once: a Designer change with `designer_get_design_state`, a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` in `outcome` and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.",
-      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
+      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `changes` or `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
     },
     {
       "old": "feedback",
@@ -3618,6 +3618,12 @@
       "why": "the connector serves materials_update_material with roles, markup_pct and tax_rate_pct, and designer_set_finishes (card P4530, lanes p4530-library-tools and p4530-designer-setup): both are made from here",
       "was": "- **The finish or paint color the client sees in 3D**: Project Setup, Finishes or Paint Colors. A finish changes no material and no cut.",
       "now": "**The finish or paint color the client sees in 3D**: `designer_set_finishes` (`references/finishes.md`). A finish changes no material and no cut."
+    },
+    {
+      "old": "hardware-library",
+      "why": "CabDesign card P4665 (lane p4665-hardware-duplicates, merge cb84d8bfa9, plugin 0.4.5): hardware_set_hardware_hidden hides a built-in part for the shop, so the line sending the person to the page's Hide For This Shop is corrected; what stays on the page after a connector merge (moving a job's picks to the kept row) takes its place",
+      "was": "- **Hide a built-in part**: open it on the Hardware Library page and press Hide For This Shop. Show Hidden brings a hidden part back into view, and Unhide (Unhide For This Shop on a built-in part) shows it again.",
+      "now": "- **Move a job's picks to the kept row after a merge**: the Merge Duplicates button on the Hardware Library page. A merge from here leaves a cabinet's pick and a job's hardware line naming the copy it had."
     }
   ]
 }

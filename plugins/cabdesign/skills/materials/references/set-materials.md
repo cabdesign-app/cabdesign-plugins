@@ -75,7 +75,7 @@ Some tool descriptions name `"$step:N"` for a board an earlier step adds. That w
    - **The whole job** ("all the boxes in white melamine", "make the doors walnut"): `designer_set_project_default_material` with `role`, or `roles` for several parts at once. Every cabinet that has no hand-picked board follows it, and so does every cabinet added later. It also takes a `library` id and adds that material to the project. List every part the person named: a part that follows this board and is not listed is set back to the board it was cut from. Its answer names every part the board now sets; read it rather than guess.
    - **When they said all and a cabinet has its own board for that part** (its `materials` in the read): ask once whether to keep that cabinet's board or stamp the new one on it too.
    - **An exception on existing cabinets only** ("just the uppers in a contrasting door"): `designer_assign_all_material` with `role` and `scope` (all, base, wall for the uppers, tall or shelving). It covers cabinets only, never a filler, an end panel or an appliance. Say once that a stamped cabinet stops following the job's material from then on.
-4. Make the change and say what the answer's `result` shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `result`).
+4. Make the change and say what the answer's `changes` (or `result`) shows, in the person's unit: the parts now follow the board (one `designer_get_design_state` read when the answer has no `changes` or `result`).
 
 ## Job: the job's edgebanding
 
@@ -116,7 +116,7 @@ Make this job's boards, edgebanding and countertop the same as another project's
 2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in the same reply that makes the copy.
 3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` for this design. Leave `target_design_id` and `target_title` out for the project open now; give one only when the person named a different target.
 4. Say what the answer says was copied, in the person's unit. A board this shop's library does not have, and a role the source sets no board for, are not copied: name each one. For a board the library lacks, offer "Job: a board the library does not have" (below), and put it on the job once it is there.
-5. Check the answer's `result`, or read the job once with `designer_get_design_state`, and say which board each role follows now.
+5. Check the answer's `changes` (or `result`), or read the job once with `designer_get_design_state`, and say which board each role follows now.
 
 ## Job: a board the library does not have
 
