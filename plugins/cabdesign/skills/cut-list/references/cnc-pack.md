@@ -13,6 +13,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_download_cnc_pack` | `find_tools` with `cutlist_download_cnc_pack`, then `run_change` |
 | `cutlist_download_exports` | `find_tools` with `cutlist_download_exports`, then `run_change` |
 | `cutlist_print` | `find_tools` with `cutlist_print`, then `run_change` |
+| `designer_set_line_boring` | `find_tools` with `designer_set_line_boring`, then `run_add` |
 
 Have CabDesign make the shop pack for the current layout, answered as a file to download, and tell the person what is in it. For a print, or a DXF, SVG or CSV file, call the tool that does what the Cut List page's own button does; it answers the file the same way.
 
@@ -35,6 +36,7 @@ The house rules in SKILL.md apply.
 - It is for the shop that owns the CNC machine, to bring into its own CAM software. It is not a program for one machine; never call it one.
 - Every part is drawn from the face that is drilled, and that face goes up: sides from the inside, doors from the back, left and right parts already the right way round.
 - The 32 mm holes, the hinge cups and the hinge plate screws are drawn. A hole with no depth set is on its own `_ZNOTSET` layer, never guessed: tell the person to check that layer with their CNC shop before anything is cut.
+- Use The 32 mm System Off only frees the shelves' heights: the 32 mm holes are still in `holes.csv` and on the DXF, the same as with it On. To leave the holes out, the cabinet's or the job's holes are turned off (`designer_set_line_boring` `holes`), which is a different setting.
 - Making the pack changes nothing in the project.
 
 ## Steps: the shop pack

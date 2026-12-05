@@ -3630,6 +3630,18 @@
       "why": "catalog_submit_catalog_product takes a hardware spec in facts.spec, by the hardware spec's keys (P4680 and P4681 added the runner and plate keys)",
       "was": "A hardware part's spec numbers cannot be sent either; they stay in the person's own library.",
       "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), and only what the maker's page prints; a fact the page does not state is left out."
+    },
+    {
+      "old": "hardware-library",
+      "why": "a new slide starts blank, with Mount and every maker figure Not Set (P4647 round 2)",
+      "was": "- **A new slide** starts with the page's usual slide specs, not the maker's.",
+      "now": "- **A new slide** starts blank: its Mount and every maker figure read Not Set until the person or the maker's sheet gives them. The page's usual slide specs are no longer filled in."
+    },
+    {
+      "old": "hardware-library",
+      "why": "a deleted part is taken back with cabdesign_undo_change, and the page bar offers Undo (P4647 round 2)",
+      "was": "- **A deleted part** no longer appears when hardware is picked for a project. No tool brings it back.",
+      "now": "- **A deleted part** no longer appears when hardware is picked for a project. `cabdesign_undo_change` with the delete's change_id brings it back; on the Hardware Library page the bar offers Undo for a few seconds after a delete."
     }
   ]
 }

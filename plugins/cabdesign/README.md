@@ -21,6 +21,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.8
+
+- **A filler's return, by its face.** The return runs from the back of the filler's face board to the wall, so its depth is the filler's face less its board. A filler added with no depth follows the door face beside it, and setting its return writes that face as its Depth. A filler whose face stands 60 mm or less from the wall is refused until its Depth is set. The cut list cuts the return that long, and says so on the Filler Panel row when it cuts none (design-room, edit-cabinets and cut-list).
+- **Use The 32 mm System.** `shop_set_cabinet_defaults` `use_32mm_system` sets whether adjustable shelves rest on the 32 mm holes in new projects, `designer_set_line_boring` `system` sets it for one cabinet, and `designer_set_project_defaults` takes `use32mmSystem` and `lineBoreGrid` for a job. Off keeps each shelf at the height given and the holes still drill; the answer to `designer_set_shelves` says where a shelf rests. A cabinet off the 32 mm grid gets a Worth Knowing note (shop-standards, edit-cabinets, design-room and cut-list).
+- **A slide's mount.** A drawer slide's Mount reads Undermount or Side Mount the same way in every read, and `null` sets it back to Not Set (hardware).
+- **The slide drawer.** A new slide starts blank, each slide fact is asked once under its kept key, and `hardware_get_item` says which older key a number was read from. A deleted part is taken back with `cabdesign_undo_change`. The word is "Minimum Drawer Height" (hardware).
+- **The project discount on a new quote.** A new quote starts with the project's discount, and the quote's Price step can change it for that quote (quote-and-reports).
+- **The tool count.** The connector serves 276 tools today, and the README's earlier 267 lines now say so.
+
 ## What is new in 0.4.7
 
 - **A filler's return.** `designer_set_filler_return` (`cabinet_id`, `ends` of `none`, `bottom`, `top` or `both`) puts a flat strip of the filler's own board behind an end, back to the wall. `bottom` closes the gap under a filler hung in the upper row, flush with the upper beside it; `top` is for a floor filler. The cut list gets one Filler Return row per return, with no edgebanding. The design-room and edit-cabinets skills teach it.
@@ -52,13 +61,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 ## What is new in 0.4.3
 
 - **The delete tool is marked destructive.** `designer_delete_room_object` now tells your AI app it removes something, so apps that confirm destructive tools ask first. The deletion can still be undone with `cabdesign_undo_change`.
-- **The wall hints are fixed.** The connector's wall wording now says which wall tools take a wall, and its ask-first card names boards. The tool list is still 267 tools.
+- **The wall hints are fixed.** The connector's wall wording now says which wall tools take a wall, and its ask-first card names boards. The tool list is 276 tools today, and it grows as CabDesign adds more.
 
 ## What is new in 0.4.2
 
 - **The working quote has verbs.** Your AI can read the open quote on the Quotes page (`quotes_get_open_quote`), explain any figure in it (`quotes_explain_figure`), try a change on a copy first (`quotes_what_if`), and change it (`quotes_change_quote`). It reads and changes Pricing Setup the same way (`quotes_get_pricing_setup`, `quotes_change_pricing_setup`).
 - **Changes apply at once and can be undone.** `cabdesign_undo_change` now also takes back a quote or Pricing Setup change. Nothing is ever sent: no step sends, presents, signs, charges or orders anything, or writes to your customer.
-- 267 tools in all; the default list is unchanged. The quote-and-reports skill teaches the six verbs.
+- 276 tools today (the list grows as CabDesign adds more); the default list is unchanged. The quote-and-reports skill teaches the six verbs.
 
 ## What is new in 0.4.1
 

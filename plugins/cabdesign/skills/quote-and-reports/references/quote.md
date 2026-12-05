@@ -104,6 +104,7 @@ Find the project with `list_projects` and confirm which one. Call `designer_set_
 
 - **This job's rates:** `labor_rate_per_hour`, `markup_pct` (the material markup), `job_minimum`, and the overhead as a pair: `overhead_mode` `pct` (a percent of cost) or `flat` (an amount per job), with `overhead_value`.
 - **Quote charges:** `design_charge`, `shipping`, `installation`, `sales_tax_pct`, `tariff_pct`, and the discount as a pair: `discount_mode` `flat` (an amount off) or `pct` (a percent off), with `discount_value`.
+- **A new quote** of the project starts with that discount, and the Price step of the quote can change it for that quote.
 - **Back to the shop's rates:** `use_shop_defaults` true for every rate, or `reset` with the ones they named: `labor_rate_per_hour`, `markup_pct`, `overhead`, `job_minimum`. A rate of 0 is a real rate for this job (0% markup), so never send 0 to mean "use the shop's rate".
 - **A charge off the quote:** `clear_quote_charges` true for every charge, or `reset` with the ones they named: `design_charge`, `discount`, `shipping`, `installation`, `sales_tax_pct`, `tariff_pct`.
 - One call never sets and resets the same one.

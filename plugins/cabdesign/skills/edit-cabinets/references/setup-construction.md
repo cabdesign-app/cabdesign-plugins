@@ -19,6 +19,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_cabinet_group` | `find_tools` with `designer_add_cabinet_group`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
+| `designer_set_line_boring` | `find_tools` with `designer_set_line_boring`, then `run_add` |
 
 The job's build rules, the way a shop sets them up: how tall the room is, how every cabinet is built, then the exceptions on one cabinet or one group.
 
@@ -62,6 +64,7 @@ The house rules in SKILL.md apply.
 - **Lengths go in millimeters.** A number outside its safe range is moved into the range: when the answer says so, tell the person the number it will be.
 - **A part is as thick as its board.** When the read has `thickness_from_boards`, the parts it names are cut at their board's thickness. To make them thicker or thinner, change the board (`set-materials`); never send a thickness setting to match a board.
 - **A saved construction method** is a named set of the shop's build rules. The read lists the shop's methods by name in `constructionMethods`. Using one makes every construction setting of the job follow it, which can change cut sizes across the whole job; what is set on one cabinet stays.
+- **Use The 32 mm System** is set for a job over the connector (`designer_set_project_defaults` `defaults.use32mmSystem`, `on` or `off`); new projects take it from the shop's (`shop_set_cabinet_defaults` `use_32mm_system`), and each cabinet follows the job unless it sets its own (`designer_set_line_boring` `system`). It never turns the 32 mm holes on or off: that is `lineBoring`. `lineBoreGrid` `cabinet` lines the partition holes up with the side holes.
 - **Copying another project's standards is not a method.** `designer_copy_standards` copies the groups the person picks once, and the project does not follow the source afterwards. A saved method copies the whole set and keeps the project following it.
 - **One cabinet's own box.** `designer_set_cabinet_construction` takes `cabinet_id` and only what the person asked for:
   - `construction`: `frameless`, `face-frame`, or `inherit` to follow the job again.
