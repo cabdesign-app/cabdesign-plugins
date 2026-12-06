@@ -22,6 +22,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_get_design_state` | directly (on your list) |
+| `cutlist_get_part_drilling` | `find_tools` with `cutlist_get_part_drilling`, then `run_read` |
+| `designer_get_part_drilling` | `find_tools` with `designer_get_part_drilling`, then `run_read` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_copy_standards` | `find_tools` with `designer_copy_standards`, then `run_change` |
 
@@ -110,7 +112,7 @@ The shop's own drilling settings are read in `shop_get_shop_state` (`drilling`) 
 | Measure Holes From (new projects) | `new_projects_measure_holes_from` | `top`, `bottom` or `none` | a new project starts from this end; with the LR32 at a stop, its first hole is that stop plus whole 32 mm steps past the 37 mm end margin (stop 16 gives 48 mm) |
 | Drawer Runners On The 32 mm Holes (new projects) | `new_projects_runners_on_grid` | `on`, `off` or `none` | |
 
-A project already built keeps its own. For one project, use `designer_set_project_defaults` with `screwHoleType`, `screwHoleDiaMm`, `screwHoleDepthMm`, `handMeasureVertical`, `handMeasureDepth`, `holesDrilledWhen`, `handTool32`, `lr32StopMm`, `handToolCup`, `handToolPlate`, `handToolSlide`, `lineBoreFrom`, `lineBoreFirstMm` and `runnersOnGrid`. `designer_get_design_state`'s `drilling` line says them in words, and a saved project reads Not Set for the last three. No print or hole reads these settings yet: the hand prints still say what they said before.
+A project already built keeps its own. For one project, use `designer_set_project_defaults` with `screwHoleType`, `screwHoleDiaMm`, `screwHoleDepthMm`, `handMeasureVertical`, `handMeasureDepth`, `holesDrilledWhen`, `handTool32`, `lr32StopMm`, `handToolCup`, `handToolPlate`, `handToolSlide`, `lineBoreFrom`, `lineBoreFirstMm` and `runnersOnGrid`. `designer_get_design_state`'s `drilling` line says them in words, and a saved project reads Not Set for the last three. The hand prints read the screw, the measuring edges and the tools: the Cut List's bench sheet prints by them once the room is sent, and `cutlist_get_part_drilling` and `designer_get_part_drilling` read each hole by them. `lineBoreFrom`, `lineBoreFirstMm` and `runnersOnGrid` move the holes of that project at once (where the 32 mm column starts, and whether a frameless runner sits on its holes). `screwHoleDiaMm`, `screwHoleDepthMm` and `lineBoreFirstMm` refuse 0 or less in the words "must be a number of millimeters more than zero", and nothing is saved.
 
 ## Not done from here
 

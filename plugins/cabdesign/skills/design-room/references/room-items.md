@@ -18,6 +18,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_delete_opening` | `find_tools` with `designer_delete_opening`, then `run_change` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `designer_update_cabinet_dim` | directly (on your list) |
+| `designer_move_cabinet` | `find_tools` with `designer_move_cabinet`, then `run_add` |
+| `designer_delete_cabinet` | directly (on your list) |
 | `cabdesign_run_steps` | directly (on your list) |
 
 Windows, doors, appliances and sinks are what the cabinets fit around. Put them on the walls first, then build the cabinets (`design-room`).
@@ -46,7 +49,7 @@ The house rules in SKILL.md apply.
 - A window takes `sill_mm`, the height of its bottom from the floor. A door stands on the floor and takes no sill.
 - `subtype` is its kind. A door: `""` (a plain door), french, bifold, sliding, pocket or doorless (a doorway with no door). A window: `""` (a plain window), single-hung, double-hung, casement, awning, slider, picture or transom. Leave it out when the person named no kind.
 - A hinged door's hinge side goes in only when the person said it or a drawing shows it, and one way only: `hinge_near_wall_id`, the wall that meets this one at the corner nearer the hinges (use it whenever they name the side by a wall or a corner, as "hinged on the closet wall side"), or `hinge`, left or right seen from the room facing the wall. A window and a doorless opening take no hinge.
-- CabDesign refuses an opening whose top would be above the wall's height (a window's sill plus its height, a door's height). An opening that runs past the wall's end is pulled back to the end, and the answer says what it came to: tell the person.
+- `designer_add_opening` refuses an opening whose top would be above the wall's height (a window's sill plus its height, a door's height); `designer_update_opening` makes the change and its answer says the top is above the wall's own height: tell the person. An opening that runs past the wall's end is pulled back to the end, and the answer says what it came to: tell the person.
 - Cabinets are not placed across an opening, so a wall's windows and doors go on before its cabinets.
 - The read lists each wall's `openings`, each with its `index` on that wall, its type, kind, place and size, and a door's hinge side. `designer_update_opening` and `designer_delete_opening` name an opening by `wall_id` and that `index`.
 
@@ -79,7 +82,7 @@ The house rules in SKILL.md apply.
 Say it plainly, name the place in CabDesign, and never stand in for the item with something else (a custom appliance, a filler or a doorway), because each of those is a different thing on the drawings and the lists.
 
 - What is already there can still be read: `designer_get_design_state` lists columns, posts and decorative items under `roomObjects`, each with its kind, wall, place and size. Read them before planning cabinets on that wall.
-- **A placed appliance** is resized, moved, removed or changed to another kind on the Designer: select it and use its panel (its Appliance type for the kind).
+- **A placed appliance** is resized with `designer_update_cabinet_dim` (any size above 0, the size the person or the maker's page gives), moved along its run with `designer_move_cabinet` and removed with `designer_delete_cabinet`; it is changed to another kind on the Designer: select it and use its panel (its Appliance type for the kind).
 - **A sink or a faucet** is resized or moved on the Designer, from the cabinet's own panel (its Sink and faucet section).
 
 ## Steps
