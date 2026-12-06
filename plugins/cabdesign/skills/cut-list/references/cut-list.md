@@ -98,7 +98,7 @@ In one or two sentences, in CabDesign's own words and the project's unit:
 - **What stops a buy, first:** `pieces_with_no_stock` (pieces with no board yet: offer `set-materials`) and `pieces_with_a_size_problem`. These change what to buy.
 - **Sheet goods:** each `sheet_goods` row's material, pieces and area. The area is the parts' own area before nesting, never a sheet count: never divide it by a sheet size.
 - **Lumber:** each `lumber` row's material, pieces and board feet. These are the board feet the parts make. The Buy List's Board Feet To Buy adds rough thickness and waste, so never call the summary's figure what to buy.
-- **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). `outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts.
+- **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). `outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.
 - **Edgebanding:** `outputs_get_buy_list` gives the rolls.
 - **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.
 

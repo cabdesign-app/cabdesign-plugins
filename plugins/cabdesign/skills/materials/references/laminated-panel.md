@@ -46,7 +46,7 @@ The house rules in SKILL.md apply.
 - **Each layer needs its thickness and its sheet size** on its own row. Without them the builder stops and says to fix that row. A layer with no price lets the panel save as Not priced.
 - **Saved means frozen.** **Save to Materials** saves the panel as an ordinary sheet with the price and thickness of that moment. When a layer's price changes later, the panel's drawer on the Materials Library page shows **Layer Prices Changed** and a **Recalculate** button. A panel saved from here with the person's own numbers has no layers, so it never shows either.
 - **A panel reads as a sheet from here.** `materials_get_materials_state` lists a saved panel like any other sheet, with its price and thickness. Its layers are not read from here.
-- **Glued boards on one cabinet are not a material.** `designer_set_applied_panels` glues 2 to 4 boards into one finished end, top or bottom of that cabinet. The boards are cut as that cabinet's parts, and nothing is added to the library.
+- **Glued boards on one cabinet are not a material.** `designer_set_applied_panels` glues 2 or more boards into one finished end, top or bottom of that cabinet (a stack that leaves the box no clear inside is refused). The boards are cut as that cabinet's parts, and nothing is added to the library.
 
 ## Steps
 
@@ -108,7 +108,7 @@ The builder is in CabDesign, not StackDesign. After they save, offer to put the 
 
 1. Call `list_projects` for the design's `id`, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag, and keep its `id`, its `applied_panels` and the `materials` ids (a library board's id comes from `designer_find_material`).
 2. "Subside panel" means two things in CabDesign: a finished panel on the outside of the box, or the Subside Panel, the hidden inner side under one. When the person's words could mean either, ask which before you send anything.
-3. Call `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 to 4.
+3. Call `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 or more.
    - The first layer is the face, cut from the job's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `designer_find_material`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the job's applied panel material first (`set-materials`).
    - `joined` true bands the stack with one strip, so that edgebanding must be wider than the stack: say so in the same reply. `joined` false bands each layer on its own. Give it only as the person said it. `edgebanding_material_id` only when they named an edgebanding; left out, the cabinet's or the job's applied panel edgebanding is used.
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.

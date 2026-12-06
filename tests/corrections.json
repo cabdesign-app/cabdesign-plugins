@@ -35,7 +35,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "No read names the hinges, slides and pulls to buy.\n- **Edgebanding:** no read gives it.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen say the sheets to buy, the edgebanding rolls, the hardware lines and the costs are on the Buy List page.",
-      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
+      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
     },
     {
       "old": "cut-list",
@@ -3647,7 +3647,7 @@
       "old": "edit-cabinet",
       "why": "no door or box size limit is stated and nothing needs a box ticked: a door can be any size, and a door note comes only from the shop's own Door Max number or the hinge maker's chart (P4682, founder 12/05/2026)",
       "was": "follows the Designer's own count for the width. A hinged door is at most 610 mm wide and 2134 mm tall (say it in the project's unit); the answer notes a door past that, and you pass the note on. One door on a box wider than 610 mm needs the person's yes in writing: then send `door_count` 1 with `wide_door_accepted` true.",
-      "now": "is the Designer's starting count for the width, and the answer says it. It is only a starting count: any `door_count` is built as asked on any width, and a door can be any size. Nothing is refused and nothing needs the person's yes or a box ticked. A door note comes from only two places, each a Worth Knowing note that changes nothing: a Door Max Width or Door Max Height the shop typed on Shop Details or in Project Defaults, Size Checks (with none typed, no note), and the picked hinge maker's own hinge count chart when a door has fewer hinges than the chart gives (`design-room` skill, check-design). Pass on a note as given, and never say a door is too tall or too wide."
+      "now": "is the Designer's starting count for the width, and the answer says it. An opening takes one door or a pair, so `door_count` is 1 or 2 (his FD1381 A); three or more doors come from splitting the box into openings (a vertical partition, or sections), never from a higher `door_count`. One door is built as asked on any width, and a door can be any size. Nothing is refused for a door's size and nothing needs the person's yes or a box ticked. A door note comes from only two places, each a Worth Knowing note that changes nothing: a Door Max Width or Door Max Height the shop typed on Shop Details or in Project Defaults, Size Checks (with none typed, no note), and the hinge count notes (`design-room` skill, check-design: the picked hinge maker's own chart, or Salice's stand-in where the maker prints none). Pass on a note as given, and never say a door is too tall or too wide."
     },
     {
       "old": "edit-cabinet",
@@ -3702,6 +3702,54 @@
       "why": "the shop's pricing defaults are in Pricing, Your Pricing, What It Costs You, never on Shop Details (P4586 lane p4586-removal)",
       "was": "The shop's pricing defaults are the four numbers in Pricing Defaults on the Shop Details page in CabDesign (CabDesign's notes sometimes call it Company Standards): Labor Rate",
       "now": "The shop's pricing defaults are the four numbers in Pricing in CabDesign, Your Pricing, What It Costs You: Labor Rate"
+    },
+    {
+      "old": "design-room",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "`length_mm` (300 to 30000 mm)",
+      "now": "`length_mm` (any length above 0; over 30000 mm the answer says the length in the person's unit and asks whether a unit slipped)"
+    },
+    {
+      "old": "design-room",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "`height_mm` (600 to 4200 mm)",
+      "now": "`height_mm` (any height above 0; a wall set taller than the project's ceiling is made, and the answer says so)"
+    },
+    {
+      "old": "design-room",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "`thickness_mm` (1 to 500 mm)",
+      "now": "`thickness_mm` (any thickness above 0; over 500 mm the answer asks whether a unit slipped, and the plan draws it as given)"
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "- **Closet rods**: 1 to 3 in a box (two for a double hang).",
+      "now": "- **Closet rods**: any number in a box, one over the other, each at least a rod apart (two for a double hang)."
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "(drawers below and doors above in one box): 2 to 4, listed bottom up,",
+      "now": "(drawers below and doors above in one box): 2 or more, listed bottom up, each divider with room under and over it,"
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "`count` (1 to 8); it makes the front a drawer bank",
+      "now": "`count` (1 or more; a count whose fronts do not fit the face is refused with the most that fit); it makes the front a drawer bank"
+    },
+    {
+      "old": "laminated-panel",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "glues 2 to 4 boards into one finished end, top or bottom of that cabinet.",
+      "now": "glues 2 or more boards into one finished end, top or bottom of that cabinet (a stack that leaves the box no clear inside is refused)."
+    },
+    {
+      "old": "laminated-panel",
+      "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
+      "was": "with `on` true and `layers` 2 to 4.",
+      "now": "with `on` true and `layers` 2 or more."
     }
   ]
 }
