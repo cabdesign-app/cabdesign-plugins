@@ -57,7 +57,7 @@ The house rules in SKILL.md apply.
 
 The most specific choice wins: a cabinet's own type, then its group's, then the project's, then the construction method's joints.
 
-A type sets a joint at 13 places: eight in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
+A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
 
 ### One cabinet's drawer box joints
 
@@ -68,7 +68,7 @@ A type sets a joint at 13 places: eight in the case (side-top, side-bottom, side
 - `connectors`: the cabinet's buy lines, each connector by name with its count.
 - `explain`: one plain sentence per place. Say these as given. Never count or add up connectors yourself.
 
-A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. The case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
+A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). The case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
 
 ## What each change takes
 

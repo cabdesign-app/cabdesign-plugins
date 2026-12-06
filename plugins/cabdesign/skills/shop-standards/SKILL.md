@@ -1,11 +1,11 @@
 ---
 name: shop-standards
-description: "The shop's CabDesign standards and pricing tables on Shop Details, read or changed: units sizes show in, how high new projects hang uppers, StackDesign start values, rounding, countertop cutout, glue-up loss, label templates, pricing tables, pricing a job by a table. Use when the person asks for a shop standard, default, unit, rounding, label, glue-up or pricing table, or to price a job with one."
+description: "The shop's CabDesign standards on Shop Details and its pricing tables in Pricing, read or changed: units, upper height, StackDesign start values, rounding, countertop cutout, glue-up loss, label templates, how the shop drills, pricing tables, pricing a job by a table. Use for a shop standard, default, unit, rounding, label, glue-up or pricing table, or to price a job with one."
 ---
 
 # Shop standards and pricing tables
 
-The shop's own settings on Shop Details: the Company Standards and the pricing tables. Read the reference or the section the request needs before the first call, and only that one.
+The shop's own settings: the Company Standards on Shop Details, and the pricing tables in Pricing, Your Pricing. Prices, labor hours and the words on quotes are in Pricing, never on Shop Details. Read the reference or the section the request needs before the first call, and only that one.
 
 ## Tools
 
@@ -55,7 +55,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| The Company Standards: Cabinet Defaults, StackDesign Defaults, the unit sizes show in, Rounding, Countertops, Glue-Ups, Label Templates | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
+| The Company Standards: Cabinet Defaults, StackDesign Defaults, the unit sizes show in, Rounding, Countertops, Glue-Ups, Label Templates, how the shop drills (screws, measuring edges, jigs) | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
 | The shop's pricing tables: read them, add, change or remove one; price a project by a table | Pricing tables, below | `shop_get_pricing_tables`, `shop_add_pricing_table`, `shop_change_pricing_table`, `shop_remove_pricing_table`, `designer_set_project_pricing_method`, `cabdesign_undo_change` |
 
 ## Pricing tables
@@ -64,6 +64,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 2. Add, change or remove a table only on the person's word, with `shop_add_pricing_table`, `shop_change_pricing_table` or `shop_remove_pricing_table`. The change is made at once, and a remove goes the moment you call it: name the table in the same reply that removes it. Every figure in a table is the shop's: use only the figures the person gives, and never suggest one. Undo restores the table's previous version.
 3. To price one project by a table, find the design's `id` with `list_projects` and call `designer_set_project_pricing_method` with the `table_id` the read gave. A job with no pricing table of its own is priced by the shop's way of pricing: its pricing table when the shop prices by one, else its own labor, overhead and markup numbers. `table_id` `""` takes the job's own table off so it follows the shop's way; the answer, and a refusal when the job already follows it, names what prices the job.
 4. A job's `pricing_method` (in `designer_get_design_state` and in that change's answer) gives the table's `name` and `charges` when the shop holds it, and `in_shop` false with a `note` when the shop's tables were read and it is not among them (a job that keeps a version is still priced by that saved version; one that follows the table goes back to the shop's own labor, overhead and markup numbers). With only `table_id` and `version` the shop's tables were not read: say nothing about whether the shop holds it. Say the note as given.
+5. When the person wants to see or change a table themselves, send them to Pricing, Your Pricing, Your Prices in CabDesign: Edit This Table and New Table are there, and one job's table is picked in Pricing, This Project, Change For This Project (the Pricing Method row in the Designer's Project Setup only shows it, with Change In Pricing). Shop Details no longer holds the table editor.
 
 ## Every job
 

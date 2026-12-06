@@ -31,7 +31,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
 ## Walls and runs
 
-- A new wall starts with no length set and runs to the room's ceiling. Set its length next. Give a wall its own height only when it does not reach the ceiling (a half wall, a soffit); the ceiling is a project setting, not a wall size.
+- A new wall starts with no length set and runs to the room's ceiling. Set its length next. Give a wall its own height only when it does not reach the ceiling (a half wall, a soffit); the ceiling is a project setting, not a wall size. In a project started after 12/05/2026 a blank ceiling is no ceiling: nothing is lowered, refused or flagged for it, so ask the person for the ceiling when a filler or Top Filler must reach it. A saved project keeps reading a blank ceiling as 96 in.
 - `designer_set_wall_turn` sets the corner angle where a wall meets the wall before it. A free standing wall (a peninsula, a back-to-back run) is placed with `designer_set_wall_anchor`.
 - A wall carries two runs: the floor units, and the uppers and top boxes hung above them. A cabinet added without `above_cabinet_id` goes at the end of its run, with `gap_mm` the space before it (from the wall's left end for the first one). So add each run's boxes in order from the wall's left end.
 - A gap counts from the box before it, so a bigger or smaller `gap_mm` on one cabinet moves every cabinet after it in that run by the same amount.

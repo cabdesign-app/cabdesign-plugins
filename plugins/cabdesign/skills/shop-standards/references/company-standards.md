@@ -21,6 +21,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `designer_get_design_state` | directly (on your list) |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_copy_standards` | `find_tools` with `designer_copy_standards`, then `run_change` |
 
@@ -43,12 +44,13 @@ The house rules in SKILL.md apply.
 `shop_get_shop_state` answers with the shop's `unit` and its standards in `answer.state`. Every length in it is already written in the shop's unit:
 
 - `cabinetDefaults.upperMountHeight`: the Default Cabinet Elevation For Uppers, how high the bottom of the upper cabinets hangs above the floor in every new project. It comes without its unit mark, so add the shop's: 54 in an inch shop is 54". `isShopOverride` false means the shop never typed its own, and new projects use the standard height in `industryFloor`.
-- `countertop.cutoutEdgeMin`: the Countertop Kept Around A Sink Or Cooktop Cutout. `isShopOverride` false means the shop uses the usual one, `usualDefault`. `ceiling` is the most the box takes.
+- `countertop.cutoutEdgeMin`: the Countertop Kept Around A Sink Or Cooktop Cutout. `cutoutEdgeMin` reading no check means the shop turned the check off (0, or the box cleared); `isShopOverride` false means the shop never set one and the Designer's starting value, `usualDefault`, 1 1/2 in (38 mm), applies. `ceiling` is the most the box takes.
 - `stackdesign`: `lengths`, the six starting lengths (each with its `name`, its `value`, `isShopOverride` and `startsAt`, the planner's own value that stands while `value` is empty), `slideType` (`side` or `under`), `nailer` (`on` or `off`) and `boards`, the library id of each of the four boards (`carcass_material_id`, `back_material_id`, `tray_material_id`, `upper_back_material_id`); an empty board is asked on each job.
 - `rounding.rows`: one row for each kind of document, with its `id` (`cutlist`, `thickness`, `cnc` or `account`), its `name`, `inUse`, `isShopOverride`, its `denominator` and the `defaultDenominator`; `choices` lists the denominators a row takes.
 - `glueUp`: `jointLoss`, `isShopOverride` and `usualDefault`.
 - `labelTemplates`: each label's `id`, `name`, `hidden`, `isDefault`, `width`, `height`, `margin`, `clearance`, `layout` (`sheet` or `roll`), its `blocks` (each row's `kind`, and the words of a text row) and `smallTemplateId`.
-- `identity` and `pricing` (the shop's name and contact, and its pricing defaults) belong to the `quote` job. From here `pricing` comes back empty, and the answer's `not_read` says why: empty does not mean not set.
+- `drilling`: how the shop drills, each setting with its value, whether it is the shop's own and its choices (the section "How the shop drills" below).
+- `identity` and `pricing` (the shop's name and contact, and its pricing defaults, which are kept in Pricing, never on Shop Details) belong to the `quote` job. From here `pricing` comes back empty, and the answer's `not_read` says why: empty does not mean not set.
 - `says`, when the answer has it: the shop has never saved standards of its own, so every design follows the factory settings. Pass it on in its own words.
 - `loaded` false: the standards were not read. Say so once and send the person to Shop Details. A section that comes back empty (null) was not available in this read: say so once and name where it is on Shop Details; never guess it.
 
@@ -72,6 +74,7 @@ Each change is one call. Send only what the person said, exactly as they said it
 | How high the uppers hang in new projects | `shop_set_cabinet_defaults` with `upper_mount_height` |
 | The shop's own size checks: Door Max Width and Door Max Height (a hinged door), and the usual cabinet sizes the cut list's size notes read | `shop_set_cabinet_defaults` with `door_max_width`, `door_max_height`, `usual_height_min`, `usual_width_max`, `usual_height_max`, `usual_depth_max`, each a length exactly as the person said it; empty or `none` is no check on that number. These are the shop's own numbers: with no Door Max typed, a door of any size gets no note, and none of them refuses or changes a cut. A typed Door Max only adds a Worth Knowing note on a door past it, and the shop changes or clears it here. `shop_get_shop_state` reads them back |
 | Whether adjustable shelves rest on the 32 mm holes in new projects (Use The 32 mm System) | `shop_set_cabinet_defaults` with `use_32mm_system`: `on` (adjustable shelves rest on a hole row) or `off` (a shelf keeps the height it is given; the holes still drill). New projects start from it; a project already built keeps its own. `shop_get_shop_state` reads it back |
+| Whether an overlay door stands off the box by its hinge maker's printed gap in new projects (Door Gap From Hinge) | `shop_set_cabinet_defaults` with `door_gap_from_hinge`: `on` (the door face, fillers flush with it, a plinth set from the door front and a finished end following it move out by the gap: Salice Silentia+ 1.5 mm) or `off` (doors tight to the box). New projects start from it (on when the shop never chose); a project already built keeps its own, changed in its Project Defaults. `shop_get_shop_state` reads it back |
 | Where new StackDesign jobs start | `shop_set_stackdesign_defaults` with only the fields that change: `gap_lower`, `gap_upper`, `toe_kick`, `tray_wall` (the drawer box side height), `tray_bottom` (the tray side and shelf thickness), `tray_fit_gap`, `slide_type` (`side` or `under`), `nailer` (`on` or `off`), and the boards `carcass_board_id`, `back_board_id`, `tray_board_id`, `upper_back_board_id` |
 | The unit sizes show in (Show Sizes In) | `shop_set_units` with `unit`: `mm`, `cm`, `in` (decimal inches) or `in_frac` (fractional inches) |
 | How finely sizes round | `shop_set_rounding` with `row` (`cutlist`, `thickness`, `cnc` or `account`) and `denominator` (8, 16, 32 or 64), or `use_default` true |
@@ -80,12 +83,33 @@ Each change is one call. Send only what the person said, exactly as they said it
 | A new label, a change to one, or the shop's default label | `shop_set_label_template` (below) |
 
 - **A length** is the person's own words with the unit written: `4"`, `4 in` or `102 mm`. A bare number is read in the shop's unit; when the person gave none, ask once. Send it as text, never as millimeters. A size the page cannot read, or one past its ceiling, is refused in the page's own words: pass that on.
-- **Empty text** clears the shop's own standard, so designs and new jobs use the usual one. It is not 0. `0` is a real answer for a glue-up.
+- **Empty text** clears the shop's own standard, so designs and new jobs use the usual one. It is not 0. `0` is a real answer for a glue-up. For the countertop cutout margin, empty text or 0 is no check.
 - **The unit** (`shop_set_units`) is the person's own setting, saved to their account and used by every tool, not the Company Standards document. It changes how sizes read, never a size: nothing built changes. Read `shop_get_shop_state` first, change it only when the person named the unit, and from the next read say every length in the new unit. A unit that is none of the four is not sent: say which four there are. Rounding below applies only while sizes show in fractional inches.
 - **Rounding** is the person's own unit setting, not the Company Standards document, and a row that is not in use under their unit is refused with the page's own reason: pass it on. Say the row by its name from the read ("Cut Lists And Bills Of Materials"), and the denominator as a fraction of an inch (16 is 1/16").
 - **The StackDesign boards** are library board ids, never a name the person typed. Read `materials_get_materials_state` once and take the `id` of the sheet board they named; when none matches, say so and ask which. All the lengths are checked before anything is saved: one refusal and nothing changes.
 - **A label.** To change one, give its `template_id` from the read; to add one, leave `template_id` out and give a `name`. Give only what changes: `name`, `width`, `height`, `margin`, `clearance` (lengths), `layout` (`sheet` or `roll`), `blocks`, `small_template_id` and `make_default`. The `blocks` you send replace the old rows, so read the label's current `blocks` first and send them all with the change. A block is `text` (with its `text`, `size` s, m or l, `weight` normal or bold, and `align`), `barcode`, `qr`, `edgeband-key` or `rule`. A label must name the cabinet, the part and something that identifies the part, or the page refuses it: pass that on in its words.
+- **Lamello on a label.** The Lamello field (`{lamello}`, Part group, label Lamello) prints a board's Lamello P-System marks. The shipped Standard 4 x 2 and Text Only templates carry it, and a label library the shop saved before the field existed gains one Lamello line on those two templates, once (after Grain Run, before Sheet), with every edit the shop made kept: a template the shop made itself is never changed, a template already at the block limit is left as it is, and a Lamello line the shop removes afterwards stays removed. The Small part template (38.1 x 19.05 mm) carries no Lamello line yet.
 - **Several standards** go as ONE `cabdesign_run_steps` job (`surface` `shop`), with a new `idempotency_key` (the StackDesign fields are one change). Say how many were made.
+
+## How the shop drills
+
+The shop's own drilling settings are read in `shop_get_shop_state` (`drilling`) and set with `shop_set_cabinet_defaults`, in the same call as any other Cabinet Defaults field. Every value below is one the product offers; none is preset for a shop that never chose, and a choice the person did not name is never sent.
+
+| Setting | Field (`shop_set_cabinet_defaults`) | Values | Notes |
+| --- | --- | --- | --- |
+| Screws Into Hardware Holes | `screw_hole_type` | `system5`, `wood`, `woodMark`, `custom` | System Screws (5 mm Hole), Wood Screws (Pilot Hole), Wood Screws (Marked, No Hole), Other Hole; today's print is System Screws (5 mm Hole) |
+| Screw Hole Size, Screw Hole Depth | `screw_hole_diameter`, `screw_hole_depth` | a length as the person said it, more than zero | today's print: 5 mm, 12 mm deep |
+| Measure Up From | `measure_up_from` | `bottom`, `top` | one pair of measuring edges per shop |
+| Measure In From | `measure_in_from` | `front`, `back` | |
+| Holes Are Drilled | `holes_drilled` | `after`, `before`, `both` | after or before edgebanding, or both shown |
+| 32 mm Holes Drilled With | `tool_32mm` | `imeasure`, `lr32`, `kreg`, `rockler` | I Measure, Festool LR32, Kreg Shelf Pin Jig, Rockler Jig-It |
+| LR32 Stop | `lr32_stop` | 9.5, 16, 32 or `none` | Festool's own stops; none is preset |
+| Kreg Jig: Its End To The First Guide Hole | `kreg_first_hole` | a length, or `none` | the shop's own jig, measured once by the shop; never copied into a project |
+| Hinge Cups, Hinge Plates, Drawer Runners | `tool_hinge_cups`, `tool_hinge_plates`, `tool_runners` | `imeasure`, `template`, `lr32` | I Measure, The Maker's Template, Festool LR32 |
+| Measure Holes From (new projects) | `new_projects_measure_holes_from` | `top`, `bottom` or `none` | a new project starts from this end; with the LR32 at a stop, its first hole is that stop plus whole 32 mm steps past the 37 mm end margin (stop 16 gives 48 mm) |
+| Drawer Runners On The 32 mm Holes (new projects) | `new_projects_runners_on_grid` | `on`, `off` or `none` | |
+
+A project already built keeps its own. For one project, use `designer_set_project_defaults` with `screwHoleType`, `screwHoleDiaMm`, `screwHoleDepthMm`, `handMeasureVertical`, `handMeasureDepth`, `holesDrilledWhen`, `handTool32`, `lr32StopMm`, `handToolCup`, `handToolPlate`, `handToolSlide`, `lineBoreFrom`, `lineBoreFirstMm` and `runnersOnGrid`. `designer_get_design_state`'s `drilling` line says them in words, and a saved project reads Not Set for the last three. No print or hole reads these settings yet: the hand prints still say what they said before.
 
 ## Not done from here
 
@@ -97,7 +121,7 @@ A few things have no tool. Say so in one sentence and name the place in CabDesig
 | A different label on one project | The Designer, Project Setup, Name And Customer, Label for this project |
 | The shop's face frame door style (Full Overlay, Partial Overlay or Inset) for every new project | The Designer, Project Setup, Save these as my shop standards (it saves the open job's whole setup as the shop's). A new shop starts on Full Overlay; once the shop saves a style, every new project starts on it, Inset included. Saved projects never change. One job's style is `designer_set_project_defaults` with `ffDoorStyle` (`edit-cabinets`) |
 | The shop's Face Frame Runner Mount (Filler Behind The Frame or Rear Socket), how a face frame cabinet hangs an undermount drawer runner | Shop Details, the face frame section. Filler Behind The Frame is the factory answer, because it is the one mount Salice allows for every Progressa runner. One job's is `designer_set_project_defaults` with `ffRunnerMount` (`filler` or `rear-socket`), and one cabinet's its own (`edit-cabinets`) |
-| The shop's Region (United States, Canada or International) | Shop Details, Company Details, Region. Unset reads United States, so every shop starts there. The Designer's pickers offer only the built-in hardware sold in the shop's region; a shop's own parts are never hidden (the `hardware` skill) |
+| The shop's Region (United States, Canada or International) | Shop Details, Company Details, Region. Unset reads United States, so every shop starts there. The Designer's pickers offer only the built-in hardware sold in the shop's region; a shop's own parts are never hidden. A part whose maker does not say whether it sells it in the region is offered and says so (the `hardware` skill) |
 
 **A standard, a method or a copy.** The shop's Company Standards are where every new project starts. A saved construction method (`designer_use_construction_method`) is a named whole set that a project keeps following. `designer_copy_standards` brings one project to another's standard for the groups the person picks, once, after a `dry_run` that shows each group from now to new; it never changes the shop's standards or the source project (the `edit-cabinets` skill, references/setup-construction.md, has its steps).
 

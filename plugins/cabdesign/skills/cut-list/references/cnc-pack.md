@@ -14,6 +14,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_download_exports` | `find_tools` with `cutlist_download_exports`, then `run_change` |
 | `cutlist_print` | `find_tools` with `cutlist_print`, then `run_change` |
 | `designer_set_line_boring` | `find_tools` with `designer_set_line_boring`, then `run_add` |
+| `designer_get_design_state` | directly (on your list) |
+| `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 
 Have CabDesign make the shop pack for the current layout, answered as a file to download, and tell the person what is in it. For a print, or a DXF, SVG or CSV file, call the tool that does what the Cut List page's own button does; it answers the file the same way.
 
@@ -32,11 +34,16 @@ The house rules in SKILL.md apply.
 
 ## What the pack is
 
-- One zip: a layered DXF for every sheet and every part, an SVG of every sheet, three CSV lists (the parts in `parts.csv`, the holes in `holes.csv`, one row per piece for stickers in `labels.csv`) and a README.
+- One zip: a layered DXF for every sheet and every part, an SVG of every sheet, three CSV lists (the parts in `parts.csv`, the holes in `holes.csv`, one row per piece for stickers in `labels.csv`; a fourth, `lamello-p-system.csv`, only when a job has a Lamello joint) and a README.
 - It is for the shop that owns the CNC machine, to bring into its own CAM software. It is not a program for one machine; never call it one.
 - Every part is drawn from the face that is drilled, and that face goes up: sides from the inside, doors from the back, left and right parts already the right way round.
 - The 32 mm holes, the hinge cups and the hinge plate screws are drawn. A hole with no depth set is on its own `_ZNOTSET` layer, never guessed: tell the person to check that layer with their CNC shop before anything is cut.
 - Use The 32 mm System Off only frees the shelves' heights: the 32 mm holes are still in `holes.csv` and on the DXF, the same as with it On. To leave the holes out, the cabinet's or the job's holes are turned off (`designer_set_line_boring` `holes`), which is a different setting.
+- A Lamello P-System groove in a part's face is drawn as its opening (the groove length by the 7 mm neck) on its own layer, `PSYS_P14_Z14` (the depth word and the depth), and a Clamex access hole (6 mm) on its `DRILL_D6_Z<depth>` layer in the Top or Bottom Panel's inside face, 7.5 mm from the joint (5.5 for P-10). A groove in an edge or an end is never in a DXF file: `lamello-p-system.csv` lists every Lamello operation, one row per operation per copy (cabinet, part, copy, operation `edge_groove`, `face_groove` or `access_hole`, connector type, half, face, edge, the datum each position is measured from, along and across in mm, depth, opening, diameter, cutter radius 50.2 and Lamello's tool article: disc cutter 132142, shank tool 131342 with no angle aggregate, drill 131556), and the README section LAMELLO P-SYSTEM GROOVES IN EDGES says how to cut them (by your CAM's P-System macro or the Zeta P2). Lamello publishes CAD solids, not toolpaths. A pack with no Lamello joint is byte for byte what it was.
+- A filler and its mounting panel (Filler To Mounting Panel) cross from the Designer to the Cut List Optimizer with the pair's words, so the pack machines their Lamello joint too: the panel's grooves in its front edge (edge operations, in the csv only), the filler's grooves in its back face on the `PSYS_P14_Z14` layer and, with Clamex, the access holes in the panel's free face on `DRILL_D6_Z6`. An access hole's across is measured from the edge the groove is cut in: `part_front_edge` on a mounting panel grooved in its front edge, `panel_end` on a top, bottom or fixed shelf. A fixed shelf's grooves in the side's inside face sit at the shelf's drawn height; a cabinet whose shelf height cannot be read says so and keeps the count.
+- The nested sheet draws a Lamello groove as an open slot with a centre line and a Clamex access hole as an open circle with a cross, never the filled fastener dot. A filler pair draws two slots along the filler's back face and, with Clamex, the panel's two holes; the panel's front-edge grooves are edge operations and stay off the sheet's face, as in the pack.
+- The Shop Floor Labels (the Outputs page): a board with Lamello marks prints a Lamello line, for example "Lamello Clamex P-14: 6 Grooves And 6 Holes, Ends, Holes In Underside" (a top or a fixed shelf), "Lamello Clamex P-14: 6 Grooves, Inside Face" (a side) or, on a filler's mounting panel, "Lamello Tenso P-14 With Preload Clip: 2 Grooves, Front Edge". Every other board reads "Lamello: No" and its sticker draws no line. The small label (Small part, 38.1 x 19.05 mm) carries no Lamello line yet, so the filler of a pair prints its part number, cabinet and edge marks only: never say its sticker names its grooves.
+- How the shop drills (the screws, the measuring edges, the tools) is read with `designer_get_design_state` (its `drilling` line) and `shop_get_shop_state` (`drilling`). The hand prints still say what they said before.
 - Making the pack changes nothing in the project.
 
 ## Steps: the shop pack

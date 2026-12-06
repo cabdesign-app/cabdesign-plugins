@@ -13,13 +13,14 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
 | `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
 | `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
+| `shop_save_connection` | `find_tools` with `shop_save_connection`, then `run_change` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
-The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 13 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint in the library is made on the Joinery Library page for now: say exactly where.
+The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 14 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint in the library is made on the Joinery Library page for now: say exactly where.
 
 ## Tools
 
@@ -43,14 +44,23 @@ The house rules in SKILL.md apply.
 - A hidden type is left out of this list. A joint named "A joint not in the shop library" means the type points at a joint that is gone from the library.
 - A starter is locked: it is CabDesign's own and cannot be changed, renamed, hidden or deleted. A type of the shop's own can.
 
-### The 13 places, in plain words
+### The 14 places, in plain words
 
 Say a place by its name here, never by its code. The page shows them in two tables, Case and Drawer Box.
 
 | Table | The place (code in the read) |
 | --- | --- |
-| Case | Side To Top (`side-top`), Side To Bottom (`side-bottom`), Side To Fixed Shelf (`side-fixed-shelf`), Side To Partition (`side-partition`), Side To Nailer (`side-nailer`), Stretcher Ends (`stretcher-end`), Toe Kick To Case (`toekick-case`), Face Frame To Box (`faceframe-box`) |
+| Case | Side To Top (`side-top`), Side To Bottom (`side-bottom`), Side To Fixed Shelf (`side-fixed-shelf`), Side To Partition (`side-partition`), Side To Nailer (`side-nailer`), Stretcher Ends (`stretcher-end`), Toe Kick To Case (`toekick-case`), Face Frame To Box (`faceframe-box`), Filler To Mounting Panel (`filler-mounting-panel`, a filler and its hidden mounting panel) |
 | Drawer Box | Drawer Side To Front (`drawer-side-front`), Drawer Side To Back (`drawer-side-back`), Drawer Bottom To Side (`drawer-bottom-side`), Drawer Bottom To Front (`drawer-bottom-front`), Drawer Bottom To Back (`drawer-bottom-back`) |
+
+### The Lamello P-System rows
+
+- Lamello's P-System connectors are nine locked rows in the joint library, beside the starter joints (the Joints tab shows them in a Lamello P-System group after the Starters; ids `starter_lamello_<type>`): Lamello Clamex P-14, Clamex P-14 CNC, Clamex P-10, Tenso P-14, Tenso P-14 With Preload Clip, Tenso P-10, Bisco P-14, Bisco P-10 and Divario P-18. Every figure on them is Lamello's own. `shop_get_joinery_library` lists each row with its halves, depths, minimums, article numbers and packs, and its price line. Clamex P-14/10 Medius, Clamex P-14/10 Flexus and LC P-16 are data only, not rows.
+- A type picks a Lamello row at Side To Top, Side To Bottom, Side To Fixed Shelf or Filler To Mounting Panel. Any other place set to a Lamello row draws and counts nothing there, and the cabinet says so. Side To Fixed Shelf is served only for a Lamello row: one joint per end of each fixed shelf, the half with the lever (or the groove element) in the shelf's end with its access hole in the shelf's underside, the half without the lever in the side's inside face at the shelf's height.
+- Filler To Mounting Panel reads Lamello Tenso P-14 With Preload Clip in every type until the type sets another joint there. A joint there that is not a Lamello row places nothing between the filler and its panel, and the cabinet says so in one sentence. Join the filler and its mounting panel on the bench first, then screw the pair to the cabinet side. A filler takes no joinery type of its own: set this place on a type (`shop_save_joinery_type` with the joint `starter_lamello_<type>`, or a shop copy), then give the type to the project or the room (`set-joinery`).
+- To make a shop copy of a Lamello row, call `shop_save_connection` with `based_on` (a Lamello row id or a shop joint), a `name`, and any of `lamello_type`, `lever_half` (P-14, P-14 CNC, P-10), `plain_half` (P-14, P-10, P-10 Medius), `preload_clip` (a Tenso only; Tenso P-10 is sold with its clip) and `spacing`. Any Clamex half with the lever fits any half without it; a pair or a half Lamello does not make is refused in its words. On the Joints tab, Copy To Edit on a Lamello row makes the same copy. A copy's drawer shows Lamello Choices (the halves, the Preload Clip on a Tenso P-14, and Spacing) and the row's Lamello Data, read only.
+- Spacing is `lamello-layout` by default, Lamello's own layout: about 60 mm from each end and never more than 300 mm apart, one centred on a short joint. `four-inch` is a shop standard a shop can switch to (front and rear at 37 mm or 1 1/2 in, middle at most 4 in), and it changes the counts in the Designer. Out Of Spec warnings (a centre nearer an end than the type's minimum, a gap over 300 mm, a board under the type's minimum) inform and never move a connector; each is also a Worth Knowing row on the Problems list, and a cabinet with no Lamello joint adds none.
+- The Cabinet Editor lists a filler pair under its mounting panel's row, one row per pair and read only, in the shop's unit: "Connector Hardware: Lamello Tenso P-14 With Preload Clip, Filler To Mounting Panel, 2 at <distances> from the panel end".
 
 ### The shop's own joints
 
@@ -65,7 +75,7 @@ A joint's own numbers (its connector, where the connectors go, how far apart) ar
 
 ## What has no tool yet
 
-Nothing in this skill changes the library except `shop_save_joinery_type`, which makes or changes a joinery type of the shop's own, at once: give `joinery_type_id` to change one, or a `name` to make one (a new type starts as a copy of `based_on`, a type id from `shop_get_joinery_library`, Butt Joint when left out), and `joints` naming only the places that change, each { joint, connectors }: the joint id (such as starter_domino), and where and how many in millimeters. A place left out keeps its joint, and the five starters are locked. Say the type and the joints as the answer gives them, and never invent a joint id or a size. `cabdesign_undo_change` takes a save back. No tool renames, hides, shows or deletes a type, or makes or changes a joint (the Joints tab): say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once.
+Nothing in this skill changes the library except `shop_save_joinery_type`, which makes or changes a joinery type of the shop's own, at once: give `joinery_type_id` to change one, or a `name` to make one (a new type starts as a copy of `based_on`, a type id from `shop_get_joinery_library`, Butt Joint when left out), and `joints` naming only the places that change, each { joint, connectors }: the joint id (such as starter_domino), and where and how many in millimeters. A place left out keeps its joint, and the five starters are locked. Say the type and the joints as the answer gives them, and never invent a joint id or a size. `cabdesign_undo_change` takes a save back. No tool renames, hides, shows or deletes a type, or makes or changes a joint (the Joints tab): say it plainly and name the place. The one exception is a copy of a Lamello row, which `shop_save_connection` makes (the Lamello P-System rows, above). Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once.
 
 All of these are on the Joinery Library page (Joinery Library in the left menu), Joinery Types tab, unless it says the Joints tab:
 

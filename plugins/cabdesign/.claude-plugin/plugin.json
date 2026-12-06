@@ -3,7 +3,7 @@
   "name": "cabdesign",
   "displayName": "CabDesign",
   "description": "Design cabinets from pictures and words, set materials, build the cut list and the CNC shop pack, read the parts list, the cut list totals and the Designer's estimate, and set your shop rates and company details in CabDesign. Changes are made at once, and any change can be undone.",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "author": {
     "name": "CabDesign",
     "email": "support@cabdesign.app",
