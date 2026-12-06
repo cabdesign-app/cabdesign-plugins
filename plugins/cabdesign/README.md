@@ -21,6 +21,16 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.9
+
+- **A door can be any size.** No skill states a door or box size limit, tells anyone to split a tall box, or mentions a box to tick to accept a size. `door_count` is only a starting count for the width, and any count is built as asked. A door note comes from only two places: a Door Max Width or Door Max Height the shop itself typed (`shop_set_cabinet_defaults` `door_max_width`, `door_max_height`, or Project Defaults, Size Checks), and the picked hinge maker's own hinge count chart, cited by series and page. Both are Worth Knowing notes that change nothing (design-room, edit-cabinets, shop-standards).
+- **A hidden mounting panel behind a flush filler.** `designer_set_cabinet_field` `filler_mount_panel` (`left`, `right` or `none`) and `filler_mount_panel_depth_mm`; read back as `filler_mounting_panel`; the cut list has one Filler Mounting Panel row per filler or piece (design-room, edit-cabinets, cut-list).
+- **Hardware prices.** Price breaks (`price_breaks`), the stock note (`stock_note`), the Supplier, Supplier SKU and the day a price was read on the shop's own parts; a changed price reaches every cabinet with no re-pick; the buy list says `price_break`, `stock_note`, `price_from` and `each_price` (hardware, cut-list, quote-and-reports).
+- **What prices a job.** `designer_set_project_pricing_method` with `table_id` `""` takes the job's own table off so it follows the shop's way of pricing, and the answer names what prices the job (shop-standards, quote-and-reports).
+- **A room's floor and ceiling in 3D.** `designer_set_room_look` takes `floor` (a starter floor or the shop's own Flooring) and `ceiling` (`on`, `off`), with `scope` `room` or `all`; scope `all` names each room that keeps its own look. Flooring is its own material kind and is never cut, priced or bought (design-room, materials).
+- **A closet rod's finish.** `designer_set_closet_rod` takes `rod_finish` and `flange_color`; the project has its own closet rod finish; the read-back keys are named (edit-cabinets, hardware).
+- **The Use The 32 mm System row on the project page** is in Project Setup, Construction Method, Shelves (edit-cabinets).
+
 ## What is new in 0.4.8
 
 - **A filler's return, by its face.** The return runs from the back of the filler's face board to the wall, so its depth is the filler's face less its board. A filler added with no depth follows the door face beside it, and setting its return writes that face as its Depth. A filler whose face stands 60 mm or less from the wall is refused until its Depth is set. The cut list cuts the return that long, and says so on the Filler Panel row when it cuts none (design-room, edit-cabinets and cut-list).

@@ -19,6 +19,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `materials_update_material` | `find_tools` with `materials_update_material`, then `run_change` |
 | `materials_add_material` | `find_tools` with `materials_add_material`, then `run_change` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 
 The shop's material library is one list that every project in the account picks from. From here you can delete a material, copy one, delete a maker's swatch picture, save the library as a file, and add the materials of a backup file. Each one is made at once. The rest is done on the Materials Library page for now, and this skill says exactly where.
@@ -77,6 +78,10 @@ For a row with no tool yet, say in one sentence that you cannot do it from here 
 - `roles`: every part this material may build, as the drawer's Roles boxes. A list of carcass, back, applied, drawerbox, drawerbottom, faceframe and door (up to 7). The list you send replaces the roles the row has, so read `materials_get_materials_state` first and send the whole list the person wants. A row takes only the roles its own kind offers: the answer refuses the others in words, so pass that on.
 - `markup_pct`: this material's own markup in percent (0 to 1000), used in place of the shop's markup. `tax_rate_pct`: its own tax rate in percent (0 to 100), used in place of the shop's tax rate. The number is the person's own: never one you suggest.
 - Say what the answer says changed, from what to what, and that `cabdesign_undo_change` puts it back.
+
+### 1c. Flooring
+
+Flooring is its own kind of material (`type` `flooring`). It dresses a room's floor in the 3D view and nothing else: it is never a cabinet part, never on the cut list, never priced and never on the buy list. Add the shop's own floor with `materials_add_material` (`type` `flooring`, a name) and give it its swatch picture with `swatch_url`. The starter floors are in the catalog, so the shop does not need to add them to pick one for a room. In the Designer, the Room Look menu's Floor opens the floor picker, and Add Your Own Flooring there takes a picture, a name and the width of floor it shows. Setting a room's floor is the `design-room` skill (`designer_set_room_look` `floor`).
 
 ### 2. Find the material
 

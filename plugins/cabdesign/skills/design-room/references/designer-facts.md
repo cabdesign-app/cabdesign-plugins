@@ -27,7 +27,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 - The height of a box standing on the floor is its whole height from the floor to its top, the toe kick (plinth) included. A 100 mm toe kick under a 1900 mm box is `height_mm` 2000, with the toe kick in the project settings.
 - An upper's `mount_height_mm` is the height of its bottom from the floor. Give it whenever the upper hangs anywhere but the usual height, such as over a window or on a tall cabinet.
 - A size comes from the person, from their drawing, or from a standard you offered with its basis and they said yes to.
-- `designer_update_cabinet_dim` refuses a box size under its range and builds one over its range with a note to check. Pass that note to the person.
+- `designer_update_cabinet_dim` answers a size the Designer refuses with its own sentence and writes nothing; a size past the cut list's usual size is built with a note to check. Say the sentence or the note as given, and never state a size limit yourself.
 
 ## Walls and runs
 
@@ -44,7 +44,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 - Types: `base` (floor cabinet), `wall` (upper), `tall` (pantry, oven or wardrobe), `shelving` (open shelves), `filler` (one board that closes a gap) and `endPanel` (one finished side board at the end of a run). A filler or end panel may be as narrow as 3 mm. A filler's `depth_mm` is where its face stands out from the wall, never its board's thickness (`filler_thickness_mm` in the read); `designer_update_cabinet_dim` with key `fillerSetback` sets it back from the fronts (`filler_setback_mm`, 0 is flush), and its depth moves with it.
 - Build each box in one `designer_add_cabinet` call: its size, `front` (doors, drawers, open, door-over-drawer or drawer-over-door), `drawer_count` for a drawer bank, and its shelves.
 - A new box starts with the catalog's shelves unless the call says otherwise: a base (a drawer bank included) gets 1 adjustable shelf, an upper 2, and a tall 4 adjustable and 1 fixed. So pass `shelves_adjustable` and `shelves_fixed` in every `designer_add_cabinet` with the shelves the person chose, and 0 and 0 where they chose none.
-- Left out, `door_count` follows the Designer's own rule: one door up to 610 mm wide, a pair when wider. One door on a box wider than 610 mm is refused unless the person accepted that wide door in writing; then pass `door_count` 1 with `wide_door_accepted` true in the same call, and name the risk (a door that wide sags and strains its hinges) once.
+- Left out, `door_count` follows the Designer's starting count for the width (one door on a narrower box, a pair on a wider one; the shop's own typed Door Max Width moves where the pair starts). It is only a starting count: `door_count` 1 builds one door on any width, as asked, with no refusal and nothing to accept. A door can be any size.
 - A sink base is `sink_base` true on a base: it is built the way the catalog's sink base is, with a sink and faucet placed on it.
 - An upper named over a tall cabinet is a top box: add it with `above_cabinet_id` naming the tall. It sits on the tall's top. Never hang an upper lower than the top of a tall it is over. An upper over a base ("an upper over the sink base") is also `above_cabinet_id`.
 - A corner cabinet (`designer_add_corner_cabinet`) is anchored to the corner where its wall meets the wall before it, so it goes in before the other cabinets of the two runs it joins. It takes no size; set its sizes once it is there.

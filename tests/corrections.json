@@ -29,7 +29,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.",
-      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the maker's table gives, by its real US part number. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
+      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line is priced from the Hardware Library part as it is now (a price changed after the pick counts, with no re-pick); a line priced at a quantity break carries `price_break` (the break it used, in words), and a part with a stock note carries `stock_note`. Repeat both as given. A line with no price says Cost Not Known: the part has no price in the library yet (`hardware` skill). `outputs_get_buy_list` reads the same live prices as the page. A line priced from the price the cabinet stored when the part was picked (the part was removed or archived from the library) carries `price_from` saying so; repeat it to the person. Each priced hardware line also carries `each_price`, the price of one in the line's own unit as the page's Each column shows it (`$4.82`, or `$18.00 / Pair` for a slide); a line priced at a quantity break shows the break's price there. Use it when the person asks what one part costs; a line with no price has no `each_price`. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the maker's table gives, by its real US part number. Repeat each figure as given and never add up. For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals."
     },
     {
       "old": "cut-list",
@@ -365,7 +365,7 @@
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.",
-      "now": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` for the shop's own labor, overhead and markup numbers. It is made at once."
+      "now": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign, and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the job's own table off so the job follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the job already follows the shop's way, names what prices the job; say it as given."
     },
     {
       "old": "feedback",
@@ -3642,6 +3642,30 @@
       "why": "a deleted part is taken back with cabdesign_undo_change, and the page bar offers Undo (P4647 round 2)",
       "was": "- **A deleted part** no longer appears when hardware is picked for a project. No tool brings it back.",
       "now": "- **A deleted part** no longer appears when hardware is picked for a project. `cabdesign_undo_change` with the delete's change_id brings it back; on the Hardware Library page the bar offers Undo for a few seconds after a delete."
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "no door or box size limit is stated and nothing needs a box ticked: a door can be any size, and a door note comes only from the shop's own Door Max number or the hinge maker's chart (P4682, founder 12/05/2026)",
+      "was": "follows the Designer's own count for the width. A hinged door is at most 610 mm wide and 2134 mm tall (say it in the project's unit); the answer notes a door past that, and you pass the note on. One door on a box wider than 610 mm needs the person's yes in writing: then send `door_count` 1 with `wide_door_accepted` true.",
+      "now": "is the Designer's starting count for the width, and the answer says it. It is only a starting count: any `door_count` is built as asked on any width, and a door can be any size. Nothing is refused and nothing needs the person's yes or a box ticked. A door note comes from only two places, each a Worth Knowing note that changes nothing: a Door Max Width or Door Max Height the shop typed on Shop Details or in Project Defaults, Size Checks (with none typed, no note), and the picked hinge maker's own hinge count chart when a door has fewer hinges than the chart gives (`design-room` skill, check-design). Pass on a note as given, and never say a door is too tall or too wide."
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "the warnings line names the door notes that exist now (P4682)",
+      "was": "a door past the hinged door size, an Out Of Spec lift",
+      "now": "a door note from the shop's own Door Max number or the hinge maker's chart, an Out Of Spec lift"
+    },
+    {
+      "old": "design-room",
+      "why": "a box size past the cut list's usual size is built with a note, and a size the Designer refuses comes back in its own sentence; no skill states a size limit (P4682)",
+      "was": "A size under the box's range is refused; one over its range is built with a note to check: pass the note on.",
+      "now": "A size the Designer refuses comes back with its own sentence and nothing is written: say it as given. A size past the cut list's usual size is built with a note to check: pass the note on."
+    },
+    {
+      "old": "designer-show",
+      "why": "designer_set_room_look takes scope room or all, a floor and a ceiling, and scope all names each room that keeps its own look (P4625)",
+      "was": "- **`scope` is `all`**, every room in the job, which on a one-room project is the room.",
+      "now": "- **`scope`** is `room` for the open room or `all`. Scope `room` changes the open room; scope `all` changes every room that has no look of its own, and the answer names each room that keeps its own (on a one-room project that is the room). A room's own value wins over every room's. `reset` true clears the scope's whole look; every change is one undo step."
     }
   ]
 }
