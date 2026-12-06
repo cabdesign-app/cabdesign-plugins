@@ -291,6 +291,7 @@ The shop's pricing defaults are the four numbers in Pricing in CabDesign, Your P
 - Overhead: `overhead_pct` for a percent of cost, or `overhead_per_job` for a flat amount on every job, never both. A number with no "percent" or "a job" ("overhead 10") is asked about once: 10% of cost, or $10 a job?
 - `job_minimum`: the lowest price they quote for any job, in dollars.
 - **Leave one blank** (Not Set): `clear` with the ones they named: `labor_rate_per_hour`, `material_markup_pct`, `overhead`, `job_minimum`. A blank labor rate means they do not bill by the hour. 0 is a real number (0% markup), so never send 0 to mean blank, and never `clear` when they said 0.
+- A labor rate, markup, overhead or job minimum is kept as typed: 0 or more, with no top.
 - One call never sets and clears the same one.
 
 A change by an amount ("raise my labor rate $5", "markup up 2 points") needs today's number: read it with `shop_get_shop_state`, say it, and ask once for the new number itself (never work it out yourself). A rate named without saying this job or every job is asked about once (step 3 is this job only).
@@ -315,6 +316,7 @@ Find the project with `list_projects` and confirm which one. Call `designer_set_
 
 - **This job's rates:** `labor_rate_per_hour`, `markup_pct` (the material markup), `job_minimum`, and the overhead as a pair: `overhead_mode` `pct` (a percent of cost) or `flat` (an amount per job), with `overhead_value`.
 - **Quote charges:** `design_charge`, `shipping`, `installation`, `sales_tax_pct`, `tariff_pct`, and the discount as a pair: `discount_mode` `flat` (an amount off) or `pct` (a percent off), with `discount_value`.
+- **No top on any of them.** A rate, charge, discount, tax or tariff is kept as typed: 0 or more.
 - **A new quote** of the project starts with that discount, and the Price step of the quote can change it for that quote.
 - **Back to the shop's rates:** `use_shop_defaults` true for every rate, or `reset` with the ones they named: `labor_rate_per_hour`, `markup_pct`, `overhead`, `job_minimum`. A rate of 0 is a real rate for this job (0% markup), so never send 0 to mean "use the shop's rate".
 - **A charge off the quote:** `clear_quote_charges` true for every charge, or `reset` with the ones they named: `design_charge`, `discount`, `shipping`, `installation`, `sales_tax_pct`, `tariff_pct`.

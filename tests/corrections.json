@@ -3669,9 +3669,9 @@
     },
     {
       "old": "company-standards",
-      "why": "the cutout margin reads no check when the shop clears it or sets 0, and a shop that never set one starts at 1 1/2 in (38 mm), the Designer's starting value, never \"the usual one\" (P4770, founder 12/05/2026)",
+      "why": "the cutout margin reads no check when the shop clears it or sets 0, and a shop that never set one starts at 1 1/2 in (38 mm), the Designer's starting value, never \"the usual one\" (P4770, founder 12/05/2026) (0.4.12, P4776: no most)",
       "was": "`isShopOverride` false means the shop uses the usual one, `usualDefault`. `ceiling` is the most the box takes.",
-      "now": "`cutoutEdgeMin` reading no check means the shop turned the check off (0, or the box cleared); `isShopOverride` false means the shop never set one and the Designer's starting value, `usualDefault`, 1 1/2 in (38 mm), applies. `ceiling` is the most the box takes."
+      "now": "`cutoutEdgeMin` reading no check means the shop turned the check off (0, or the box cleared); `isShopOverride` false means the shop never set one and the Designer's starting value, `usualDefault`, 1 1/2 in (38 mm), applies. The box takes any number: it is saved as given, with no most."
     },
     {
       "old": "edit-cabinet",
@@ -3750,6 +3750,18 @@
       "why": "P4772 and P4774 (his 12/05/2026 rule, no invented numbers): the product no longer refuses or caps these counts and sizes",
       "was": "with `on` true and `layers` 2 to 4.",
       "now": "with `on` true and `layers` 2 or more."
+    },
+    {
+      "old": "company-standards",
+      "why": "P4776 and P4693 (his 12/05/2026 rule, no invented numbers): a shop setting is kept as typed with no top of ours, and the product no longer refuses or moves a number into a range",
+      "was": "or one past its ceiling, is refused in the page's own words: pass that on.",
+      "now": "or one outside what the page takes, is refused in the page's own words: pass that on. A shop's standard has no top of ours: a number is saved as given."
+    },
+    {
+      "old": "setup-construction",
+      "why": "P4776 and P4693 (his 12/05/2026 rule, no invented numbers): a shop setting is kept as typed with no top of ours, and the product no longer refuses or moves a number into a range",
+      "was": "A number outside its safe range is moved into the range: when the answer says so, tell the person the number it will be.",
+      "now": "A shop's or a project's setting has no top and a number is never moved into a range."
     }
   ]
 }

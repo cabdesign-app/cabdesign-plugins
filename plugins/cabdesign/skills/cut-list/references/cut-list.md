@@ -56,6 +56,8 @@ Call `designer_send_to_cut_list`. CabDesign checks the design first and says pla
 
 The answer says what was made. `list_projects` lists the cut list project now, and `get_project` reads its saved fields (the design's details and one page of its parts, each a path and a value). Those fields confirm it is there; they are not the sheet count.
 
+A cut list sent from a Designer job takes that job's drilling settings (the screw, the measuring edges, the 32 mm system and the hinge inset); its Optimizer drilling options show them read only. Change them in the Designer's Project Setup and send again. A cut list typed by hand keeps its own options.
+
 ### 3. Lay out the sheets
 
 Every Cut List Optimizer tool takes `id`: the cut list project's id from `list_projects` (a row whose `module` is `cut-list-project`, named after the job). When two rows could be the job, ask which, naming them. When none is, the parts have not reached the cut list yet: go back to step 2.
