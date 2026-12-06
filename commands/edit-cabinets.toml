@@ -267,6 +267,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
 | `shop_save_connection` | `find_tools` with `shop_save_connection`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
+| `cutlist_get_part_drilling` | `find_tools` with `cutlist_get_part_drilling`, then `run_read` |
 | `designer_get_part_drilling` | `find_tools` with `designer_get_part_drilling`, then `run_read` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
@@ -317,9 +319,9 @@ Say a place by its name here, never by its code. The page shows them in two tabl
 
 ### Fixed shelves held by their joint
 
-- Side To Fixed Shelf places the joint a cabinet's joinery type sets there only on a project whose Fixed Shelves Held By Their Joint reads Served (Project Setup, Drilling And Screws; a new project of a shop that chose Hold Fixed Shelves With Their Joint on Shop Details starts with it). Every other project places nothing there, as before, except a Lamello row (above). No tool sets that row yet: never send it with `designer_set_project_defaults`.
+- Side To Fixed Shelf places the joint named in Project Setup, Drilling And Screws, Fixed Shelves Held By (else the one the cabinet's joinery type sets there; a room or a cabinet with its own joinery type keeps its own) only on a project whose Fixed Shelves Held By Their Joint reads Served (Project Setup, Drilling And Screws; a new project of a shop that chose Hold Fixed Shelves With Their Joint on Shop Details starts with it). Every other project places nothing there, as before, except a Lamello row (above). Set it with `designer_set_project_defaults` `fixedShelfJoints` `served` (one project) or `shop_set_cabinet_defaults` `new_projects_fixed_shelves_held` `served` (new projects); the project's own joint there is `fixedShelfHeldBy` (`setup-construction`).
 - On a served project each fixed shelf gets one row of connectors at each end, the centres measured along the shelf's depth from its front edge, and both faces of the shelf drawn as lines on each side, measured from the side's bottom end. Four starter types hold a joint there: Domino, Dowel, Confirmat, and Tongue And Groove (a dado with no depth). Butt Joint places nothing.
-  - **Domino**: the first mortise at the project's Domino First Tenon From The Edge stop (37, 20, 22 or 50, each a Festool machine's own pin), else 40 mm from the end (a quarter of a shorter member). The mortise sits 10 mm (DF 500) or 15 mm (DF 700) above the shelf's underside on the side, and the same distance from the underside in the shelf's end.
+  - **Domino**: the first mortise at the project's Domino First Tenon From The Edge stop (`dominoFirstMm`, or `new_projects_domino_first_tenon` for new projects: 37, 20, 22 or 50, each a Festool machine's own pin; any other number is refused), else 40 mm from the end (a quarter of a shorter member). The mortise sits 10 mm (DF 500) or 15 mm (DF 700) above the shelf's underside on the side, and the same distance from the underside in the shelf's end.
   - **Dowel**: a hole in the side's inside face and one in the shelf's end, drilled by hand.
   - **Confirmat**: the 7 mm hole through the side from its outside face, the 5 mm pilot in the shelf's end (drilled by hand), the 10 mm countersink optional.
   - **Pocket Screw**: a pocket in the shelf's underside at each end, with Kreg's screw length for the shelf's thickness; no hole in the side.
@@ -327,7 +329,8 @@ Say a place by its name here, never by its code. The page shows them in two tabl
   - **Screws Through The Side**: no maker prints a spacing or an end distance, so no screw is placed (Not Set).
   - **A dado**: the side gets the groove, the shelf's thickness wide and the joint's own depth deep, and the Fixed Shelf is cut longer by that depth at each end. A dado joint with no depth keeps the shelf's length and says Not Set.
 - Biscuits (`biscuit`) and Screws Through The Side (`screw`) are joint families, each a starter joint on the Joints tab. Their spacing is the shop's own number on the joint, and no page or tool sets it yet.
-- The Designer places these connectors; no connector read gives them yet, and the Cut List, the CNC pack, the labels and `designer_get_part_drilling` do not carry them yet (a dado's longer Fixed Shelf does reach the cut list as its size). Say so; never promise them in a CNC file.
+- `designer_get_cabinet_joints` reads a cabinet's Side To Fixed Shelf row on a cabinet with a fixed shelf: the joint, where it was set, `served` true or false, each shelf's height from the side's bottom end, each connector's centre from the shelf's front edge, the counts and the buy lines.
+- Once the room is sent to the Cut List, the bench sheet's Drilling block (and the Part Notes page) prints each fixed shelf's joint: the shelf face line (underside and top) from the end the shop measures from, then each connector (Confirmat through hole, dowel face hole, Domino mortise, biscuit slot, screw through the side, dado) with its centre from the front edge. Work in a fixed shelf's end (a Confirmat pilot, a dowel end hole, a Domino or biscuit slot in the end) is named "by hand", and a size the shop has not typed (biscuit spacing, screw spacing) prints its Not Set words; nothing is guessed. `cutlist_get_part_drilling` and `designer_get_part_drilling` read the joint's holes in the side (family `shelf_joint`), and each part's `lines` gives every line the bench sheet prints for it, word for word. The CNC pack draws each shelf face line on `MARK_SHELF_LINE` (never cut) and a biscuit slot's centre on `SLOT_W<width>_Z<depth>`, lists the work in a shelf's end in its README under FIXED SHELF JOINTS BY HAND (never on a DXF), and says every Not Set under CHECK BEFORE DRILLING (`cut-list`). A dado's longer Fixed Shelf reaches the cut list as its size.
 
 ### The shop's own joints
 
@@ -409,9 +412,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
-| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
-| `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
+| `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
+| `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
@@ -450,7 +454,7 @@ The most specific choice wins: a cabinet's own type, then its group's, then the 
 
 A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
 
-Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted). No tool sets that row yet. references/joinery-library.md says what each joint places there.
+Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted): `designer_set_project_defaults` with `fixedShelfJoints` `served` sets it. The project's own joint there is Fixed Shelves Held By, the row under it (`fixedShelfHeldBy`, a joint's name; `null` is Not Set, and the joinery type's joint holds). references/joinery-library.md says what each joint places there.
 
 ### One cabinet's drawer box joints
 
@@ -461,7 +465,7 @@ Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By The
 - `connectors`: the cabinet's buy lines, each connector by name with its count.
 - `explain`: one plain sentence per place. Say these as given. Never count or add up connectors yourself.
 
-A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). The case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
+A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). On a cabinet with a fixed shelf the read also gives its Side To Fixed Shelf row: the joint, where it was set, `served` (true or false), each shelf's height from the side's bottom end, each connector's centre from the shelf's front edge, the counts and the buy lines; a joint that places nothing says why. The other case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
 
 ## What each change takes
 
@@ -470,8 +474,8 @@ Each of these makes the change at once. Name a type exactly as `joinery.library`
 - **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `""` hands the project back to Shop Standard, the joints of its construction method.
 - **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `""` hands the group back to the project's type.
 - **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `""` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.
-- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read) and only what they asked for:
-  - `joint_name`: a library joint by name, as `library` in the joints read gives it. `""` hands the place back to the level above.
+- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read; or `side-fixed-shelf`, Side To Fixed Shelf, on a cabinet with a fixed shelf) and only what they asked for:
+  - `joint_name`: a library joint by name, as `library` in the joints read gives it (at `side-fixed-shelf`, on a cabinet with a fixed shelf only, also a starter joint or a Lamello row, by the name `shop_get_joinery_library` lists; a family other than a Lamello row is kept and places nothing until the project's Fixed Shelves Held By Their Joint reads Served, and the answer says so; the answer's note says where the connectors go and how many, as the Joints dialog does, and a cabinet with no fixed shelf is refused with nothing changed). `""` hands the place back to the level above.
   - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.
   - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.
   - `reset`: takes the fields it names back to the level above, or all of them.
@@ -592,6 +596,7 @@ The house rules in SKILL.md apply.
 - **A part is as thick as its board.** When the read has `thickness_from_boards`, the parts it names are cut at their board's thickness. To make them thicker or thinner, change the board (`set-materials`); never send a thickness setting to match a board.
 - **A saved construction method** is a named set of the shop's build rules. The read lists the shop's methods by name in `constructionMethods`. Using one makes every construction setting of the job follow it, which can change cut sizes across the whole job; what is set on one cabinet stays.
 - **Use The 32 mm System** is set for a job over the connector (`designer_set_project_defaults` `defaults.use32mmSystem`, `on` or `off`; on the page it is the Use The 32 mm System row, On or Off, in Project Setup, Construction Method, the construction editor, Shelves, right after 32 mm Holes On New Cabinets); new projects take it from the shop's (`shop_set_cabinet_defaults` `use_32mm_system`), and each cabinet follows the job unless it sets its own (`designer_set_line_boring` `system`). It never turns the 32 mm holes on or off: that is `lineBoring`. `lineBoreGrid` `cabinet` lines the partition holes up with the side holes.
+- **A job's fixed shelves held by their joint** are three Project Setup rows under Drilling And Screws, each set with `designer_set_project_defaults`: Fixed Shelves Held By Their Joint (`fixedShelfJoints`: `served`, or `null` for Not Set), Fixed Shelves Held By (`fixedShelfHeldBy`: the joint's name; `null` is Not Set, which keeps the joint the project's joinery type sets at Side To Fixed Shelf, and the row says which one that is) and Domino First Tenon From The Edge (`dominoFirstMm`: the Domino stop the first tenon sits on, 37, 20, 22 or 50, each a Festool stop; `null` is Not Set). Fixed Shelves Held By takes a starter joint, a Lamello P-System row or one of the shop's own joints of a family served there (screws through the side, Confirmat, dowel, Domino, biscuit, pocket screw, dado); a name it does not take is refused, and the answer lists the names it takes. Until Fixed Shelves Held By Their Joint reads Served, a fixed shelf gets nothing placed for it, except a Lamello row, which is placed either way. A room or a cabinet with its own joinery type keeps its own joint at Side To Fixed Shelf. A new project starts from the shop's own choice (`shop-standards`). references/joinery-library.md says what each joint places.
 - **Copying another project's standards is not a method.** `designer_copy_standards` copies the groups the person picks once, and the project does not follow the source afterwards. A saved method copies the whole set and keeps the project following it.
 - **One cabinet's own box.** `designer_set_cabinet_construction` takes `cabinet_id` and only what the person asked for:
   - `construction`: `frameless`, `face-frame`, or `inherit` to follow the job again.
@@ -609,7 +614,6 @@ No connector tool does these yet. Say so in one sentence and tell the person whe
 - **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group.
 - **How high the upper cabinets hang, for the whole job**: Project Setup, Rooms And Heights, Default cabinet elevation for uppers.
 - **One room's heights in a job of several rooms**: Project Setup, Rooms And Heights, Every Room In This Job.
-- **Hold this job's fixed shelves with their joint, or set the Domino's first tenon stop**: Project Setup, Drilling And Screws, Fixed Shelves Held By Their Joint and Domino First Tenon From The Edge. `designer_set_project_defaults` refuses `fixedShelfJoints` and `dominoFirstMm`, so never send them, even when the read shows them.
 - **Save this project's build as a method in one step**: Project Setup, Saved Construction Methods, Save this project as a method keeps this job's build for later jobs. A new method, or a change to a saved one, is `shop_save_construction_method` (references/styles-and-sets.md).
 - **Put every setting back** to the shop's standard or the factory values: Project Setup, Construction Method, Reset construction defaults.
 

@@ -18,9 +18,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_joint` | `find_tools` with `designer_set_cabinet_joint`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
-| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
-| `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
+| `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
+| `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
@@ -59,7 +60,7 @@ The most specific choice wins: a cabinet's own type, then its group's, then the 
 
 A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
 
-Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted). No tool sets that row yet. references/joinery-library.md says what each joint places there.
+Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted): `designer_set_project_defaults` with `fixedShelfJoints` `served` sets it. The project's own joint there is Fixed Shelves Held By, the row under it (`fixedShelfHeldBy`, a joint's name; `null` is Not Set, and the joinery type's joint holds). references/joinery-library.md says what each joint places there.
 
 ### One cabinet's drawer box joints
 
@@ -70,7 +71,7 @@ Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By The
 - `connectors`: the cabinet's buy lines, each connector by name with its count.
 - `explain`: one plain sentence per place. Say these as given. Never count or add up connectors yourself.
 
-A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). The case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
+A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). On a cabinet with a fixed shelf the read also gives its Side To Fixed Shelf row: the joint, where it was set, `served` (true or false), each shelf's height from the side's bottom end, each connector's centre from the shelf's front edge, the counts and the buy lines; a joint that places nothing says why. The other case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
 
 ## What each change takes
 
@@ -79,8 +80,8 @@ Each of these makes the change at once. Name a type exactly as `joinery.library`
 - **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `""` hands the project back to Shop Standard, the joints of its construction method.
 - **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `""` hands the group back to the project's type.
 - **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `""` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.
-- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read) and only what they asked for:
-  - `joint_name`: a library joint by name, as `library` in the joints read gives it. `""` hands the place back to the level above.
+- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read; or `side-fixed-shelf`, Side To Fixed Shelf, on a cabinet with a fixed shelf) and only what they asked for:
+  - `joint_name`: a library joint by name, as `library` in the joints read gives it (at `side-fixed-shelf`, on a cabinet with a fixed shelf only, also a starter joint or a Lamello row, by the name `shop_get_joinery_library` lists; a family other than a Lamello row is kept and places nothing until the project's Fixed Shelves Held By Their Joint reads Served, and the answer says so; the answer's note says where the connectors go and how many, as the Joints dialog does, and a cabinet with no fixed shelf is refused with nothing changed). `""` hands the place back to the level above.
   - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.
   - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.
   - `reset`: takes the fields it names back to the level above, or all of them.

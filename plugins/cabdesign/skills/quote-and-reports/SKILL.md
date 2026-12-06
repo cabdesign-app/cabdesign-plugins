@@ -39,6 +39,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_print_drawings` | `find_tools` with `designer_print_drawings`, then `run_read` |
 | `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
 | `outputs_print_report` | `find_tools` with `outputs_print_report`, then `run_read` |
+| `designer_get_part_drilling` | `find_tools` with `designer_get_part_drilling`, then `run_read` |
 
 ## House rules
 
@@ -75,6 +76,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 1. Find the design's `id` with `list_projects`, then read the report once with `outputs_get_report`, with `report` set to one of the 15 its input schema lists: `cabinet-list`, `cut-list`, `assembly`, `door-list`, `door-summary`, `drawer-box-list`, `drawer-box-summary`, `vendor-orders`, `material-report`, `bom`, `labels`, `quote`, `shopping-list`, `cabinet-pricing` and `catalog-list`. To print one, call `outputs_print_report` with the same `id` and `report`: the answer is the print as an HTML file (inline when it fits, otherwise a download link that lasts one hour) with the paper, direction, margins and footer the report's Page Setup holds; say where the file is, never that it went to a printer. The labels and the customer quote print from the page: `outputs_print_report` answers `printed_from_the_page` with no file, so pass on its `says` and send the person to the report's Print button on the Reports page in CabDesign. A report longer than one answer (a big project's Catalog List) answers its head with `tables_in_file` and a `file`: give the person the link in `file.url`, which lasts one hour, and say the whole report is in that file, every row cell for cell. Never say the report is empty, too long or too big to read: the link is the answer.
 2. Say what the person asked from it in their unit. When it answers that a report is not served from outside, say so and name the Reports page.
+3. The Assembly Report has a Drilling section under each cabinet: one row per line the Cut List's bench sheet prints for each part, word for word, in the shop's own datum and tool (the 32 mm columns, hinge plates, runner screws, each hinge's cup and screw holes, a fixed shelf's joints, a pull's holes, and the Not Set sentences). It is read as Send To Cut List would make the cut list now; nothing is sent or saved. `outputs_get_report` with `report` `assembly` carries it as a table. When the section says the drilling was not read, it says why in one line (the account's cut list is closed, the latest change was not saved yet, the server could not be reached, or the design changed while it was read): say that line. For one part's holes in full, use `designer_get_part_drilling` (the `cut-list` skill).
 
 ## Every job
 

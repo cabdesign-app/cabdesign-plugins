@@ -123,6 +123,7 @@ The Buy List's sheet rows say Estimated until the Cut List Optimizer has laid ou
 - **The lumber boards and board feet to buy:** the Buy List page, Lumber.
 - **Which hinges, slides, pulls and other hardware to buy, and how many:** the Buy List page, Hardware.
 - **What a row costs, the Buy List Total, or a price for a row that says Cost Not Known:** the Buy List page; the row's Set Price button sets its price. Never give a price yourself.
+- **A runner's clips** are their own Buy List row (Salice Progressa+ clips, for example AFCGXX3B, counted per drawer); Set Price on a built-in clip saves the shop's own copy of it at that price, and a row that reads Not Set needs Clip Your Shop Buys set on the runner (`hardware`).
 - **Placing the order:** CabDesign does not order or buy anything. The person orders from the Buy List.
 
 ## The Cut List report on the Reports page
