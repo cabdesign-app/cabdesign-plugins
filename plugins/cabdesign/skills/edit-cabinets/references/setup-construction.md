@@ -21,6 +21,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
 | `designer_set_line_boring` | `find_tools` with `designer_set_line_boring`, then `run_add` |
+| `shop_save_construction_method` | `find_tools` with `shop_save_construction_method`, then `run_change` |
 
 The job's build rules, the way a shop sets them up: how tall the room is, how every cabinet is built, then the exceptions on one cabinet or one group.
 
@@ -85,7 +86,8 @@ No connector tool does these yet. Say so in one sentence and tell the person whe
 - **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group.
 - **How high the upper cabinets hang, for the whole job**: Project Setup, Rooms And Heights, Default cabinet elevation for uppers.
 - **One room's heights in a job of several rooms**: Project Setup, Rooms And Heights, Every Room In This Job.
-- **Make a new construction method or change a saved one**: Project Setup, Saved Construction Methods (New method; Save this project as a method keeps this job's build for later jobs).
+- **Hold this job's fixed shelves with their joint, or set the Domino's first tenon stop**: Project Setup, Drilling And Screws, Fixed Shelves Held By Their Joint and Domino First Tenon From The Edge. `designer_set_project_defaults` refuses `fixedShelfJoints` and `dominoFirstMm`, so never send them, even when the read shows them.
+- **Save this project's build as a method in one step**: Project Setup, Saved Construction Methods, Save this project as a method keeps this job's build for later jobs. A new method, or a change to a saved one, is `shop_save_construction_method` (references/styles-and-sets.md).
 - **Put every setting back** to the shop's standard or the factory values: Project Setup, Construction Method, Reset construction defaults.
 
 ## Steps

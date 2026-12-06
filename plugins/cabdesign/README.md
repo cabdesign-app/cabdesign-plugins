@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 279 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 280 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -20,6 +20,14 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.14
+
+- **Maker-cited drilling and runner rules.** Salice's hinges, plates and limiters say where Salice sells them; Blum and Grass runners carry their side hole rows, face frame rows and cabinet front datum from each maker's pages; a standard Grass Dynapro on a face frame cabinet names only its own pages; an inset door's hinge plate line and Blum's 2025 cup depth are drilled as the maker prints them, and a saved job takes them with one step (Take The Corrections, `drillingDataRev` on `designer_set_project_defaults`) (hardware, design-room).
+- **Update from the maker catalog.** `hardware_update_from_maker` (new, 280 tools) lists with `dry_run` and then writes a maker's correction into a shop's own copy of a built-in part (hardware).
+- **Where the holes are read.** A tall part's drilling answers in pages (`holes_from`, `holes_of`), a cabinet can be named by its tag, the bench sheet prints a runner screw line, and `cutlist_print` carries each part's drilling block (cut-list). A pull's holes are stored but not drilled or printed yet (hardware, cut-list).
+- **Build Check and prices.** Build Check rows reach the Outputs sign and the Cut List problems, a runner that cannot be installed names its maker's printed minimum (the Salice 610 mm needs 627 mm), a hinge limiter and a plate are priced from the Hardware Library, and a runner whose clip is not chosen says so (design-room, hardware).
+- **Drawer runners on the 32 mm holes**, holes counted from the bottom, and the floor under a saved method's numbers (edit-cabinets, shop-standards, design-room). Fixed shelves held by their joint, and a Domino's first tenon stop, are taught as Project Setup and Shop Details rows with no tool yet (edit-cabinets, shop-standards).
 
 ## What is new in 0.4.13
 

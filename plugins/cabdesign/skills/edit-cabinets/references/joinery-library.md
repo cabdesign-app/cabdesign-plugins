@@ -14,9 +14,10 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
 | `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
 | `shop_save_connection` | `find_tools` with `shop_save_connection`, then `run_change` |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
+| `designer_get_part_drilling` | `find_tools` with `designer_get_part_drilling`, then `run_read` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
-| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
@@ -56,11 +57,25 @@ Say a place by its name here, never by its code. The page shows them in two tabl
 ### The Lamello P-System rows
 
 - Lamello's P-System connectors are nine locked rows in the joint library, beside the starter joints (the Joints tab shows them in a Lamello P-System group after the Starters; ids `starter_lamello_<type>`): Lamello Clamex P-14, Clamex P-14 CNC, Clamex P-10, Tenso P-14, Tenso P-14 With Preload Clip, Tenso P-10, Bisco P-14, Bisco P-10 and Divario P-18. Every figure on them is Lamello's own. `shop_get_joinery_library` lists each row with its halves, depths, minimums, article numbers and packs, and its price line. Clamex P-14/10 Medius, Clamex P-14/10 Flexus and LC P-16 are data only, not rows.
-- A type picks a Lamello row at Side To Top, Side To Bottom, Side To Fixed Shelf or Filler To Mounting Panel. Any other place set to a Lamello row draws and counts nothing there, and the cabinet says so. Side To Fixed Shelf is served only for a Lamello row: one joint per end of each fixed shelf, the half with the lever (or the groove element) in the shelf's end with its access hole in the shelf's underside, the half without the lever in the side's inside face at the shelf's height.
+- A type picks a Lamello row at Side To Top, Side To Bottom, Side To Fixed Shelf or Filler To Mounting Panel. Any other place set to a Lamello row draws and counts nothing there, and the cabinet says so. Without Fixed Shelves Held By Their Joint (below), Side To Fixed Shelf is served only for a Lamello row: one joint per end of each fixed shelf, the half with the lever (or the groove element) in the shelf's end with its access hole in the shelf's underside, the half without the lever in the side's inside face at the shelf's height.
 - Filler To Mounting Panel reads Lamello Tenso P-14 With Preload Clip in every type until the type sets another joint there. A joint there that is not a Lamello row places nothing between the filler and its panel, and the cabinet says so in one sentence. Join the filler and its mounting panel on the bench first, then screw the pair to the cabinet side. A filler takes no joinery type of its own: set this place on a type (`shop_save_joinery_type` with the joint `starter_lamello_<type>`, or a shop copy), then give the type to the project or the room (`set-joinery`).
 - To make a shop copy of a Lamello row, call `shop_save_connection` with `based_on` (a Lamello row id or a shop joint), a `name`, and any of `lamello_type`, `lever_half` (P-14, P-14 CNC, P-10), `plain_half` (P-14, P-10, P-10 Medius), `preload_clip` (a Tenso only; Tenso P-10 is sold with its clip) and `spacing`. Any Clamex half with the lever fits any half without it; a pair or a half Lamello does not make is refused in its words. On the Joints tab, Copy To Edit on a Lamello row makes the same copy. A copy's drawer shows Lamello Choices (the halves, the Preload Clip on a Tenso P-14, and Spacing) and the row's Lamello Data, read only.
 - Spacing is `lamello-layout` by default, Lamello's own layout: about 60 mm from each end and never more than 300 mm apart, one centred on a short joint. `four-inch` is a shop standard a shop can switch to (front and rear at 37 mm or 1 1/2 in, middle at most 4 in), and it changes the counts in the Designer. Out Of Spec warnings (a centre nearer an end than the type's minimum, a gap over 300 mm, a board under the type's minimum) inform and never move a connector; each is also a Worth Knowing row on the Problems list, and a cabinet with no Lamello joint adds none.
 - The Cabinet Editor lists a filler pair under its mounting panel's row, one row per pair and read only, in the shop's unit: "Connector Hardware: Lamello Tenso P-14 With Preload Clip, Filler To Mounting Panel, 2 at <distances> from the panel end".
+
+### Fixed shelves held by their joint
+
+- Side To Fixed Shelf places the joint a cabinet's joinery type sets there only on a project whose Fixed Shelves Held By Their Joint reads Served (Project Setup, Drilling And Screws; a new project of a shop that chose Hold Fixed Shelves With Their Joint on Shop Details starts with it). Every other project places nothing there, as before, except a Lamello row (above). No tool sets that row yet: never send it with `designer_set_project_defaults`.
+- On a served project each fixed shelf gets one row of connectors at each end, the centres measured along the shelf's depth from its front edge, and both faces of the shelf drawn as lines on each side, measured from the side's bottom end. Four starter types hold a joint there: Domino, Dowel, Confirmat, and Tongue And Groove (a dado with no depth). Butt Joint places nothing.
+  - **Domino**: the first mortise at the project's Domino First Tenon From The Edge stop (37, 20, 22 or 50, each a Festool machine's own pin), else 40 mm from the end (a quarter of a shorter member). The mortise sits 10 mm (DF 500) or 15 mm (DF 700) above the shelf's underside on the side, and the same distance from the underside in the shelf's end.
+  - **Dowel**: a hole in the side's inside face and one in the shelf's end, drilled by hand.
+  - **Confirmat**: the 7 mm hole through the side from its outside face, the 5 mm pilot in the shelf's end (drilled by hand), the 10 mm countersink optional.
+  - **Pocket Screw**: a pocket in the shelf's underside at each end, with Kreg's screw length for the shelf's thickness; no hole in the side.
+  - **Biscuits**: one 60 mm from each end (Lamello's figure), 10 mm above the shelf's underside. Lamello prints no spacing between biscuits, so the ones between are Not Set.
+  - **Screws Through The Side**: no maker prints a spacing or an end distance, so no screw is placed (Not Set).
+  - **A dado**: the side gets the groove, the shelf's thickness wide and the joint's own depth deep, and the Fixed Shelf is cut longer by that depth at each end. A dado joint with no depth keeps the shelf's length and says Not Set.
+- Biscuits (`biscuit`) and Screws Through The Side (`screw`) are joint families, each a starter joint on the Joints tab. Their spacing is the shop's own number on the joint, and no page or tool sets it yet.
+- The Designer places these connectors; no connector read gives them yet, and the Cut List, the CNC pack, the labels and `designer_get_part_drilling` do not carry them yet (a dado's longer Fixed Shelf does reach the cut list as its size). Say so; never promise them in a CNC file.
 
 ### The shop's own joints
 

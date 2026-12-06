@@ -59,6 +59,8 @@ The most specific choice wins: a cabinet's own type, then its group's, then the 
 
 A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
 
+Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted). No tool sets that row yet. references/joinery-library.md says what each joint places there.
+
 ### One cabinet's drawer box joints
 
 `designer_get_cabinet_joints` with the cabinet's `cabinet_id` reads the drawer box places of that one cabinet:
