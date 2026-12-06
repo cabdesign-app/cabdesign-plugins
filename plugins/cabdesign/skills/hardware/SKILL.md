@@ -36,7 +36,6 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `hardware_attach_hardware_picture` | `find_tools` with `hardware_attach_hardware_picture`, then `run_change` |
 | `hardware_duplicate_hardware` | `find_tools` with `hardware_duplicate_hardware`, then `run_change` |
 | `hardware_update_from_maker` | `find_tools` with `hardware_update_from_maker`, then `run_change` |
-| `hardware_update_from_maker` | `find_tools` with `hardware_update_from_maker`, then `run_change` |
 | `hardware_add_hardware_from_csv` | `find_tools` with `hardware_add_hardware_from_csv`, then `run_change` |
 | `hardware_hinge_calculator` | `find_tools` with `hardware_hinge_calculator`, then `run_read` |
 | `designer_set_all_handle_type` | `find_tools` with `designer_set_all_handle_type`, then `run_change` |
