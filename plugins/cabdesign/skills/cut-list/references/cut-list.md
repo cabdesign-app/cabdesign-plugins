@@ -52,7 +52,7 @@ Call `designer_get_design_state`. With no cabinets, say there is nothing to cut 
 
 ### 2. Send it to the cut list
 
-Call `designer_send_to_cut_list`. CabDesign checks the design first and says plainly if a piece cannot be used: pass that on in its own words, and nothing is made. Otherwise the cut list project is made in the same call, with the design's parts in it.
+Call `designer_send_to_cut_list`. CabDesign checks the design first and says plainly if a piece cannot be used: pass that on in its own words, and nothing is made. Otherwise the cut list project is made in the same call, with the design's parts in it. A pull's holes are read from its Hardware Library row at the time of the send, so a change to the row reaches the next send of every job that wears that pull.
 
 The answer says what was made. `list_projects` lists the cut list project now, and `get_project` reads its saved fields (the design's details and one page of its parts, each a path and a value). Those fields confirm it is there; they are not the sheet count.
 

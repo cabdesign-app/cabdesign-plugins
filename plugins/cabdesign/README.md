@@ -21,6 +21,21 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.16
+
+Still 283 tools, 14 everyday ones; no new tool. `designer_audit_design` takes `ideas`, and `outputs_get_report` and `outputs_print_report` take `print_for` and `drilling_only`.
+
+- **Your own ideas in the audit.** Send your ideas back to `designer_audit_design` with `ideas`: each one it can cite comes back with its source and a fix tried on a copy, each one it cannot is a question with `why_asked`; one trial per answer across fixes and ideas. The Designer page's Audit This Design button gives the same audit as a Design Audit card (design-room).
+- **Face frame runner screws on a flush side are drilled.** Each is the maker's figure from the frame's front face less the frame's thickness, from the side's own front edge; the stile, blocking, an inset front and a box taller than its opening are still said, not drilled. A drawer bottom carries the chosen clip's screw marks and a drawer back its hook bores (hardware, cut-list).
+- **A pull's holes come from its own row on every send.** Every route to the Cut List reads the pull's row as the library holds it then, with one mark that says so when the row has no hole count or centers (hardware, cut-list).
+- **Runner packaging and cabinet member.** Maker Packaging says the box the maker packs a runner in, and a slide's `specSummary` names its Cabinet Member (hardware).
+- **The hinge calculator by Salice's own pages.** K is searched in the hinge's printed range; a Universal CB door of glass or 8 mm panel takes its own law and K 0 to 22 (`material`), Universal CB is full overlay only, and the Series 200 155 degree cup is 8 mm deep (hardware).
+- **The library holds one row per part.** A catalog add answers `in_library` when the library already holds the same maker and part number, its own or a built-in one; a merge that keeps the built-in row is refused when a project picked a copy (hardware, materials, design-room).
+- **Labels and the CNC pack.** Each part's label prints its fixed shelf joints and pull holes; a served fixed shelf's Domino mortises are `shelf_joint` rows; a job the Outputs page hands off keeps the drilling settings (cut-list).
+- **The drilling sheet.** `drilling_only` prints the Assembly Report's Drilling section alone, and `print_for` prints it for another 32 mm tool without changing the project (quote-and-reports).
+- **Drilling settings back to Not Set.** `none` puts a shop's drilling setting back to Not Set (shop-standards).
+- **Costs by category and the overhead.** Cost By Category reads Not Known for a category with an unpriced line; an overhead never set reads Not Set in the job estimate; In Your Labor Rate and Not In This Price say how the overhead stands (quote-and-reports).
+
 ## What is new in 0.4.15
 
 - **Audit the whole design.** `designer_audit_design` (new) lists every check's finding worst first with its source, the drilling problems included, and a `fix` for each: one change tried on a copy first (`preview`: what it clears and adds), or where on the Designer page the person makes it; your own ideas come after the findings and cite a source (design-room).

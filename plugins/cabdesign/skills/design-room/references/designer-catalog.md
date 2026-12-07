@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_place_catalog_item` | `find_tools` with `designer_place_catalog_item`, then `run_add` |
 | `designer_save_named_cabinet` | `find_tools` with `designer_save_named_cabinet`, then `run_change` |
 | `designer_shelf_place` | `find_tools` with `designer_shelf_place`, then `run_add` |
+| `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 
 The Catalog is the list on the Designer's left rail of everything a person can place: Cabinets (their saved named cabinets among them), Appliances, Windows and doors, Sinks and faucets, and Floating Shelves. The shared CabDesign catalog is the maker products other accounts have already looked up: the facts and the maker's page each was read from, never a price.
 
@@ -63,7 +64,7 @@ The house rules in SKILL.md apply.
 
 ### A board or a hardware part
 
-A board or a hardware part found in the shared catalog is copied into the Materials or the Hardware library with `catalog_add_catalog_product`: the `product_id`, `version_no` and `kind` (`material` or `hardware`) the search gave. The copy is made in that library at once and has no price: the person sets their own afterwards. Its answer says `added`, `exists` (the same call came again), `in_library` (the library already holds a copy), `full`, `unavailable` (taken out or merged) or `incomplete`.
+A board or a hardware part found in the shared catalog is copied into the Materials or the Hardware library with `catalog_add_catalog_product`: the `product_id`, `version_no` and `kind` (`material` or `hardware`) the search gave. The copy is made in that library at once and has no price: the person sets their own afterwards. Its answer says `added`, `exists` (the same call came again), `in_library` (the library already holds a copy; for hardware, a row of the same maker and part number, its own or a built-in one the shop has not set aside, which `library_id` names: nothing is added, and `hardware_add_hardware` with `fill_existing` true fills what that row lacks), `full`, `unavailable` (taken out or merged) or `incomplete`.
 
 ## What has no tool yet
 

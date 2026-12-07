@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
 | `hardware_update_hardware` | `find_tools` with `hardware_update_hardware`, then `run_change` |
 | `cabdesign_get_change` | directly (on your list) |
+| `hardware_add_hardware` | `find_tools` with `hardware_add_hardware`, then `run_change` |
 
 The shared CabDesign catalog holds maker products that shops have already looked up: each product's facts and the maker page each fact was read from. A product found here goes into the person's own library without a second lookup at the maker. It holds no price of any kind, so the person sets their own price on their copy.
 
@@ -65,7 +66,7 @@ The house rules in SKILL.md apply.
   | --- | --- |
   | `added` | It is in their library, with no price set. |
   | `exists` | This same call had already made the copy, so nothing was added again. |
-  | `in_library` | Their library already held a copy, so nothing was added. |
+  | `in_library` | Their library already held a copy, so nothing was added. For hardware, that includes a row of the same maker and part number (their own or a built-in one the shop has not set aside): `library_id` names it, and `hardware_add_hardware` with `fill_existing` true fills what that row lacks. |
   | `full` | Their library holds 5,000 items, the most it can. One has to be removed first. |
   | `unavailable` | The catalog took the product out or merged it into another. A merged one names the other product: offer to copy that one. |
   | `incomplete` | The product is missing facts the library needs, so it was not added. |
