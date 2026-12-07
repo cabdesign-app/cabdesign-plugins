@@ -41,9 +41,7 @@ Then type `/mcp`, pick the CabDesign server, and choose **Authenticate**. Your b
 
 ### Gemini CLI
 
-```bash
-gemini extensions install https://github.com/cabdesign-app/cabdesign-plugins
-```
+Install the extension from this repository, `https://github.com/cabdesign-app/cabdesign-plugins`, the way the Gemini CLI's own guide to extensions says: [geminicli.com/docs/extensions](https://geminicli.com/docs/extensions/).
 
 Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/get-started`, `/design-room`, `/edit-cabinets`, `/materials`, `/hardware`, `/cut-list`, `/quote-and-reports`, `/stackdesign`, `/shop-standards` and `/requests-and-feedback`.
 

@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.17
+
+No change to the skills or the tools: still 283 tools, 14 everyday ones. This release readies the plugin for Anthropic's plugin directory.
+
+- **The listing's icon.** The plugin's manifest names its icon, `assets/logo.png`, for the directory listing. Claude Code does not read it, so nothing changes in an app.
+- **Installing the Gemini CLI extension.** The setup guide now points to the Gemini CLI's own guide to installing extensions, with this repository's address, in place of a command to copy.
+
 ## What is new in 0.4.16
 
 Still 283 tools, 14 everyday ones; no new tool. `designer_audit_design` takes `ideas`, and `outputs_get_report` and `outputs_print_report` take `print_for` and `drilling_only`.

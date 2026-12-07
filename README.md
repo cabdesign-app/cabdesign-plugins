@@ -27,7 +27,7 @@ See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the jobs and 
 
 **Codex:** open this repository in Codex; it finds `.agents/plugins/marketplace.json`. Choose the **CabDesign** marketplace and install **cabdesign**.
 
-**Gemini CLI:** `gemini extensions install https://github.com/cabdesign-app/cabdesign-plugins`. This repository's root is the extension: `gemini-extension.json`, `GEMINI.md` and `commands/`.
+**Gemini CLI:** install the extension from this repository's address, `https://github.com/cabdesign-app/cabdesign-plugins`, the way the Gemini CLI's own guide to extensions says ([geminicli.com/docs/extensions](https://geminicli.com/docs/extensions/)). This repository's root is the extension: `gemini-extension.json`, `GEMINI.md` and `commands/`.
 
 ## Layout
 
