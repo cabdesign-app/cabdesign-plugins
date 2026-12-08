@@ -21,6 +21,16 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.27
+
+No change to the tools: still 285 tools, 14 everyday ones. Five skill texts the product now backs.
+
+- **One price on every surface** (quote-and-reports): a quote's price is the project's own pricing, the price the Outputs page shows. On an account a rate on the quote is refused in the page's words ("How a quote is priced comes from your pricing in Pricing, so a setup no longer holds it." and "Rate cards moved to your pricing tables in Pricing."); to price one job differently, set the project's pricing method or its own prices.
+- **Included, Not Priced, never $0.00** (quote-and-reports): a filler or wall part the table prices Included reads Included, a line the table does not price reads Not Priced (Not Priced Yet in the shop's own quote reads), a $0 line the shop typed reads Included, the same on the Outputs quote, the Quotes paper and every quote read.
+- **Products used with part numbers** (quote-and-reports): each hardware row names the maker's part number and the count, as the buy list does; a drawer-box board is listed under Drawer Boxes; a part with no maker reads Not Set.
+- **Build Check rows name a cabinet by its tag** (design-room): B2, as the plan shows it, and `designer_get_problems` names cabinets as `displayName` does.
+- **A Rod Support's hole pattern is shown only** (hardware): nothing drills from it, and `hardware_get_item` answers `drilling`, the one sentence of what CabDesign drills for it.
+
 ## What is new in 0.4.26
 
 285 tools, 14 everyday ones. New and taught: `quotes_price_again` (price the working quote again when the design changed since it was priced, then save). Taught now that were served before: `designer_join_walls`, and `supplied_by` of `designer_apply_hardware` and `designer_set_project_surfaces` with `pull_holes_customer_pull` of `shop_set_cabinet_defaults`. The served words of `quotes_save_version`, `quotes_change_quote` (the `real.line` step) and `designer_update_wall_part` change.
@@ -92,15 +102,9 @@ No change to the tools: still 283 tools, 14 everyday ones.
 - **Where Blum's hinges are sold** (hardware): Blum's built-in hinges, mounting plates and the 70T3553 limiter that Blum's 2025 US hinge catalog prints name the United States; in Canada and International they read as not stated by Blum, never as not sold.
 - **A hinge's Default Plate reaches the connector's drilling** (hardware, cut-list): `designer_get_part_drilling` and `designer_send_to_cut_list` drill each door for the plate the shop set on its hinge, as the Designer's own Send To Cut List does; a plate row's id given as the Default Plate saves that row's part number.
 
-## What is new in 0.4.19
-
-No change to the tools: still 283 tools, 14 everyday ones.
-
-- **The design audit, read as CabDesign answers it** (design-room): the findings in the answer's order, never dropped or re-ranked; a finding whose check names no source yet has `source` null and `not_sourced` lists that check; a drilling finding has no fix; after a fix, the audit read again says what it lists now.
-
 ## Earlier releases
 
-The notes of 0.4.0 to 0.4.18 are in this repository's history: each release commit names what changed.
+The notes of 0.4.0 to 0.4.19 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 
