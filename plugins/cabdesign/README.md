@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 283 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 284 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -11,7 +11,7 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | Skill | The jobs | Its references |
 | --- | --- | --- |
 | `get-started` | First run: check the connection, explain how changes and Undo work, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; save, list and restore versions; the job's customer and numbers; set a project up like earlier ones; read your account (plan, renewal, email updates) | onboard, manage-projects, setup-from-earlier, account |
-| `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, columns, appliances and sinks; a Top Filler band or a Wall Panel on a wall; floating shelves; the rooms of a job; what the Designer shows (plan colors, grid, guide lines); your own catalog and named cabinets; the Problems list; check a design, undo a change | design-room, designer-facts, room-items, wall-parts, job-rooms, designer-show, designer-catalog, floating-shelf, check-design |
+| `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, columns, appliances and sinks; a Top Filler along the top of a run or a Wall Panel on a wall; floating shelves; the rooms of a job; what the Designer shows (plan colors, grid, guide lines); your own catalog and named cabinets; the Problems list; check a design, undo a change | design-room, designer-facts, room-items, wall-parts, job-rooms, designer-show, designer-catalog, floating-shelf, check-design |
 | `edit-cabinets` | A cabinet already in the design (fronts, drawers, shelves, finished ends, handles, sink base, its box); how the job is built; saved styles and sets; joinery and the Joinery Library | edit-cabinet, setup-construction, styles-and-sets, set-joinery, joinery-library |
 | `materials` | The job's boards, edgebanding and grain; a supplier price list into your library; tidy or back up the library; what a quantity costs; Shop Sheet Stock and offcuts; laminated panels; finish colors; the shared CabDesign catalog | set-materials, import-supplier-pricing, manage-library, cost-calculator, sheet-stock, laminated-panel, finishes, shared-catalog |
 | `hardware` | A maker's hinge, slide, pull, knob, leg or lift on cabinets; the Hardware Library; Gola; the countertop, backsplash, hardware finish and hardware set | cabinet-hardware, hardware-library, gola-profiles, countertop-and-hardware |
@@ -20,6 +20,17 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.24
+
+284 tools, 14 everyday ones. Taught now: `designer_set_applied_panels` takes a top or bottom's `fronts_cover` and `keep_box`, and `designer_add_wall_part` and `designer_update_wall_part` take `cutout_open_to`. New on the server and taught in a later release: `designer_join_walls`, the filler mounting panel's screw fields of `shop_set_cabinet_defaults`, and the measuring answers of `shop_change_pricing_table`.
+
+- **Doors over an upper's light panel** (edit-cabinets, design-room): `fronts_cover` grows the doors and drawer fronts over an applied top or bottom panel, and `keep_box` grows the cabinet by the panel so its box, inside floor and linked shelves stay where they are: one call puts a 19 mm light panel under an upper.
+- **Uppers follow their base** (design-room): an upper placed with `above_cabinet_id` stays centred over its base when the base moves, a corner cabinet added later carries the run's uppers with it, and a move by hand ends the link.
+- **Open cutouts, and every wall part on the cut list** (design-room, cut-list): a wall part's cutout can run out through one edge as an open U; a part cut round a window is listed like any part, nested as its whole blank and cut on its own `CUT_INSIDE_` layer in the CNC pack; a part the cut list leaves out is named in `left_out`.
+- **The top filler's name** (design-room, edit-cabinets, cut-list): a top filler reads "Top Filler", or "Top Filler (its name)" when the person named it, on every drawing, the cut list and the quote.
+- **The quote at the level asked** (quote-and-reports): `outputs_get_quote` answers the Your Quote box as drawn, its lines by job, room or cabinet, who chose the level, the products used, the alternates and the payment schedule.
+- **Truer notes** (shop-standards, design-room, cut-list, quote-and-reports): a blank Usual Cabinet Height At Least is no check and a box's size note sits on both side panels; a filler's return reaches the wall at the face the door gap sets; a connector job's own changes raise no Changed since you saved row; the labels report keeps the Divario tags on sides and shelves.
 
 ## What is new in 0.4.23
 
@@ -82,37 +93,9 @@ No change to the skills or the tools: still 283 tools, 14 everyday ones. This re
 - **The listing's icon.** The plugin's manifest names its icon, `assets/logo.png`, for the directory listing. Claude Code does not read it, so nothing changes in an app.
 - **Installing the Gemini CLI extension.** The setup guide now points to the Gemini CLI's own guide to installing extensions, with this repository's address, in place of a command to copy.
 
-## What is new in 0.4.16
-
-Still 283 tools, 14 everyday ones; no new tool. `designer_audit_design` takes `ideas`, and `outputs_get_report` and `outputs_print_report` take `print_for` and `drilling_only`.
-
-- **Your own ideas in the audit.** Send your ideas back to `designer_audit_design` with `ideas`: each one it can cite comes back with its source and a fix tried on a copy, each one it cannot is a question with `why_asked`; one trial per answer across fixes and ideas. The Designer page's Audit This Design button gives the same audit as a Design Audit card (design-room).
-- **Face frame runner screws on a flush side are drilled.** Each is the maker's figure from the frame's front face less the frame's thickness, from the side's own front edge; the stile, blocking, an inset front and a box taller than its opening are still said, not drilled. A drawer bottom carries the chosen clip's screw marks and a drawer back its hook bores (hardware, cut-list).
-- **A pull's holes come from its own row on every send.** Every route to the Cut List reads the pull's row as the library holds it then, with one mark that says so when the row has no hole count or centers (hardware, cut-list).
-- **Runner packaging and cabinet member.** Maker Packaging says the box the maker packs a runner in, and a slide's `specSummary` names its Cabinet Member (hardware).
-- **The hinge calculator by Salice's own pages.** K is searched in the hinge's printed range; a Universal CB door of glass or 8 mm panel takes its own law and K 0 to 22 (`material`), Universal CB is full overlay only, and the Series 200 155 degree cup is 8 mm deep (hardware).
-- **The library holds one row per part.** A catalog add answers `in_library` when the library already holds the same maker and part number, its own or a built-in one; a merge that keeps the built-in row is refused when a project picked a copy (hardware, materials, design-room).
-- **Labels and the CNC pack.** Each part's label prints its fixed shelf joints and pull holes; a served fixed shelf's Domino mortises are `shelf_joint` rows; a job the Outputs page hands off keeps the drilling settings (cut-list).
-- **The drilling sheet.** `drilling_only` prints the Assembly Report's Drilling section alone, and `print_for` prints it for another 32 mm tool without changing the project (quote-and-reports).
-- **Drilling settings back to Not Set.** `none` puts a shop's drilling setting back to Not Set (shop-standards).
-- **Costs by category and the overhead.** Cost By Category reads Not Known for a category with an unpriced line; an overhead never set reads Not Set in the job estimate; In Your Labor Rate and Not In This Price say how the overhead stands (quote-and-reports).
-
-## What is new in 0.4.15
-
-- **Audit the whole design.** `designer_audit_design` (new) lists every check's finding worst first with its source, the drilling problems included, and a `fix` for each: one change tried on a copy first (`preview`: what it clears and adds), or where on the Designer page the person makes it; your own ideas come after the findings and cite a source (design-room).
-- **Drilling problems.** `designer_get_drilling_problems` and `cutlist_get_drilling_problems` (new, 283 tools) list holes that overlap or meet, a 32 mm hole a screw left out and what could not be placed, as the Cut List's Problems sign shows them, and `designer_get_problems` and `designer_check_design` carry the same rows in a `drilling` block, listed and never counted; they inform, never block (design-room, cut-list).
-- **Fixed shelves held by their joint are set from here.** `fixedShelfJoints`, `fixedShelfHeldBy` and `dominoFirstMm` on `designer_set_project_defaults`, `new_projects_fixed_shelves_held` and `new_projects_domino_first_tenon` on `shop_set_cabinet_defaults`, `designer_set_cabinet_joint` at `side-fixed-shelf`, and `designer_get_cabinet_joints` reads the shelf's row; the bench sheet, the CNC pack (`MARK_SHELF_LINE`, `SLOT_W..._Z...`, FIXED SHELF JOINTS BY HAND) and each part's `lines` carry the joint. 0.4.14 said production refused these keys (edit-cabinets, shop-standards, cut-list).
-- **Pulls are placed and printed.** A pull row's own Door Offset and Drawer Position place every pull that wears it; the bench sheet prints its holes and the CNC pack drills them, or marks them when the row has no hole size (hardware, cut-list). 0.4.14 said pull holes were not printed.
-- **Each part's bench sheet lines.** `cutlist_get_part_drilling` and `designer_get_part_drilling` give each part's `lines`, the bench sheet's Drilling block word for word; the Assembly Report has a Drilling section under each cabinet; the CSV's Hinge column measures from the project's end (cut-list, quote-and-reports).
-- **Blum and Grass hinges by their own catalogs.** A new project bores, buys and counts Blum hinges by Blum's 2025 US catalog and Grass hinges by Grass's own pages (overlay law, plates, cup pattern, reveal, hinges per door, face frame hinges and plates); a saved job keeps its numbers until it takes the corrections, and a saved job's Changed Since You Saved row says what a corrected maker number moved (hardware, design-room). Grass hinges and plates do not state Canada; 0.4.14 said every Grass America part was sold there.
-- **Opening limiters.** Eight built-in limiters (Salice and Blum) with their angle and page; the buy line cites the part's page; one door takes its own limiter with `door`; a door that swings into a wall or a front standing forward gets a Problems row with its maker's limiter and a `take` (hardware, design-room).
-- **Refresh from the library.** A saved cabinet's copy of a part that the library now changes is offered as a row with `changes`, and `refresh_all` refreshes every older copy in a room in one change; `hardware_update_from_maker` writes over the connector with a `change_id` (design-room, hardware).
-- **Merging duplicates moves the picks.** `hardware_merge_duplicates` now moves every cabinet's pick, project default and saved hardware set to the kept row (`picks_moved`, `projects_changed`) (hardware).
-- **A cost not known.** The working quote reads Not Known, never $0.00 or a 100% margin, when no cost is priced, and At Most while part of it is; its `rate` says whether the customer sees the feet and the rate (quote-and-reports).
-
 ## Earlier releases
 
-The notes of 0.4.0 to 0.4.14 are in this repository's history: each release commit names what changed.
+The notes of 0.4.0 to 0.4.16 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 
