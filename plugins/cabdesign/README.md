@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 284 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 285 of them, the same ones CabDesign's own assistant uses. Its address lists 14 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -20,6 +20,18 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.26
+
+285 tools, 14 everyday ones. New and taught: `quotes_price_again` (price the working quote again when the design changed since it was priced, then save). Taught now that were served before: `designer_join_walls`, and `supplied_by` of `designer_apply_hardware` and `designer_set_project_surfaces` with `pull_holes_customer_pull` of `shop_set_cabinet_defaults`. The served words of `quotes_save_version`, `quotes_change_quote` (the `real.line` step) and `designer_update_wall_part` change.
+
+- **Two walls that meet** (design-room): `designer_join_walls` joins them where they already meet so the corner counts, the way to put a wall in front of the first wall; every wall now reads `corners.start` and `corners.end` and `designer_layout_run` names each run's corners, so a corner is never worked out from `turn_deg`.
+- **A roll-out against the open door** (design-room, hardware): Build Check K-04 judges a roll-out behind a side-hinged door against the maker's printed door protrusion, and a hinge row's Door Protrusion and its page are filled from the maker's sheet only.
+- **Price the quote again** (quote-and-reports): a save refused because the design changed is cleared by `quotes_price_again`, which keeps the customer pick, terms, notes, pictures, picks and line edits, and can save the version in the same call.
+- **What a quote line carries** (quote-and-reports): a filler's mounting panel and an applied top or bottom panel are priced inside their own line; a Top Filler and a Wall Panel are lines of their own priced only by the table's Fillers and End Panels answers, Included or Not Priced Yet, never $0.00 and never a figure of CabDesign's; the read's lines are `{ label, sub, amount }`, with the hardware by kind, `cost_not_known` for the shop only, `schedule_says` and the `asked` level.
+- **Hardware the customer supplies** (hardware, quote-and-reports): drawn, left off the buy list and the price, and said on the quote with its count; a customer's pull with no hole spec says to drill on site.
+- **Shelf joints in one voice** (edit-cabinets, cut-list): a served shelf or divider joint is spaced on the finished depth with the sawn figure beside it, the Confirmat hole is a through hole with a countersink in words, the divider's end holes name their end and are drilled by hand, the sheet is named one way, the labels carry a Joint line and `labels.csv` a `joint` column, and the mounting panel screw behind a runner reads the cabinet's own saved copy of its Hidden Screw Spots (Refresh From The Library brings a newer one in).
+- **Truer words** (design-room, cut-list): a floor plan shows every appliance name at Fit (the 0.4.25 line saying one could stay hidden is gone); a wall part's collision words name the top of the highest cabinet it hits; a banded cutout gets its own EDGEBAND marks; Deleting a design leaves its Cut List job to the person.
 
 ## What is new in 0.4.25
 
@@ -86,21 +98,9 @@ No change to the tools: still 283 tools, 14 everyday ones.
 
 - **The design audit, read as CabDesign answers it** (design-room): the findings in the answer's order, never dropped or re-ranked; a finding whose check names no source yet has `source` null and `not_sourced` lists that check; a drilling finding has no fix; after a fix, the audit read again says what it lists now.
 
-## What is new in 0.4.18
-
-Still 283 tools, 14 everyday ones; no new tool. `designer_set_room_look` takes one `floor`, `floor_angle_deg` and `solid_walls` in place of `floor_color` and `floor_style`.
-
-- **The room's look in one pop-up:** one floor choice, its direction and Solid Walls (design-room).
-- **Hinges by door material and angle:** a Salice Universal CB glass or 8 mm panel door takes its own part and bores no cup, the Series 200 rows hold their figures by angle, and a Grass pick drills as Grass's own on every project (hardware).
-- **Salice Futura runners** carry Salice's screw rows (hardware).
-- **One row per part** on a maker or SKU change and on a copy (hardware).
-- **Every Designer send carries its drilling stamp,** and hinge holes name the cup pattern's page (cut-list).
-- **Costs not known:** the category total and Materials Subtotal read Not Known, unknown labor reads Not Set, and Pricing Setup says where a real job's overhead is set (quote-and-reports).
-- **A face frame drawer bank taller than its face** is cut to fit and said; SERVO-DRIVE's power supply is on the buy list (edit-cabinets).
-
 ## Earlier releases
 
-The notes of 0.4.0 to 0.4.17 are in this repository's history: each release commit names what changed.
+The notes of 0.4.0 to 0.4.18 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 

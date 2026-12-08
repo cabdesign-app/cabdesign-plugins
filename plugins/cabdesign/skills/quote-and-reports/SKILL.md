@@ -25,6 +25,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `outputs_get_quote` | `find_tools` with `outputs_get_quote`, then `run_read` |
 | `outputs_get_quote_settings` | `find_tools` with `outputs_get_quote_settings`, then `run_read` |
 | `quotes_save_version` | `find_tools` with `quotes_save_version`, then `run_add` |
+| `quotes_price_again` | `find_tools` with `quotes_price_again`, then `run_add` |
 | `shop_get_shop_state` | `find_tools` with `shop_get_shop_state`, then `run_read` |
 | `designer_set_project_pricing` | `find_tools` with `designer_set_project_pricing`, then `run_add` |
 | `shop_set_shop_rates` | `find_tools` with `shop_set_shop_rates`, then `run_change` |
@@ -62,7 +63,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| What a job costs, its estimate; the Outputs page's job estimate, customer quote (by job, room or cabinet) and quote settings; save the working quote as a version; one job's own prices and quote charges (Pricing, This Project, Change For This Project in CabDesign); the shop's pricing; the shop's quote words; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `quotes_save_version`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
+| What a job costs, its estimate; the Outputs page's job estimate, customer quote (by job, room or cabinet) and quote settings; save the working quote as a version; one job's own prices and quote charges (Pricing, This Project, Change For This Project in CabDesign); the shop's pricing; the shop's quote words; the company name, contact, address or logo on quotes | [references/quote.md](references/quote.md) | `list_projects`, `designer_get_estimate`, `outputs_get_job_estimate`, `outputs_get_quote`, `outputs_get_quote_settings`, `quotes_save_version`, `quotes_price_again`, `shop_get_shop_state`, `designer_set_project_pricing`, `shop_set_shop_rates`, `shop_set_company_identity` |
 | An accessory, a service or a charge on a job (a heater, crown molding, a field-measure charge): add, change or take off an extra item; a spare library part on the Buy List | [references/extra-items.md](references/extra-items.md) | `list_projects`, `designer_get_design_state`, `designer_add_extra_item`, `designer_update_extra_item`, `designer_add_buy_list_item` |
 | The saved quotes and drafts, one quote's lines, or marking a quote sent, accepted or declined | Saved quotes, below | `quotes_list_quotes`, `quotes_get_quote`, `quotes_mark_quote` |
 | Print a Designer project's drawings: the floor plan and one sheet for each wall with cabinets (the 3D page is not in it) | [references/print-drawings.md](references/print-drawings.md) | `designer_print_drawings` |

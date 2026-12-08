@@ -60,7 +60,7 @@ A wall part belongs to the wall, not to a cabinet. It is placed the way a side f
 
 - Line both walls of a nook as two parts, one per wall. The panel seen square on runs into the corner; the other starts at its thickness, so the two butt and never overlap. For example, in 7 mm board, the back wall panel runs from 2036 mm to the corner, 1082 mm wide and cut round the window; the side wall panel starts at `x0_mm` 7 (the back panel's thickness) and is 603.5 mm wide, out to the front plane at 610.5 mm.
 - Leave the corner edge unbanded (it is hidden against the other panel) and band the front edge that shows: on the side panel, `edgebanding` `{ top: false, bottom: false, left: false, right: true }`.
-- Read the Problems list (`designer_get_problems`) after placing: two parts that overlap in a corner, or a part that runs into a cabinet on the next wall, are listed with the numbers to fix it (where to start the part, or where to end the other). It informs and moves nothing.
+- Read the Problems list (`designer_get_problems`) after placing: two parts that overlap in a corner, or a part that runs into a cabinet on the next wall, are listed with the numbers to fix it (where to start the part, or where to end the other). It informs and moves nothing. The start it names is the top of the highest cabinet the part runs into (several cabinets: the highest one), also for a part that stands wholly below the cabinets; starting the part there clears them, and `designer_update_wall_part` `y_mm` keeps its height (WP2 on "Wall 1" runs into Base, 3 drawers of "Wall 2" from 0" to 31.5" up. Start it at 34.5", or move it).
 
 ## Steps
 

@@ -17,9 +17,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `shop_set_countertop_standards` | `find_tools` with `shop_set_countertop_standards`, then `run_change` |
 | `designer_set_hardware_set_part` | `find_tools` with `designer_set_hardware_set_part`, then `run_add` |
 | `hardware_search_hardware` | `find_tools` with `hardware_search_hardware`, then `run_read` |
+| `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `designer_set_closet_rod` | `find_tools` with `designer_set_closet_rod`, then `run_add` |
-| `designer_apply_hardware` | `find_tools` with `designer_apply_hardware`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
 
@@ -49,6 +49,7 @@ The house rules in SKILL.md apply.
 - **A counter needs cabinets.** A wall with no cabinets shows no countertop and no backsplash. They show once cabinets are on it.
 - **The backsplash belongs to a wall.** It is on by default on every wall with cabinets, 100 mm (3 15/16 inches) tall. It is either a set height above the counter, or runs up to the underside of the cabinets hanging above; where nothing hangs above, it rises to where the job's uppers hang by default. Behind a range or a cooktop with a hood above, it runs up to the hood, whatever height is set. It never runs behind a cabinet or across a window. It is made of a countertop material, or matches the countertop when none is picked. An island has no backsplash.
 - **The hardware finish** is the metal look of the pulls, appliance handles and door and window hardware in the 3D view.
+- **Who supplies the job's hardware:** `designer_set_project_surfaces` with `supplied_by`, for example `{"pull": "customer"}` (any kind the tool lists: pull, hinge, hinge_plate, hinge_accessory, slide, slide_clip, leg, leg_part, lift, power_supply, rod, rod_support, shelf_pin, connector). Those parts stay drawn but leave the buy list and the price; `null` gives the kind back to the shop. A cabinet's own `supplied_by` (`designer_apply_hardware`) wins over the job's. Project Setup shows it as The Customer Supplies.
 - **The project's closet rod finish** is its own setting beside the hardware finish: Project Setup, the Closet Rod Finish and Closet Rod Flanges rows. Over the connector, `designer_set_project_defaults` with `defaults.closetRodFinish` `{ rod, flange }` sets it: each part by its library name or id, or a color as `#rrggbb`; `""` puts that part back to Steel (Standard). The rod takes a hardware finish or a hardwood, the flanges a hardware finish or a color, never a wood; an unknown name, a sheet good, a wood flange or a bad color is refused in words and nothing changes. Every box with a rod takes it unless the box has its own (the Cabinet Editor's closet rod section, or `designer_set_closet_rod` `rod_finish` and `flange_color`, the `edit-cabinets` skill). With none anywhere, a rod is the standard steel and follows the job's hardware finish. `designer_get_design_state` reads the project's as `closet_rod_finish_default`, `{ rod_finish, flange_color }` by their library names or the color. Beside the finish, each closet can pick its own rod and end support (`designer_apply_hardware` slots `rod` and `rod_support`, references/cabinet-hardware.md): the finish names the look, the pick names the part the buy list orders.
 - **A hardware set** is one of the shop's saved sets of hinges, slides and pulls. The job's cabinets take their hardware from the set the job follows; a cabinet given its own hardware keeps it.
 
