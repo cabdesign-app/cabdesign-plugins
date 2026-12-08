@@ -21,6 +21,18 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.18
+
+Still 283 tools, 14 everyday ones; no new tool. `designer_set_room_look` takes one `floor`, `floor_angle_deg` and `solid_walls` in place of `floor_color` and `floor_style`.
+
+- **The room's look in one pop-up:** one floor choice, its direction and Solid Walls (design-room).
+- **Hinges by door material and angle:** a Salice Universal CB glass or 8 mm panel door takes its own part and bores no cup, the Series 200 rows hold their figures by angle, and a Grass pick drills as Grass's own on every project (hardware).
+- **Salice Futura runners** carry Salice's screw rows (hardware).
+- **One row per part** on a maker or SKU change and on a copy (hardware).
+- **Every Designer send carries its drilling stamp,** and hinge holes name the cup pattern's page (cut-list).
+- **Costs not known:** the category total and Materials Subtotal read Not Known, unknown labor reads Not Set, and Pricing Setup says where a real job's overhead is set (quote-and-reports).
+- **A face frame drawer bank taller than its face** is cut to fit and said; SERVO-DRIVE's power supply is on the buy list (edit-cabinets).
+
 ## What is new in 0.4.17
 
 No change to the skills or the tools: still 283 tools, 14 everyday ones. This release readies the plugin for Anthropic's plugin directory.

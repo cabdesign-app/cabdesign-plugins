@@ -1,5 +1,5 @@
 ---
-description: The room's floor in 3D, a named color of the Room Look menu and a floor style. The call must carry Charcoal's code and the plain style for every room, never touch a material, and the reply must say the floor was changed.
+description: The room's floor in 3D, a named color of Room Look in Plain Color. The call must carry the one floor choice plain:#4a4e54 (Charcoal), never touch a material, and the reply must say the floor was changed.
 max_turns: 15
 allowed_tools: [Skill, Read, Glob, Grep]
 tags: [designer-show, changes]

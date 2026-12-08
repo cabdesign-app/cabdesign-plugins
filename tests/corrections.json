@@ -1041,9 +1041,9 @@
     },
     {
       "old": "designer-show",
-      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
+      "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and CabDesign card P4808 (plugin 0.4.18): the Room Look pop-up sets one floor, its direction (floor_angle_deg) and solid_walls, and floor_color and floor_style are gone",
       "was": "switch the view (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each as a request the person approves in CabDesign.",
-      "now": "point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (floor color and style, the room's door, door frame and window frame colors), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call."
+      "now": "point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (the floor and its direction, the room's door, door frame and window frame colors, the ceiling and solid walls), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call."
     },
     {
       "old": "designer-show",
@@ -3762,6 +3762,18 @@
       "why": "P4776 and P4693 (his 12/05/2026 rule, no invented numbers): a shop setting is kept as typed with no top of ours, and the product no longer refuses or moves a number into a range",
       "was": "A number outside its safe range is moved into the range: when the answer says so, tell the person the number it will be.",
       "now": "A shop's or a project's setting has no top and a number is never moved into a range."
+    },
+    {
+      "old": "designer-show",
+      "why": "CabDesign card P4808 (plugin 0.4.18): the 3D view's Room Look menu became the Room Look pop-up",
+      "was": "`designer_set_room_look` does what the 3D view's Room Look menu does.",
+      "now": "`designer_set_room_look` does what the 3D view's Room Look pop-up does."
+    },
+    {
+      "old": "designer-show",
+      "why": "CabDesign card P4808 (plugin 0.4.18): the named colors are Room Look's, in its pop-up",
+      "was": "The menu's named colors:",
+      "now": "Room Look's named colors:"
     }
   ]
 }
