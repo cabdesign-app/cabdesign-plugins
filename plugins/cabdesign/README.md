@@ -21,6 +21,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.21
+
+No change to the tools: still 283 tools, 14 everyday ones.
+
+- **Hinge plate holes at the maker's printed size, with the page** (hardware, cut-list): a Salice BAP plate with pre-mounted Euro screws (BAPGR, for example BAPGR39/16) is drilled ø5 x 11 mm and a knock-in BAP7R ø10 x 11.5 mm, as Salice Silentia+ USA p.62 prints them, and each hinge plate hole line names that page; a shop row's own Screw Hole Diameter and Screw Hole Depth, both set, still win.
+
 ## What is new in 0.4.20
 
 No change to the tools: still 283 tools, 14 everyday ones.
