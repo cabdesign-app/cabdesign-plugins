@@ -33,7 +33,7 @@ The house rules in SKILL.md apply.
 
 ## What CabDesign does with these
 
-- **An extra item** is a line of its own on the job: a `description`, an optional `item_type`, a `qty` (1 when none is given) and a price for each one. It shows on the Bill of Materials as a Non-Plan Item.
+- **An extra item** is a line of its own on the job: a `description`, an optional `item_type`, a `qty` (1 when none is given) and a price for each one. It shows on the Bill of Materials as a Non-Plan Item. It is also a quote line at its price (a price of 0 reads Included, and no price prints no line), and changing it moves that line too.
 - **The price** is the number the person gives, for one of the item. Never suggest one, look one up or work one out. An item with no price given is added with no price, and you say so.
 - **A library part on the Buy List** is a part no cabinet takes (a spare plate, a pull). It takes its name and price from the Hardware Library, and the same part added again adds to its line. A part a cabinet takes goes on that cabinet (the `hardware` skill).
 - **The job's extras are read** from `designer_get_design_state`, under `extraItems`: each line's `id` is the `item_id` a change takes.

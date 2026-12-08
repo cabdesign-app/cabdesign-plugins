@@ -71,7 +71,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Saved quotes
 
-1. Read the list once with `quotes_list_quotes`, and one quote with `quotes_get_quote`. Say each total and state exactly as they read. A quote's customer copy names the closet rods and their finish under Closet Rods (in its products used, and in what is included on a quote priced by a rate): say it as it reads.
+1. Read the list once with `quotes_list_quotes`, and one quote with `quotes_get_quote`. Say each total and state exactly as they read. A quote's customer copy names the closet rods and their finish under Closet Rods (in its products used, and in what is included on a quote priced by a rate): say it as it reads. A saved version's customer copy (`quotes_get_quote`, `document.customer`) holds only what the customer reads: Included or Not Priced where a line has no charge or no price, never $0.00 and never a Cost Not Known note; each product with its maker's part number and count; each cabinet by its tag and name, as `outputs_get_quote` prints them.
 2. Mark a quote sent, accepted or declined only on the person's word, with `quotes_mark_quote`; it is made at once. Nothing in the Quotation System sends, emails or charges anything. A quote's state only moves forward, so a mark has no Undo: never offer one.
 
 ## Reports

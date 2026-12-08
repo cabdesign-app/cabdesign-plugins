@@ -21,6 +21,16 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.28
+
+No new tool: still 285 tools, 14 everyday ones. The served words of `designer_add_extra_item` and `designer_update_extra_item` now say an extra item is a quote line. Skill texts the product now backs.
+
+- **Every corner reads the same** (design-room): each `corners` entry of `designer_layout_run` carries `turn_deg` and a `reason`, held or not.
+- **A saved quote's customer copy** (quote-and-reports): it holds only what the customer reads, Included or Not Priced and never $0.00, each product with its maker's part number and count, each cabinet by its tag and name.
+- **Why a figure is the price** (quote-and-reports): `quotes_explain_figure` names the pricing table by the shop's name, `quotes_get_open_quote` says how each priced line was priced, and these words never print on the customer's quote; an extra item is a quote line too.
+- **Past the wall** (design-room): an add is never refused for a box past its wall's end; the answer says "Past the wall:" and the person chooses. A corner cabinet added later moves its wall's run along.
+- **A hinge cup off a thin door, a toe kick that gives way, a blind corner's door into the run beside it** (design-room): three Worth Knowing rows, each telling the person once and never refusing or resizing.
+
 ## What is new in 0.4.27
 
 No change to the tools: still 285 tools, 14 everyday ones. Five skill texts the product now backs.
@@ -95,16 +105,9 @@ No change to the tools: still 283 tools, 14 everyday ones.
 
 - **Hinge plate holes at the maker's printed size, with the page** (hardware, cut-list): a Salice BAP plate with pre-mounted Euro screws (BAPGR, for example BAPGR39/16) is drilled ø5 x 11 mm and a knock-in BAP7R ø10 x 11.5 mm, as Salice Silentia+ USA p.62 prints them, and each hinge plate hole line names that page; a shop row's own Screw Hole Diameter and Screw Hole Depth, both set, still win.
 
-## What is new in 0.4.20
-
-No change to the tools: still 283 tools, 14 everyday ones.
-
-- **Where Blum's hinges are sold** (hardware): Blum's built-in hinges, mounting plates and the 70T3553 limiter that Blum's 2025 US hinge catalog prints name the United States; in Canada and International they read as not stated by Blum, never as not sold.
-- **A hinge's Default Plate reaches the connector's drilling** (hardware, cut-list): `designer_get_part_drilling` and `designer_send_to_cut_list` drill each door for the plate the shop set on its hinge, as the Designer's own Send To Cut List does; a plate row's id given as the Default Plate saves that row's part number.
-
 ## Earlier releases
 
-The notes of 0.4.0 to 0.4.19 are in this repository's history: each release commit names what changed.
+The notes of 0.4.0 to 0.4.20 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 
