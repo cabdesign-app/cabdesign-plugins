@@ -100,7 +100,7 @@ The house rules in SKILL.md apply.
 | `status` | What to say | Next |
 | --- | --- | --- |
 | `applied` | Made. | Read it back (below), then go on with the job. |
-| `replayed` | The same job was sent again with the same key: CabDesign answered the first result and made nothing new. | Say it was made once. Nothing to send again. |
+| `replayed` | The same job was sent again with the same key: CabDesign answered the first result and made nothing new; its `change_id` is the change that key made, so Undo still takes it back. | Say it was made once. Nothing to send again. |
 | `failed` | Nothing was written: one step was refused, so no step of the job was made. | Say which step stopped and why, from `error.message`, and give one next action. Fix that step and send the whole job again with a new key. |
 | `undone` | It was put back as a new revision. | Read it back (below), then go on with the job. |
 

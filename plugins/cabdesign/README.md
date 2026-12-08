@@ -21,6 +21,17 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.22
+
+Still 283 tools, 14 everyday ones; `cabdesign_run_steps` now says how much one call holds.
+
+- **Cabinets built in sections** (edit-cabinets, hardware, design-room, cut-list): each section's drawer boxes are cut from its own opening and drilled for their runners, its doors get their own hinge cups and plate line, the Problems list checks each section's drawer fronts against its own face, a saved job says once what moved, and the box is named by its sections, top first ("Tall, 2 doors over 3 drawers").
+- **Every drawer of a bank drilled** (hardware): a box cut from its share of the opening has its floor at the bottom of that share, the top drawer included.
+- **Lamello on the bench sheet and the Cut List's labels** (cut-list, edit-cabinets, shop-standards): each groove and access hole on its own line, a `lamello` column in `labels.csv`, the filler mounting panel's note naming its joint and count, and Divario P-18 shelves grooved, bored and written to the pack.
+- **One front plane per run** (edit-cabinets, design-room, hardware): with Door Gap From Hinge on, every overlay front of a run, drawer fronts and flush fillers included, stands at the run's deepest hinge gap, and a flush filler never asks for an opening limiter.
+- **Truer notes** (design-room, edit-cabinets, cut-list, hardware): reads open a saved design as the Designer does, a Top Filler never raises a drawer faces row, a cabinet with its holes Off gets no 32 mm note, a split filler's pieces go by tag, a shelf change names the cut rows it changed, and Salice's span rule names a way out only when one clears it.
+- **A resend is safe** (design-room, requests-and-feedback): the same key answers `replayed` with the `change_id` it made, so Undo still works; a kitchen of about 60 steps fits one call, past that one call per wall; `design.doc_version` counts changes to every project in the design.
+
 ## What is new in 0.4.21
 
 No change to the tools: still 283 tools, 14 everyday ones.
@@ -133,75 +144,9 @@ Still 283 tools, 14 everyday ones; no new tool. `designer_audit_design` takes `i
 - **Lamello P-System.** Nine locked Lamello rows with their data, a 14th joint place (Filler To Mounting Panel), copies through `shop_save_connection`, the CNC pack's `lamello-p-system.csv`, the buy list's half lines, the connector's price from the shop's own Hardware Library row, printed label lines and Out Of Spec rows (edit-cabinets, cut-list, hardware, shop-standards).
 - **Pricing words.** Every price, labor hour and quote word is in Pricing (Your Pricing for the shop, This Project for one job), never on Shop Details; a shop's own quote takes its price and terms from there and refuses a rate card step in CabDesign's own words; `quotes_make_shop_words` makes a quote's words the shop's; `designer_set_project_pricing_method` takes `scope` `room`, `version` and `keep` (quote-and-reports, shop-standards).
 
-## What is new in 0.4.9
+## Earlier releases
 
-- **A door can be any size.** No skill states a door or box size limit, tells anyone to split a tall box, or mentions a box to tick to accept a size. `door_count` is only a starting count for the width, and any count is built as asked. A door note comes from only two places: a Door Max Width or Door Max Height the shop itself typed (`shop_set_cabinet_defaults` `door_max_width`, `door_max_height`, or Project Defaults, Size Checks), and the picked hinge maker's own hinge count chart, cited by series and page. Both are Worth Knowing notes that change nothing (design-room, edit-cabinets, shop-standards).
-- **A hidden mounting panel behind a flush filler.** `designer_set_cabinet_field` `filler_mount_panel` (`left`, `right` or `none`) and `filler_mount_panel_depth_mm`; read back as `filler_mounting_panel`; the cut list has one Filler Mounting Panel row per filler or piece (design-room, edit-cabinets, cut-list).
-- **Hardware prices.** Price breaks (`price_breaks`), the stock note (`stock_note`), the Supplier, Supplier SKU and the day a price was read on the shop's own parts; a changed price reaches every cabinet with no re-pick; the buy list says `price_break`, `stock_note`, `price_from` and `each_price` (hardware, cut-list, quote-and-reports).
-- **What prices a job.** `designer_set_project_pricing_method` with `table_id` `""` takes the job's own table off so it follows the shop's way of pricing, and the answer names what prices the job (shop-standards, quote-and-reports).
-- **A room's floor and ceiling in 3D.** `designer_set_room_look` takes `floor` (a starter floor or the shop's own Flooring) and `ceiling` (`on`, `off`), with `scope` `room` or `all`; scope `all` names each room that keeps its own look. Flooring is its own material kind and is never cut, priced or bought (design-room, materials).
-- **A closet rod's finish.** `designer_set_closet_rod` takes `rod_finish` and `flange_color`; the project has its own closet rod finish; the read-back keys are named (edit-cabinets, hardware).
-- **The Use The 32 mm System row on the project page** is in Project Setup, Construction Method, Shelves (edit-cabinets).
-
-## What is new in 0.4.8
-
-- **A filler's return, by its face.** The return runs from the back of the filler's face board to the wall, so its depth is the filler's face less its board. A filler added with no depth follows the door face beside it, and setting its return writes that face as its Depth. A filler whose face stands 60 mm or less from the wall is refused until its Depth is set. The cut list cuts the return that long, and says so on the Filler Panel row when it cuts none (design-room, edit-cabinets and cut-list).
-- **Use The 32 mm System.** `shop_set_cabinet_defaults` `use_32mm_system` sets whether adjustable shelves rest on the 32 mm holes in new projects, `designer_set_line_boring` `system` sets it for one cabinet, and `designer_set_project_defaults` takes `use32mmSystem` and `lineBoreGrid` for a job. Off keeps each shelf at the height given and the holes still drill; the answer to `designer_set_shelves` says where a shelf rests. A cabinet off the 32 mm grid gets a Worth Knowing note (shop-standards, edit-cabinets, design-room and cut-list).
-- **A slide's mount.** A drawer slide's Mount reads Undermount or Side Mount the same way in every read, and `null` sets it back to Not Set (hardware).
-- **The slide drawer.** A new slide starts blank, each slide fact is asked once under its kept key, and `hardware_get_item` says which older key a number was read from. A deleted part is taken back with `cabdesign_undo_change`. The word is "Minimum Drawer Height" (hardware).
-- **The project discount on a new quote.** A new quote starts with the project's discount, and the quote's Price step can change it for that quote (quote-and-reports).
-- **The tool count.** The connector serves 276 tools today, and the README's earlier 267 lines now say so.
-
-## What is new in 0.4.7
-
-- **A filler's return.** `designer_set_filler_return` (`cabinet_id`, `ends` of `none`, `bottom`, `top` or `both`) puts a flat strip of the filler's own board behind an end, back to the wall. `bottom` closes the gap under a filler hung in the upper row, flush with the upper beside it; `top` is for a floor filler. The cut list gets one Filler Return row per return, with no edgebanding. The design-room and edit-cabinets skills teach it.
-- **Wall Panel placement.** The Room Items Wall Panel row places the panel over a selected cabinet, else along the widest floor to ceiling run, else in the largest open space, and the answer says where it went (design-room, references/wall-parts.md).
-- **One wording fix.** A runner whose socket will not reach the back is a `slide_depth` row of `designer_check_design`, not `slide_mount`.
-
-## What is new in 0.4.6
-
-- **Wall parts.** A Top Filler band along the top of a run (across cabinets and side fillers, to the ceiling, flush with the fronts, cut in pieces where the shop chooses) and a Wall Panel between cabinets are placed on the wall with `designer_add_wall_part`, changed with `designer_update_wall_part` and taken off with `designer_delete_wall_part`. The design-room skill teaches them (references/wall-parts.md); one cabinet's own top filler is unchanged.
-- **Fillers at a height.** A filler or end panel given `mount_height_mm` hangs in the upper row and moves with `designer_set_mount_height`; `designer_split_filler` splits a floor to ceiling filler in two so a window stays clear, and the cut list gets one row per piece.
-- **Shelves and rods.** A tall's shelf is kept level with the upper beside it (`designer_set_shelves` `align_to_cabinet_id`) and follows it; closet rods go by rule (`designer_set_closet_rod` `place` `below_shelf`, `below_mm`, `double_hang`).
-- **Applied panels past the end.** A top or bottom applied panel runs past the cabinet's end, over a filler or to the wall (`extend_left_mm`, `extend_right_mm`, `extend_to_wall`), and a side panel's back edge is set with `sidePanelBackAdjust`; the cut list cuts the longer and shallower panels.
-- **Copy another project's standards.** `designer_copy_standards` copies the groups the person keeps (project defaults, slide and foot picks, top fillers, filler face, glued ends' band) from one project to another, after a dry run that shows each group from now to new, in one undo step and with no open page.
-- **Hardware by each maker's rules.** A slide's Drawer Box Length Rule; Salice Progressa+ runners judged by the maker's own figures (the face frame runner mount, rear socket figures, one ladder of lengths per range, the derived inset figure, a row with no length); real US Salice plate part numbers, a hinge's Compatible Plates and Default Plate, the Hinge Calculator's Logica fixing; and the shop's Region, which hides built-in parts its maker does not sell there.
-
-## What is new in 0.4.5
-
-- **A change answers only what changed.** A Designer change (and a `cabdesign_run_steps` job of Designer steps) now answers `changes`: each touched cabinet, wall or other row with only its changed fields, and what was added or removed, plus each step's note, ids, `change_id` and warnings. Send `return` `full` with a change for the whole design in `result`. A design read gives each picked part as a short ref, its whole spec once under hardware_specs. Every skill reads the smaller answer back.
-- **One part, one row in the Hardware Library.** `hardware_find_duplicates` lists the parts held more than once (the same maker and SKU); `hardware_merge_duplicates` merges one group, with a `dry_run` that shows the comparison and changes nothing, and Undo takes a merge back. A built-in part can be hidden for the shop with `hardware_set_hardware_hidden`, an add of a maker and SKU already held answers `existing_hardware_id` and fills that row with `fill_existing`, `hardware_get_item` reads one part whole, `hardware_update_hardware` sets a part's `family`, and `hardware_set_hardware_specs` takes the part's `note` and a leg's numbers. The hardware skill teaches them.
-- **Legs, runners and plates.** Legs go on cabinets from your AI, which cabinets stand on legs is worked out on the server, and a foot that does not adjust to the leg height gets a Problems line naming one that does. A picked runner is judged only by its maker's minimum inside depth, and the inside depth counts the cleat behind the back. A hinge plate line names the same plate on the cut list and the buy list.
-- **Cabinets.** The top filler (flush, box or set back) and its height, setback, scribe and board; a filler's depth and its set back from the fronts; a box in sections reports only its sections' shelves; the 3D views draw closet rods and shelves at their real heights; the suggested finished end notice explained. The edit-cabinets skill teaches them.
-- **Face frame doors start on full overlay.** A new project's face frame doors are Full Overlay unless the shop saved another style; a saved job keeps its own. `ffDoorStyle` (`full`, `partial`, `inset`) is taught for the job and one cabinet, and the shop-standards skill says where the shop saves its style.
-- **Pricing and notes.** A job's pricing method says a table is not in the shop only when the shop's tables were read; cut list notes fit the job and name the picked runner's length. `designer_check_design` now checks the Problems list's rows on the server too.
-
-## What is new in 0.4.4
-
-- **The finished end's settings can be set from your AI.** The applied end panel's six settings (`sidePanelPlinthFront`, `sidePanelFrontDatum`, `sidePanelFrontAdjust`, `sidePanelBottomDatum`, `sidePanelBottomAdjust`, `sidePanelToeKickNotch`) go through `designer_set_project_defaults` for the job and `designer_set_cabinet_construction` for one cabinet. `door-front` on `sidePanelPlinthFront` brings the end flush with the door front and cuts the toe kick between the ends. The edit-cabinets skill teaches them.
-
-## What is new in 0.4.3
-
-- **The delete tool is marked destructive.** `designer_delete_room_object` now tells your AI app it removes something, so apps that confirm destructive tools ask first. The deletion can still be undone with `cabdesign_undo_change`.
-- **The wall hints are fixed.** The connector's wall wording now says which wall tools take a wall, and its ask-first card names boards. The tool list is 276 tools today, and it grows as CabDesign adds more.
-
-## What is new in 0.4.2
-
-- **The working quote has verbs.** Your AI can read the open quote on the Quotes page (`quotes_get_open_quote`), explain any figure in it (`quotes_explain_figure`), try a change on a copy first (`quotes_what_if`), and change it (`quotes_change_quote`). It reads and changes Pricing Setup the same way (`quotes_get_pricing_setup`, `quotes_change_pricing_setup`).
-- **Changes apply at once and can be undone.** `cabdesign_undo_change` now also takes back a quote or Pricing Setup change. Nothing is ever sent: no step sends, presents, signs, charges or orders anything, or writes to your customer.
-- 276 tools today (the list grows as CabDesign adds more); the default list is unchanged. The quote-and-reports skill teaches the six verbs.
-
-## What is new in 0.4.1
-
-- **The design read is slim.** `designer_get_design_state` answers in about 2.4k characters: the shop's library and edgebanding come back as counts, and `designer_find_material` finds those rows with their ids. The materials skill says so.
-- **Plinth setbacks.** `designer_set_project_defaults` now says how the plinth setback (`toeKickRecess` from `toeKickRecessFrom`) and the flush plinth (`toeKickFlush`) are set.
-- **Restoring a version keeps its name, folder and thumbnail.** The tool list is still 261 tools.
-
-## What is new in 0.4.0
-
-- **Every page of both sites has a skill.** The 10 skills now teach all 261 tools: your projects and their versions (your AI can restore one, with a safety copy of the project kept first and one Undo), your account, the Designer (walls, cabinets, your own catalog, named cabinets, floating shelves, plan colors, guide lines, the Problems list, drawing sheets), the shop's styles, material sets, hardware sets, connections and joinery types, your materials and hardware libraries, finish colors, the cut list, StackDesign jobs and their inventory, the estimate, quotes and every report.
-- **Changes are made at once, and any change can be undone.** Your AI says what it made, reads it back, and offers Undo. A job of several changes is one call, made whole or not at all.
-- **A few steps stay yours, on the page.** Restoring a version as a new design or a StackDesign job's version, the print button of the shop floor labels and the customer quote, the 3D page of the print packet and the Project Intake form are on the page, and your AI sends you there. [COVERAGE.md](COVERAGE.md) lists every page, its tools and its skill.
+The notes of 0.4.0 to 0.4.9 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 
