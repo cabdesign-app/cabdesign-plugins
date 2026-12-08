@@ -31,6 +31,8 @@ Call only these CabDesign tools:
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does.
 
+A project of one room takes no `room_id`: leave it out. A person's "rooms" are often separate projects of one design (a Baby Room and an Isabella Room, each a project of one room): name one with `project_id`, never `room_id`. A `room_id` that is another project of the design is refused with "room_id <id> is the project "<name>" of this design, not a room: send it as project_id.", and any other `room_id` on a project of one room with "There is no such room in this project. This project has one room, so leave room_id out." Nothing is read or changed then: call again as the answer says.
+
 ## House rules
 
 The house rules in SKILL.md apply.

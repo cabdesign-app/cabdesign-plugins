@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
 | `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
+| `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
 
 ## Tools
 
@@ -42,6 +43,24 @@ A wall part belongs to the wall, not to a cabinet. It is placed the way a side f
 - **Not this:** one cabinet's own strip on its top is `designer_set_cabinet_field` with `top_filler` (`edit-cabinet`), and it is unchanged by wall parts. `designer_add_room_object` and `designer_update_room_object` refuse a wall part by name and point here.
 - Room Items on the Designer lists the wall parts under Fillers And Panels. Its Wall Panel row places the panel over a selected cabinet, else along the widest floor to ceiling run, else in the largest open space, and the answer says where it went.
 
+### A wall part cut round a window or door
+
+- A Wall Panel or a Top Filler placed over a window or a door is cut round it by itself, as one piece. Nothing is typed for the hole: the cutout comes from the wall's own opening, so when the window moves, the cutout moves with it. The 3D and the elevation draw the part as one board cut round the opening.
+- The opening must sit wholly inside one piece of the part, with board left on every side. One that runs past an edge of the part, or across a joint, is refused by `designer_add_wall_part` and `designer_update_wall_part`, naming which edge and both ways out (make the part reach past the window or end it at the window's edge; move the joint off the window).
+- `designer_get_design_state` reads each cutout back on the part: `cutouts` `[{ kind, from_left_mm, from_bottom_mm, width_mm, height_mm, narrowest_mm }]`, measured from the part's left end and bottom edge; `narrowest_mm` is the narrowest strip of board left round the opening.
+- With `edgebanding` `cutout` true, the edgebanding's length is the opening's finished outline, and the opening is cut larger by the edgebanding on each side so it finishes at the window's size.
+
+### Grain and the sheet
+
+- The grain picks which side of the board's sheet runs along the wall: `horizontal` uses the sheet's length, `vertical` its width (each less 10 mm at each end for the trim). A panel too long for the sheet with the grain up can often be cut in one piece with the grain sideways: a back wall lining 1949 mm wide and 989.5 mm high, in a board whose sheet is 1524 x 2743.2 mm, is longer than the sheet with the grain up (the sheet gives 1504), so either type a joint (`joints_mm`) or set `grain` `horizontal` with `auto_split` false for one piece (1949 along the 2743.2 side, 2723.2 usable).
+- With the grain sideways the part's height must fit across the sheet; when it does not, the Problems list says it "is taller than its board's sheet across the grain" with both numbers: turn the grain the other way, or make it lower.
+
+### Two panels in an inside corner
+
+- Line both walls of a nook as two parts, one per wall. The panel seen square on runs into the corner; the other starts at its thickness, so the two butt and never overlap. For example, in 7 mm board, the back wall panel runs from 2036 mm to the corner, 1082 mm wide and cut round the window; the side wall panel starts at `x0_mm` 7 (the back panel's thickness) and is 603.5 mm wide, out to the front plane at 610.5 mm.
+- Leave the corner edge unbanded (it is hidden against the other panel) and band the front edge that shows: on the side panel, `edgebanding` `{ top: false, bottom: false, left: false, right: true }`.
+- Read the Problems list (`designer_get_problems`) after placing: two parts that overlap in a corner, or a part that runs into a cabinet on the next wall, are listed with the numbers to fix it (where to start the part, or where to end the other). It informs and moves nothing.
+
 ## Steps
 
 ### 1. Read the design first
@@ -54,9 +73,9 @@ Lengths go in millimeters. Send only what the person gave; everything left out t
 
 - **Where:** `wall_id` (required), `x0_mm` (from the wall's start), `width_mm`, `y_mm` (its bottom from the floor), and `height_mm` or `fit_to_ceiling` true.
 - **Its face:** `front`: `doors` (flush with the door and drawer fronts), `box` (flush with the box front), `setback` with `setback_mm`, or `wall`.
-- **Its board and edges:** `scribe_mm`, `material_id` (`""` is the fronts' board), `edgebanding` `{ top, bottom, left, right }` (true or false for each edge), `edgebanding_material_id`.
+- **Its board and edges:** `scribe_mm`, `material_id` (`""` is the fronts' board), `edgebanding` `{ top, bottom, left, right, cutout }` (true or false for each edge; `cutout` is the edgebanding round a window or door the part is cut round, and starts true), `edgebanding_material_id`, and `grain`: `vertical` (up its height) or `horizontal` (along the wall). Left out, a Wall Panel's grain runs up its height and a Top Filler's along the wall.
 - **Its pieces:** `joints_mm`, the joint positions from the wall's start (`[]` clears them), or `auto_split` true to cut it in pieces that fit the sheet.
-- `name`, when the person named it.
+- `name`, when the person named it. It is kept, and the cut list says it after the kind: "Wall Panel (Back wall lining)". An unnamed part is "Wall Panel" or "Top Filler".
 
 A size seen only in a picture is asked for, once, in one short numbered list with your recommendation first. When the person gave every value and asked you to build it, build: the read back is the check, and Undo is one call.
 

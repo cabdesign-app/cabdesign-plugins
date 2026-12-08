@@ -73,7 +73,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Every job
 
-1. Find the design's `id` with `list_projects` and read it once with `designer_get_design_state`; find a part in the library with `hardware_search_hardware` before naming it.
+1. Find the design's `id` with `list_projects` and read it once with `designer_get_design_state`; find a part in the library with `hardware_search_hardware` before naming it. A cabinet row that lacks a field takes it from `cabinet_usual[<its type>]` (`null` in the row: no such field), and while `next_cursor` is not null the read goes on with `cursor` set to it.
 2. Match the person's words to real rows; never name a part the reads did not return.
 3. Make the change the reference names. When the person gave every size and part and asked for it, make it without asking first; otherwise ask once. Then say what the answer says was made, in the project's unit.
 4. Check the answer's `changes`, what moved (`result` when you sent `return` `full`), against what was asked (one `designer_get_design_state` read when it has none).

@@ -9,9 +9,12 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_update_cabinet_dim` | directly (on your list) |
 | `designer_set_wall_turn` | `find_tools` with `designer_set_wall_turn`, then `run_add` |
 | `designer_set_wall_anchor` | `find_tools` with `designer_set_wall_anchor`, then `run_add` |
+| `designer_layout_run` | `find_tools` with `designer_layout_run`, then `run_read` |
+| `designer_check_design` | directly (on your list) |
+| `designer_set_cabinet_gap` | `find_tools` with `designer_set_cabinet_gap`, then `run_add` |
+| `designer_add_corner_cabinet` | `find_tools` with `designer_add_corner_cabinet`, then `run_add` |
 | `designer_add_cabinet` | directly (on your list) |
 | `designer_get_parts` | directly (on your list) |
-| `designer_add_corner_cabinet` | `find_tools` with `designer_add_corner_cabinet`, then `run_add` |
 | `designer_add_island` | `find_tools` with `designer_add_island`, then `run_add` |
 | `designer_set_island_dim` | `find_tools` with `designer_set_island_dim`, then `run_add` |
 | `designer_move_island` | `find_tools` with `designer_move_island`, then `run_add` |
@@ -37,7 +40,8 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 - A wall carries two runs: the floor units, and the uppers and top boxes hung above them. A cabinet added without `above_cabinet_id` goes at the end of its run, with `gap_mm` the space before it (from the wall's left end for the first one). So add each run's boxes in order from the wall's left end.
 - A gap counts from the box before it, so a bigger or smaller `gap_mm` on one cabinet moves every cabinet after it in that run by the same amount.
 - A door's or window's place counts from the left end of its wall, seen from inside the room facing that wall.
-- A hatched strip marked "corner" at the end of a wall on an elevation is the corner reserve: the depth the neighboring run takes where the two runs meet, which the Designer holds by itself. It is not open wall and never a gap. A run that starts at the corner takes no `gap_mm` on its first box.
+- A hatched strip marked "corner" at the end of a wall on an elevation is the corner reserve: the depth the neighboring run takes where the two runs meet, which the Designer holds by itself only where the other wall's run reaches the corner. It is not open wall and never a gap. Where that run stops short of the corner, nothing is held and the run on this wall starts at the corner. `designer_layout_run` says each corner's state in each band's `corners` (`start` and `end`): held (`held` true, with `amount_mm`, by the corner reserve or a corner cabinet, and on which wall), or not held (`held` false, with `short_mm`, how far the other run stops short). A run that starts at a held corner takes no `gap_mm` on its first box: the Designer places it at the reserve's edge.
+- Where nothing is held and the fronts nearest the corner face the other run's end closer than they open (drawers their pull-out, a side-hinged door its swing), the Problems list says so under Will Not Build As Drawn, naming both cabinets, the slot and the room the fronts need (`corner-front-blocked`, or `corner-front-blocked-upper` for uppers), and `designer_check_design` fails with the same words. The row gives three ways out: run the other wall's run to the corner (the Designer then holds the reserve), give the cabinet it names the gap it names (`designer_set_cabinet_gap`), or put a corner cabinet there (`designer_add_corner_cabinet`). Nothing is moved until the person picks one.
 - The cabinets and fillers on a wall add up to the wall's length exactly; never leave the difference at one end.
 
 ## Cabinets

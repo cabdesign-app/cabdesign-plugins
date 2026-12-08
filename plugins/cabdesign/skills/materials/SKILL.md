@@ -74,7 +74,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Every job
 
-1. Read before any change: the library with `materials_get_materials_state`, a job's materials with `designer_get_design_state` (its `id` from `list_projects`), as the reference says.
+1. Read before any change: the library with `materials_get_materials_state`, a job's materials with `designer_get_design_state` (its `id` from `list_projects`), as the reference says. A cabinet row that lacks a field takes it from `cabinet_usual[<its type>]` (`null` in the row: no such field), and while `next_cursor` is not null the read goes on with `cursor` set to it.
 2. Name new rows the way the person's own rows are named, and check the library for duplicates first.
 3. Make the change the reference names, and say what the answer says was made, in the person's unit.
 4. Check the answer's `changes` or `result` (a job's materials) or its rows (the library) against what was asked, and read back once with the read you started from only when the answer does not show it.

@@ -74,7 +74,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 ## Every job
 
-1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` and find the cabinet by what the person called it.
+1. Find the design's `id` with `list_projects`, then read it once with `designer_get_design_state` and find the cabinet by what the person called it. A cabinet row that lacks a field takes it from `cabinet_usual[<its type>]` (`null` in the row: no such field), and while `next_cursor` is not null the read goes on with `cursor` set to it.
 2. Ask once for what is missing, as the reference says.
 3. Make the change the reference names (two or more as one `cabdesign_run_steps` job with a new `idempotency_key`) and say what the answer says was made, in the project's unit.
 4. Check the answer's `changes`, what moved (`result` when you sent `return` `full`), against what was asked, or read the design back once with `designer_get_design_state` when it has none. To put a change back, call `cabdesign_undo_change` with its `change_id`.

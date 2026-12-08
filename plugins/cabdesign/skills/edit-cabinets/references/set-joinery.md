@@ -60,7 +60,7 @@ The most specific choice wins: a cabinet's own type, then its group's, then the 
 
 A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel) and five in the drawer boxes (drawer-side-front, drawer-side-back, drawer-bottom-side, drawer-bottom-front, drawer-bottom-back). Say a place in plain words, never its code: a drawer box place by the `label` the joints read gives it.
 
-Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted): `designer_set_project_defaults` with `fixedShelfJoints` `served` sets it. The project's own joint there is Fixed Shelves Held By, the row under it (`fixedShelfHeldBy`, a joint's name; `null` is Not Set, and the joinery type's joint holds). references/joinery-library.md says what each joint places there.
+Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By Their Joint reads Served in Project Setup, Drilling And Screws (a Lamello row excepted): `designer_set_project_defaults` with `fixedShelfJoints` `served` sets it. The project's own joint there is Fixed Shelves Held By, the row under it (`fixedShelfHeldBy`, a joint's name; `null` is Not Set, and the joinery type's joint holds). references/joinery-library.md says what each joint places there. A box in sections' Fixed Divider Shelf is a fixed shelf here: it takes the same joint, at its own height, on both sides.
 
 ### One cabinet's drawer box joints
 
