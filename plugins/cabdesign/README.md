@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.20
+
+No change to the tools: still 283 tools, 14 everyday ones.
+
+- **Where Blum's hinges are sold** (hardware): Blum's built-in hinges, mounting plates and the 70T3553 limiter that Blum's 2025 US hinge catalog prints name the United States; in Canada and International they read as not stated by Blum, never as not sold.
+- **A hinge's Default Plate reaches the connector's drilling** (hardware, cut-list): `designer_get_part_drilling` and `designer_send_to_cut_list` drill each door for the plate the shop set on its hinge, as the Designer's own Send To Cut List does; a plate row's id given as the Default Plate saves that row's part number.
+
 ## What is new in 0.4.19
 
 No change to the tools: still 283 tools, 14 everyday ones.
