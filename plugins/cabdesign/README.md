@@ -21,13 +21,25 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.25
+
+Still 284 tools, 14 everyday ones. Taught now: the slots `rod` and `rod_support` of `designer_apply_hardware` and the types `rod` and `rod_support` of `hardware_add_hardware`, `wall_id` of `designer_print_drawings`, the place `side-divider` of `designer_set_cabinet_joint` and `shop_save_joinery_type`, the row `wallParts` of `designer_move_dimension`, the mounting panel screw fields of `shop_set_cabinet_defaults` and the measuring answers of `shop_change_pricing_table`. Served and taught in a later release: `designer_join_walls`, and `supplied_by` (parts the customer supplies).
+
+- **Closet rods and their flanges** (hardware, cut-list, quote-and-reports): the shop's own Closet Rod and Rod Support rows, added from here and picked per cabinet like any hardware; the buy list buys a rod in whole stock lengths with its cut plan and 2 supports per rod, named by supplier and Supplier SKU. A flange rod is drilled on site: each side panel carries one note per rod end, measured from the panel's bottom end and naming the picked flange, and the Assembly Report prints them in a Rod Supports table; nothing is drilled for the flange.
+- **One wall on its own** (design-room, quote-and-reports): the Elevation shows one wall or island side by its title; `designer_print_drawings` with `wall_id` gives that one sheet, a wall holding only wall parts has its sheet, each SVG carries its title band, a sheet keeps its number in the room's set, and every elevation prints each wall part's heights and its place along the wall.
+- **Appliances on the floor plan** (design-room): burners, door swings, the hood's dashed outline and each appliance's short name inside its own footprint.
+- **Mounting panel screws behind the hardware** (shop-standards, design-room, cut-list, hardware): a filler's mounting panel is screwed from inside the cabinet behind its hinge plates and its runners' Hidden Screw Spots, drilled in the side, with the count and the screw on the panel's note; a Mounting Panel Screw Clearance left Not Set places no second screw and says why.
+- **A gap filler between uppers hangs with them** (design-room): `designer_fill_gap` in the upper row hangs the strip like the upper after the gap.
+- **The open-top U on the Cut List** (cut-list, design-room): a wall part's open cutout reaches the Cut List with its open edge and is cut as one piece in the CNC pack's outside profile; the sticker says how it is banded.
+- **Truer words** (cut-list, edit-cabinets, quote-and-reports, shop-standards): every Lamello line on a sticker names the end or edge it is measured from; a box in sections' Fixed Divider Shelf takes its own joint place, Side To Divider, where Divario is refused, and every fixed shelf and divider is joined at its own height; the drilling read names each door's section from the bottom; a pricing table's Fillers and End Panels answers are set from here.
+
 ## What is new in 0.4.24
 
 284 tools, 14 everyday ones. Taught now: `designer_set_applied_panels` takes a top or bottom's `fronts_cover` and `keep_box`, and `designer_add_wall_part` and `designer_update_wall_part` take `cutout_open_to`. New on the server and taught in a later release: `designer_join_walls`, the filler mounting panel's screw fields of `shop_set_cabinet_defaults`, and the measuring answers of `shop_change_pricing_table`.
 
 - **Doors over an upper's light panel** (edit-cabinets, design-room): `fronts_cover` grows the doors and drawer fronts over an applied top or bottom panel, and `keep_box` grows the cabinet by the panel so its box, inside floor and linked shelves stay where they are: one call puts a 19 mm light panel under an upper.
 - **Uppers follow their base** (design-room): an upper placed with `above_cabinet_id` stays centred over its base when the base moves, a corner cabinet added later carries the run's uppers with it, and a move by hand ends the link.
-- **Open cutouts, and every wall part on the cut list** (design-room, cut-list): a wall part's cutout can run out through one edge as an open U (the Cut List gets that part as a whole blank, and the opening is cut by hand from its note); a part cut round a window is listed like any part, nested as its whole blank and cut on its own `CUT_INSIDE_` layer in the CNC pack; a part the cut list leaves out is named in `left_out`.
+- **Open cutouts, and every wall part on the cut list** (design-room, cut-list): a wall part's cutout can run out through one edge as an open U (from 0.4.25 the Cut List gets it with its open edge and cuts it as one piece); a part cut round a window is listed like any part, nested as its whole blank and cut on its own `CUT_INSIDE_` layer in the CNC pack; a part the cut list leaves out is named in `left_out`.
 - **The top filler's name** (design-room, edit-cabinets, cut-list): a top filler reads "Top Filler", or "Top Filler (its name)" when the person named it, on every drawing, the cut list and the quote.
 - **The quote at the level asked** (quote-and-reports): `outputs_get_quote` answers the Your Quote box as drawn, its lines by job, room or cabinet, who chose the level, the products used, the alternates and the payment schedule.
 - **Truer notes** (shop-standards, design-room, cut-list, quote-and-reports): a blank Usual Cabinet Height At Least is no check and a box's size note sits on both side panels; a filler's return reaches the wall at the face the door gap sets; a connector job's own changes raise no Changed since you saved row; the labels report keeps the Divario tags on sides and shelves.
@@ -86,16 +98,9 @@ Still 283 tools, 14 everyday ones; no new tool. `designer_set_room_look` takes o
 - **Costs not known:** the category total and Materials Subtotal read Not Known, unknown labor reads Not Set, and Pricing Setup says where a real job's overhead is set (quote-and-reports).
 - **A face frame drawer bank taller than its face** is cut to fit and said; SERVO-DRIVE's power supply is on the buy list (edit-cabinets).
 
-## What is new in 0.4.17
-
-No change to the skills or the tools: still 283 tools, 14 everyday ones. This release readies the plugin for Anthropic's plugin directory.
-
-- **The listing's icon.** The plugin's manifest names its icon, `assets/logo.png`, for the directory listing. Claude Code does not read it, so nothing changes in an app.
-- **Installing the Gemini CLI extension.** The setup guide now points to the Gemini CLI's own guide to installing extensions, with this repository's address, in place of a command to copy.
-
 ## Earlier releases
 
-The notes of 0.4.0 to 0.4.16 are in this repository's history: each release commit names what changed.
+The notes of 0.4.0 to 0.4.17 are in this repository's history: each release commit names what changed.
 
 ## Quick start
 

@@ -261,9 +261,9 @@
     },
     {
       "old": "cabinet-hardware",
-      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
+      "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes; a closet rod and its end support are picked per cabinet, slots rod and rod_support (P4830, plugin 0.4.25)",
       "was": "**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:",
-      "now": "**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate` (the buy list orders it), `hinge_accessory` (an opening limiter, one for each hinge), `slide`, `pull` for a pull or a knob, `lift`, `leg`), `item_id`, and which cabinets:"
+      "now": "**A part on cabinets:** `designer_apply_hardware` with `slot` (`hinge`, `hinge_plate` (the buy list orders it), `hinge_accessory` (an opening limiter, one for each hinge), `slide`, `pull` for a pull or a knob, `lift`, `leg`, `rod` (a closet rod) or `rod_support` (its end support)), `item_id`, and which cabinets:"
     },
     {
       "old": "cabinet-hardware",
@@ -3681,21 +3681,21 @@
     },
     {
       "old": "joinery-library",
-      "why": "a type now has 14 places: Filler To Mounting Panel is the 14th (P4694)",
+      "why": "a type now has 14 places: Filler To Mounting Panel is the 14th (P4694); Side To Divider is the 15th (P4831, plugin 0.4.25)",
       "was": "A joinery type puts one joint at each of 13 places where two parts meet.",
-      "now": "A joinery type puts one joint at each of 14 places where two parts meet."
+      "now": "A joinery type puts one joint at each of 15 places where two parts meet."
     },
     {
       "old": "joinery-library",
-      "why": "a type now has 14 places: Filler To Mounting Panel is the 14th (P4694)",
+      "why": "a type now has 14 places: Filler To Mounting Panel is the 14th (P4694); Side To Divider is the 15th (P4831, plugin 0.4.25)",
       "was": "### The 13 places, in plain words",
-      "now": "### The 14 places, in plain words"
+      "now": "### The 15 places, in plain words"
     },
     {
       "old": "set-joinery",
-      "why": "a type now has 14 places, nine in the case: Filler To Mounting Panel is the 14th (P4694)",
+      "why": "a type now has 14 places, nine in the case: Filler To Mounting Panel is the 14th (P4694); Side To Divider is the 15th (P4831, plugin 0.4.25)",
       "was": "A type sets a joint at 13 places: eight in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box)",
-      "now": "A type sets a joint at 14 places: nine in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel)"
+      "now": "A type sets a joint at 15 places: ten in the case (side-top, side-bottom, side-fixed-shelf, side-partition, side-nailer, stretcher-end, toekick-case, faceframe-box, filler-mounting-panel, the joint between a filler and its hidden mounting panel, and side-divider, Side To Divider, the joint at each end of a box in sections' Fixed Divider Shelf)"
     },
     {
       "old": "quote",

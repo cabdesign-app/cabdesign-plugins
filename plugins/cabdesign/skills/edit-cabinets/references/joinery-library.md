@@ -23,7 +23,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
-The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 14 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint in the library is made on the Joinery Library page for now: say exactly where.
+The Joinery Library (Joinery Library in CabDesign's left menu) is the shop's own list of joinery types and joints, there in every project. A joinery type puts one joint at each of 15 places where two parts meet. Read the library here and say it in plain words. Every change to a type or a joint in the library is made on the Joinery Library page for now: say exactly where.
 
 ## Tools
 
@@ -47,13 +47,13 @@ The house rules in SKILL.md apply.
 - A hidden type is left out of this list. A joint named "A joint not in the shop library" means the type points at a joint that is gone from the library.
 - A starter is locked: it is CabDesign's own and cannot be changed, renamed, hidden or deleted. A type of the shop's own can.
 
-### The 14 places, in plain words
+### The 15 places, in plain words
 
 Say a place by its name here, never by its code. The page shows them in two tables, Case and Drawer Box.
 
 | Table | The place (code in the read) |
 | --- | --- |
-| Case | Side To Top (`side-top`), Side To Bottom (`side-bottom`), Side To Fixed Shelf (`side-fixed-shelf`), Side To Partition (`side-partition`), Side To Nailer (`side-nailer`), Stretcher Ends (`stretcher-end`), Toe Kick To Case (`toekick-case`), Face Frame To Box (`faceframe-box`), Filler To Mounting Panel (`filler-mounting-panel`, a filler and its hidden mounting panel) |
+| Case | Side To Top (`side-top`), Side To Bottom (`side-bottom`), Side To Fixed Shelf (`side-fixed-shelf`), Side To Partition (`side-partition`), Side To Nailer (`side-nailer`), Stretcher Ends (`stretcher-end`), Toe Kick To Case (`toekick-case`), Face Frame To Box (`faceframe-box`), Filler To Mounting Panel (`filler-mounting-panel`, a filler and its hidden mounting panel), Side To Divider (`side-divider`, each end of a box in sections' Fixed Divider Shelf; Divario P-18 is refused there) |
 | Drawer Box | Drawer Side To Front (`drawer-side-front`), Drawer Side To Back (`drawer-side-back`), Drawer Bottom To Side (`drawer-bottom-side`), Drawer Bottom To Front (`drawer-bottom-front`), Drawer Bottom To Back (`drawer-bottom-back`) |
 
 ### The Lamello P-System rows

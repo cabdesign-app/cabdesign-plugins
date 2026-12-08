@@ -18,6 +18,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_plan_grid` | `find_tools` with `designer_set_plan_grid`, then `run_add` |
 | `designer_set_dimension_style` | `find_tools` with `designer_set_dimension_style`, then `run_add` |
 | `designer_add_line` | `find_tools` with `designer_add_line`, then `run_add` |
+| `designer_print_drawings` | `find_tools` with `designer_print_drawings`, then `run_read` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 
@@ -52,6 +53,10 @@ If it answers that the project has more than one room, it names the rooms (each 
 
 "Show me the floor plan", "go to 3D": which view is showing is the person's own screen, not part of the design, so no CabDesign tool changes it from outside and nothing is saved for it. Say that the Views switch at the top of the Designer (Floor Plan, Elevation, 3D) changes it in one click.
 
+In the Elevation, the person shows one wall or one island side on its own by clicking its title in the All walls stack (its hover-over says Show <name> on its own), or by picking it in the select beside the view buttons. The one-wall view's tag starts with All walls, which brings every wall back. The pick stays while they work (Floor Plan or 3D and back, the Cabinet Editor and back). Print follows the pick: the sheet shows that one, titled "Elevation: <name>", and Add To Drawings keeps it. One wall's sheet from outside CabDesign is `designer_print_drawings` with `wall_id` (the `quote-and-reports` skill).
+
+**Appliances on the Floor Plan.** Each appliance draws what it is and its short name inside its own footprint: a range its burners as circles (4 on a 24 or 30 in range, 6 on a 36 in, 6 and a griddle on a 48 in) and RANGE; a refrigerator its door swing toward the room (two leaves for a French door or side-by-side, one for a single door) and REF; a dishwasher DW; a wall oven stack the drop of its door toward the room and OVEN; a range hood a dashed outline of its whole footprint over the range below it, and HOOD. A custom appliance shows its own name. The hood's name always stands inside its dashed outline: on screen it moves within that outline to a spot clear of the cabinet labels, so no label, tag or measurement is hidden for it, and every other appliance name also stays inside its own footprint. The plan sheet of `designer_print_drawings` draws the same plan.
+
 ### 3. Set the room's look in 3D
 
 `designer_set_room_look` does what the 3D view's Room Look pop-up does. Only the 3D picture changes: the floor plan, the elevation, the cut list and the prices stay the same.
@@ -71,7 +76,7 @@ If it answers that the project has more than one room, it names the rooms (each 
 
 - **Add one:** `designer_add_dimension` with `wall_id` and two points in millimeters: `x1_mm` and `x2_mm` across from the wall's left end seen facing it, `z1_mm` and `z2_mm` up from the floor. It reads the longer way between the two points, across or up and down, never a diagonal. Each point stays on the wall: 0 to its length across, 0 to its height up. A wall holds at most 24 added measurements.
 - **Where the points come from:** the person's words, or a size the read gives (the wall's length and height, an opening's left edge, width, sill and height, a cabinet's sizes). A point you would have to guess is asked for, once, with lettered choices. Before you send, say in one line what it measures, in the project's unit: from where to where, and what it will read.
-- **Move a row:** `designer_move_dimension` moves a row of measurements, as dragging it does; no number changes. `row` is `lower` (the base cabinets' row), `upper` (the uppers' row), `wall` (the wall length line), or `redLower` and `redUpper` (the base cabinets' and the uppers' Gaps and joins rows in the all walls view). `offset_mm` is how far below its own place the row is drawn; a minus number draws it above. `reset` `true` puts it back in its own place. Give one of the two, never both. A row goes at most 1500 mm either way, and the answer's note says when it was held at that limit.
+- **Move a row:** `designer_move_dimension` moves a row of measurements, as dragging it does; no number changes. `row` is `lower` (the base cabinets' row), `upper` (the uppers' row), `wall` (the wall length line), `wallParts` (the Wall parts row: the wall start, each wall part's two ends and the wall end), or `redLower` and `redUpper` (the base cabinets' and the uppers' Gaps and joins rows in the all walls view). `offset_mm` is how far below its own place the row is drawn; a minus number draws it above. `reset` `true` puts it back in its own place. Give one of the two, never both. A row goes at most 1500 mm either way, and the answer's note says when it was held at that limit.
 - **Take one off:** `designer_remove_dimension` with `wall_id` and the measurement's `number`. Use a number only from a wall's `measurements` in the read or from the note of the change that added it ("Added measurement 2 to the elevation of ..."). A read from outside CabDesign does not list the measurements on a wall yet, so without that note never guess a number: tell the person to take it off on that wall's Elevation in CabDesign, with the circled x beside the measurement. The other measurements keep their numbers, and `cabdesign_undo_change` brings a removed one back.
 
 ### 4b. The plan's colors, the grid and the dimension lines
