@@ -19,6 +19,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
 | `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
 | `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
+| `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 
 ## Tools
 
@@ -76,6 +77,7 @@ Lengths go in millimeters. Send only what the person gave; everything left out t
 - **Its face:** `front`: `doors` (flush with the door and drawer fronts), `box` (flush with the box front), `setback` with `setback_mm`, or `wall`.
 - **Its board and edges:** `scribe_mm`, `material_id` (`""` is the fronts' board), `edgebanding` `{ top, bottom, left, right, cutout }` (true or false for each edge; `cutout` is the edgebanding round a window or door the part is cut round, and starts true), `edgebanding_material_id`, and `grain`: `vertical` (up its height) or `horizontal` (along the wall). Left out, a Wall Panel's grain runs up its height and a Top Filler's along the wall. `cutout_open_to` opens its cutouts to one edge (above).
 - **Its pieces:** `joints_mm`, the joint positions from the wall's start (`[]` clears them), or `auto_split` true to cut it in pieces that fit the sheet.
+- **Its mounting strip (a Top Filler only):** `mounting_strip` true lays a strip on the cabinet tops under it, so the top filler is screwed to the cabinets and stays where it is set (flush with the fronts). Left out, the strip is 100 mm deep, as a filler's mounting panel is; `mounting_strip_depth_mm` sets the depth the person gives, and a depth alone also turns it on. `mounting_strip` false takes it away (false with a depth is refused). A Wall Panel takes none. One strip is cut over the cabinets under it, broken at each cabinet seam and joined across a joint of the top filler so every joint has strip behind it; a joint over a gap, or with no cabinet top under it, is said in the Problems list, and a strip deeper than the shallowest cabinet under it is not cut and says why. The screws down through the strip into each top are the shop's three Mounting Strip settings (the `shop-standards` skill) or the project's own (`designer_set_project_defaults` with `mountStripScrewMinCount`, `mountStripScrewSpacingMm` and `mountStripScrewEndInsetMm`, in millimeters); until they are set, each strip's cut row says they are Not Set.
 - `name`, only when the person names the part; leave it out otherwise. It is kept as typed, and every drawing, the cut list and the quote label the part by its kind first, then its name in brackets: "Top Filler (Over the range)", "Wall Panel (Back wall lining)". An unnamed part, or one whose name is its kind's name, reads "Top Filler" or "Wall Panel". `designer_update_wall_part` with `name` `""` takes the name off; `designer_get_design_state` says the name as stored, and gives each top filler and wall panel a `label` beside it, the words every surface names it by ("Top Filler", "Top Filler (Over the range)", "Wall Panel (Back wall lining)"). Say the `label` to the person; `name` stays exactly what they typed (null when they named it nothing).
 
 A size seen only in a picture is asked for, once, in one short numbered list with your recommendation first. When the person gave every value and asked you to build it, build: the read back is the check, and Undo is one call.
@@ -90,7 +92,7 @@ Every field is judged before anything is written: a refusal says why in CabDesig
 
 ### 4. Read it back
 
-Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). The part's row in `roomObjects` has a `part` block: `front`, `setback_mm`, `scribe_mm`, `material_id` and name, `thickness_mm`, `edgebanding`, `joints_mm`, `auto_split`, `cut_height_mm`, `pieces_mm` and `face_mm`. Say its pieces and its cut height from there, in the project's unit; never work a size out.
+Check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). The part's row in `roomObjects` has a `part` block: `front`, `setback_mm`, `scribe_mm`, `material_id` and name, `thickness_mm`, `edgebanding`, `joints_mm`, `auto_split`, `mounting_strip` (null when off; else `depth_mm`, `depth_typed` and `strips_mm`, each strip's length), `cut_height_mm`, `pieces_mm` and `face_mm`. Say its pieces and its cut height from there, in the project's unit; never work a size out.
 
 An example to check against: a top filler 2304 to 2429 mm high on a 3573 mm wall with 50 mm side fillers, flush with the door fronts, a 3 mm scribe and one joint at 1786.5 mm: two pieces of 1736.5 mm, cut 128 mm high (125 plus the scribe).
 

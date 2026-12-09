@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.30
+
+No new tool: still 285 tools, 14 everyday ones. New fields on three tools, and skill texts the product now backs (design-room, shop-standards).
+
+- **A Top Filler's mounting strip** (design-room): `designer_add_wall_part` and `designer_update_wall_part` take `mounting_strip` and `mounting_strip_depth_mm`, a strip on the cabinet tops under a top filler so it is screwed to the cabinets and stays flush with the fronts; `designer_get_design_state` reads it back on the part (`mounting_strip`: its depth and each strip's length), and the cut list cuts each strip.
+- **The mounting strip's screws** (shop-standards): `shop_set_cabinet_defaults` takes `mount_strip_screw_min_count`, `mount_strip_screw_spacing` and `mount_strip_screw_end_inset`, the screws down through the strip into each cabinet top, Not Set until the shop sets them; a project keeps its own in its Project Defaults.
+
 ## What is new in 0.4.29
 
 No new tool: still 285 tools, 14 everyday ones. Skill texts the product now backs (quote-and-reports).
