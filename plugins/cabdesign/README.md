@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.31
+
+No new tool: still 285 tools, 14 everyday ones. Skill texts the product now backs (cut-list, edit-cabinets).
+
+- **A Top Filler's mounting strip on the cut list** (cut-list): one Top Filler Mounting Strip row per strip, from the job's carcass board, no edgebanding, grain along its length, its note naming the cabinet tops it lies on and the Top Filler joint it backs; the Top Filler's own rows say it is fixed to its strips.
+- **The strip's joint** (edit-cabinets): the Top Filler is joined to each strip's front edge with the job's Filler To Mounting Panel joint, grooved in both parts and counted on the labels, the bench sheet, the CNC pack and the buy list.
+
 ## What is new in 0.4.30
 
 No new tool: still 285 tools, 14 everyday ones. New fields on three tools, and skill texts the product now backs (design-room, shop-standards).
