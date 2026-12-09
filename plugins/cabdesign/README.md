@@ -21,6 +21,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.29
+
+No new tool: still 285 tools, 14 everyday ones. Skill texts the product now backs (quote-and-reports).
+
+- **Every reason adds up** (quote-and-reports): each reason on a priced line is its quantity times its unit price to the cent; a line made of parts is the sum of its parts; edgebanding lengths read in metres or feet, never millimetres or inches. For the shop only, never on the customer's quote.
+- **The Desk's line words and tags** (quote-and-reports): each line of `cabinetLines` carries its `tag` and `name`; the Quotes page shows what a line's price carries under its name and in Why This Number.
+- **Included carries no figure** (quote-and-reports): a line or a category that reads Included has no `cents`; say Included.
+- **A typed line that repeats a job item** (quote-and-reports): Profit Guard G-25 Repeated Line informs only; the shop keeps both or removes the typed line itself.
+
 ## What is new in 0.4.28
 
 No new tool: still 285 tools, 14 everyday ones. The served words of `designer_add_extra_item` and `designer_update_extra_item` now say an extra item is a quote line. Skill texts the product now backs.
