@@ -45,7 +45,7 @@ The house rules in SKILL.md apply.
 
 - **A StackDesign wall's elevation drawing, as an SVG file or a print**: the `stackdesign` skill (references/stack-elevation.md).
 - **The cut list, its labels and the sheet diagrams**: the `cut-list` skill (references/cnc-pack.md).
-- **A report of the Reports page**: read it with the Reports section of this skill, and print it with `outputs_print_report`.
+- **A report of the Reports page**: read it with references/reports.md of this skill, and print it with `outputs_print_report`.
 
 Never send a report, the cut list or an estimate in place of the drawing.
 

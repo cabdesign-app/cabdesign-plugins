@@ -6,6 +6,8 @@
 // tokens of the same message holding one word.
 // The key is read inside this script from the keychain (service ai-keys, account ANTHROPIC_API_KEY_2) or from ANTHROPIC_API_KEY when that is set. It is never
 // printed, never put on a command line and never written.
+// It then counts what is loaded past the descriptions (card P4915, Stage 1 step 6, P4): each SKILL.md body (loaded when its skill is used) and GEMINI.md
+// (loaded at every Gemini CLI session start), the same way, so tests/skills.test.mjs's character ceilings can be read as tokens.
 // Usage: node scripts/count-skill-tokens.mjs [--base <git ref>]   (with --base it also counts the skills as they were at that ref)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -64,3 +66,17 @@ const key = apiKey();
 const i = process.argv.indexOf('--base');
 if (i !== -1 && process.argv[i + 1]) await measure(key, 'at ' + process.argv[i + 1], skillsAt(process.argv[i + 1]));
 await measure(key, 'now', skillsNow());
+
+// past the descriptions: each body and GEMINI.md, each less the tokens of one word
+const one = await count(key, 'x');
+const dir = join(ROOT, SKILLS);
+const bodies = [];
+for (const s of skillsNow()) {
+  const text = readFileSync(join(dir, s.name, 'SKILL.md'), 'utf8');
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
+  bodies.push({ name: s.name, chars: body.length, tokens: (await count(key, body)) - one });
+}
+bodies.sort((a, b) => b.tokens - a.tokens);
+console.log('bodies: ' + bodies.map((b) => b.name + ' ' + b.tokens + ' (' + b.chars + ' characters)').join(', ') + ' (' + MODEL + ')');
+const gemini = readFileSync(join(ROOT, 'GEMINI.md'), 'utf8');
+console.log('GEMINI.md: ' + ((await count(key, gemini)) - one) + ' tokens (' + gemini.length + ' characters, ' + MODEL + ')');

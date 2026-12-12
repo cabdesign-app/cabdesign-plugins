@@ -7,7 +7,6 @@
     "designer_add_wall",
     "designer_check_design",
     "designer_delete_cabinet",
-    "designer_get_cut_list_summary",
     "designer_get_design_state",
     "designer_set_cabinet_field",
     "designer_set_wall_dim",

@@ -47,7 +47,7 @@ Then run `/mcp auth cabdesign` and sign in. The jobs are the commands `/get-star
 
 ## The tool list, and `?tools=all`
 
-The connector's address, `https://studio.cabdesign.app/v1`, lists 14 everyday tools and a small front door: `find_tools` finds any other CabDesign tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it. A session starts cheap and every tool stays reachable, and a change through the front door is made at once, exactly like any other.
+The connector's address, `https://studio.cabdesign.app/v1`, lists 13 everyday tools and a small front door: `find_tools` finds any other CabDesign tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it. A session starts cheap and every tool stays reachable, and a change through the front door is made at once, exactly like any other.
 
 `https://studio.cabdesign.app/v1?tools=all` lists every tool instead. Use it for an app that searches tools itself, such as Claude Code, or when you want a permission rule for each tool:
 

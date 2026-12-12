@@ -5,7 +5,8 @@
 // It holds:
 //   1. every skill's frontmatter parses: name (the folder's), description, nothing else;
 //   2. each description is 400 characters or fewer, and all of them together 4,500 or fewer (about 1,500 tokens at session start;
-//      scripts/count-skill-tokens.mjs counts the real tokens);
+//      scripts/count-skill-tokens.mjs counts the real tokens), and Codex reads the same skills folder; one SKILL.md body, GEMINI.md and one Gemini
+//      command stay under ceilings that only move down (card P4915, Stage 1 step 6, P4);
 //   3. every tool a skill or a reference names is served by the CabDesign connector, read from the CabDesign source itself (api/v1-mcp.js, the list
 //      ?tools=all serves, and the front door's four), and each one that is not a connection tool is a tool of shared/ai-tool-definitions.json; every
 //      "| Tool | How to call it |" table names each tool its file names, with the right route: directly for a tool the default address lists, otherwise
@@ -98,6 +99,23 @@ for (const name of skillNames) {
   if (existsSync(dir)) readdirSync(dir).filter((f) => f.endsWith('.md')).sort().forEach((f) => files.push({ file: name + '/references/' + f, text: readFileSync(join(dir, f), 'utf8') }));
 }
 check(total <= MAX_ALL, 'all descriptions together are ' + total + ' characters (at most ' + MAX_ALL + ')');
+
+// ---- what an app loads past the descriptions (CabDesign card P4915, Stage 1 step 6, P4): ceilings that only move down ----
+// Each is set at its size in 0.4.32, rounded up to the next hundred. Codex loads the same skills folder as Claude (.codex-plugin/plugin.json
+// "skills": "./skills/"), so the description budgets above are Codex's too. The guidance for one skill body is 5,000 tokens, about 15,800 characters.
+const MAX_BODY = 15100;       // one SKILL.md body, characters; the largest is design-room (15,009 in 0.4.32, about 5,400 tokens, over the 5,000-token guidance in 0.4.31 too)
+const MAX_GEMINI_MD = 9100;   // GEMINI.md, characters, loaded at every Gemini CLI session start (20,723 in 0.4.31, before it stopped carrying designer-facts)
+const MAX_COMMAND = 207500;   // one commands/<skill>.toml, characters: each still carries every reference of its skill (P6 waits for a check of Gemini's skills folder)
+const codex = JSON.parse(readFileSync(join(ROOT, 'plugins', 'cabdesign', '.codex-plugin', 'plugin.json'), 'utf8'));
+check(codex.skills === './skills/', 'Codex loads the same skills folder as Claude (' + codex.skills + '), so the description budgets hold for Codex too');
+const bodies = skillNames.map((name) => { const fm = frontmatter(readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8')); return { name, n: fm ? fm.body.length : Infinity }; });
+const biggest = bodies.reduce((a, b) => (b.n > a.n ? b : a));
+check(bodies.every((b) => b.n <= MAX_BODY), 'every SKILL.md body is ' + MAX_BODY + ' characters or fewer (the largest, ' + biggest.name + ', is ' + biggest.n + ')', bodies.filter((b) => b.n > MAX_BODY).map((b) => b.name + ' ' + b.n));
+const geminiMd = readFileSync(join(ROOT, 'GEMINI.md'), 'utf8').length;
+check(geminiMd <= MAX_GEMINI_MD, 'GEMINI.md is ' + geminiMd + ' characters (at most ' + MAX_GEMINI_MD + ')');
+const commands = readdirSync(join(ROOT, 'commands')).filter((f) => f.endsWith('.toml')).map((f) => ({ f, n: readFileSync(join(ROOT, 'commands', f), 'utf8').length }));
+const longestCommand = commands.reduce((a, b) => (b.n > a.n ? b : a));
+check(commands.every((c) => c.n <= MAX_COMMAND), 'every Gemini command is ' + MAX_COMMAND + ' characters or fewer (the largest, ' + longestCommand.f + ', is ' + longestCommand.n + ')', commands.filter((c) => c.n > MAX_COMMAND).map((c) => c.f + ' ' + c.n));
 
 // ---- every tool named is served, and every route is right ----
 const TABLE = /\| Tool \| How to call it \|\n\| --- \| --- \|\n((?:\|[^\n]*\|\n)*)/;

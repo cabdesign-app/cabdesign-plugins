@@ -14,7 +14,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `get_project` | directly (on your list) |
 | `designer_get_parts` | directly (on your list) |
-| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 | `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
 | `cutlist_set_layout_options` | `find_tools` with `cutlist_set_layout_options`, then `run_change` |
@@ -42,7 +42,7 @@ The house rules in SKILL.md apply.
 - **You read, from the saved design, before nesting:** the parts list (`designer_get_parts`) and the cut list totals (`designer_get_cut_list_summary`). Both work on the design as last saved, with the person's own materials, Company Standards and unit.
 - **You read, from the saved cut list project, after nesting:** the laid-out sheets (`cutlist_get_cutlist_state`): the sheets and the yield of each material, the parts that did not place, the problems on the stop sign, the Layout Options and each sheet's id; and what the layout costs and needs to buy (`cutlist_get_cost_report`). CabDesign's nesting engine makes the layout again from the saved parts, Sheet Stock, offcut rack and options each time, so a part moved by hand in an open Cut List Optimizer tab is not in it: see "The laid-out sheets" below.
 - A read of a saved design (its parts, its drilling, a send) opens it as the Designer does, so a fix reaches it at once: names follow the tags, and a side hidden by a neighbour carries no finished end note. What moved since the save is one Changed since you saved row (Worth Knowing): a finished side or a name, or, on a cabinet built in sections, each drawer whose box height moved (today's and the saved height) and the runner screw holes its sides now drill. The cut list already cuts and drills today's numbers: say it once; nothing needs changing.
-- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
+- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total, and last the appliances, supplied by others and never bought. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
 - **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes), and `outputs_print_report` with `report` `cut-list` prints it as an HTML file to download (the Cut List Optimizer's own print is `cnc-pack`).
 
 ## Steps
@@ -92,6 +92,8 @@ Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_l
 
 **Closet rods on the Buy List.** A picked closet rod whose library row has a Stock Length is bought in whole lengths: the cut rods are packed into lengths of the stock less its Trim Per Stock Length, with its Saw Kerf Per Cut between pieces (blank allows none, and the line says Kerf: Not Set, Trim: Not Set). The line reads "Closet Rod, <finish>, <stock length> Stock Length", its count is the lengths, and its note is the cut plan, length by length. A rod longer than one usable length is said in words, never split. A rod with no pick, or a pick with no Stock Length, is bought per cut rod as before. Each room's buy list packs its own rods; the Outputs page's All rooms (whole job) packs every room's rods together once. A rod whose cabinet picks an end support buys 2 of it per rod, named by that part.
 
+**Appliances on the Buy List.** The list's last group, when the design holds any, is Appliances, Supplied By Others (Not Bought): each freestanding appliance (its kind with its style and finish, or a panel-ready one by its maker model) and where it stands, each built-in appliance in a cabinet section (an oven in an oven tower) with its cabinet, section and opening, each cooktop with its cutout, and each wood hood's insert with the cut-out in the hood's bottom. Each row reads `cost` null and `price_words` Not Bought: the shop never buys it, it is never priced, and it is in no count and no total, so never call it a missing price. A panel-ready dishwasher's or refrigerator's panels are cut parts and their pulls are hardware lines; the appliance itself is in this group. `designer_get_hardware_options` gives the same rows as `appliances_supplied_by_others`.
+
 - `available` false: the cut list is not open to this account. Pass on its `note` in its own words and stop.
 - A `note` that there are no pieces yet: there is nothing to buy yet. Offer `design-room`. When the note says every cabinet is left out of the cut list, say so, and that the Problems list on the Designer says why.
 - A project of more than one room: the answer names the rooms. Ask which room, or, when the person asked for the whole job, read each room it names with its `room_id`, one call each. Give each room's lines under its name and never add rooms together.
@@ -105,6 +107,7 @@ In one or two sentences, in CabDesign's own words and the project's unit:
 - **Lumber:** each `lumber` row's material, pieces and board feet. These are the board feet the parts make. The Buy List's Board Feet To Buy adds rough thickness and waste, so never call the summary's figure what to buy.
 - **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). `outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.
 - **Edgebanding:** `outputs_get_buy_list` gives the rolls.
+- **Appliances:** the Buy List's last group, supplied by others: say them as not bought, never as a cost.
 - **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.
 
 Then give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them.
@@ -125,6 +128,7 @@ The Buy List's sheet rows say Estimated until the Cut List Optimizer has laid ou
 - **How many rolls of edgebanding:** the Buy List page, Edgebanding (the Edgebanding Rolls tile). The layout's edgebanding comes as a length, never as rolls.
 - **The lumber boards and board feet to buy:** the Buy List page, Lumber.
 - **Which hinges, slides, pulls and other hardware to buy, and how many:** the Buy List page, Hardware.
+- **The appliances, supplied by others:** the Buy List page, its last card, Appliances, Supplied By Others (Not Bought).
 - **What a row costs, the Buy List Total, or a price for a row that says Cost Not Known:** the Buy List page; the row's Set Price button sets its price. Never give a price yourself.
 - **A runner's clips** are their own Buy List row (Salice Progressa+ clips, for example AFCGXX3B, counted per drawer); Set Price on a built-in clip saves the shop's own copy of it at that price, and a row that reads Not Set needs Clip Your Shop Buys set on the runner (`hardware`).
 - **Placing the order:** CabDesign does not order or buy anything. The person orders from the Buy List.

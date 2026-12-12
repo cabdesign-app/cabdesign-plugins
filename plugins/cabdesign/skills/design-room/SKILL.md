@@ -13,12 +13,12 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | Tool | How to call it |
 | --- | --- |
+| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
-| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `designer_get_design_state` | directly (on your list) |
 | `designer_add_wall` | directly (on your list) |
 | `designer_set_wall_dim` | directly (on your list) |
@@ -30,6 +30,8 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_add_opening` | `find_tools` with `designer_add_opening`, then `run_add` |
 | `designer_update_opening` | `find_tools` with `designer_update_opening`, then `run_add` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
+| `designer_set_appliance_look` | `find_tools` with `designer_set_appliance_look`, then `run_add` |
+| `designer_build_into_cabinet` | `find_tools` with `designer_build_into_cabinet`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
 | `designer_add_room_object` | `find_tools` with `designer_add_room_object`, then `run_add` |
 | `designer_update_room_object` | `find_tools` with `designer_update_room_object`, then `run_add` |
@@ -55,7 +57,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_save_named_cabinet` | `find_tools` with `designer_save_named_cabinet`, then `run_change` |
 | `designer_check_design` | directly (on your list) |
 | `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
-| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 | `designer_verify_design` | `find_tools` with `designer_verify_design`, then `run_read` |
 | `list_projects` | directly (on your list) |
 
@@ -63,7 +65,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
-- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
+- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`; a job that began with `designer_new_project` leaves the new project's own settings out of `changes`, as its `result_note` says), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
@@ -79,14 +81,14 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); a filler or end panel hung in the upper row, a floor filler split in two; a tall's shelf kept level with the upper beside it; islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
-| Windows, doors, appliances, the sink and faucet on a base; columns, posts and decorative items (add, move, resize, turn, lock, take off) | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_sink_base`, `designer_add_room_object`, `designer_update_room_object` |
+| A room from pictures and words; walls (length, corner, shape, soffit, slope, standoff, rename, remove); cabinets on a wall (add, size, move, center, widen, fill a gap, copy, merge, rename, corner, uppers, delete); a filler or end panel hung in the upper row, a floor filler split in two; a tall's shelf kept level with the upper beside it; a tall in sections (a catalog starter such as a pantry or a closet tower, or an oven tower); a wood hood; islands | [references/design-room.md](references/design-room.md), and [references/designer-facts.md](references/designer-facts.md) for the Designer's sizes and terms | `designer_get_design_state`, `designer_add_wall`, `designer_set_wall_dim`, `designer_add_cabinet`, `designer_update_cabinet_dim`, `designer_delete_cabinet`, `designer_move_cabinet`, `designer_add_island`, `cabdesign_run_steps` |
+| Windows, doors, appliances (an over-the-range microwave too), their style and finish, panel-ready fronts, a wall oven stack built into a tower, the sink and faucet on a base; columns, posts and decorative items (add, move, resize, turn, lock, take off) | [references/room-items.md](references/room-items.md) | `designer_add_opening`, `designer_update_opening`, `designer_add_appliance`, `designer_set_appliance_look`, `designer_build_into_cabinet`, `designer_set_sink_base`, `designer_add_room_object`, `designer_update_room_object` |
 | Add, rename, copy or delete a room of the job; work in one room of several | [references/job-rooms.md](references/job-rooms.md) | `designer_add_room`, `designer_rename_room`, `designer_delete_room` |
 | A Top Filler along the top of a run (across cabinets and side fillers, to the ceiling, cut where the shop chooses) or a Wall Panel between cabinets: place, change, take off | [references/wall-parts.md](references/wall-parts.md) | `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part` |
 | Set a room or project up like another one: the construction standards groups the person picks, copied once | The `edit-cabinets` skill, references/setup-construction.md | `designer_copy_standards` (`dry_run` first) |
 | The view (the person's own screen), the room's look in 3D, measurements on a wall's elevation, a guide or island line | [references/designer-show.md](references/designer-show.md) | `designer_set_room_look`, `designer_add_dimension`, `designer_add_line` |
 | A floating shelf: design and save one, hang a saved one on a wall, see the saved ones, update a placed one to its newest version | [references/floating-shelf.md](references/floating-shelf.md) | `designer_shelf_catalog_list`, `designer_shelf_design_preview`, `designer_shelf_catalog_save`, `designer_shelf_place`, `designer_shelf_update_version` |
-| A maker's appliance, sink or faucet from the catalog; read the person's own catalog, put an item from it on a wall or a base; save a cabinet as a named cabinet | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`, `designer_set_sink_base` |
+| A maker's appliance, sink or faucet from the catalog; read the person's own catalog and its sectioned starters, put an item from it on a wall or a base; save a cabinet as a named cabinet | [references/designer-catalog.md](references/designer-catalog.md) | `catalog_search_catalog`, `catalog_get_catalog_product`, `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`, `designer_set_sink_base` |
 | Check the design before anyone calls it done; compare with what was asked; undo a change | [references/check-design.md](references/check-design.md) | `designer_check_design`, `designer_get_problems`, `designer_get_cut_list_summary`, `designer_verify_design`, `cabdesign_undo_change`, `cabdesign_list_changes` |
 
 ## Every job

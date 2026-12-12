@@ -13,14 +13,14 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | Tool | How to call it |
 | --- | --- |
+| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `materials_add_batch` | `find_tools` with `materials_add_batch`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
-| `designer_new_project` | `find_tools` with `designer_new_project`, then `run_change` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
-| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 | `designer_get_parts` | directly (on your list) |
 | `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
@@ -42,7 +42,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 - **A change is made at once.** Every CabDesign tool that changes something makes the change in the person's account in the same call. There is no request to approve and no Yes to wait for in CabDesign, so never ask the person to approve or press Yes there. The answer reads `applied` with a `change_id`, each step's note and the ids it made: say what was made from it. An open CabDesign page shows the change within seconds.
 - **Name what went.** A change that removes something (a wall and its cabinets, a project, a library row) happens the moment you call it, with no Yes step, like every change here. Send it, and in the same reply name what went and what went with it, and say Undo puts it back.
-- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
+- **Read it back.** Before the next change, check what the answer shows against what was asked: for a Designer change its `changes` (only what moved: each touched row with its changed `fields`, and what was added or removed; send `return` `full` with the change only when you need the whole design in `result`; a job that began with `designer_new_project` leaves the new project's own settings out of `changes`, as its `result_note` says), for another job its `result` (the job as it stands now), or, for a library, the shop or a sent item, the `rows` it wrote and each step's `note`. Make one read only when the answer shows none of these. Fix only what differs. Pass on every line of `warnings`.
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
@@ -229,7 +229,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cutlist_add_banding` | `find_tools` with `cutlist_add_banding`, then `run_change` |
 | `designer_get_parts` | directly (on your list) |
 | `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
-| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 
 Read the parts on a saved cut list project the way the Parts tab of the Cut List page lists them, and change them the way it does: add one part or many, change, copy or delete one part, set the grain or the edgebanding of several parts at once, and put a group of parts on another board. Every change is made in CabDesign at once. The change is made to the cut list only: the Designer design it came from stays as it was.
 
@@ -322,6 +322,8 @@ A filler that holds a hidden mounting panel (the `design-room` skill) has one Fi
 
 A Top Filler with its mounting strip on (the `design-room` skill) has one Top Filler Mounting Strip row per strip. It is cut from the job's carcass board, as wide as the strip's depth (100 mm unless the person set another) and as long as its run along the wall, with no edgebanding and the grain along its length. Its note names the cabinets whose tops it lies on, says its front edge sits flush behind the Top Filler and where it runs from the wall start, and names the Top Filler joint it backs ("Backs TF1's joint at 1786.5."). The Top Filler's own rows then say it is fixed to its strips, joined to each strip's front edge with the job's Filler To Mounting Panel joint; the joint's connectors (Lamello Tenso P-14 With Preload Clip unless the joinery type sets another) are grooved in both parts, measured from each part's left end, and counted on the labels, the bench sheet, the CNC pack and the buy list. The screws down through the strip into each cabinet top follow the Mounting Strip screw settings (the `shop-standards` skill); with any of them Not Set the strip has no screw holes and its note says which to set: pass that on, never a count or a spacing of your own. A Top Filler joint with no strip behind it, or a strip that cannot be cut, is said on the Top Filler's rows and in the Problems list. Change it on the Designer design, never by editing the row.
 
+A panel-ready dishwasher or refrigerator (the `design-room` skill) has its panels as fronts of the run: one Dishwasher Panel, or two Refrigerator Door Panels and one Refrigerator Drawer Panel, cut from the job's door stock in its door style and banded like the run's doors, at the size its maker's printed range allows, on the Door List too, each with one pull and no hinge. The appliance itself is never a part. A wood hood's Bottom Panel (the `edit-cabinets` skill) carries the insert's cut-out in a note that starts "THE HOOD INSERT'S CUT-OUT": its size, where it sits and the maker's document and page. An oven tower is cut like any tall in sections, with a Fixed Divider Shelf under the oven and one over it; the oven is never a part. Change any of them on the Designer design, never by editing the row.
+
 The sheets are not laid out again on their own. Offer `cut-list` to lay out the sheets again. A change the design itself should build goes on the Designer design (`design-room`, `set-materials`), and the design is sent to the cut list again.
 
 ## Not done from here yet
@@ -354,7 +356,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `list_projects` | directly (on your list) |
 | `get_project` | directly (on your list) |
 | `designer_get_parts` | directly (on your list) |
-| `designer_get_cut_list_summary` | directly (on your list) |
+| `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 | `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
 | `cutlist_set_layout_options` | `find_tools` with `cutlist_set_layout_options`, then `run_change` |
@@ -382,7 +384,7 @@ The house rules in SKILL.md apply.
 - **You read, from the saved design, before nesting:** the parts list (`designer_get_parts`) and the cut list totals (`designer_get_cut_list_summary`). Both work on the design as last saved, with the person's own materials, Company Standards and unit.
 - **You read, from the saved cut list project, after nesting:** the laid-out sheets (`cutlist_get_cutlist_state`): the sheets and the yield of each material, the parts that did not place, the problems on the stop sign, the Layout Options and each sheet's id; and what the layout costs and needs to buy (`cutlist_get_cost_report`). CabDesign's nesting engine makes the layout again from the saved parts, Sheet Stock, offcut rack and options each time, so a part moved by hand in an open Cut List Optimizer tab is not in it: see "The laid-out sheets" below.
 - A read of a saved design (its parts, its drilling, a send) opens it as the Designer does, so a fix reaches it at once: names follow the tags, and a side hidden by a neighbour carries no finished end note. What moved since the save is one Changed since you saved row (Worth Knowing): a finished side or a name, or, on a cabinet built in sections, each drawer whose box height moved (today's and the saved height) and the runner screw holes its sides now drill. The cut list already cuts and drills today's numbers: say it once; nothing needs changing.
-- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
+- **The person reads, on the Buy List page:** what the job needs to buy, in one list: the sheets to buy of each board, the lumber, the edgebanding rolls, every hardware line, each row's cost and the Buy List Total, and last the appliances, supplied by others and never bought. `outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).
 - **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes), and `outputs_print_report` with `report` `cut-list` prints it as an HTML file to download (the Cut List Optimizer's own print is `cnc-pack`).
 
 ## Steps
@@ -432,6 +434,8 @@ Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_l
 
 **Closet rods on the Buy List.** A picked closet rod whose library row has a Stock Length is bought in whole lengths: the cut rods are packed into lengths of the stock less its Trim Per Stock Length, with its Saw Kerf Per Cut between pieces (blank allows none, and the line says Kerf: Not Set, Trim: Not Set). The line reads "Closet Rod, <finish>, <stock length> Stock Length", its count is the lengths, and its note is the cut plan, length by length. A rod longer than one usable length is said in words, never split. A rod with no pick, or a pick with no Stock Length, is bought per cut rod as before. Each room's buy list packs its own rods; the Outputs page's All rooms (whole job) packs every room's rods together once. A rod whose cabinet picks an end support buys 2 of it per rod, named by that part.
 
+**Appliances on the Buy List.** The list's last group, when the design holds any, is Appliances, Supplied By Others (Not Bought): each freestanding appliance (its kind with its style and finish, or a panel-ready one by its maker model) and where it stands, each built-in appliance in a cabinet section (an oven in an oven tower) with its cabinet, section and opening, each cooktop with its cutout, and each wood hood's insert with the cut-out in the hood's bottom. Each row reads `cost` null and `price_words` Not Bought: the shop never buys it, it is never priced, and it is in no count and no total, so never call it a missing price. A panel-ready dishwasher's or refrigerator's panels are cut parts and their pulls are hardware lines; the appliance itself is in this group. `designer_get_hardware_options` gives the same rows as `appliances_supplied_by_others`.
+
 - `available` false: the cut list is not open to this account. Pass on its `note` in its own words and stop.
 - A `note` that there are no pieces yet: there is nothing to buy yet. Offer `design-room`. When the note says every cabinet is left out of the cut list, say so, and that the Problems list on the Designer says why.
 - A project of more than one room: the answer names the rooms. Ask which room, or, when the person asked for the whole job, read each room it names with its `room_id`, one call each. Give each room's lines under its name and never add rooms together.
@@ -445,6 +449,7 @@ In one or two sentences, in CabDesign's own words and the project's unit:
 - **Lumber:** each `lumber` row's material, pieces and board feet. These are the board feet the parts make. The Buy List's Board Feet To Buy adds rough thickness and waste, so never call the summary's figure what to buy.
 - **Hardware:** the answer's hardware items figure is a count only, with `drawer_boxes` and `buyout_fronts` (doors and drawer fronts bought ready-made). `outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.
 - **Edgebanding:** `outputs_get_buy_list` gives the rolls.
+- **Appliances:** the Buy List's last group, supplied by others: say them as not bought, never as a cost.
 - **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.
 
 Then give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them.
@@ -465,6 +470,7 @@ The Buy List's sheet rows say Estimated until the Cut List Optimizer has laid ou
 - **How many rolls of edgebanding:** the Buy List page, Edgebanding (the Edgebanding Rolls tile). The layout's edgebanding comes as a length, never as rolls.
 - **The lumber boards and board feet to buy:** the Buy List page, Lumber.
 - **Which hinges, slides, pulls and other hardware to buy, and how many:** the Buy List page, Hardware.
+- **The appliances, supplied by others:** the Buy List page, its last card, Appliances, Supplied By Others (Not Bought).
 - **What a row costs, the Buy List Total, or a price for a row that says Cost Not Known:** the Buy List page; the row's Set Price button sets its price. Never give a price yourself.
 - **A runner's clips** are their own Buy List row (Salice Progressa+ clips, for example AFCGXX3B, counted per drawer); Set Price on a built-in clip saves the shop's own copy of it at that price, and a row that reads Not Set needs Clip Your Shop Buys set on the runner (`hardware`).
 - **Placing the order:** CabDesign does not order or buy anything. The person orders from the Buy List.

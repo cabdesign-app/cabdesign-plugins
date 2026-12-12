@@ -1,6 +1,6 @@
 # Room items (reference of the `design-room` skill)
 
-Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood or a custom one) and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) are stood on a wall by `designer_add_room_object`, moved, resized, turned or locked by `designer_update_room_object`, and taken off by `designer_delete_room_object`. For walls and cabinets use design-room.
+Formerly the `room-items` skill; its command /cabdesign:room-items is now /cabdesign:design-room. When to read this file: Put what stands in a room onto its walls in CabDesign, each made in CabDesign by its own call: windows and doors (place, size, kind and hinge side), bought appliances (fridge, range, dishwasher, wall oven stack, range hood, over-the-range microwave or a custom one), an appliance's style and finish, a panel-ready dishwasher or refrigerator wearing the job's door fronts, an old wall oven stack built into an oven tower and the sink and faucet on a base cabinet; change or remove a window or a door. Use when the person invokes /room-items, or asks to add, move, resize, change or remove a window, door or doorway, add an appliance, or make a base the sink base or put on or take off its sink or faucet. Columns, posts and decorative items (plant, rug, table, stool, picture, person) are stood on a wall by `designer_add_room_object`, moved, resized, turned or locked by `designer_update_room_object`, and taken off by `designer_delete_room_object`. For walls and cabinets use design-room.
 
 Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md.
 
@@ -17,11 +17,16 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_update_opening` | `find_tools` with `designer_update_opening`, then `run_add` |
 | `designer_delete_opening` | `find_tools` with `designer_delete_opening`, then `run_change` |
 | `designer_add_appliance` | `find_tools` with `designer_add_appliance`, then `run_add` |
+| `designer_set_appliance_look` | `find_tools` with `designer_set_appliance_look`, then `run_add` |
+| `designer_build_into_cabinet` | `find_tools` with `designer_build_into_cabinet`, then `run_add` |
 | `designer_set_sink_base` | `find_tools` with `designer_set_sink_base`, then `run_add` |
+| `cabdesign_run_steps` | directly (on your list) |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_set_cooktop` | `find_tools` with `designer_set_cooktop`, then `run_add` |
+| `designer_set_cabinet_field` | directly (on your list) |
 | `designer_update_cabinet_dim` | directly (on your list) |
 | `designer_move_cabinet` | `find_tools` with `designer_move_cabinet`, then `run_add` |
 | `designer_delete_cabinet` | directly (on your list) |
-| `cabdesign_run_steps` | directly (on your list) |
 
 Windows, doors, appliances and sinks are what the cabinets fit around. Put them on the walls first, then build the cabinets (`design-room`).
 
@@ -31,7 +36,7 @@ Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`
 - Windows and doors: `designer_add_opening`, `designer_update_opening`, `designer_delete_opening`
-- Appliances: `designer_add_appliance`
+- Appliances: `designer_add_appliance`, `designer_set_appliance_look` (an appliance's look, and a panel-ready dishwasher's or refrigerator's panels), `designer_build_into_cabinet` (an old wall oven stack built into an oven tower)
 - Sinks and faucets: `designer_set_sink_base`
 - Columns, posts and decorative items: `designer_add_room_object`, `designer_update_room_object`, `designer_delete_room_object`
 
@@ -55,12 +60,17 @@ The house rules in SKILL.md apply.
 
 ### Appliances
 
-- An appliance is bought, never built: it takes its width in the run, the cabinets beside it fit to it and cannot cross it, and it is never on the cut list.
-- `kind` is fridge, range, dishwasher, oven-stack (a wall oven stack), hood (a range hood, hung in the upper row) or custom (any other bought appliance).
-- `wall_id` is the wall, or an island side's `ref` from the read. The appliance goes at the end of that run as it stands now (a hood at the end of the upper run), so add it in its turn as the run is built from the wall's left end.
+- An appliance is bought, never built: it takes its width in the run, the cabinets beside it fit to it and cannot cross it, and it is never on the cut list. Only a panel-ready dishwasher's or refrigerator's panels are cut (below); the appliance itself is still bought. The Buy List lists every appliance last, supplied by others, never bought or priced (the `cut-list` skill).
+- `kind` is fridge, range, dishwasher, oven-stack (a wall oven stack), hood (a range hood, hung in the upper row), otr-microwave (an over-the-range microwave, hung in the upper row) or custom (any other bought appliance).
+- `wall_id` is the wall, or an island side's `ref` from the read. The appliance goes at the end of that run as it stands now (a hood or an over-the-range microwave at the end of the upper run), so add it in its turn as the run is built from the wall's left end.
 - Left out, its size starts at its kind's usual size. Give `width_mm`, `height_mm` and `depth_mm` only from the person or from the maker's own spec sheet for the model they named.
 - A hood may take `vent`: ducted or recirculating. No other kind has a vent.
-- The read lists a placed appliance among the cabinets, with type `appliance`, and counts it under `summary.parts`, not as a cabinet.
+- The read lists a placed appliance among the cabinets, with type `appliance`, and counts it under `summary.parts`, not as a cabinet. Each one reads its look: `appliance_style` and `appliance_finish` (its kind's default when none was set), and `panel_model` on a panel-ready one.
+- **An over-the-range microwave** (`otr-microwave`) hangs in the upper row where the project's uppers hang, over the range, and starts at the size of its maker's sheet (GE JVM3160RFSS). It takes no `vent` and needs no clearance filler beside it. The answer gives its top's height from the floor and its height above the range, with what GE asks of its height and of the cabinets around it: pass it on, and change nothing for it unless the person asks. Put it on a wall: the Build menu's tile is off on an island side, because its maker hangs it under a cabinet.
+- **Its look** (the appliance's Style and Finish on its panel): `designer_set_appliance_look` with `cabinet_id` and `appliance_style`, `appliance_finish` or both. The styles by kind, the default first: a fridge `french-door`, `side-by-side` or `panel-ready`; a dishwasher `standard` or `panel-ready`; an oven-stack `double`, `single` or `combination` (Microwave over oven on its Style select); a hood `chimney` (a canopy with a duct cover up to the ceiling) or `under-cabinet` (a slim body hung under an upper, with no duct); a range `freestanding`, an over-the-range microwave `standard` and a custom appliance `plain`, one style each. The finishes: `stainless` (the default), `black-stainless`, `white` or `black`. An appliance's handles and trim are drawn in its own finish, never in the job's hardware finish. Only how it is drawn changes, in the 3D view and on the elevation (the Buy List's appliance row names the style and finish too): never its size, the cut list or a price. Panel-ready is the one style that cuts parts (below). A style its kind does not draw is refused in words and nothing is changed. Pick the style the person's model really is: an under-cabinet hood under an upper, a chimney hood where no upper hangs. To add an appliance and set its look in one `cabdesign_run_steps` job, give the look step `cabinet_id` as `{ "$ref": "<the add step's ref>.cabinet_id" }` (references/design-room.md, step 5).
+- **A panel-ready dishwasher or refrigerator** wears the job's own door fronts: `designer_set_appliance_look` with `panel_model`, the maker model it is: a dishwasher `bosch-shv78cm3n` (Bosch SHV78CM3N) or `miele-g7986scvi` (Miele G 7986 SCVi), a refrigerator `fp-rs36a80j1` (Fisher & Paykel RS36A80J1). `appliance_style` `panel-ready` with no `panel_model` takes the kind's first model. Its panels are cut from the run's door stock, in the job's door style, banded like the run's doors, each with the run's pull and no hinge: one Dishwasher Panel, or two Refrigerator Door Panels over one Refrigerator Drawer Panel. Each is cut at the run's door size for the slot, held inside the maker's printed range; a size outside it is cut at the nearest printed end and said on a Worth Knowing row, never refused. The answer gives each panel's size with the maker's document and page, and what the maker asks: pass it on. The panels are on the cut list and the Door List and their pulls on the Buy List's hardware; the appliance itself stays bought, on the Buy List's appliances by its maker model. The 3D view and the elevation draw the panels; the floor plan draws the appliance as before. A model of the other kind, or `panel_model` with another `appliance_style`, is refused in words and nothing is changed. Another style takes the panels off the cut list.
+- **A wall oven stack** (`oven-stack`) is a wall oven standing in the run with no cabinet around it, drawn as a wall oven by its style in a steel housing. On the Designer page the Build menu offers + Oven Tower in its place, a tall cabinet built around the oven (references/design-room.md). An old stack is built into a tower with `designer_build_into_cabinet`: `cabinet_id` and `appliance_model`, one of `ge-cafe-ctd90dp` (GE Cafe CTD90DP), `bosch-hbl8651uc` (Bosch HBL8651UC), `kitchenaid-30-double` (KitchenAid 30 in double oven) or `miele-h7780bp2` (Miele H 7780 BP2). As its card's Build Into A Cabinet does, it becomes a tall of the same id, place, width, height and depth: drawers below (one under a GE or KitchenAid oven, two under a Bosch or Miele), the oven in an opening sized from its maker's cutout, doors above. Say what the answer says was built; `cabdesign_undo_change` with its `change_id` puts the stack back in one step. Never delete the stack and add a tall in its place. A face frame job is refused in words: sections are built frameless only. Each stack is named on the Problems list as Worth Knowing ("A wall oven stands with no cabinet around it."); build it in only when the person asks.
+- **A cooktop or a wood hood is not an appliance in the run.** A cooktop is cut into the countertop over a base cabinet (`designer_set_cooktop`), and a wood hood is an upper cabinet built around a bought hood insert (`designer_set_cabinet_field` with `insert`); the `edit-cabinets` skill (references/edit-cabinet.md) has both. A range hood bought whole is `kind` `hood`.
 
 ### Sinks and faucets
 

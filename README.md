@@ -4,7 +4,7 @@ The official CabDesign plugin for AI apps. It teaches Claude, Codex and the Gemi
 
 The connector is one hosted address, `https://studio.cabdesign.app/v1`. The plugin's skills point at the same address, so a person who has both sees one set of tools.
 
-That address lists a small front door: 14 everyday tools, `find_tools` to search every other CabDesign tool by plain words or exact name, and `run_read`, `run_add` and `run_change` to run what it finds, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app or gateway that searches tools itself (Claude Code does) or wants a permission rule per tool. The skills work at either address.
+That address lists a small front door: 13 everyday tools, `find_tools` to search every other CabDesign tool by plain words or exact name, and `run_read`, `run_add` and `run_change` to run what it finds, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app or gateway that searches tools itself (Claude Code does) or wants a permission rule per tool. The skills work at either address.
 
 ## Plugins
 
@@ -52,7 +52,7 @@ tests/skills.test.mjs               the skills test: sizes, tools, routes, and n
 
 ## Working on it
 
-- The skills are the source. After changing one, run `node scripts/build.mjs`: it writes each file's `| Tool | How to call it |` table (directly for one of the 14 everyday tools, otherwise `find_tools` with its name and then the run tool of its tier). `node scripts/build.mjs --check` fails when a skill names a tool the server does not offer, a skill's house rules or front door rule differ from `scripts/house-rules.md` or `scripts/front-door-rule.md`, a table is out of date, or the Gemini files are out of date.
+- The skills are the source. After changing one, run `node scripts/build.mjs`: it writes each file's `| Tool | How to call it |` table (directly for one of the 13 everyday tools, otherwise `find_tools` with its name and then the run tool of its tier). `node scripts/build.mjs --check` fails when a skill names a tool the server does not offer, a skill's house rules or front door rule differ from `scripts/house-rules.md` or `scripts/front-door-rule.md`, a table is out of date, or the Gemini files are out of date.
 - Run the skills test: `node tests/skills.test.mjs` (it reads the cabinet-designer checkout beside this repository, or the one `CABDESIGN_SOURCE` names). Each description stays at 400 characters or fewer and all of them at 4,500 or fewer; `node scripts/count-skill-tokens.mjs --base d7730af` counts the tokens (1,448 now, 9,499 for the 37 skills before).
 - `evals/cabdesign/mocks/cabdesign/_tools.json` is the server's real `tools/list` answer at `?tools=all`, and `scripts/front-door.json` the default address's everyday tools and front door. Refresh both when the server's tools change: with a cabinet-designer checkout at origin/main, run `node scripts/refresh-tools.mjs <path to that checkout>` (it reads the lists api/v1-mcp.js serves, in served order), and `--check` says whether the saved lists still match.
 - Check the manifests: `claude plugin validate .` and `claude plugin validate plugins/cabdesign --profile directory`.

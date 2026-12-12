@@ -33,9 +33,9 @@
     },
     {
       "old": "cut-list",
-      "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
+      "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List; plugin 0.4.32 (CabDesign cards P4836 P4839): the Buy List now ends with the appliances, supplied by others",
       "was": "No read names the hinges, slides and pulls to buy.\n- **Edgebanding:** no read gives it.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen say the sheets to buy, the edgebanding rolls, the hardware lines and the costs are on the Buy List page.",
-      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
+      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Appliances:** the Buy List's last group, supplied by others: say them as not bought, never as a cost.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
     },
     {
       "old": "cut-list",
@@ -3513,9 +3513,9 @@
     },
     {
       "old": "designer-catalog",
-      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign (0.4.13, P4530: a saved named cabinet is placed by the tool)",
+      "why": "the connector now serves designer_list_catalog and designer_place_catalog_item (card P4530, lane p4530-designer-catalog), so the person's own catalog is read and an item is placed from here; only a saved named cabinet's place and the saving of one stay in CabDesign (0.4.13, P4530: a saved named cabinet is placed by the tool); plugin 0.4.32 (CabDesign cards P4812 P4815): the catalog read lists the sectioned starters and the section presets, and the place call places a starter",
       "was": "- No tool reads it from here yet, so the ids of the person's own appliances, sinks, faucets and saved cabinets cannot be listed from here. Never guess one.",
-      "now": "- `designer_list_catalog` reads it, as the Catalog panel lists it: `kind` (appliance, sink, faucet, hood, named-cabinet, shelf or room-object) and `query` (words of the name), both optional. Each row has its `id`, `kind`, `name`, `version` and sizes in millimeters (say them in the project's unit). The ids of the person's own appliances, sinks, faucets and saved cabinets come from these rows only. Never guess one.\n- `designer_place_catalog_item` puts one of those rows in the room, as picking it in the Catalog panel does: catalog_id (the row's id) from `designer_list_catalog`, with `wall_id` for an appliance, a hood, a window, a door or a saved named cabinet, or `cabinet_id` (a base cabinet) for a sink or a faucet, never both. It lands where the panel's pick lands, and takes no place of its own: move it afterwards with the move tools. A floating shelf row is hung with `designer_shelf_place` (`references/floating-shelf.md`). A saved named cabinet (a `named-cabinet` row) is placed as the Catalog's Saved Cabinets place it, built to this project's standard, on `wall_id` (a wall, or an island's side) or, with none, where the panel places it; an upper or a corner cabinet on an island side is refused in the panel's own words and nothing is placed. Its answer says where it went and its tag, and that one Undo takes it back."
+      "now": "- `designer_list_catalog` reads it, as the Catalog panel lists it: `kind` (appliance, sink, faucet, hood, named-cabinet, shelf, room-object, sectioned-starter or section-preset) and `query` (words of the name), both optional. Each row has its `id`, `kind`, `name`, `version` and sizes in millimeters (say them in the project's unit). The ids of the person's own appliances, sinks, faucets and saved cabinets come from these rows only. Never guess one.\n- After the person's rows come CabDesign's own sectioned starters and section presets. A `sectioned-starter` row (id `sectioned:pantry` and the like; its `starter` is the key `designer_add_cabinet` takes) is a tall cabinet in sections, found by words such as pantry, closet, sections or drawers below; its `what` says what it builds and its `place_with` how to place it. It has no size or version: every divider is read from the shop's own standards when it is placed. A `section-preset` row is what one section of a cabinet in sections can hold (Drawer Bank, Appliance Opening, Hamper Pull-Out, Rod Tower, Open Shelves), put in a section with the `edit-cabinets` skill (references/edit-cabinet.md, Section presets). This read lists only the five that come with CabDesign: the shop's own presets, and which ones it hides, are named by that skill's preset call.\n- `designer_place_catalog_item` puts one of those rows in the room, as picking it in the Catalog panel does: catalog_id (the row's id) from `designer_list_catalog`, with `wall_id` for an appliance, a hood, a window, a door or a saved named cabinet, or `cabinet_id` (a base cabinet) for a sink or a faucet, never both. It lands where the panel's pick lands, and takes no place of its own: move it afterwards with the move tools. A floating shelf row is hung with `designer_shelf_place` (`references/floating-shelf.md`). A saved named cabinet (a `named-cabinet` row) is placed as the Catalog's Saved Cabinets place it, built to this project's standard, on `wall_id` (a wall, or an island's side) or, with none, where the panel places it; an upper or a corner cabinet on an island side is refused in the panel's own words and nothing is placed. A `sectioned-starter` row (`sectioned:pantry` and the like) is placed as `designer_add_cabinet` with its `starter` places it, on `wall_id` (left out, the first wall), never with `cabinet_id`; references/design-room.md says what each starter builds. Its answer says where it went and its tag, and that one Undo takes it back."
     },
     {
       "old": "designer-catalog",
@@ -3627,9 +3627,9 @@
     },
     {
       "old": "shared-catalog",
-      "why": "catalog_submit_catalog_product takes a hardware spec in facts.spec, by the hardware spec's keys (P4680 and P4681 added the runner and plate keys)",
+      "why": "catalog_submit_catalog_product takes a hardware spec in facts.spec, by the hardware spec's keys (P4680 and P4681 added the runner and plate keys); plugin 0.4.32 (CabDesign card P4915, Stage 1 step 6 P1, the fact of card P4866): a stock count, never a stock length, is refused, a spec carries its own sources entry, and a rod's stock lengths go in the spec",
       "was": "A hardware part's spec numbers cannot be sent either; they stay in the person's own library.",
-      "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), and only what the maker's page prints; a fact the page does not state is left out."
+      "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), with a `sources` entry of its own whose `fact_path` is `spec` (a spec with no such entry is left out), and only what the maker's page prints; a fact the page does not state is left out. A closet rod's `stock_length_mm` and `stock_end_trim_mm` are lengths, not stock, and go there too."
     },
     {
       "old": "hardware-library",
@@ -3774,6 +3774,30 @@
       "why": "CabDesign card P4808 (plugin 0.4.18): the named colors are Room Look's, in its pop-up",
       "was": "The menu's named colors:",
       "now": "Room Look's named colors:"
+    },
+    {
+      "old": "edit-cabinet",
+      "why": "CabDesign cards P4836 and P4839 (plugin 0.4.32): a cabinet now carries a cooktop on a base, a wood hood insert on an upper and a built-in oven in an oven tower, each taught here",
+      "was": "the sink base with its sink and faucet, and how the box itself is built",
+      "now": "the sink base with its sink and faucet, a cooktop on a base cabinet, a wood hood's insert, the built-in oven in an oven tower, and how the box itself is built"
+    },
+    {
+      "old": "quote",
+      "why": "CabDesign card P4912 (plugin 0.4.32): the shop's phone and email, its payment schedule and a quote's terms blocks, pictures and layout are set through the connector, taught here",
+      "was": "or to change the company name, contact, address or logo on their quotes.",
+      "now": "or to change the company name, contact, phone, email, address or logo on their quotes, the shop's payment schedule, or a quote's terms blocks, pictures and layout."
+    },
+    {
+      "old": "room-items",
+      "why": "CabDesign cards P4834, P4836 and P4839 (plugin 0.4.32): an over-the-range microwave, an appliance's style and finish, panel-ready fronts and building an old wall oven stack into an oven tower, taught here",
+      "was": "range hood or a custom one) and the sink and faucet",
+      "now": "range hood, over-the-range microwave or a custom one), an appliance's style and finish, a panel-ready dishwasher or refrigerator wearing the job's door fronts, an old wall oven stack built into an oven tower and the sink and faucet"
+    },
+    {
+      "old": "shared-catalog",
+      "why": "CabDesign card P4915 (plugin 0.4.32, Stage 1 step 6 P1, the fact of card P4866): the catalog refuses a stock count, never a stock length; a closet rod's stock_length_mm and stock_end_trim_mm are lengths and go in facts.spec",
+      "was": "Never send a price, a cost, a supplier, stock, a SKU, a markup or a stock length:",
+      "now": "Never send a price, a cost, a supplier, a stock count, a SKU or a markup:"
     }
   ]
 }
