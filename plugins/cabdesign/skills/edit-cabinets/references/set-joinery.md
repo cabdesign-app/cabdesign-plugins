@@ -38,7 +38,7 @@ Call only these CabDesign tools:
 - One cabinet's drawer box joint and where its connectors go: `designer_set_cabinet_joint`
 - Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. A read or a change also takes `room_id` on a project of more than one room.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. A read or a change also takes `room_id` on a project of more than one room.
 
 ## House rules
 

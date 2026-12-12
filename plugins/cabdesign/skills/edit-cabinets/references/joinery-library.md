@@ -32,7 +32,7 @@ Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`, `designer_get_cabinet_joints`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. A read also takes `room_id` on a project of more than one room.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. A read also takes `room_id` on a project of more than one room.
 
 ## House rules
 

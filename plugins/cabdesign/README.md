@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 292 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 303 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -20,6 +20,20 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.33
+
+303 tools, 13 everyday ones. One served tool is taught now: `quotes_start_quote` (P4893). Eleven tools are new and not taught here: the Sample Book switches (`catalog_set_show_at_visits`, `hardware_set_show_at_visits`, `materials_set_show_at_visits`, `shop_set_show_at_visits`), the intake lists (`shop_get_intake_settings`, `shop_set_intake_list`) and the intake visit tools (`intake_get_visit`, `intake_go_to_design`, `intake_list_projects`, `intake_new_lead`, `intake_set_visit_fields`); they wait for their own release.
+
+- **Start a project's working quote** (quote-and-reports): `quotes_start_quote` starts the working quote of a project that has none, as Quote This Project on the Outputs page does, so `quotes_price_again` and `quotes_save_version` have one to work on; it is refused when the project already has one or the shop's pricing is not set up, and Undo puts it aside while it is untouched. (P4893, P4949)
+- **A deleted project is set aside** (get-started): its saved quotes stay, and the reply names them. (P4949)
+- **The quote's own words** (quote-and-reports): a version the shop handed over is Given To Customer, never Sent unless a link or an email went; a quote's status is `state_words` and its day `state_day`; the Before You Save rows (`missing`, with `ready`) never block a save; Project, never Job, and Project Location, never Job Site. (P4949)
+- **The shop's settings reach the quote** (quote-and-reports): the shop's valid days and cancellation period reach every new quote, 0 days is the shop's own figure, and a payment schedule is kept as the shop typed it. (P4949)
+- **Every Designer change names its project** (every skill): a Designer change with no `project_id` is refused and changes nothing, a job that makes its project with `designer_new_project` needs none, and a parts or Outputs read with none answers the account's last saved project and says which in `project_note`. (P4949)
+- **A cabinet in sections is drawn section by section** (design-room, quote-and-reports): the Elevation, the Cabinet Editor's Inside Section, the printed elevations and the quote's pictures. (P4811)
+- **Bays and sections combine** (edit-cabinets): one cabinet in bays side by side, each bay its own stack of sections, sent as one zones list with a `partition` between two bays; the closet-bays starter was taught in 0.4.32. (P4814)
+- **A Domino cabinet's mortises** (cut-list): on the drilling read, the CNC pack and the bench sheet once the room is sent to the Cut List, one for each Domino tenon the Buy List counts. (P5077)
+- **An over-the-range microwave over its range** (design-room): added to a wall that has a range, it hangs centered over the range. (P5076)
 
 ## What is new in 0.4.32
 

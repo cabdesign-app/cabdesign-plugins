@@ -69,9 +69,9 @@
     },
     {
       "old": "designer-show",
-      "why": "a project of several rooms is read with room_id and changed on the Yes; designer_switch_room is served",
+      "why": "a project of several rooms is read with room_id and changed on the Yes; designer_switch_room is served; plugin 0.4.33 (card P4915 size ceiling): the paragraph says it once, in references/design-room.md, step 1, and points to it",
       "was": "If it answers that the project has more than one room, say these tools can only work on a single-room project from outside CabDesign yet, tell the person where to do it on the Designer (the Views switch at the top, the 3D view's Room Look menu, or Add measurement in a wall tag's + Add cabinet menu), and stop.",
-      "now": "If it answers that the project has more than one room, it names the rooms (each with its name and id) and gives no design. Read again with `room_id` set to the room the person means; ask which when it is not clear. Give that same `room_id` with every change here, and the change is made in that room, whichever room is open in CabDesign (references/job-rooms.md)."
+      "now": "On a project of more than one room, read again with the `room_id` the person means (references/design-room.md, step 1) and give it with every change here (references/job-rooms.md)."
     },
     {
       "old": "job-rooms",
@@ -95,7 +95,7 @@
       "old": "edit-cabinet",
       "why": "designer_apply_hardware (a maker's part, hinge plate, leg, markup), designer_set_sink_base (their own sink or faucet), designer_set_cabinet_joint and designer_set_project_defaults are served",
       "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type` also takes `cabinet_id`, the cabinet's `id` from the read.",
-      "now": "- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part\n- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`\n- What every new cabinet of the job starts from: `designer_set_project_defaults`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`."
+      "now": "- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part\n- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`\n- What every new cabinet of the job starts from: `designer_set_project_defaults`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`."
     },
     {
       "old": "edit-cabinet",
@@ -191,7 +191,7 @@
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.",
-      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
+      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
     },
     {
       "old": "styles-and-sets",
@@ -245,7 +245,7 @@
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets: `designer_apply_hardware`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Give the two Hardware Library reads the same `id`, so they read the library of that design's account.",
-      "now": "- The hardware the job buys, with prices: `outputs_get_buy_list`\n- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`; on a project of more than one room a change takes that room's `room_id`, as the read does. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room. Give the two Hardware Library reads the same `id`, so they read the library of that design's account."
+      "now": "- The hardware the job buys, with prices: `outputs_get_buy_list`\n- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`; on a project of more than one room a change takes that room's `room_id`, as the read does. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room. Give the two Hardware Library reads the same `id`, so they read the library of that design's account."
     },
     {
       "old": "cabinet-hardware",
@@ -281,7 +281,7 @@
       "old": "countertop-and-hardware",
       "why": "shop_set_countertop_standards and designer_set_hardware_set_part are served",
       "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design.",
-      "now": "- How much countertop the shop keeps around a sink or cooktop cutout: `shop_get_shop_state`, `shop_set_countertop_standards`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`, with `hardware_search_hardware` to find the part\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design. `shop_set_countertop_standards` takes only `cutout_edge_min`, and `hardware_search_hardware` takes `query`."
+      "now": "- How much countertop the shop keeps around a sink or cooktop cutout: `shop_get_shop_state`, `shop_set_countertop_standards`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`, with `hardware_search_hardware` to find the part\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. `designer_set_countertop` takes the wall's or the island's own id as `target_id`, because `id` names the saved design. `shop_set_countertop_standards` takes only `cutout_edge_min`, and `hardware_search_hardware` takes `query`."
     },
     {
       "old": "countertop-and-hardware",
@@ -299,7 +299,7 @@
       "old": "gola-profiles",
       "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
       "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read.",
-      "now": "- Gola on every cabinet added to the job later: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`."
+      "now": "- Gola on every cabinet added to the job later: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`."
     },
     {
       "old": "gola-profiles",
@@ -989,7 +989,7 @@
       "old": "designer-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "and an optional `project_id`.",
-      "now": "an optional `project_id`, and on a project of more than one room the `room_id`."
+      "now": "`project_id`, and on a project of more than one room the `room_id`."
     },
     {
       "old": "designer-catalog",
@@ -1409,7 +1409,7 @@
       "old": "setup-construction",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "and an optional `project_id`.",
-      "now": "an optional `project_id`, and `room_id` on a project of several rooms."
+      "now": "`project_id`, and `room_id` on a project of several rooms."
     },
     {
       "old": "setup-construction",
@@ -3798,6 +3798,42 @@
       "why": "CabDesign card P4915 (plugin 0.4.32, Stage 1 step 6 P1, the fact of card P4866): the catalog refuses a stock count, never a stock length; a closet rod's stock_length_mm and stock_end_trim_mm are lengths and go in facts.spec",
       "was": "Never send a price, a cost, a supplier, stock, a SKU, a markup or a stock length:",
       "now": "Never send a price, a cost, a supplier, a stock count, a SKU or a markup:"
+    },
+    {
+      "old": "design-room",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
+      "was": "and an optional `project_id`.",
+      "now": "and `project_id`."
+    },
+    {
+      "old": "job-rooms",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
+      "was": "and an optional `project_id`.",
+      "now": "and `project_id`."
+    },
+    {
+      "old": "room-items",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
+      "was": "and an optional `project_id`.",
+      "now": "and `project_id`."
+    },
+    {
+      "old": "set-joinery",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
+      "was": "and an optional `project_id`.",
+      "now": "and `project_id`."
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional; the read keeps its default, the account's last saved project",
+      "was": "Both Designer tools take `id`, the saved design's id from `list_projects`, and an optional `project_id`. Leave `project_id` out: it is the project the person last had open in CabDesign, and that is the project being set up.",
+      "now": "Both Designer tools take `id`, the saved design's id from `list_projects`, and `project_id`, the project being set up. `designer_apply_setup_changes` changes a project, so it always names it, never the one open on screen; `designer_get_account_setup`, a read, left without it reads the account's last saved project."
+    },
+    {
+      "old": "designer-show",
+      "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
+      "was": "and an optional `project_id`.",
+      "now": "and `project_id`."
     }
   ]
 }

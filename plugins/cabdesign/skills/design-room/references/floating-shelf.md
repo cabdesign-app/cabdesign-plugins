@@ -26,7 +26,7 @@ Call only these CabDesign tools:
 - Hanging a saved shelf, and updating a placed one: `designer_shelf_place`, `designer_shelf_update_version`
 - Putting a change back: `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, every change takes `room_id`, as the read does (`references/job-rooms.md`).
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. On a project of more than one room, every change takes `room_id`, as the read does (`references/job-rooms.md`).
 
 ## House rules
 

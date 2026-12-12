@@ -38,7 +38,7 @@ Call only these CabDesign tools:
 - Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`
 - Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`.
 
 ## House rules
 

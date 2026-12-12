@@ -19,6 +19,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `cabdesign_list_changes` | `find_tools` with `cabdesign_list_changes`, then `run_read` |
 | `designer_restore_version` | `find_tools` with `designer_restore_version`, then `run_add` |
+| `designer_get_design_state` | directly (on your list) |
 | `designer_set_cabinet_front` | `find_tools` with `designer_set_cabinet_front`, then `run_add` |
 | `designer_edit_cabinet_sections` | `find_tools` with `designer_edit_cabinet_sections`, then `run_add` |
 | `designer_set_drawer_count` | `find_tools` with `designer_set_drawer_count`, then `run_add` |
@@ -38,7 +39,6 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `shop_save_material_set` | `find_tools` with `shop_save_material_set`, then `run_change` |
 | `shop_save_hardware_set` | `find_tools` with `shop_save_hardware_set`, then `run_change` |
 | `shop_save_connection` | `find_tools` with `shop_save_connection`, then `run_change` |
-| `designer_get_design_state` | directly (on your list) |
 | `designer_get_cabinet_joints` | `find_tools` with `designer_get_cabinet_joints`, then `run_read` |
 | `designer_set_project_joinery_type` | `find_tools` with `designer_set_project_joinery_type`, then `run_add` |
 | `designer_set_room_joinery_type` | `find_tools` with `designer_set_room_joinery_type`, then `run_add` |
@@ -56,7 +56,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 - **One job, one call.** Two or more changes of one page (the Designer, the cut list, StackDesign, hardware, the shop or materials) go as one `cabdesign_run_steps` job (a set of materials as one `materials_add_batch`) with a new random `idempotency_key`: all of it is made, or none. The job's `id`, `project_id` and `room_id` go once at the top, never inside a step. A quote, a catalog offer and feedback are single calls, never a job. Send a call that got no answer again with the same key; a changed job takes a new key.
 - **Undo is one call.** When the person wants a change back, call `cabdesign_undo_change` with its `change_id` (`cabdesign_list_changes` lists what you changed). When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button).
 - **A failed call changed nothing.** An answer with `status` `failed` and `written` false wrote nothing: say its `error.message` in plain words and fix that one thing. Send the same call again only when `retryable` is true, after `retry_after_seconds` when given. Never send an argument named confirm, approve or yes.
-- **New work goes in a new project.** To build something new (a new kitchen, room or job), make `designer_new_project` the first step of the same `cabdesign_run_steps` job as the build, not a call of its own before it, unless the person names a project to change. A Designer change or job with no `project_id` changes the project that is open in CabDesign.
+- **New work goes in a new project.** To build something new (a new kitchen, room or job), make `designer_new_project` the first step of the same `cabdesign_run_steps` job as the build, not a call of its own before it. Any other Designer change names its project with `project_id` (`designer_get_design_state` gives it), never the one open on screen: with none it is refused and nothing is written.
 - **Only real values.** Use only what a tool returned or the person said. Never invent a size, a price, an id or a catalog code. A Designer change or job may leave `id` out: CabDesign then uses the person's one design (and makes the first when there is none); with two or more it refuses and lists them, so ask which. A size seen only in a picture is asked for, once.
 - **The project's unit.** Say every length in the unit the project uses: repeat the `_display` text a read gives. Where a read gives only millimeters, convert exactly (an inch is 25.4 mm) and write it the way that unit is written. Designer tools take lengths as numbers of millimeters.
 - **Their settings win.** The person's own project defaults, shop rates and the way they name materials come before any trade default in this plugin. Every shop works its own way.

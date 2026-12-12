@@ -23,7 +23,7 @@ Call only these CabDesign tools:
 - The change: `designer_apply_setup_changes`
 - One named project's construction standards, copied: `designer_copy_standards` (its steps are in the `edit-cabinets` skill, references/setup-construction.md)
 
-Both Designer tools take `id`, the saved design's id from `list_projects`, and an optional `project_id`. Leave `project_id` out: it is the project the person last had open in CabDesign, and that is the project being set up.
+Both Designer tools take `id`, the saved design's id from `list_projects`, and `project_id`, the project being set up. `designer_apply_setup_changes` changes a project, so it always names it, never the one open on screen; `designer_get_account_setup`, a read, left without it reads the account's last saved project.
 
 ## House rules
 

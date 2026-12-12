@@ -32,7 +32,7 @@ Call only these CabDesign tools:
 - A sink or faucet from the person's catalog: `designer_set_sink_base`
 - The person's own catalog, its rows, putting one on a wall or a base, and saving a cabinet to it: `designer_list_catalog`, `designer_place_catalog_item`, `designer_save_named_cabinet`
 
-`designer_set_sink_base` takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and on a project of more than one room the `room_id`. The catalog tools take no design id.
+`designer_set_sink_base` takes `id`, the saved design's id from `list_projects`, `project_id`, and on a project of more than one room the `room_id`. The catalog tools take no design id.
 
 ## House rules
 

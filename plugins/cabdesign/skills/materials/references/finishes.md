@@ -37,7 +37,7 @@ The house rules in SKILL.md apply.
 
 ## Pick the finishes of a job
 
-`designer_set_finishes` sets the three finish slots of Materials, the colors the 3D view shows, and changes no board, cut or price. It takes `id` (the saved design's id from `list_projects`), an optional `project_id`, and on a project of more than one room the `room_id`, then any of `boxes`, `fronts` (the doors and drawer fronts) and `interiors`. Each is a finish id from the shop's finish collections or paints, or `""` to put that slot back to the theme color. Send only the slots the person named, in one call.
+`designer_set_finishes` sets the three finish slots of Materials, the colors the 3D view shows, and changes no board, cut or price. It takes `id` (the saved design's id from `list_projects`), `project_id`, and on a project of more than one room the `room_id`, then any of `boxes`, `fronts` (the doors and drawer fronts) and `interiors`. Each is a finish id from the shop's finish collections or paints, or `""` to put that slot back to the theme color. Send only the slots the person named, in one call.
 
 - **Where a finish id comes from:** the answer of `shop_save_finish_collection` lists each finish it saved with its `finish_id`, and the person may have copied one from CabDesign. Never guess an id and never pass a finish's name. A finish the shop has not saved yet: make it first as above (the person's own name and #rrggbb color), then pick it with the id the answer gave.
 - Say what the answer says was set, slot by slot, and that `cabdesign_undo_change` puts it back.

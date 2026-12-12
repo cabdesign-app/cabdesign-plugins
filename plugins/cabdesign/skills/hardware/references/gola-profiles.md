@@ -27,7 +27,7 @@ Call only these CabDesign tools:
 - Gola on one cabinet: `designer_set_cabinet_field`
 - Gola on every cabinet added to the job later: `designer_set_project_defaults`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`. `outputs_get_gola_profiles` takes `id` too, and an optional `room_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`. `outputs_get_gola_profiles` takes `id` too, and an optional `room_id`.
 
 ## House rules
 

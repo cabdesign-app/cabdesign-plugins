@@ -112,9 +112,9 @@ Make the change and say what the answer says was set, in the person's unit.
 
 Make this job's boards, edgebanding and countertop the same as another project's: `designer_copy_project_materials` copies them onto this project, each role's old board to the new one. It copies only what the job is made of. Heights, construction and the rest of Project Setup are the `get-started` skill (references/setup-from-earlier.md).
 
-1. Name both projects. The source is the project the person named, by its title as `list_projects` and `get_project` list it (a design's projects come from `get_project`). The target is the project open in CabDesign unless the person names another one. Two rows that could fit, or none: ask which, naming the real ones.
+1. Name both projects. The source is the project the person named, by its title as `list_projects` and `get_project` list it (a design's projects come from `get_project`). The target is the project the person is working on, which `project_id` names, unless the person names another one. Two rows that could fit, or none: ask which, naming the real ones.
 2. It replaces this project's boards, edgebanding and countertop for every role the source sets, so name that in the same reply that makes the copy.
-3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` for this design. Leave `target_design_id` and `target_title` out for the project open now; give one only when the person named a different target.
+3. Send `designer_copy_project_materials` with `title` (the source's name), or `design_id` when the source is in another design, and `id` and `project_id` for this design's project. Leave `target_design_id` and `target_title` out for that project; give one only when the person named a different target.
 4. Say what the answer says was copied, in the person's unit. A board this shop's library does not have, and a role the source sets no board for, are not copied: name each one. For a board the library lacks, offer "Job: a board the library does not have" (below), and put it on the job once it is there.
 5. Check the answer's `changes` (or `result`), or read the job once with `designer_get_design_state`, and say which board each role follows now.
 

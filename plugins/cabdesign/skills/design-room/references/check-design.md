@@ -44,7 +44,7 @@ Call only these CabDesign tools:
 - Undo: `cabdesign_undo_change`
 - A fix or a refresh the person picks: `cabdesign_run_steps`, `designer_apply_hardware`
 
-Every Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. On a project of more than one room, a check's first answer names the rooms: ask which one and give its `room_id`.
+Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. On a project of more than one room, a check's first answer names the rooms: ask which one and give its `room_id`.
 
 ## House rules
 

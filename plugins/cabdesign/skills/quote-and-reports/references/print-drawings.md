@@ -17,7 +17,7 @@ Call only these CabDesign tools:
 - Reading: `list_projects`
 - The drawings: `designer_print_drawings`
 
-`designer_print_drawings` takes `id`, the saved design's id from `list_projects`, an optional `project_id`, and on a project of more than one room the `room_id` (left out, the answer names the rooms: ask which). `sheets` is `plan`, `elevations` or `all`, and `all` is the default. `wall_id` asks for one elevation only: a wall's id, or an island side's ref (`<islandId>#A` for the front side, `#B` for the back side) as the design read names it. With `wall_id` the answer holds only that sheet, with the floor plan first when `sheets` is `all` or `plan`. An id with no sheet is refused, and the answer names the walls and island sides that have one, by name and id.
+`designer_print_drawings` takes `id`, the saved design's id from `list_projects`, `project_id`, and on a project of more than one room the `room_id` (left out, the answer names the rooms: ask which). `sheets` is `plan`, `elevations` or `all`, and `all` is the default. `wall_id` asks for one elevation only: a wall's id, or an island side's ref (`<islandId>#A` for the front side, `#B` for the back side) as the design read names it. With `wall_id` the answer holds only that sheet, with the floor plan first when `sheets` is `all` or `plan`. An id with no sheet is refused, and the answer names the walls and island sides that have one, by name and id.
 
 ## House rules
 
@@ -26,6 +26,7 @@ The house rules in SKILL.md apply.
 ## What it gives
 
 - Each sheet is the print packet's own drawing as SVG text, numbered `Sheet N of M` in the packet's order: the floor plan first, then one elevation for each wall that holds cabinets or wall parts, in order, then one for each island side with cabinets. A wall with nothing on it has no elevation. Each sheet's SVG carries its title band inside the drawing, along its bottom edge: the drawing ("Elevation: Wall 2" or "Floor plan"), the room in a job of more than one room, the project, the job's details (Customer, Job #, PO and the rest that are set), the shop's name and "Sheet N of M", the same as the sheet's label, so an SVG opened on its own says what it is. Every length on it is already in the person's unit, as the Designer prints it: never re-measure a sheet or quote a length the sheet does not print.
+- The quote's pictures and the printed elevations draw a cabinet in sections section by section: each divider, each open section with its shelves, and the shelves behind doors as dashed lines.
 - `Sheet N of M` is the sheet's place in the room's whole set. A sheet asked alone keeps its number: Wall 2 of a three-sheet room asked by `wall_id` reads "Sheet 3 of 3", as it does in the whole set.
 - On every elevation each wall part prints its own height, its height off the floor, and its place along the wall: a Wall parts row under the cabinets' rows, over the wall start, each part's two ends and the wall end, each span with its length. The cabinets' heights print as before.
 - `shop` in the answer is the shop's name, then its address lines joined with ", ", then its contact, the three joined with " · ". With no company details there is no shop.
