@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 330 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 333 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the jobs: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
 
 ## What you get
 
@@ -10,7 +10,7 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 
 | Skill | The jobs | Its references |
 | --- | --- | --- |
-| `get-started` | First run: check the connection, explain how changes and Undo work, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; save, list and restore versions; the job's customer and numbers; set a project up like earlier ones; read your account (plan, renewal, email updates) | onboard, manage-projects, setup-from-earlier, account |
+| `get-started` | First run: check the connection, explain how changes and Undo work, open a project; start, rename, copy, open or delete a Designer project or StackDesign job; save, list and restore versions; the job's customer and numbers; set a project up like earlier ones; read your account (plan, renewal, email updates); measure a wall at a lead's shop visit | onboard, manage-projects, setup-from-earlier, account, shop-visit |
 | `design-room` | Walls and cabinets from your pictures and words; islands; windows, doors, columns, appliances and sinks; a Top Filler along the top of a run or a Wall Panel on a wall; floating shelves; the rooms of a job; what the Designer shows (plan colors, grid, guide lines); your own catalog and named cabinets; the Problems list; check a design, undo a change | design-room, designer-facts, room-items, wall-parts, job-rooms, designer-show, designer-catalog, floating-shelf, check-design |
 | `edit-cabinets` | A cabinet already in the design (fronts, drawers, shelves, finished ends, handles, sink base, its box); how the job is built; saved styles and sets; joinery and the Joinery Library | edit-cabinet, setup-construction, styles-and-sets, set-joinery, joinery-library |
 | `materials` | The job's boards, edgebanding and grain; a supplier price list into your library; tidy or back up the library; what a quantity costs; Shop Sheet Stock and offcuts; laminated panels; finish colors; the shared CabDesign catalog | set-materials, import-supplier-pricing, manage-library, cost-calculator, sheet-stock, laminated-panel, finishes, shared-catalog |
@@ -20,6 +20,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `stackdesign` | A StackDesign job's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.35
+
+333 tools, 13 everyday ones (the everyday list is unchanged). Three new tools, each taught (P5120), and three intake tools taught for the first time (P5063).
+
+- **Send a quote and its customer links** (quote-and-reports): `quotes_send_quote` emails the customer a private link to approve a saved quote, only the newest version, at once and only on the person's clear go after the AI names who it goes to, which quote and which version; the email cannot be taken back, and Undo turns off only the link it made. `quotes_list_quote_links` lists a quote's links, and `quotes_turn_off_quote_link` turns one or all of them off, with Undo. A saved quote's customer copy is drawn by See What Your Customer Gets. (P5120)
+- **A wall measured at the shop visit** (get-started, design-room): `intake_set_visit_measure` measures one wall of a lead's visit, its name, lengths, what is on it, how it is out of true and its notes, every length as the person typed it, and `intake_get_visit` reads it; Go To Design (`intake_go_to_design`) builds no walls, Dex's draft builds the walls with their windows and doors, and the outlets, conditions and notes stay on the visit for now; a wall measured again is never moved by itself, the person picks Use The Measurement, Keep The Design or Use All on From The Visit. (P5063)
+- **Both edges named** (cut-list): a Divario bore line gives "from the finished front edge" and "from the sawn front edge". (P5182)
+- **Dominos on a notched side** (cut-list): on a base whose sides are notched for the toe kick, the bottom row of Dominos, dowels, Confirmat screws and Lamello connectors joins the bottom panel on the notch shoulder, so every tenon is drilled and the Buy List counts them all. (P5233)
 
 ## What is new in 0.4.34
 

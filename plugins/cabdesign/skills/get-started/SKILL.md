@@ -29,6 +29,8 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | `designer_set_job_details` | `find_tools` with `designer_set_job_details`, then `run_add` |
 | `stack_get_stack_state` | `find_tools` with `stack_get_stack_state`, then `run_read` |
 | `stack_new_project` | `find_tools` with `stack_new_project`, then `run_change` |
+| `intake_get_visit` | `find_tools` with `intake_get_visit`, then `run_read` |
+| `intake_set_visit_measure` | `find_tools` with `intake_set_visit_measure`, then `run_add` |
 | `designer_get_account_setup` | `find_tools` with `designer_get_account_setup`, then `run_read` |
 | `designer_apply_setup_changes` | `find_tools` with `designer_apply_setup_changes`, then `run_change` |
 | `account_get_account` | `find_tools` with `account_get_account`, then `run_read` |
@@ -55,6 +57,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 | --- | --- | --- |
 | First run: check the connection, say how changes work, open a project, offer one next job | [references/onboard.md](references/onboard.md) | `list_projects`, `get_project`, `designer_get_design_state` |
 | Start, rename, copy, open or delete a Designer project or a StackDesign job; save, list or restore a version; set the customer, the site address, the customer's phone and email, and the job, contract and order numbers | [references/manage-projects.md](references/manage-projects.md) | `list_projects`, `designer_new_project`, `designer_rename_project`, `designer_duplicate_project`, `designer_save_version`, `designer_list_versions`, `designer_restore_version`, `designer_set_job_details`, `stack_get_stack_state`, `stack_new_project` |
+| A lead's shop visit: measure a wall (its name, lengths, windows, doors, outlets and the rest, how it is out of true, notes); what of the visit reaches the Designer | [references/shop-visit.md](references/shop-visit.md) | `intake_get_visit`, `intake_set_visit_measure` |
 | Set a project up like their earlier projects, or like one project they name | [references/setup-from-earlier.md](references/setup-from-earlier.md) | `list_projects`, `designer_get_account_setup`, `designer_apply_setup_changes` |
 | Which account, email, workspace or plan they are on, when it renews or ends, email updates, which assistants are connected; how to change or cancel any of it (a link, never a change) | [references/account.md](references/account.md) | `account_get_account` |
 
