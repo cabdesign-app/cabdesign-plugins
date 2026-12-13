@@ -85,7 +85,7 @@ Your AI reaches every page of CabDesign and StackDesign that a connection can re
 
 - Reading: your projects, a Designer project the way CabDesign reads it, its parts list and cut list totals, the estimate, quotes and reports, Shop Details, your material library and your hardware library.
 - Making any change, at once, with Undo.
-- A few steps stay yours, on the page, and your AI sends you to them: restoring a version as a new design (Version history) or a StackDesign job's version (its Versions button), printing the shop floor labels or the customer quote from the report's Print button, the 3D page of the print packet, the Project Intake form, and placing a saved named cabinet from the Catalog's Saved Cabinets.
+- A few steps stay yours, on the page, and your AI sends you to them: restoring a version as a new design (Version History) or a StackDesign job's version (its Versions button), printing the shop floor labels or the customer quote from the report's Print button, the 3D page of the print packet, the Project Intake form, and placing a saved named cabinet from the Catalog's Saved Cabinets.
 - A project with more than one room is read one room at a time: the first read names the rooms, and your AI asks which one.
 - A file your AI asks for (the CNC shop pack, an export, a drawing sheet, a printed report) comes back in the answer, or, when it is over 40 KB, as a download link that works for one hour.
 
