@@ -21,6 +21,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.37
+
+Words only, and one tool taught: the saved tool list now holds 334 tools (`cutlist_delete_project`), 13 everyday, none renamed.
+
+- **A cabinet in sections names its section** (cut-list): a part reads "Door, top section" on the parts list, the CNC pack and its drilling reads, and its `part_key` carries the section. (P4816)
+- **A send keeps what was added on the Cut List** (cut-list, stackdesign): a send again replaces the parts the design or job sent before and keeps the parts added by hand. (P5273)
+- **Delete a cut list project** (cut-list): `cutlist_delete_project` through `run_change`, with Undo, refused for the only project. (P5252)
+- **The shop visit reaches the Designer's wall** (get-started): applying the visit places the outlets, switches, vents, pipes, gas lines and lights and keeps each wall's conditions and notes with the wall in From The Visit. (P5063)
+
 ## What is new in 0.4.36
 
 Words only: no tool is added or renamed.

@@ -32,7 +32,7 @@ Every length is text the way the person said it ("42 1/2", "1220 mm"), read in t
 
 ## What reaches the Designer today
 
-Go To Design (`intake_go_to_design`) moves the lead to the Designer's list and builds no walls. The walls come from Dex's draft: asked in the Designer's own chat to draft the design from the shop visit, Dex reads the visit and proposes the design, and nothing changes until the person says Yes. It builds each measured wall with its name and length, and its windows and doors at their typed places. The outlets and the other objects, a wall's conditions and its notes stay on the visit and do not reach the Designer's wall yet: say so when the person asks. A wall built from the visit and measured again later is never moved by itself (the `design-room` skill, references/design-room.md, Change a wall).
+Go To Design (`intake_go_to_design`) moves the lead to the Designer's list and builds no walls. The walls come from Dex's draft: asked in the Designer's own chat to draft the design from the shop visit, Dex reads the visit and proposes the design, and nothing changes until the person says Yes. It builds each measured wall with its name and length, and its windows and doors at their typed places. Apply the visit also places the outlets, switches, vents, pipes, gas lines and lights on their walls, and keeps each wall's conditions and notes with the wall in From The Visit. A wall built from the visit and measured again later is never moved by itself (the `design-room` skill, references/design-room.md, Change a wall).
 
 ## Done
 

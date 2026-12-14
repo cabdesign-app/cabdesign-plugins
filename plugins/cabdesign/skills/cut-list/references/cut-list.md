@@ -17,11 +17,15 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_get_cut_list_summary` | `find_tools` with `designer_get_cut_list_summary`, then `run_read` |
 | `designer_send_to_cut_list` | `find_tools` with `designer_send_to_cut_list`, then `run_change` |
 | `cutlist_generate_layout` | `find_tools` with `cutlist_generate_layout`, then `run_change` |
+| `cutlist_delete_project` | `find_tools` with `cutlist_delete_project`, then `run_change` |
 | `cutlist_set_layout_options` | `find_tools` with `cutlist_set_layout_options`, then `run_change` |
 | `cutlist_mark_sheet_nested` | `find_tools` with `cutlist_mark_sheet_nested`, then `run_change` |
 | `outputs_get_buy_list` | `find_tools` with `outputs_get_buy_list`, then `run_read` |
 | `outputs_get_report` | `find_tools` with `outputs_get_report`, then `run_read` |
 | `outputs_print_report` | `find_tools` with `outputs_print_report`, then `run_read` |
+| `cutlist_add_part` | `find_tools` with `cutlist_add_part`, then `run_change` |
+| `cutlist_add_parts` | `find_tools` with `cutlist_add_parts`, then `run_change` |
+| `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_get_hardware_options` | `find_tools` with `designer_get_hardware_options`, then `run_read` |
 
 Get the design onto the cut list, have CabDesign lay out the sheets, report the parts and totals CabDesign reads back, and say what the job needs to buy. Every number here is CabDesign's own. Its nesting engine lays the parts out on the Cut List Optimizer, `cutlist_get_cutlist_state` and `cutlist_get_cost_report` read what it made, and the Buy List page lists what to buy and prices it. Never work out a sheet count, a yield, a roll count or a cost yourself.
@@ -31,7 +35,7 @@ Get the design onto the cut list, have CabDesign lay out the sheets, report the 
 Call only these CabDesign tools:
 
 - Reading: `designer_get_design_state`, `list_projects`, `get_project`, `designer_get_parts`, `designer_get_cut_list_summary`, `cutlist_get_cutlist_state`, `cutlist_get_cost_report`
-- Changing: `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_set_layout_options`, `cutlist_mark_sheet_nested`
+- Changing: `designer_send_to_cut_list`, `cutlist_generate_layout`, `cutlist_delete_project`, `cutlist_set_layout_options`, `cutlist_mark_sheet_nested`
 
 ## House rules
 
@@ -53,11 +57,13 @@ Call `designer_get_design_state`. With no cabinets, say there is nothing to cut 
 
 ### 2. Send it to the cut list
 
-Call `designer_send_to_cut_list`. CabDesign checks the design first and says plainly if a piece cannot be used: pass that on in its own words, and nothing is made. Otherwise the cut list project is made in the same call, with the design's parts in it. A pull's holes are read from its Hardware Library row at the time of the send, so a change to the row reaches the next send of every job that wears that pull.
+Call `designer_send_to_cut_list`. CabDesign checks the design first and says plainly if a piece cannot be used: pass that on in its own words, and nothing is made. Otherwise the cut list project is made in the same call, with the design's parts in it. Sending the same design again replaces the parts it sent before. Parts added on the Cut List (`cutlist_add_part`, `cutlist_add_parts`, the Add a part dialog, Bulk add, Duplicate) are kept, after the design's own; never tell the person a send will remove them. A pull's holes are read from its Hardware Library row at the time of the send, so a change to the row reaches the next send of every job that wears that pull.
 
 The answer says what was made. `list_projects` lists the cut list project now, and `get_project` reads its saved fields (the design's details and one page of its parts, each a path and a value). Those fields confirm it is there; they are not the sheet count.
 
 A cut list sent from a Designer job takes that job's drilling settings (the screw, the measuring edges, the 32 mm system and the hinge inset); its Optimizer drilling options show them read only. Change them in the Designer's Project Setup and send again. A cut list typed by hand keeps its own options.
+
+To delete a cut list project, `find_tools` "delete a cut list project" gives `cutlist_delete_project`; run it with `run_change` and the project's `id` from `list_projects`. It sets the project aside with Undo (`cabdesign_undo_change` brings it back) and is refused for the only project.
 
 ### 3. Lay out the sheets
 
@@ -72,7 +78,7 @@ To change the Layout Options first (kerf, edge trim, smallest offcut worth keepi
 When the layout reads `applied`, the sheets are laid out. Read the design's `id` from `list_projects`, then:
 
 1. `designer_get_cut_list_summary`: the parts, the distinct cuts, the sheet area by material, lumber in board feet, hardware items, drawer boxes, and any parts with no stock or a size problem. Its areas are before nesting: say so.
-2. `designer_get_parts` when the person asks for the parts list: the CSV the Outputs page exports, one row per distinct cut piece with its part name, material, thickness, quantity, length and width, and a note. While `next_cursor` is not null, call again with it and join every page's content in order.
+2. `designer_get_parts` when the person asks for the parts list: the CSV the Outputs page exports, one row per distinct cut piece with its part name, material, thickness, quantity, length and width, and a note. While `next_cursor` is not null, call again with it and join every page's content in order. A part of a cabinet in sections names its section after its name, for example "Door, top section" or "Adjustable Shelf, bottom section"; parts of the whole box (sides, top, bottom, back) name none.
 
 On a project of more than one room, the first answer names the rooms: ask which one and give its `room_id`.
 
