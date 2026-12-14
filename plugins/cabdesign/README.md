@@ -21,6 +21,14 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.36
+
+Words only: no tool is added or renamed.
+
+- **An appliance is not priced or counted as a cabinet** (quote-and-reports, shop-standards): an All Cabinets charge never takes an appliance, a cabinet above or beside one is still charged, an appliance is never listed among what is missing from the cost, and Pricing, This Project, the Quotes page and the quote reads count cabinets and appliances apart. (P5243, P5261, P5262, P5266, P5267)
+- **The shop's own answers** (shop-standards): Taxed or Not Taxed for each kind of charge in Your Pricing (Q32), the shop's own cabinet kinds, Add A Cabinet Kind and Price As (Q34), and asking for the shop's kinds and project types before setting prices (Q38).
+- **On a quote** (quote-and-reports): a price can be changed while a quote is open (Q42), and a dropped connection keeps what was typed (Q45).
+
 ## What is new in 0.4.35
 
 333 tools, 13 everyday ones (the everyday list is unchanged). Three new tools, each taught (P5120), and three intake tools taught for the first time (P5063).
