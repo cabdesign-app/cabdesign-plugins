@@ -21,6 +21,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.38
+
+Words only: no tool is added or renamed.
+
+- **Starting a quote opens the one that exists** (quote-and-reports): `quotes_start_quote` on a project that has a quote opens that quote where it was left, and a new one opens on the first step that needs an answer; `quotes_get_open_quote` names that step and its main button. It no longer refuses when a quote exists. (PA31)
+
 ## What is new in 0.4.37
 
 Words only, and one tool taught: the saved tool list now holds 334 tools (`cutlist_delete_project`), 13 everyday, none renamed.
