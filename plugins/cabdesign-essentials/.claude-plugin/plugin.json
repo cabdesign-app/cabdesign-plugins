@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "cabdesign-essentials",
+  "displayName": "CabDesign Essentials",
+  "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
+  "version": "0.4.39",
+  "author": {
+    "name": "CabDesign",
+    "email": "support@cabdesign.app",
+    "url": "https://cabdesign.app"
+  },
+  "homepage": "https://cabdesign.app",
+  "repository": "https://github.com/cabdesign-app/cabdesign-plugins",
+  "license": "MIT",
+  "keywords": [
+    "cabdesign",
+    "cabinets",
+    "woodworking",
+    "cut-list",
+    "cnc",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "privacyPolicyUrl": "https://cabdesign.app/privacy",
+  "supportUrl": "https://cabdesign.app/contact",
+  "documentationUrl": "https://cabdesign.app/help/connect-your-ai.html",
+  "termsOfServiceUrl": "https://cabdesign.app/terms"
+}

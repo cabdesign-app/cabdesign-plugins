@@ -1,0 +1,48 @@
+{
+  "note": "The smaller editions of the CabDesign plugin (card P4530, his FD1504 B of 12/15/2026: \"Make a smaller edition now\", in his words \"I want both versions offered on our website.\"). scripts/build.mjs writes each edition's folder from plugins/cabdesign and this file, so an edition is never edited by hand and stays in step with the full edition on every build. An edition keeps the skills named here, leaves out the references named in leaveOut (with the SKILL.md lines that link them), removes each cut (exact words of the full edition's file, each found exactly once), drops the lines that only map the 37 old skills to the new ones, and writes its tool tables in the short form. No line gains a word. Its non-image files stay at maxBytes or under: 512,000 bytes is the 500 KiB that Anthropic's plugin directory allows an organization it has not verified (scripts/directory-pack/requirements.json AP-UNVERIFIED-TOTAL in cabinet-designer).",
+  "editions": [
+    {
+      "name": "cabdesign-essentials",
+      "displayName": "CabDesign Essentials",
+      "folder": "plugins/cabdesign-essentials",
+      "maxBytes": 512000,
+      "warnHeadroomBytes": 25600,
+      "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
+      "codex": {
+        "shortDescription": "Cabinet design, cut lists and quotes",
+        "longDescription": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets and how the job is built, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Your AI makes each change at once, and any change can be undone.",
+        "defaultPrompt": [
+          "List my CabDesign projects.",
+          "Read my kitchen in CabDesign and tell me the wall lengths.",
+          "Send my kitchen in CabDesign to the cut list and tell me what to buy."
+        ]
+      },
+      "skills": {
+        "design-room": {
+          "leaveOut": ["designer-show.md", "floating-shelf.md", "designer-catalog.md"],
+          "cuts": [
+            { "file": "SKILL.md", "text": " floating shelves, the person's own catalog, named cabinets," },
+            { "file": "SKILL.md", "text": " plan colors, grid and lines," },
+            { "file": "SKILL.md", "text": " what the Designer shows," }
+          ]
+        },
+        "edit-cabinets": {
+          "leaveOut": ["joinery-library.md"],
+          "cuts": [
+            { "file": "SKILL.md", "text": " (their joints, which projects use one)" }
+          ]
+        },
+        "cut-list": {
+          "leaveOut": ["spec-photo.md"],
+          "cuts": [
+            { "file": "SKILL.md", "text": " or add fronts from a photo" }
+          ]
+        },
+        "quote-and-reports": {
+          "leaveOut": [],
+          "cuts": []
+        }
+      }
+    }
+  ]
+}

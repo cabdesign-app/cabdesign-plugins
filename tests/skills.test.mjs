@@ -15,7 +15,8 @@
 //      as the body had it (the house rules, which every SKILL.md carries, aside), so no content is lost; an old claim a served tool has since made wrong
 //      ("No tool reads that list yet") is corrected only through tests/corrections.json, each correction proved real and applied before the count;
 //   5. a skill whose description names a job names the tool that does it (the A/B of 12/01: the cut-list skill promised the buy list and sent it round
-//      outputs_get_buy_list).
+//      outputs_get_buy_list);
+//   6. each smaller edition of scripts/editions.json (card P4530, FD1504 B) is at its size limit or under, and every line it keeps is the full edition's.
 // The CabDesign source is the cabinet-designer checkout beside this repository, read by its absolute path, or CABDESIGN_SOURCE.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -227,6 +228,66 @@ for (const name of skillNames) {
   }
 }
 check(unreached.length === 0, 'every job a description names is reached by the tool that does it (' + pairs + ' skill-and-job pairs)', unreached);
+
+// ---- the smaller editions (card P4530, his FD1504 B of 12/15/2026), proved apart from the build that writes them ----
+// Each edition of scripts/editions.json stays at its size limit or under, keeps only skills and references of the full edition, and every line
+// it keeps is a line of the full edition's same file, with only the edition's own cuts and the old skill's "Formerly ..." sentence taken out;
+// the one exception in a SKILL.md is the edition's note, and the front door rule naming the edition's own tools as Claude Code shows them.
+const EDITIONS = JSON.parse(readFileSync(join(ROOT, 'scripts', 'editions.json'), 'utf8')).editions;
+const FORMERLY = /Formerly the `[a-z0-9-]+` skill; its command \/cabdesign:[a-z0-9-]+ is now \/cabdesign:[a-z0-9-]+\. /g;
+const frontRule = readFileSync(join(ROOT, 'scripts', 'front-door-rule.md'), 'utf8').trim();
+const fullVersion = JSON.parse(readFileSync(join(ROOT, 'plugins', 'cabdesign', '.claude-plugin', 'plugin.json'), 'utf8')).version;
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+for (const ed of EDITIONS) {
+  const EDIR = join(ROOT, ed.folder);
+  const all = existsSync(EDIR) ? walk(EDIR) : [];
+  const bytes = all.filter((p) => !/\.(png|jpe?g|gif|webp|ico|svg)$/i.test(p)).reduce((n, p) => n + readFileSync(p).length, 0);
+  check(all.length > 0 && bytes <= ed.maxBytes, ed.name + ': its non-image files are ' + bytes + ' bytes (' + (bytes / 1024).toFixed(1) + ' KiB), at most ' + ed.maxBytes);
+  const manifest = JSON.parse(readFileSync(join(EDIR, '.claude-plugin', 'plugin.json'), 'utf8'));
+  check(manifest.name === ed.name && manifest.version === fullVersion && readFileSync(join(EDIR, '.mcp.json'), 'utf8') === readFileSync(join(ROOT, 'plugins', 'cabdesign', '.mcp.json'), 'utf8'),
+    ed.name + ': its manifest is named ' + manifest.name + ' at the full edition\'s version ' + manifest.version + ', with the full edition\'s connector');
+  const edSkills = readdirSync(join(EDIR, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  check(JSON.stringify(edSkills) === JSON.stringify(Object.keys(ed.skills).sort()) && edSkills.every((s) => skillNames.includes(s)), ed.name + ': it keeps the skills ' + edSkills.join(', ') + ', each a skill of the full edition');
+  const added = [];
+  const routes = [];
+  let lines = 0;
+  for (const s of edSkills) {
+    const conf = ed.skills[s];
+    const dir = join(EDIR, 'skills', s);
+    const own = ['SKILL.md'].concat(existsSync(join(dir, 'references')) ? readdirSync(join(dir, 'references')).map((f) => 'references/' + f) : []);
+    for (const f of own) {
+      const fullPath = join(SKILLS, s, f);
+      if (!existsSync(fullPath) || (conf.leaveOut || []).includes(f.replace('references/', ''))) { added.push(s + '/' + f + ': not a kept file of the full edition'); continue; }
+      let full = readFileSync(fullPath, 'utf8');
+      (conf.cuts || []).filter((c) => c.file === f).forEach((c) => { full = full.replace(c.text, () => ''); });
+      const fullLines = new Set(full.replace(FORMERLY, '').split('\n'));
+      const text = readFileSync(join(dir, f), 'utf8');
+      const t = TABLE.exec(text);
+      const rest = t ? text.replace(t[0], '') : text;
+      let notes = 0;
+      for (const line of rest.split('\n')) {
+        lines++;
+        if (fullLines.has(line)) continue;
+        if (f === 'SKILL.md' && line === frontRule.split('mcp__plugin_cabdesign_').join('mcp__plugin_' + ed.name + '_')) continue;
+        if (f === 'SKILL.md' && line.startsWith('This is ' + ed.displayName + ', the smaller edition of the CabDesign plugin') && ++notes === 1) continue;
+        added.push(s + '/' + f + ': ' + line.slice(0, 100));
+      }
+      if (/\/cabdesign:/.test(text)) added.push(s + '/' + f + ': names a command of the full edition (/cabdesign:...)');
+      // the short tool table: every tool the file names, directly when listed by default, else find_tools and the run tool of its tier
+      const want = [];
+      for (const m of rest.matchAll(/`([a-z]+_[a-z0-9_]+)`/g)) if (CATALOG.has(m[1]) && !FRONT.has(m[1]) && !want.includes(m[1])) want.push(m[1]);
+      const rows = t ? t[1].trim().split('\n').filter(Boolean) : [];
+      const got = new Map(rows.map((r) => { const x = /^\| `([a-z0-9_]+)` \| (.*) \|$/.exec(r); return x ? [x[1], x[2]] : [r, null]; }));
+      for (const n of want) {
+        const right = CORE.has(n) ? 'directly (on your list)' : '`find_tools`, then `' + RUN[CATALOG.get(n).tier] + '`';
+        if (got.get(n) !== right) routes.push(s + '/' + f + ': `' + n + '` has the route ' + JSON.stringify(got.get(n)) + ', not ' + right);
+      }
+      for (const k of got.keys()) if (!want.includes(k)) routes.push(s + '/' + f + ': the table has a row for ' + k + ', which the file does not name');
+    }
+  }
+  check(added.length === 0, ed.name + ': every one of its ' + lines + ' lines outside the tool tables is the full edition\'s own (its cuts and the old skills\' "Formerly" sentences aside), but its note and the front door rule\'s tool name', added);
+  check(routes.length === 0, ed.name + ': every short tool table names each tool its file names, with the run tool of the tool\'s tier', routes);
+}
 
 console.log('# descriptions: ' + lengths.join(', '));
 console.log('# ' + passed + ' passed, ' + failed + ' failed');
