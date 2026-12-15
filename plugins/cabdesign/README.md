@@ -21,6 +21,15 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.40
+
+Words only: no tool is added or renamed.
+
+- **Every audit finding names its source** (design-room): a maker's page, your own setting, the geometry, your words, or CabDesign's own default said aloud; a drilling note's source can be CabDesign's own 8 mm rule. (P4793)
+- **Oven tower fronts in Changed since you saved** (design-room, cut-list, quote-and-reports): a tower saved before 12/10/2026 shows a row naming the fronts under and over a GE or KitchenAid oven, each now and as saved, shorter by the maker's clearance (GE-I p.3, KA-I p.5); nothing is re-picked, and a tower made after the rule shows none. (P4964, P5317)
+- **The Buy List's hardware notes over the connection** (cut-list): `outputs_get_buy_list` now answers with the notes the Buy List page shows beside its Hardware group. (P5382)
+- **A refused Domino joint says why on the Buy List and the price popover** (edit-cabinets): the Domino Wall sentence the Problems list gives, also when the project's Domino joinery type is what the wall rules out. (P5383)
+
 ## What is new in 0.4.39
 
 Words only: no tool is added or renamed (the saved tool list still holds 334 tools, 13 everyday; the served words of `hardware_hinge_calculator` and `quotes_change_quote` changed).
