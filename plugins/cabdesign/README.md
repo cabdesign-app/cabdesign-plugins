@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.41
+
+Words only: no tool is added or renamed.
+
+- **Confirmat and dowel settings in StackDesign's Build Parameters** (stackdesign): beside How the box joins, a new project has Least Panel For Confirmat Screws and Dowel Depth Into The Side, both blank at the start (a blank Least Panel means no thickness check, a blank Dowel Depth means dowel holes placed with no depth until set); an older project keeps the Confirmat and dowel rules it was marked with. (P4775)
+- **An oven tower made after the rule shows no row** (cut-list, quote-and-reports): the Changed since you saved row for the fronts under and over a GE or KitchenAid oven is for a tower saved before 12/10/2026; a tower made after shows none. (P4775)
+
 ## What is new in 0.4.40
 
 Words only: no tool is added or renamed.

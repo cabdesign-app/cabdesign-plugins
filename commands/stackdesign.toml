@@ -131,6 +131,7 @@ The house rules in SKILL.md apply.
 - Taking a box out is refused when it would change the cabinet's built height or width. Pass the words on: the person takes it out on the StackDesign planner with the x on that Systainer.
 - Counts read from a photograph are shown to the person and asked about once before they are set, with only the boxes whose label you actually read; anything you could not read is a question to the person. Counts, from a photograph or from the person, are set with `stack_set_inventory_qty`, or one `stack_set_inventory_quantities` for several.
 - `stack_send_to_cut_list` sends the job as it is saved to the cut list: read the job back first, and pass any refusal's words on. A send again replaces the parts the job sent before; parts added on the Cut List are kept.
+- **Build Parameters.** In Build Parameters, beside How the box joins, a new project has Least Panel For Confirmat Screws and Dowel Depth Into The Side. Both start blank: a blank Least Panel means no thickness check, and a blank Dowel Depth means the dowel holes are placed with no depth until you set one. They apply only to projects made after this change; an older project keeps the Confirmat and dowel rules it was marked with.
 
 ## Steps
 
