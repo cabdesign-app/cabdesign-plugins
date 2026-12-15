@@ -21,6 +21,14 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.42
+
+Words only: no tool is added or renamed.
+
+- **The button is Change This Project's Prices** (quote-and-reports, shop-standards): Pricing, Current Project has Change This Project's Prices as the button's name; the plugin says the same, and a project's price list is picked there. (P5142)
+- **Price a cabinet as one of the shop's kinds** (shop-standards): `designer_set_cabinet_field` with `pricing_kind` prices one base, wall or tall cabinet as a kind of the shop's own, `""` takes it off, another family's kind or an unknown key is refused naming the shop's kinds, and the quote's Price step names the kind under Priced From; one `cabdesign_undo_change` puts it back. (P5040)
+- **A typed price on the customer's copy** (quote-and-reports): when the shop types a price, the customer's copy prints it as the price; By Cabinet lists each cabinet with All Cabinets at the typed price, with no list amounts and no minus line, and By Room prints as One Total. (P5046)
+
 ## What is new in 0.4.41
 
 Words only: no tool is added or renamed.
@@ -85,7 +93,7 @@ Words only: no tool is added or renamed.
 330 tools, 13 everyday ones (the everyday list is unchanged). Three served tools are taught now (P5120), and two sets of words follow the product.
 
 - **Record a payment, archive a quote** (quote-and-reports): `quotes_record_payment` records a payment taken by hand, only on the version the customer accepted (otherwise "Record a payment once your customer accepts this quote."), with Undo; `quotes_archive_quote` and `quotes_unarchive_quote` move a quote under Archived and back, each with Undo.
-- **Current Project** (quote-and-reports, shop-standards): the Pricing page's name for one job's prices is Current Project, Change For This Project is unchanged. (P5132)
+- **Current Project** (quote-and-reports, shop-standards): the Pricing page's name for one job's prices is Current Project, and its button is now Change This Project's Prices. (P5132)
 - **Title Case control names** (get-started, setup, coverage): Version History is the project menu's row. (P5150)
 
 ## What is new in 0.4.33

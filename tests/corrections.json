@@ -365,7 +365,7 @@
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.",
-      "now": "Which table prices a job is picked in Pricing in CabDesign, Current Project, Change For This Project (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the job's own table off so the job follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the job already follows the shop's way, names what prices the job; say it as given."
+      "now": "Which price list prices a project is picked in CabDesign in Pricing, Current Project, Change This Project's Prices (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the job's own table off so the job follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the job already follows the shop's way, names what prices the job; say it as given."
     },
     {
       "old": "feedback",
