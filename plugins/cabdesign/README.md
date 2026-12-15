@@ -21,6 +21,17 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.39
+
+Words only: no tool is added or renamed (the saved tool list still holds 334 tools, 13 everyday; the served words of `hardware_hinge_calculator` and `quotes_change_quote` changed).
+
+- **A wall part may touch a cabinet** (design-room): it may meet a cabinet end to end; an overlap is refused naming what is in the way, where it stands and the overlap, and on a wall that starts at a corner the run starts past it (`designer_layout_run`'s `run_start`). (P5188)
+- **Assumptions and Change Orders** (quote-and-reports): two blocks of the shop's own words, set in Pricing, The Words On Your Quote, printed each under its own heading only when the shop writes them, with a Print On This Quote switch on each quote (`info.set` blocks `assumptions` and `changeOrderTerms`). (P5168)
+- **Which price each cabinet took** (quote-and-reports): the quote's Price step names it for each cabinet (this project's own price, its catalog cabinet's own price, its kind's price, or the Base, Wall or Tall price); it never prints on the customer's copy. (P5040)
+- **More built-in appliances in a section** (edit-cabinets): a combi over an oven, a speed oven, a microwave or microwave drawer, a coffee machine and a warming drawer, each from its maker's sheet, read back in `appliance_openings`. (P4838)
+- **Sections on a face frame** (edit-cabinets, design-room): stacked sections now build on a face frame cabinet, each divider with a hardwood mid rail; side-by-side bays stay frameless, and a built-in appliance section is refused on a face frame. The old line saying sections are frameless only is gone. (P4814)
+- **Joinery and filler rules from the makers' own pages** (edit-cabinets): the Domino Wall setting and its refusal words in the Problems list and the joints read; the diagonal corner's hinge block plate (marked with a note at 40 mm, refused in words at 38 mm); SERVO-DRIVE beside Tip-On as a note, never a refusal; a filler's mounting panel cut whatever the gap, with the gap said. The old rule that a filler face 60 mm or less from the wall is refused is gone: a typed Depth is kept as typed. (P4775)
+
 ## What is new in 0.4.38
 
 Words only: no tool is added or renamed.

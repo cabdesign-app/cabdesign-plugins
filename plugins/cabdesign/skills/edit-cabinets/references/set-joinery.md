@@ -20,6 +20,9 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `designer_set_project_defaults` | `find_tools` with `designer_set_project_defaults`, then `run_add` |
 | `shop_save_joinery_type` | `find_tools` with `shop_save_joinery_type`, then `run_change` |
+| `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
+| `designer_get_problems` | `find_tools` with `designer_get_problems`, then `run_read` |
+| `designer_check_design` | directly (on your list) |
 | `shop_get_joinery_library` | `find_tools` with `shop_get_joinery_library`, then `run_read` |
 | `designer_use_construction_method` | `find_tools` with `designer_use_construction_method`, then `run_change` |
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
@@ -72,6 +75,10 @@ Side To Fixed Shelf places nothing on a project unless Fixed Shelves Held By The
 - `explain`: one plain sentence per place. Say these as given. Never count or add up connectors yourself.
 
 A cabinet with no drawer box has no drawer box places, and `explain` says so. A filler, an end panel or an appliance has no joints, and the read refuses it. A filler takes no joinery type of its own either: `designer_set_cabinet_joinery_type` on a filler answers that it is one board and that its joint with its mounting panel is the Filler To Mounting Panel place of the project's or the room's type, set there with `designer_set_project_joinery_type` or `designer_set_room_joinery_type` (the type is made with `shop_save_joinery_type`; `joinery-library` has the Lamello rows). On a cabinet with a fixed shelf the read also gives its Side To Fixed Shelf row: the joint, where it was set, `served` (true or false), each shelf's height from the side's bottom end, each connector's centre from the shelf's front edge, the counts and the buy lines; a joint that places nothing says why. The other case joints of one cabinet are not read from here: the type's `joints` in the library say what it puts at the case places.
+
+### The Domino Wall
+
+Project Defaults' Domino Wall (`designer_set_project_defaults` with `dominoWallMm`, millimeters more than 0; 0 takes it off) is the wood kept beside and behind each Domino mortise; the shop's own length starts every new project with it (`shop_set_cabinet_defaults` with `new_projects_domino_wall`, a length or `none`). Not Set, a project started after 12/05/2026 judges each mortise by Festool's depth rule behind it and the board itself beside it. Where the wall rules a Domino size out on a part, no Domino tenons are placed there and the Buy List counts none, and the Problems list (`designer_get_problems`) has a Worth Knowing row for that part, as `designer_get_cabinet_joints` does in `domino_refused`, in one sentence that names the setting, for example, in a project in inches, "No Domino tenons for Base, 3 drawers, Left Side Panel. Your Domino Wall setting keeps 3/16" of wood beside and behind each mortise, so an 8 mm Domino needs at least 11/16" material and this panel is 5/8". Choose a smaller Domino, or change Domino Wall in Project Defaults." Say it as given, and never pick a smaller Domino or a new wall yourself. `designer_check_design` does not repeat these rows.
 
 ## What each change takes
 

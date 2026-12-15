@@ -19,6 +19,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_add_cabinet_group` | `find_tools` with `designer_add_cabinet_group`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
+| `designer_get_parts` | directly (on your list) |
 | `shop_set_cabinet_defaults` | `find_tools` with `shop_set_cabinet_defaults`, then `run_change` |
 | `designer_set_line_boring` | `find_tools` with `designer_set_line_boring`, then `run_add` |
 | `shop_save_construction_method` | `find_tools` with `shop_save_construction_method`, then `run_change` |
@@ -56,6 +57,7 @@ The house rules in SKILL.md apply.
   - `backMethod`: how the back goes on (`dado`, `rabbet` or `applied`).
   - `revealTop`, `revealBottom`, `revealLeft`, `revealRight`, `betweenReveal`: the gaps around the doors and drawer fronts, and between them.
   - `cornerFrontGapMm` (the Corner Front Gap) and `insetClearance`: 0 or more, with no top. Each is rounded to 0.1 mm, because a diagonal corner's two gaps cancel exactly only on a 0.1 mm grid, and the answer says so when it rounds (3.25 is stored as 3.3).
+  - `hingeCleatWidthMm` (Diagonal Corner Hinge-Block Width): the width to the long point of a diagonal corner's hinge block. In a project started after 12/05/2026 a hinge plate on the block is refused only when its screw holes do not land on it: at 40 mm the plate is marked and the Hinge Block row's note (`designer_get_parts`) says "The hinge plate's screw line leaves 3 mm of wood behind it on this part. Check that the plate body seats on it."; at 38 mm no plate is marked, in words that name this setting. Say either as given.
   - The finished end (the applied end panel), seven keys, all also settable on one cabinet:
     - `sidePanelPlinthFront`: `as-set` (the end stays where the settings above put it) or `door-front` (the end comes forward flush with the door front by that cabinet's own door thickness, and the toe kick is cut to fit between the ends). It acts only when the plinth setback is flush with the door front on a toe kick and legs base and the end runs down to the floor.
     - `sidePanelFrontDatum`: where the end stops at the front, `cabinet-front` or `subside` (set back to the box side behind it).
