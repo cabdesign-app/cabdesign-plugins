@@ -1,6 +1,6 @@
 {
   "name": "cabdesign-essentials",
-  "version": "0.4.42",
+  "version": "0.4.43",
   "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
   "author": {
     "name": "CabDesign",
