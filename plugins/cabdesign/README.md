@@ -21,6 +21,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.43
+
+Words only: no tool is added or renamed.
+
+- **Direct Cost and Break-Even read At Least** (quote-and-reports): while part of the cost is known, Direct Cost and Break-Even are what is known so far and the quote reads them At Least; the plugin says "at least". (P5395)
+
 ## What is new in 0.4.42
 
 Words only: no tool is added or renamed.
