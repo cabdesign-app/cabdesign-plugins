@@ -21,6 +21,12 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.45
+
+Words only: no tool is added or renamed.
+
+- **One call, and the kinds named** (design-room): the older "add it, then change it with `x0_mm`" sentence is gone, since `designer_add_room_object` places a measured spot in one call; its kinds are named: column, post, outlet, switch, vent, pipe, gas line and light, with the decorative kinds. (P5397)
+
 ## What is new in 0.4.44
 
 Words only: no tool is added or renamed.
