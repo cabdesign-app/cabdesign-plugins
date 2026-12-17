@@ -21,6 +21,13 @@ Ten skills, one per job a shop does. A skill's description is all an app loads a
 | `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.46
+
+Words only, and two tools taught: the saved tool list now holds 335 tools (`intake_attach_project_file` is new), 13 everyday, none renamed; the served words and fields of 14 others changed with the refresh.
+
+- **Attach a photo, drawing or PDF to a shop visit** (get-started): `intake_attach_project_file` takes the project's id, a name and an `image_url` (https) or an `image_base64` with its `media_type` (JPEG, PNG, WebP, GIF, HEIC, HEIF or PDF), a `note`, a `sitting_id` when a sitting is open and `from_client: true` for a file the client sent, which shows From The Client; it answers the file's id and Sent, a repeat with the same `idempotency_key` lands on the same file, a kind it will not keep writes nothing, and there is no Undo yet. `intake_list_project_files` lists a project's photos and files with their notes. (P5064)
+- **A visit held over several sittings** (get-started): `intake_get_visit` lists the sittings, and `intake_set_visit_measure` takes a `sitting_id`, so a change shows its sitting. (P5064)
+
 ## What is new in 0.4.45
 
 Words only: no tool is added or renamed.
