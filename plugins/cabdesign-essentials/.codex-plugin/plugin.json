@@ -1,7 +1,7 @@
 {
   "name": "cabdesign-essentials",
-  "version": "0.4.46",
-  "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
+  "version": "0.4.47",
+  "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and almost every one can be undone.",
   "author": {
     "name": "CabDesign",
     "email": "support@cabdesign.app",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "CabDesign Essentials",
     "shortDescription": "Cabinet design, cut lists and quotes",
-    "longDescription": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets and how the project is built, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Your AI makes each change at once, and any change can be undone.",
+    "longDescription": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets and how the project is built, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Your AI makes each change at once, and almost every one can be undone.",
     "developerName": "CabDesign",
     "category": "Productivity",
     "capabilities": [

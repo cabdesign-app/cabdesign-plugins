@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "cabdesign-essentials",
   "displayName": "CabDesign Essentials",
-  "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
-  "version": "0.4.46",
+  "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and almost every one can be undone.",
+  "version": "0.4.47",
   "author": {
     "name": "CabDesign",
     "email": "support@cabdesign.app",
