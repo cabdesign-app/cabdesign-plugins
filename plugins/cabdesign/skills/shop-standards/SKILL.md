@@ -5,7 +5,7 @@ description: "The shop's CabDesign standards on Shop Details and its price lists
 
 # Shop standards and price lists
 
-The shop's own settings: the Company Standards on Shop Details, and the price lists in Pricing, Your Pricing. Prices, labor hours and the words on quotes are in Pricing, never on Shop Details. Read the reference or the section the request needs before the first call, and only that one.
+The shop's own settings: the standards on Shop Details, and the price lists in Pricing, Your Pricing. Prices, labor hours and the words on quotes are in Pricing, never on Shop Details. Read the reference or the section the request needs before the first call, and only that one.
 
 ## Tools
 
@@ -56,7 +56,7 @@ Your CabDesign tool list holds the everyday tools, and every other CabDesign too
 
 | The person wants | Read | The main tools |
 | --- | --- | --- |
-| The Company Standards: Cabinet Defaults, StackDesign Defaults, the unit sizes show in, Rounding, Countertops, Glue-Ups, Label Templates, how the shop drills (screws, measuring edges, jigs) | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
+| The standards on Shop Details: Cabinet Defaults, StackDesign Defaults, the unit sizes show in, Rounding, Countertops, Glue-Ups, Label Templates, how the shop drills (screws, measuring edges, jigs) | [references/company-standards.md](references/company-standards.md) | `shop_get_shop_state`, `shop_set_cabinet_defaults`, `shop_set_stackdesign_defaults`, `shop_set_units`, `shop_set_rounding`, `shop_set_countertop_standards`, `shop_set_glue_ups`, `shop_set_label_template`, `cabdesign_run_steps` |
 | The shop's price lists: read them, add, change or remove one; price a project by one | Price lists, below | `shop_get_pricing_tables`, `shop_add_pricing_table`, `shop_change_pricing_table`, `shop_remove_pricing_table`, `designer_set_project_pricing_method`, `cabdesign_undo_change` |
 
 ## Price lists

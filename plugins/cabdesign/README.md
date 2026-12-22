@@ -18,7 +18,7 @@ Ten skills, one per task a shop does. A skill's description is all an app loads 
 | `cut-list` | Send the design to the cut list, lay out the sheets, the parts, totals, yield, cost and buy list; cut list parts by hand or from a photo of fronts; the CNC shop pack, prints and exports | cut-list, cut-list-parts, cnc-pack, spec-photo |
 | `quote-and-reports` | The Designer's estimate, a project's own rates and charges, extra items and spare parts, the shop rates and company details; saved quotes and new versions; every report on the Reports page, read or printed; the plan and elevation drawing sheets | quote, extra-items, print-drawings, reports |
 | `stackdesign` | A StackDesign project's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
-| `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's price lists | company-standards |
+| `shop-standards` | The shop's standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's price lists | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
 ## What is new in 0.4.47
