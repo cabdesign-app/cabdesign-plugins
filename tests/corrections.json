@@ -3936,6 +3936,12 @@
       "why": "CabDesign card P4530: shop_get_shop_state answers the four pricing defaults",
       "was": "From here `pricing` comes back empty, and the answer's `not_read` says why: empty does not mean not set.",
       "now": "`pricing` gives the four pricing defaults as Pricing shows them, and one the shop never set reads as not set: CabDesign never fills one in."
+    },
+    {
+      "old": "cut-list",
+      "why": "CabDesign card P4530: the screen is named Shop Details since P5517's words check (12/22/2026)",
+      "was": "Company Standards and unit",
+      "now": "Shop Details and unit"
     }
   ]
 }
