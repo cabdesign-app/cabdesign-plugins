@@ -1,8 +1,8 @@
 # Manage the library (reference of the `materials` skill)
 
-Formerly the `manage-library` skill; its command /cabdesign:manage-library is now /cabdesign:materials. When to read this file: Tidy the shop's material library in CabDesign, each change made at once: delete a material, copy one as the start of a new one like it, delete a maker's swatch picture (a 3D look), save the whole library as a CSV or as a JSON backup file, and add the materials of a JSON backup file back in. For what has no tool yet (Replace everything from a backup, Export XLSX or PDF, a picture uploaded from a file, going back to an earlier version of the library) it says where on the Materials Library page to do it. Use when the person invokes /manage-library, asks to delete, remove, copy or duplicate a material in their library, asks to delete or remove a swatch, picture or look, asks to export, download or back up their materials, or hands over a materials backup file to bring back in. To add a new board, change one or put a board on a job, use set-materials; for a supplier's price list, a spreadsheet or a CSV of new materials, use import-supplier-pricing.
+Formerly the `manage-library` skill; its command /cabdesign:manage-library is now /cabdesign:materials. When to read this file: Tidy the shop's material library in CabDesign, each change made at once: delete a material, copy one as the start of a new one like it, delete a manufacturer's swatch picture (a 3D look), save the whole library as a CSV or as a JSON backup file, and add the materials of a JSON backup file back in. For what has no tool yet (Replace everything from a backup, Export XLSX or PDF, a picture uploaded from a file, going back to an earlier version of the library) it says where on the Materials Library page to do it. Use when the person invokes /manage-library, asks to delete, remove, copy or duplicate a material in their library, asks to delete or remove a swatch, picture or look, asks to export, download or back up their materials, or hands over a materials backup file to bring back in. To add a new board, change one or put a board on a project, use set-materials; for a supplier's price list, a spreadsheet or a CSV of new materials, use import-supplier-pricing.
 
-Other jobs this file names, and where each one is now: `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md; `set-materials` is `materials`, references/set-materials.md.
+Other tasks this file names, and where each one is now: `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md; `set-materials` is `materials`, references/set-materials.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -22,7 +22,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_room_look` | `find_tools` with `designer_set_room_look`, then `run_add` |
 | `cabdesign_run_steps` | directly (on your list) |
 
-The shop's material library is one list that every project in the account picks from. From here you can delete a material, copy one, delete a maker's swatch picture, save the library as a file, and add the materials of a backup file. Each one is made at once. The rest is done on the Materials Library page for now, and this skill says exactly where.
+The shop's material library is one list that every project in the account picks from. From here you can delete a material, copy one, delete a manufacturer's swatch picture, save the library as a file, and add the materials of a backup file. Each one is made at once. The rest is done on the Materials Library page for now, and this skill says exactly where.
 
 ## Tools
 
@@ -44,7 +44,7 @@ The house rules in SKILL.md apply.
 
 - **The library is shared.** A deleted material leaves the library for every project in the account. A project that used it moves to the next material it has, so that project's cut list and price can change.
 - **A copy** keeps every size, price and setting of the original and is named after it with " (copy)" on the end. The original is not touched.
-- **A swatch picture** is deleted only when it is one of the shop's own looks (a picture saved for the shop's library, such as a maker's swatch attached from here or on the page). A look from the shared catalog (the page's Browse Maker Looks) is kept for everybody and is never deleted. A deleted look cannot be brought back. The call clears it from every material that uses it, so they draw in their own color.
+- **A swatch picture** is deleted only when it is one of the shop's own looks (a picture saved for the shop's library, such as a manufacturer's swatch attached from here or on the page). A look from the shared catalog (the page's Browse Manufacturer Looks) is kept for everybody and is never deleted. A deleted look cannot be brought back. The call clears it from every material that uses it, so they draw in their own color.
 - **A saved file changes nothing in the library.** The answer gives the file itself: its text when it is short enough (up to 40 KB), or a link to download it, a `url` that works for one hour. Give the person the link; nothing opens on their page. The JSON file is the backup that keeps every field; the CSV opens in a spreadsheet.
 - **Adding from a backup** adds only the materials whose name and id are not in the library yet. The rest are skipped, and nothing already in the library changes or goes. Every price in the file goes in exactly as written.
 - **A call CabDesign cannot carry out** (an id that is no longer in the library, a board with no swatch of its own to delete, a file that is not a library backup) answers `failed`, with the reason in `error.message`, and nothing is written. Pass the reason on in plain words.
@@ -87,7 +87,7 @@ Flooring is its own kind of material (`type` `flooring`). It dresses a room's fl
 
 For a delete, a copy or a swatch picture, call `materials_get_materials_state` and find the row the person named by its `name`, its `type` and its `thickness_display`. When the answer says more rows are left than it lists, call it again with `search` set to the words the person used. Two rows that could fit, or none: ask which, naming the real rows with their thickness. Never guess an id.
 
-When the person names a group ("all the old melamine"), list the rows that match by name and thickness and ask them to confirm that list before you send anything. Each material is then its own step of one `cabdesign_run_steps` job, with a new `idempotency_key`.
+When the person names a group ("all the old melamine"), list the rows that match by name and thickness and ask them to confirm that list before you send anything. Each material is then its own step of one `cabdesign_run_steps` call, with a new `idempotency_key`.
 
 ### 3. Make the change
 
@@ -111,4 +111,4 @@ Read each answer's `status`.
 
 ## Done
 
-One sentence: what happened to the material, the picture or the file, by its name as CabDesign reads it. Offer one next job: after a copy, change what differs (`set-materials`); after a delete, put another board on a job that used it (`set-materials`).
+One sentence: what happened to the material, the picture or the file, by its name as CabDesign reads it. Offer one next task: after a copy, change what differs (`set-materials`); after a delete, put another board on a project that used it (`set-materials`).

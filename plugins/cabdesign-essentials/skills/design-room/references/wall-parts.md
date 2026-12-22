@@ -1,6 +1,6 @@
 # Wall parts: a Top Filler along a run, a Wall Panel (reference of the `design-room` skill)
 
-When to read this file: Place a part that belongs to a wall and to no cabinet in a CabDesign project: a Top Filler, one top filler along the top of a run across cabinets and side fillers (to the ceiling, flush with the fronts, cut in pieces where the shop chooses), or a Wall Panel, a panel on the wall (for example in the open space between two talls); change one, or take one off. One cabinet's own strip on its top is `edit-cabinet`'s job (`designer_set_cabinet_field` `top_filler`).
+When to read this file: Place a part that belongs to a wall and to no cabinet in a CabDesign project: a Top Filler, one top filler along the top of a run across cabinets and side fillers (to the ceiling, flush with the fronts, cut in pieces where the shop chooses), or a Wall Panel, a panel on the wall (for example in the open space between two talls); change one, or take one off. One cabinet's own strip on its top is `edit-cabinet`'s task (`designer_set_cabinet_field` `top_filler`).
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -26,7 +26,7 @@ Call only these CabDesign tools:
 
 - Reading: `list_projects`, `designer_get_design_state`
 - Placing, changing and removing a wall part: `designer_add_wall_part`, `designer_update_wall_part`, `designer_delete_wall_part`
-- Two or more changes as one job: `cabdesign_run_steps`; putting one back: `cabdesign_undo_change`
+- Two or more changes as one call: `cabdesign_run_steps`; putting one back: `cabdesign_undo_change`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. On a project of more than one room, every change takes `room_id`, as the read does (references/job-rooms.md).
 
@@ -88,7 +88,7 @@ A size seen only in a picture is asked for, once, in one short numbered list wit
 - **Change:** `designer_update_wall_part` with `target_id`, the part's id from `roomObjects`, and only the fields that change. `fit_to_ceiling` true sets its height from its bottom to the ceiling, with the scribe allowance on the top edge.
 - **Remove:** `designer_delete_wall_part` with `target_id`. Its pieces leave the cut list and the price. Send it, and name the part (its kind, wall and place) in the same reply, and say Undo puts it back.
 
-Every field is judged before anything is written: a refusal says why in CabDesign's own words and changes nothing. Pass the reason on and offer one change that fits. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
+Every field is judged before anything is written: a refusal says why in CabDesign's own words and changes nothing. Pass the reason on and offer one change that fits. Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`.
 
 ### 4. Read it back
 
@@ -98,4 +98,4 @@ An example to check against: a top filler 2304 to 2429 mm high on a 3573 mm wall
 
 ## Done
 
-One sentence: what was placed or changed, on which wall, its pieces and its height, in the project's unit. Offer one next job, usually the cut list (`cut-list`).
+One sentence: what was placed or changed, on which wall, its pieces and its height, in the project's unit. Offer one next task, usually the cut list (`cut-list`).

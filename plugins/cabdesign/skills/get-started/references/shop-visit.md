@@ -48,4 +48,4 @@ Go To Design (`intake_go_to_design`) moves the lead to the Designer's list and b
 
 ## Done
 
-One sentence: the wall as the answer saved it, in the visit's unit, with any warning the answer gave. Offer one next job, usually the next wall.
+One sentence: the wall as the answer saved it, in the visit's unit, with any warning the answer gave. Offer one next task, usually the next wall.

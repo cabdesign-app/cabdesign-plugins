@@ -5,7 +5,7 @@
       "old": "cut-list-parts",
       "why": "cutlist_add_stock and cutlist_add_banding are served",
       "was": "- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`), `cabdesign_proposal_status`\n- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`",
-      "now": "- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`, or the `library_material_id` of a board or edgebanding to stock)\n- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`; several at once as one `cabdesign_run_steps` job; `cabdesign_undo_change` puts one back\n- Stocking a board or an edgebanding first, when the person's is not in the project's stock: `cutlist_add_stock`, `cutlist_add_banding` (both take the same `id`; the steps are in `sheet-stock`)"
+      "now": "- Reading: `list_projects`, `cutlist_get_parts`, `cutlist_get_cutlist_state`, `cutlist_get_stock` (only for an edgebanding's `banding_id`, or the `library_material_id` of a board or edgebanding to stock)\n- Changing parts: `cutlist_add_part`, `cutlist_add_parts`, `cutlist_edit_part`, `cutlist_delete_part`, `cutlist_duplicate_part`, `cutlist_bulk_edit_parts`, `cutlist_assign_material`; several at once as one `cabdesign_run_steps` call; `cabdesign_undo_change` puts one back\n- Stocking a board or an edgebanding first, when the person's is not in the project's stock: `cutlist_add_stock`, `cutlist_add_banding` (both take the same `id`; the steps are in `sheet-stock`)"
     },
     {
       "old": "cut-list-parts",
@@ -29,13 +29,13 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.",
-      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line is priced from the Hardware Library part as it is now (a price changed after the pick counts, with no re-pick); a line priced at a quantity break carries `price_break` (the break it used, in words), and a part with a stock note carries `stock_note`. Repeat both as given. A line with no price says Cost Not Known: the part has no price in the library yet (`hardware` skill). `outputs_get_buy_list` reads the same live prices as the page. A line priced from the price the cabinet stored when the part was picked (the part was removed or archived from the library) carries `price_from` saying so; repeat it to the person. Each priced hardware line also carries `each_price`, the price of one in the line's own unit as the page's Each column shows it (`$4.82`, or `$18.00 / Pair` for a slide); a line priced at a quantity break shows the break's price there. Use it when the person asks what one part costs; a line with no price has no `each_price`. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the maker's table gives, by its real US part number. A hinge plate row's setback is where its side is drilled: the plate row and the side's marks name one plate and one number. A side whose plate row gives no hole layout says so on its label and asks for the maker's figure. Repeat each figure as given and never add up. the answer's hardware notes are the notes the Buy List page shows beside its Hardware group (a part out of spec, a short slide, the tools a hand build needs, the words of a refused Domino joint); say them as given, as the page does. (P5382, P5383) For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.\n\n**Lamello connectors on the Buy List.** A Lamello connector line (for example \"Lamello Clamex P-14\", 6) is followed by one line per half, kind `connectorHalf`: the half's words, its count (one per connector), its own Lamello article and the packs in one sentence, for example \"Clamex P-14 Half With The Lever\", 6, 145338, \"Sold as 145338 in boxes of 2,000; or as pairs: 145334 (80), 145346 (300), 145356 (1,000).\" (Lamello catalogue PDF 18, printed page 34). Tenso P-14 With Preload Clip has three half lines: the half with spring (145440), the half without spring (145441) and the preload clip (145426 in boxes of 300 or 145436 in boxes of 1,000; pairs with clip 145415S (80) and 145425S (300); catalogue PDF 25, printed page 48). Bisco has one half line, Divario two (145520 for the P-System groove, 145540 for the drill holes, one each a connector). A half line carries no money: it reads In The Connector Price, the money is on the connector line, and a half line is never a Cost Not Known line and never counted twice (the totals, the priced and unpriced line counts and the Hardware To Buy count are the connector line's). The Buy List page, the vendor order and the Shopping List show the half lines right under their connector line, under maker Lamello, and the Buy List's Lamello band counts a half line as a line: one priced Clamex P-14 line and its two halves read 3 Lines; with the connector line unpriced, 3 Lines · 1 Cost Not Known. `designer_get_hardware_options`'s `buy_list` carries each half line right after its connector line (kind `connectorHalf`, with `part`, `qty`, a note and its price as \"in the connector line above\"), and the connector line's `price_source` says where its price comes from: \"the shop's own connector row 145346 in the Hardware Library, the price of one connector\", or with no row that no price is set yet and which row would price it. Repeat these as given."
+      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line is priced from the Hardware Library part as it is now (a price changed after the pick counts, with no re-pick); a line priced at a quantity break carries `price_break` (the break it used, in words), and a part with a stock note carries `stock_note`. Repeat both as given. A line with no price says Cost Not Known: the part has no price in the library yet (`hardware` skill). `outputs_get_buy_list` reads the same live prices as the page. A line priced from the price the cabinet stored when the part was picked (the part was removed or archived from the library) carries `price_from` saying so; repeat it to the person. Each priced hardware line also carries `each_price`, the price of one in the line's own unit as the page's Each column shows it (`$4.82`, or `$18.00 / Pair` for a slide); a line priced at a quantity break shows the break's price there. Use it when the person asks what one part costs; a line with no price has no `each_price`. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the manufacturer's table gives, by its real US part number. A hinge plate row's setback is where its side is drilled: the plate row and the side's marks name one plate and one number. A side whose plate row gives no hole layout says so on its label and asks for the manufacturer's figure. Repeat each figure as given and never add up. the answer's hardware notes are the notes the Buy List page shows beside its Hardware group (a part out of spec, a short slide, the tools a hand build needs, the words of a refused Domino joint); say them as given, as the page does. (P5382, P5383) For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.\n\n**Lamello connectors on the Buy List.** A Lamello connector line (for example \"Lamello Clamex P-14\", 6) is followed by one line per half, kind `connectorHalf`: the half's words, its count (one per connector), its own Lamello article and the packs in one sentence, for example \"Clamex P-14 Half With The Lever\", 6, 145338, \"Sold as 145338 in boxes of 2,000; or as pairs: 145334 (80), 145346 (300), 145356 (1,000).\" (Lamello catalogue PDF 18, printed page 34). Tenso P-14 With Preload Clip has three half lines: the half with spring (145440), the half without spring (145441) and the preload clip (145426 in boxes of 300 or 145436 in boxes of 1,000; pairs with clip 145415S (80) and 145425S (300); catalogue PDF 25, printed page 48). Bisco has one half line, Divario two (145520 for the P-System groove, 145540 for the drill holes, one each a connector). A half line carries no money: it reads In The Connector Price, the money is on the connector line, and a half line is never a Cost Not Known line and never counted twice (the totals, the priced and unpriced line counts and the Hardware To Buy count are the connector line's). The Buy List page, the vendor order and the Shopping List show the half lines right under their connector line, under manufacturer Lamello, and the Buy List's Lamello band counts a half line as a line: one priced Clamex P-14 line and its two halves read 3 Lines; with the connector line unpriced, 3 Lines · 1 Cost Not Known. `designer_get_hardware_options`'s `buy_list` carries each half line right after its connector line (kind `connectorHalf`, with `part`, `qty`, a note and its price as \"in the connector line above\"), and the connector line's `price_source` says where its price comes from: \"the shop's own connector row 145346 in the Hardware Library, the price of one connector\", or with no row that no price is set yet and which row would price it. Repeat these as given."
     },
     {
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List; plugin 0.4.32 (CabDesign cards P4836 P4839): the Buy List now ends with the appliances, supplied by others",
       "was": "No read names the hinges, slides and pulls to buy.\n- **Edgebanding:** no read gives it.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen say the sheets to buy, the edgebanding rolls, the hardware lines and the costs are on the Buy List page.",
-      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its maker as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Appliances:** the Buy List's last group, supplied by others: say them as not bought, never as a cost.\n- **Money:** `estimate_total` is the job's estimated price, not what the materials cost. Never give it as the cost of the buy. For the job's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
+      "now": "`outputs_get_buy_list` names the hinges, slides and pulls to buy, with their counts; it names a shop's own hinge by its own row (its manufacturer as the row states it, and its name), the same label `designer_get_hardware_options` gives, and a built-in Blum or Salice hinge keeps its family's name.\n- **Edgebanding:** `outputs_get_buy_list` gives the rolls.\n- **Appliances:** the Buy List's last group, supplied by others: say them as not bought, never as a cost.\n- **Money:** `estimate_total` is the project's estimated price, not what the materials cost. Never give it as the cost of the buy. For the project's price offer `quote`.\n\nThen give the sheets to buy, the edgebanding rolls, the hardware lines and the costs as `outputs_get_buy_list` gave them."
     },
     {
       "old": "cut-list",
@@ -47,7 +47,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "No tool reads the report as the Reports page lays it out, or prints it, yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). No read gives edgebanding lengths.",
-      "now": "No tool prints the report or changes how it is laid out yet. Say so in one sentence, never say it printed or that a print was sent, make no other change in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use."
+      "now": "No tool prints the report or changes how it is laid out yet. Say so in one sentence, never say it printed or that a print was sent, make no other change in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` task. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The project's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use."
     },
     {
       "old": "spec-photo",
@@ -83,7 +83,7 @@
       "old": "job-rooms",
       "why": "designer_rename_project is served, and design-room builds in a job of several rooms",
       "was": "- **Rename the room of a job of one room**: it is named by the project, and no tool renames a project yet. In the Designer, click the project's name at the top to open the project menu, then **Rename this project**.\n- **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.\n- **The walls and cabinets inside a room of a job of several rooms**: `design-room` does not build in a job of several rooms from here yet, so the person draws them on the Designer in CabDesign, with that room open.\n\n## Done\n\nOne sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the person draws the new room's walls and cabinets on the Designer with that room open (above).",
-      "now": "- **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.\n\n## Done\n\nOne sentence: the job's rooms by name. Offer one next job: in a job of one room, its walls and cabinets (`design-room`); in a job of several rooms, the new room's walls and cabinets too (`design-room`, with the new room's `room_id`)."
+      "now": "- **A room's own ceiling or upper height**: in CabDesign, Project Setup, Rooms And Heights.\n\n## Done\n\nOne sentence: the project's rooms by name. Offer one next task: in a project of one room, its walls and cabinets (`design-room`); in a project of several rooms, the new room's walls and cabinets too (`design-room`, with the new room's `room_id`)."
     },
     {
       "old": "room-items",
@@ -95,7 +95,7 @@
       "old": "edit-cabinet",
       "why": "designer_apply_hardware (a maker's part, hinge plate, leg, markup), designer_set_sink_base (their own sink or faucet), designer_set_cabinet_joint and designer_set_project_defaults are served",
       "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Every one but `designer_set_all_handle_type` also takes `cabinet_id`, the cabinet's `id` from the read.",
-      "now": "- A maker's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part\n- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`\n- What every new cabinet of the job starts from: `designer_set_project_defaults`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`."
+      "now": "- A manufacturer's part on cabinets, and a cabinet's hardware markup: `designer_apply_hardware`, with `hardware_search_hardware` to find the part\n- A drawer box joint and where its connectors go: `designer_set_cabinet_joint`\n- What every new cabinet of the project starts from: `designer_set_project_defaults`\n- Several changes as one call, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. Every one but `designer_set_all_handle_type`, `designer_apply_hardware` and `designer_set_project_defaults` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_apply_hardware` takes `cabinet_ids`, a list, or `every_cabinet` true. `designer_set_project_defaults` takes `defaults`. `hardware_search_hardware` takes `query`."
     },
     {
       "old": "edit-cabinet",
@@ -113,7 +113,7 @@
       "old": "joinery-library",
       "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
       "was": "files a request. No tool makes, changes, renames, hides, shows or deletes a joinery type or a joint from outside CabDesign yet. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was sent or is waiting for a Yes.",
-      "now": "changes the library except `shop_save_joinery_type`, which makes or changes a joinery type of the shop's own, at once: give `joinery_type_id` to change one, or a `name` to make one (a new type starts as a copy of `based_on`, a type id from `shop_get_joinery_library`, Butt Joint when left out), and `joints` naming only the places that change, each { joint, connectors }: the joint id (such as starter_domino), and where and how many in millimeters. A place left out keeps its joint, and the five starters are locked. Say the type and the joints as the answer gives them, and never invent a joint id or a size. `cabdesign_undo_change` takes a save back. No tool renames, hides, shows or deletes a type, or makes or changes a joint (the Joints tab): say it plainly and name the place. The one exception is a copy of a Lamello row, which `shop_save_connection` makes (the Lamello P-System rows, above). Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a job, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once."
+      "now": "changes the library except `shop_save_joinery_type`, which makes or changes a joinery type of the shop's own, at once: give `joinery_type_id` to change one, or a `name` to make one (a new type starts as a copy of `based_on`, a type id from `shop_get_joinery_library`, Butt Joint when left out), and `joints` naming only the places that change, each { joint, connectors }: the joint id (such as starter_domino), and where and how many in millimeters. A place left out keeps its joint, and the five starters are locked. Say the type and the joints as the answer gives them, and never invent a joint id or a size. `cabdesign_undo_change` takes a save back. No tool renames, hides, shows or deletes a type, or makes or changes a joint (the Joints tab): say it plainly and name the place. The one exception is a copy of a Lamello row, which `shop_save_connection` makes (the Lamello P-System rows, above). Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made. Giving a type to a project, a cabinet group or a cabinet, or setting a drawer box joint on one cabinet, is not a library change: `set-joinery` makes that at once."
     },
     {
       "old": "joinery-library",
@@ -125,19 +125,19 @@
       "old": "joinery-library",
       "why": "the joinery setters are served (a type given to a job, group or cabinet, a drawer box joint); the library itself stays on its page",
       "was": "Say plainly it cannot be done from here yet, and give the exact place from **What has no tool yet**. For a new type, offer the AI Designer chat in CabDesign as the other way.",
-      "now": "Make a new type, or a change to a type's joints, with `shop_save_joinery_type` (read first, step 1). A rename, hide, show or delete of a type, and a joint of the shop's own, cannot be done from here: say so plainly and give the exact place from **What has no tool yet**. When they only want a type given to a job, a group or a cabinet, that is `set-joinery`, which makes it at once."
+      "now": "Make a new type, or a change to a type's joints, with `shop_save_joinery_type` (read first, step 1). A rename, hide, show or delete of a type, and a joint of the shop's own, cannot be done from here: say so plainly and give the exact place from **What has no tool yet**. When they only want a type given to a project, a group or a cabinet, that is `set-joinery`, which makes it at once."
     },
     {
       "old": "set-joinery",
       "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
       "was": "Read the joinery of a CabDesign job and say where to change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. No tool changes a joinery type or a joint from outside CabDesign yet, so this skill reads first and then names the exact page and control in CabDesign.",
-      "now": "Read the joinery of a CabDesign job and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each made at once. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then makes the change or names that page."
+      "now": "Read the joinery of a CabDesign project and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each made at once. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then makes the change or names that page."
     },
     {
       "old": "set-joinery",
       "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served",
       "was": "Every change to a joinery type or a joint is made in CabDesign for now:",
-      "now": "A change to the type a job, a group or a cabinet uses, or to a drawer box joint, is made with a tool below. Making a new joinery type is done in CabDesign:"
+      "now": "A change to the type a project, a group or a cabinet uses, or to a drawer box joint, is made with a tool below. Making a new joinery type is done in CabDesign:"
     },
     {
       "old": "set-joinery",
@@ -149,19 +149,19 @@
       "old": "set-joinery",
       "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served; CabDesign card P4530 lane p4530-shop-sets put shop_get_joinery_library and shop_save_joinery_type on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "## What has no tool yet\n\nNo tool changes joinery from outside CabDesign yet: not the project's type, a group's, a cabinet's, a drawer box joint, or a new type. Say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a joinery change was sent or is waiting for a Yes.\n\n- **The whole project's type.** \"I can't change the joinery type from here yet. In CabDesign, open Project Setup in the left menu, then Joinery Type (under How It Is Built), and choose it in Pick A Joinery Type.\" Name the type exactly as the library gives it. Follow The Method, in the same pick, hands the project back to its construction method's joints.\n- **One cabinet group's type.** Project Setup, then Cabinet Groups: that group's Change Joinery Type pick. Back To Project hands it back. Manage Groups, in the same section, puts cabinets in a group.\n- **One cabinet's type.** On the Designer, open the cabinet in the Cabinet Editor: its Joinery Type section, Change. Back To Project (or Back To Group) hands it back. A joint already set at one place of that cabinet stays as it is.\n- **A joint at one drawer box place, or where its connectors go and how many.** On the Designer, select the cabinet, then Project Setup, Saved Connections, Joints By Place: click that place's cell in the Cabinet column, pick the joint, and set the front, rear and middle connectors. In the Cabinet Editor, with Show Connectors on, a drawer box's Connector Hardware (or one connector's own card) has the same way in: Change In Joints By Place.\n- **A new joinery type of the shop's own.** The Joinery Library page (Joinery Library in the left menu). Then give it to the project, a group or a cabinet as above.\n\nCabDesign's own AI Designer chat, on the Designer, can make each of these changes too, after the person's Yes on its card. Offer it as the other way.",
-      "now": "## What each change takes\n\nEach of these makes the change at once. Name a type exactly as `joinery.library` gives it (a hidden type is not offered). `joinery_type` `\"\"` hands the level back to the one above it.\n\n- **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `\"\"` hands the project back to Shop Standard, the joints of its construction method.\n- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `\"\"` hands the group back to the project's type.\n- **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `\"\"` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.\n- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read; or `side-fixed-shelf`, Side To Fixed Shelf, on a cabinet with a fixed shelf) and only what they asked for:\n  - `joint_name`: a library joint by name, as `library` in the joints read gives it (at `side-fixed-shelf`, on a cabinet with a fixed shelf only, also a starter joint or a Lamello row, by the name `shop_get_joinery_library` lists; a family other than a Lamello row is kept and places nothing until the project's Fixed Shelves Held By Their Joint reads Served, and the answer says so; the answer's note says where the connectors go and how many, as the Joints dialog does, and a cabinet with no fixed shelf is refused with nothing changed). `\"\"` hands the place back to the level above.\n  - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.\n  - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.\n  - `reset`: takes the fields it names back to the level above, or all of them.\n  - A number is kept as asked, with its Out Of Spec warning. The answer states the counts: pass the warning and the counts on as given.\n\nSay what each one made in one line, from what the answer gives. A change CabDesign refuses comes back at once in its own words and nothing is written: pass the reason on and offer the real names.\n\n## What has no tool yet\n\n`shop_save_joinery_type` makes or changes a joinery type of the shop's own (references/joinery-library.md has its arguments). No tool renames, hides, shows or deletes a type, or makes or changes a joint in the Joinery Library: say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made.\n\n- **A new joinery type of the shop's own.** `shop_save_joinery_type`. Then give it to the project, a group or a cabinet with the tools above."
+      "now": "## What each change takes\n\nEach of these makes the change at once. Name a type exactly as `joinery.library` gives it (a hidden type is not offered). `joinery_type` `\"\"` hands the level back to the one above it.\n\n- **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `\"\"` hands the project back to Shop Standard, the joints of its construction method.\n- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a project of several rooms), and `joinery_type`. `\"\"` hands the group back to the project's type.\n- **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `\"\"` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.\n- **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read; or `side-fixed-shelf`, Side To Fixed Shelf, on a cabinet with a fixed shelf) and only what they asked for:\n  - `joint_name`: a library joint by name, as `library` in the joints read gives it (at `side-fixed-shelf`, on a cabinet with a fixed shelf only, also a starter joint or a Lamello row, by the name `shop_get_joinery_library` lists; a family other than a Lamello row is kept and places nothing until the project's Fixed Shelves Held By Their Joint reads Served, and the answer says so; the answer's note says where the connectors go and how many, as the Joints dialog does, and a cabinet with no fixed shelf is refused with nothing changed). `\"\"` hands the place back to the level above.\n  - `front_setback_mm`, `front_qty`, `front_pitch_mm`, `rear_setback_mm`, `rear_qty`, `rear_pitch_mm`: where the front and rear connectors go and how many. Lengths in millimeters.\n  - `middle_qty` (How Many) or `middle_max_spacing_mm` (No Further Apart Than), never both.\n  - `reset`: takes the fields it names back to the level above, or all of them.\n  - A number is kept as asked, with its Out Of Spec warning. The answer states the counts: pass the warning and the counts on as given.\n\nSay what each one made in one line, from what the answer gives. A change CabDesign refuses comes back at once in its own words and nothing is written: pass the reason on and offer the real names.\n\n## What has no tool yet\n\n`shop_save_joinery_type` makes or changes a joinery type of the shop's own (references/joinery-library.md has its arguments). No tool renames, hides, shows or deletes a type, or makes or changes a joint in the Joinery Library: say it plainly and name the place. Never stand in for it with another change (`designer_use_construction_method`, `designer_set_project_defaults`, `designer_set_cabinet_construction`, `designer_set_cabinet_field` or a material), because each of those changes something else, and never say a library change was made.\n\n- **A new joinery type of the shop's own.** `shop_save_joinery_type`. Then give it to the project, a group or a cabinet with the tools above."
     },
     {
       "old": "set-joinery",
       "why": "designer_set_project_joinery_type, designer_set_room_joinery_type, designer_set_cabinet_joinery_type and designer_set_cabinet_joint are served; CabDesign card P4530 lane p4530-shop-sets put shop_get_joinery_library and shop_save_joinery_type on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "3. Say plainly that it cannot be changed from here yet, and give the exact place from **What has no tool yet**, or the AI Designer chat in CabDesign.\n4. When they say they changed it, call `designer_get_design_state` once and confirm the new type and its level. The read is of the saved design, so a change that is not saved yet does not show.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or where to change it. Offer one next job, usually the cut list (`cut-list`).",
-      "now": "3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level (\"use Dowel in the kitchen\"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`.\n4. The call answers at once with what it made.\n   - `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.\n   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n   - To put a change back, call `cabdesign_undo_change` with its `change_id`.\n5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.\n\n## Done\n\nOne sentence: what the job, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next job, usually the cut list (`cut-list`)."
+      "now": "3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level (\"use Dowel in the kitchen\"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` call, with a new `idempotency_key`.\n4. The call answers at once with what it made.\n   - `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.\n   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key.\n   - To put a change back, call `cabdesign_undo_change` with its `change_id`.\n5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the project with a change.\n\n## Done\n\nOne sentence: what the project, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next task, usually the cut list (`cut-list`)."
     },
     {
       "old": "setup-construction",
       "why": "designer_add_cabinet_group is served",
       "was": "Never stand in for one with another change (setting the whole job when they asked for a new group, for example).\n\n- **Make, rename or delete a cabinet group, or change a group's own settings**: Project Setup, Cabinet Groups, Manage Groups (+ New group). Once the group exists, you can put cabinets in it from here.",
-      "now": "Never stand in for one with another change (setting the whole job when they asked to change one group's settings, for example).\n\n- **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group."
+      "now": "Never stand in for one with another change (setting the whole project when they asked to change one group's settings, for example).\n\n- **Rename or delete a cabinet group, or change the settings of a group that exists**: Project Setup, Cabinet Groups, Manage Groups. A new group is made from here (`designer_add_cabinet_group`), and so is putting a cabinet in a group."
     },
     {
       "old": "setup-construction",
@@ -179,25 +179,25 @@
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served; CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "Say where in CabDesign to save, copy or change a construction method, front style, material assignment, hardware set or saved connection, which no tool does from outside CabDesign yet.",
-      "now": "Save, copy or change a construction method, front style, material assignment, hardware set or saved connection of the shop's, each made at once; putting a job on a material assignment stays on the page."
+      "now": "Save, copy or change a construction method, front style, material assignment, hardware set or saved connection of the shop's, each made at once; putting a project on a material assignment stays on the page."
     },
     {
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served; CabDesign card P4530 lane p4530-shop-sets put the shop saves on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "Saving, copying or changing one is done in CabDesign.",
-      "now": "Saving, copying or changing one is done from here, each made at once, except putting a job on a material assignment and deleting or hiding a set, which are done in CabDesign."
+      "now": "Saving, copying or changing one is done from here, each made at once, except putting a project on a material assignment and deleting or hiding a set, which are done in CabDesign."
     },
     {
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_proposal_status`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`.",
-      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the job at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`\n- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
+      "now": "- Reading: `list_projects`, `designer_get_design_state`, `cabdesign_get_change`, `hardware_search_hardware`\n- Point the project at a saved set: `designer_use_construction_method`, `designer_set_project_front_style`, `designer_set_project_surfaces`\n- Change the part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- Save or change a saved set of the shop's: `shop_save_construction_method`, `shop_save_front_style`, `shop_save_material_set`, `shop_save_hardware_set`, `shop_save_connection`\n- Several changes as one call, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, `project_id`, and `room_id` on a project of several rooms. `hardware_search_hardware` takes `query`."
     },
     {
       "old": "styles-and-sets",
       "why": "designer_set_hardware_set_part is served",
       "was": "- `applied`: say what the outcome says each step did. For a front style, call `designer_get_design_state` once and check that `frontStyleId` or `frontStyleIdUpper` holds the style's id.\n- `declined`: nothing changed; ask what to change.\n- `failed`: say which step stopped and why.\n- An answer that the design changed after the request: read the design again and send that step again.",
-      "now": "- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key)."
+      "now": "- `applied`: say what the answer's steps say each one did. For a front style, check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) for `frontStyleId` or `frontStyleIdUpper` holding the style's id. The read lists a hardware set by name only, so for a set's row part the step's note is the read-back.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key.\n- `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key)."
     },
     {
       "old": "styles-and-sets",
@@ -215,13 +215,13 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "copy, open or delete a project in CabDesign, each as a request the person approves in CabDesign: a new Designer project, or a StackDesign job started, renamed, copied, opened or deleted. For what has no tool yet (renaming, copying or deleting a Designer project, and saving or restoring a version) it says where in CabDesign to do it.",
-      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign job started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and a StackDesign job's versions) it says where in CabDesign to do it."
+      "now": "copy or delete a project in CabDesign, each made at once: a Designer project started, renamed, copied, deleted or saved as a version, or a StackDesign project started, renamed, copied or deleted. For what has no tool yet (opening another Designer project, and a StackDesign project's versions) it says where in CabDesign to do it."
     },
     {
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "From here you can start a new Designer project, and start, rename, copy, open or delete a StackDesign job.",
-      "now": "From here you can start, rename, copy or delete a Designer project and save a version of it, and start, rename, copy or delete a StackDesign job."
+      "now": "From here you can start, rename, copy or delete a Designer project and save a version of it, and start, rename, copy or delete a StackDesign project."
     },
     {
       "old": "manage-projects",
@@ -239,13 +239,13 @@
       "old": "manage-projects",
       "why": "designer_rename_project, designer_duplicate_project, designer_delete_project and designer_save_version are served",
       "was": "- `applied`: for a new Designer project, say the name it was saved under from `outcome`, then call `designer_get_design_state` with the same `id` (it reads the project open now) and confirm its `projectName`. For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why, from `outcome`, and give one next action.\n- `waiting`: still waiting for their Yes in CabDesign, and nothing has changed.",
-      "now": "- `applied`: for a Designer rename, copy, delete, version or restore, say what the answer's step `note` reports (a restore also says its `version`, its `safety_copy` and its `change_id`, as the step above says; the project's name is the one the answer's `changes` or `result` reads as `projectName`). For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `changes` or `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the job's title as it reads now; a new job or a copy is a new row with its own `id`. When the answer gives the job (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds. When the answer's `rows` already give its cabinet count, say that and skip the read.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
+      "now": "- `applied`: for a Designer rename, copy, delete, version or restore, say what the answer's step `note` reports (a restore also says its `version`, its `safety_copy` and its `change_id`, as the step above says; the project's name is the one the answer's `changes` or `result` reads as `projectName`). For a new Designer project, say the name it was saved under from the `note`, then confirm its `projectName` in the answer's `changes` or `result` (one `designer_get_design_state` read with the same `id` when it has none). For a StackDesign change, call `list_projects` once and say the project's title as it reads now; a new project or a copy is a new row with its own `id`. When the answer gives the project (its `rows`: `id` and `title`), say the title from it and do not call `list_projects` to find it again. For a copy, also read it with `stack_get_stack_state` and that new `id`, and say how many cabinets it holds. When the answer's `rows` already give its cabinet count, say that and skip the read.\n- `failed`: nothing was written; say the step and its `error.message`, and give one next action."
     },
     {
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets: `designer_apply_hardware`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. Give the two Hardware Library reads the same `id`, so they read the library of that design's account.",
-      "now": "- The hardware the job buys, with prices: `outputs_get_buy_list`\n- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`; on a project of more than one room a change takes that room's `room_id`, as the read does. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room. Give the two Hardware Library reads the same `id`, so they read the library of that design's account."
+      "now": "- The hardware the project buys, with prices: `outputs_get_buy_list`\n- The shop's Hardware Library: `hardware_search_hardware`, `hardware_get_hardware_state`\n- A part on cabinets, a hinge plate, a leg, a cabinet's hardware markup: `designer_apply_hardware`\n- The part one row of a saved hardware set holds: `designer_set_hardware_set_part`\n- The handle style: `designer_set_all_handle_type`, and `designer_set_cabinet_field` for one cabinet\n- One cabinet's hinges and slides: `designer_set_cabinet_field`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`; on a project of more than one room a change takes that room's `room_id`, as the read does. `outputs_get_buy_list` takes `id` too, and `room_id` on a project of more than one room. Give the two Hardware Library reads the same `id`, so they read the library of that design's account."
     },
     {
       "old": "cabinet-hardware",
@@ -269,7 +269,7 @@
       "old": "cabinet-hardware",
       "why": "outputs_get_buy_list, designer_apply_hardware (hinge plate, legs, markup) and designer_set_hardware_set_part are served, and a project of several rooms is read with room_id and changed on the Yes",
       "was": "- `applied`: `designer_get_design_state` once, and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part.\n- `declined`: nothing changed. Ask what to change.\n- `failed`: say which step stopped and why.\n- An answer that the design changed after the request: read the design again and send the request again on the version it is at now.",
-      "now": "- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
+      "now": "- `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none), and check each named cabinet now holds the part in its `front.hardware`, or the setting asked for. Say in one sentence what each cabinet takes now and which were left out because they take no such part. A saved set's row part is not in the read: say what the answer's step note says.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole call again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
     },
     {
       "old": "cabinet-hardware",
@@ -299,13 +299,13 @@
       "old": "gola-profiles",
       "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
       "was": "\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and an optional `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read.",
-      "now": "- Gola on every cabinet added to the job later: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`."
+      "now": "- Gola on every cabinet added to the project later: `designer_set_project_defaults`\n\nEvery Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. `designer_set_cabinet_field` also takes `cabinet_id`, the cabinet's `id` from the read. `designer_set_project_defaults` takes `defaults`."
     },
     {
       "old": "gola-profiles",
       "why": "outputs_get_gola_profiles is served, and designer_set_project_defaults takes handleType gola",
       "was": "`inherit` puts a cabinet back on the job's handle.",
-      "now": "To start cabinets added later from Gola, set the job's own default (see step 2). `inherit` puts a cabinet back on the job's handle."
+      "now": "To start cabinets added later from Gola, set the project's own default (see step 2). `inherit` puts a cabinet back on the project's handle."
     },
     {
       "old": "gola-profiles",
@@ -323,7 +323,7 @@
       "old": "hardware-library",
       "why": "hardware_hinge_calculator and designer_set_hardware_set_part are served; CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
       "was": "- **Make or change a hardware set**: on the Designer, Project Setup, Hardware Sets (+ New Hardware Set). Pointing a job at a saved set is the `countertop-and-hardware` job.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning.\n- **Where to drill for a hinge**: the Hinge Calculator button on the Hardware Library page.",
-      "now": "- **Make a hardware set, copy one, add a row to one, or change a row of one**: `shop_save_hardware_set`, at once, with hardware_set (a set's id) or `name` for a new set, `copy_of` (a set id) to start from a copy, and `rows` (each row that changes with a part id from `hardware_search_hardware`); `edit-cabinets` has the steps. The part one row of a job's saved set holds is `designer_set_hardware_set_part`, and pointing a job at a saved set is the `countertop-and-hardware` job; it has the arguments.\n- **How the shop drills** (the screw, the jig, the measuring edges) is a shop setting, not a library row. Read it with `shop_get_shop_state` (`drilling`); the `shop-standards` skill sets it.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a job needs to buy is on its Buy List page (the `cut-list` job).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning."
+      "now": "- **Make a hardware set, copy one, add a row to one, or change a row of one**: `shop_save_hardware_set`, at once, with hardware_set (a set's id) or `name` for a new set, `copy_of` (a set id) to start from a copy, and `rows` (each row that changes with a part id from `hardware_search_hardware`); `edit-cabinets` has the steps. The part one row of a project's saved set holds is `designer_set_hardware_set_part`, and pointing a project at a saved set is the `countertop-and-hardware` task; it has the arguments.\n- **How the shop drills** (the screw, the jig, the measuring edges) is a shop setting, not a library row. Read it with `shop_get_shop_state` (`drilling`); the `shop-standards` skill sets it.\n- **Order or buy hardware**: nothing in CabDesign places an order. What a project needs to buy is on its Buy List page (the `cut-list` task).\n- **Bring back a deleted part, or the whole library as it was**: Versions on the Hardware Library page restores a version of the library saved there earlier. It replaces the whole library, after a warning."
     },
     {
       "old": "laminated-panel",
@@ -359,13 +359,13 @@
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "**Not from here.** No tool sets these yet, so send the person to the Shop Details page in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.\n- Making or changing a pricing table: Pricing Tables.",
-      "now": "**Not from here.** No tool sets this yet, so send the person to Pricing in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Your Pricing, What It Costs You, the hours for each cabinet type.\n\nMaking or changing a pricing table is the `shop-standards` job: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each make the change at once."
+      "now": "**Not from here.** No tool sets this yet, so send the person to Pricing in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Your Pricing, What It Costs You, the hours for each cabinet type.\n\nMaking or changing a pricing table is the `shop-standards` task: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each make the change at once."
     },
     {
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.",
-      "now": "Which price list prices a project is picked in CabDesign in Pricing, Current Project, Change This Project's Prices (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the job's own table off so the job follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the job already follows the shop's way, names what prices the job; say it as given."
+      "now": "Which price list prices a project is picked in CabDesign in Pricing, Current Project, Change This Project's Prices (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the project's own table off so the project follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the project already follows the shop's way, names what prices the project; say it as given."
     },
     {
       "old": "feedback",
@@ -377,7 +377,7 @@
       "old": "feedback",
       "why": "feedback_submit_bug_report, feedback_submit_feedback and feedback_list_my_submissions are served",
       "was": "Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. No CabDesign tool here sends a report or reads the list yet, so you write it and the person sends it in CabDesign. Nothing is filed as a request and nothing in CabDesign changes.\n\n## Tools\n\nNone. This skill calls no CabDesign tool, files no request and changes nothing in CabDesign.",
-      "now": "Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it to the CabDesign team in the same call, so you show the person exactly what will be sent and ask once first, because a sent one cannot be taken back; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.\n\n## Tools\n\nCall only these CabDesign tools:\n\n- Reading: `feedback_list_my_submissions`\n- Sending: `feedback_submit_bug_report`, `feedback_submit_feedback`"
+      "now": "Three tasks: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it to the CabDesign team in the same call, so you show the person exactly what will be sent and ask once first, because a sent one cannot be taken back; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.\n\n## Tools\n\nCall only these CabDesign tools:\n\n- Reading: `feedback_list_my_submissions`\n- Sending: `feedback_submit_bug_report`, `feedback_submit_feedback`"
     },
     {
       "old": "feedback",
@@ -569,7 +569,7 @@
       "old": "cut-list-parts",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a job's id goes once at the top, never inside a step",
       "was": "request per call. When the person asked for several changes, send them all in one reply and say how many are waiting. Say \"waiting for your Yes in CabDesign\" on the Cut List page, give the `approve_url` each answer carries, and end the turn.",
-      "now": "change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` job (`surface` `cutlist`, the cut list project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made."
+      "now": "change per call. When the person asked for several changes, make them as ONE `cabdesign_run_steps` call (`surface` `cutlist`, the cut list project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made together and undone together, and say what the answer says was made."
     },
     {
       "old": "cut-list-parts",
@@ -761,7 +761,7 @@
       "old": "check-design",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request, with the job that owns it (`design-room` for a cabinet's size or place). Check again once that request",
-      "now": "change, with the job that owns it (`design-room` for a cabinet's size or place). Check again once that change"
+      "now": "change, with the task that owns it (`design-room` for a cabinet's size or place). Check again once that change"
     },
     {
       "old": "check-design",
@@ -779,7 +779,7 @@
       "old": "check-design",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Job: undo or redo",
-      "now": "Job: undo a change"
+      "now": "Task: undo a change"
     },
     {
       "old": "check-design",
@@ -869,7 +869,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: room_id and project_id go at the top of a job beside id, never inside a step",
       "was": "`cabdesign_propose_steps` request, so the person answers once: `surface` `designer`, the design's `id` once at the top (never inside a step), a one-line `summary` in plain words,",
-      "now": "`cabdesign_run_steps` job, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top with `project_id` and, on a project of more than one room, `room_id` beside it (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new job,"
+      "now": "`cabdesign_run_steps` call, so they are made together and undone together: `surface` `designer`, the design's `id` once at the top with `project_id` and, on a project of more than one room, `room_id` beside it (never inside a step), a one-line `summary` in plain words, a new random `idempotency_key` for each new call,"
     },
     {
       "old": "design-room",
@@ -887,7 +887,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "step refused in that check comes back at once with its step number and the reason, and nothing is filed: fix that step and send the whole request again.",
-      "now": "refused step comes back with its step number and the reason, and nothing of the job is written: fix that step and send the whole job again with a new `idempotency_key`."
+      "now": "refused step comes back with its step number and the reason, and nothing of the call is written: fix that step and send the whole call again with a new `idempotency_key`."
     },
     {
       "old": "design-room",
@@ -899,7 +899,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`declined`: nothing changed; ask what to change. `failed`: say which step stopped and why. An answer that the design changed after the request: read the design again and send that step again on the version it is at now.",
-      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key. `conflict`: CabDesign was saving at the same moment and nothing changed; send the same call again with the same key. `engine_lacks`: CabDesign cannot work that step out from here and nothing was written; say so and offer one change that fits. A call that got no answer, or one that failed with `written` null, goes again with the same key: a key that already made its change answers `replayed` with that `change_id` (Undo still takes it back), and a lost answer comes back `applied` with its `change_id` and a recovered note, made once. One call has about 20 s of server time, a whole kitchen of about 60 steps on a large shop library: past that, or when a job says it ran past its time limit (nothing was written), send one job per wall."
+      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key. `conflict`: CabDesign was saving at the same moment and nothing changed; send the same call again with the same key. `engine_lacks`: CabDesign cannot work that step out from here and nothing was written; say so and offer one change that fits. A call that got no answer, or one that failed with `written` null, goes again with the same key: a key that already made its change answers `replayed` with that `change_id` (Undo still takes it back), and a lost answer comes back `applied` with its `change_id` and a recovered note, made once. One call has about 20 s of server time, a whole kitchen of about 60 steps on a large shop library: past that, or when a call says it ran past its time limit (nothing was written), send one call per wall."
     },
     {
       "old": "design-room",
@@ -911,13 +911,13 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**Send and read back.** As in step 5: one change by its own tool, several as one `cabdesign_propose_steps` request with the name, soffit, slope, standoff, catch and delete steps last. Say it is waiting for their Yes in CabDesign on the Designer and end the turn. When they say they answered: `cabdesign_proposal_status` once, then `designer_get_design_state`, and compare each wall with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answered request",
-      "now": "**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` job. Compare each wall in the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer"
+      "now": "**Make it and read back.** As in step 5: one change by its own tool, several as one `cabdesign_run_steps` call. Compare each wall in the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) with what was asked. The read from outside CabDesign may not show a soffit or a slope; for those, say what the answer"
     },
     {
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request;",
-      "now": "job;"
+      "now": "call;"
     },
     {
       "old": "design-room",
@@ -929,7 +929,7 @@
       "old": "design-room",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**Send.** One change by its own tool; several as one request, as step 5 says. CabDesign works out a corner cabinet, a copy, a name, widening, merging, centering, filling a gap and deleting only on the Yes, so in a request of several steps those go after the others, except a corner cabinet, which still goes before the runs it joins. Give the person the `approve_url` when the answer has one, say it is waiting for their Yes in CabDesign on the Designer, and end the turn. A refusal comes back at once in CabDesign's own words (nothing was filed), or after the Yes as `failed` with the reason. Either way,",
-      "now": "**Make it.** One change by its own tool; several as one `cabdesign_run_steps` job, as step 5 says. A corner cabinet goes before the runs it joins. A refusal comes back in CabDesign's own words (`failed`, and nothing was written):"
+      "now": "**Make it.** One change by its own tool; several as one `cabdesign_run_steps` call, as step 5 says. A corner cabinet goes before the runs it joins. A refusal comes back in CabDesign's own words (`failed`, and nothing was written):"
     },
     {
       "old": "design-room",
@@ -1091,7 +1091,7 @@
       "old": "designer-show",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Send the request. Requests that do not need each other's answers go out together in one reply. Say \"waiting for your Yes in CabDesign\", on the Designer, and end the turn.",
-      "now": "Make the change. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`."
+      "now": "Make the change. Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`."
     },
     {
       "old": "designer-show",
@@ -1109,7 +1109,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "switch, rename or delete the rooms of a CabDesign job (a kitchen, a pantry and a laundry in one job), each as a request the person approves in CabDesign: a new empty room or a copy of the room they have, the room CabDesign works in,",
-      "now": "rename or delete the rooms of a CabDesign job (a kitchen, a pantry and a laundry in one job), and work in one room of several, each change made in CabDesign by its own call: a new empty room or a copy of the room they have,"
+      "now": "rename or delete the rooms of a CabDesign project (a kitchen, a pantry and a laundry in one project), and work in one room of several, each change made in CabDesign by its own call: a new empty room or a copy of the room they have,"
     },
     {
       "old": "job-rooms",
@@ -1133,7 +1133,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`designer_switch_room`, `designer_rename_room` and `designer_delete_room` are refused on it (\"This job has one room\") and nothing is filed.",
-      "now": "`designer_rename_room` and `designer_delete_room` are refused on it (\"This job has one room\") and nothing is written."
+      "now": "`designer_rename_room` and `designer_delete_room` are refused on it (\"This project has one room\") and nothing is written."
     },
     {
       "old": "job-rooms",
@@ -1157,7 +1157,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "cabinets, and it cannot be undone.** The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.\n- **Undo.** Adding, switching or deleting a room clears Undo in CabDesign.\n- **No preview.** A room request's card in CabDesign says \"CabDesign works this out when you say yes\".\n- **Which room is open.** From here you cannot tell which room is open in CabDesign. A change for a job of several rooms is made in the room open in CabDesign when the person says Yes.",
-      "now": "cabinets.** `cabdesign_undo_change` puts them back until the work is edited. The only room cannot be removed. When one room is left, the job is a job of one room again and that room is named by the project.\n- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy).\n- **Which room a change is for.** Every change takes the room's `room_id`, as the read does, and is made in that room, whichever room is open in CabDesign."
+      "now": "cabinets.** `cabdesign_undo_change` puts them back until the work is edited. The only room cannot be removed. When one room is left, the project is a project of one room again and that room is named by the project.\n- **Undo.** `cabdesign_undo_change` with a change's `change_id` takes back adding, renaming or deleting a room (`cabdesign_list_changes` lists the changes). When the work was edited since, it answers `changed_since` and names the saved version from before, which `designer_restore_version` brings back (the project as it is now is kept first as a safety copy).\n- **Which room a change is for.** Every change takes the room's `room_id`, as the read does, and is made in that room, whichever room is open in CabDesign."
     },
     {
       "old": "job-rooms",
@@ -1175,7 +1175,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "rename, switch or delete has nothing to work on. Send nothing. Say the job has one room, which is named by the project, and that nothing was sent or",
-      "now": "rename or delete has nothing to work on. Send nothing. Say the job has one room, which is named by the project, and that nothing was"
+      "now": "rename or delete has nothing to work on. Send nothing. Say the project has one room, which is named by the project, and that nothing was"
     },
     {
       "old": "job-rooms",
@@ -1199,7 +1199,7 @@
       "old": "job-rooms",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Requests that do not depend on each other go out together in one reply.",
-      "now": "Changes that do not depend on each other go as one `cabdesign_run_steps` job with a new `idempotency_key`."
+      "now": "Changes that do not depend on each other go as one `cabdesign_run_steps` call with a new `idempotency_key`."
     },
     {
       "old": "job-rooms",
@@ -1253,7 +1253,7 @@
       "old": "room-items",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Requests that do not need each other's answers go out together in one reply.",
-      "now": "Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`."
+      "now": "Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`."
     },
     {
       "old": "room-items",
@@ -1277,7 +1277,7 @@
       "old": "room-items",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`designer_get_design_state` once. Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.",
-      "now": "check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none). Check each item is on its wall at the place and size asked; say what an opening pulled back to the wall's end came to. Where a cabinet on that wall now crosses a window or door, say which.\n- `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key."
     },
     {
       "old": "room-items",
@@ -1337,7 +1337,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Requests that do not need each other go out together in one reply.",
-      "now": "Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`, so they are made together and undone together."
+      "now": "Two or more changes go as ONE `cabdesign_run_steps` call, with a new `idempotency_key`, so they are made together and undone together."
     },
     {
       "old": "edit-cabinet",
@@ -1367,7 +1367,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`declined`: nothing changed; ask what to change.",
-      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key."
     },
     {
       "old": "edit-cabinet",
@@ -1379,7 +1379,7 @@
       "old": "edit-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "An answer that the design changed after the request: read the design again and send that step again on the version it is at now.",
-      "now": "To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign job's version comes back on its Versions button)."
+      "now": "To put a change back, call `cabdesign_undo_change` with its `change_id`. When it answers `changed_since`, say the work was edited since and name the saved version it gives, which `designer_restore_version` brings back for a Designer project (a StackDesign project's version comes back on its Versions button)."
     },
     {
       "old": "edit-cabinet",
@@ -1433,13 +1433,13 @@
       "old": "setup-construction",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "will follow it, that cut sizes can change across the job, and that what is set on one cabinet stays.",
-      "now": "follows it now, that cut sizes can change across the job, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back."
+      "now": "follows it now, that cut sizes can change across the project, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back."
     },
     {
       "old": "setup-construction",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request each, all in one reply.",
-      "now": "change each, all in one `cabdesign_run_steps` job with a new `idempotency_key`."
+      "now": "change each, all in one `cabdesign_run_steps` call with a new `idempotency_key`."
     },
     {
       "old": "setup-construction",
@@ -1457,7 +1457,7 @@
       "old": "setup-construction",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`declined`: nothing changed; ask what to change. `failed`: say which change stopped and why. An answer that the design changed after the request: read the design again and send that change again on the design as it is now.",
-      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key. `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key). Pass on every line of `warnings`."
+      "now": "`failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key. `conflict`: nothing changed, because the design was saved at the same moment; send the same call again (same key). Pass on every line of `warnings`."
     },
     {
       "old": "styles-and-sets",
@@ -1481,19 +1481,19 @@
       "old": "styles-and-sets",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "will follow it, that cut sizes can change across the job, and that what is set on one cabinet stays.",
-      "now": "follows it now, that cut sizes can change across the job, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back."
+      "now": "follows it now, that cut sizes can change across the project, and that what is set on one cabinet stays. `cabdesign_undo_change` puts it back."
     },
     {
       "old": "styles-and-sets",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "requests, the job's style and the uppers' style, and neither changes the other. When the job already follows the base style, the uppers' request",
-      "now": "changes, the job's style and the uppers' style, and neither changes the other. When the job already follows the base style, the uppers' change"
+      "now": "changes, the project's style and the uppers' style, and neither changes the other. When the project already follows the base style, the uppers' change"
     },
     {
       "old": "styles-and-sets",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply. Say \"waiting for your Yes in CabDesign\" on the Designer, pass on any link the answer gives, and end the turn.",
-      "now": "make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`. Say what the answer says was made, and pass on every line of `warnings`."
+      "now": "make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as ONE `cabdesign_run_steps` call, with a new `idempotency_key`. Say what the answer says was made, and pass on every line of `warnings`."
     },
     {
       "old": "styles-and-sets",
@@ -1517,13 +1517,13 @@
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "the person is asked. One it refuses comes back at once with its reason and no `proposal_id`: nothing was sent. Pass the reason on in plain words.",
-      "now": "anything is changed. One it refuses comes back at once with its reason (`status` `failed`, `written` false): nothing was changed. Pass the reason on in plain words.\n- Making, copying, renaming or deleting a StackDesign job or a cut list project needs the connection's `projects:manage` permission, on top of `designs:write` for changes in general. A 403 with `insufficient_scope` means the person has to connect CabDesign again and tick that permission: say so, and stop."
+      "now": "anything is changed. One it refuses comes back at once with its reason (`status` `failed`, `written` false): nothing was changed. Pass the reason on in plain words.\n- Making, copying, renaming or deleting a StackDesign project or a cut list project needs the connection's `projects:manage` permission, on top of `designs:write` for changes in general. A 403 with `insufficient_scope` means the person has to connect CabDesign again and tick that permission: say so, and stop."
     },
     {
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "| `stack_open_project` |",
-      "now": "| No tool: every StackDesign tool names its job, so nothing needs opening to read or change one. |"
+      "now": "| No tool: every StackDesign tool names its project, so nothing needs opening to read or change one. |"
     },
     {
       "old": "manage-projects",
@@ -1547,13 +1547,13 @@
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; CabDesign card P4530 phase 2b: the served stack_new_project takes a title and nothing else (additionalProperties false), so the old line sending the id of one of their jobs is corrected",
       "was": "`stack_new_project` with the `title` and the `id` of any one of their StackDesign jobs (StackDesign opens that one first, and it stays saved). It starts from the shop's own defaults, and its setup guide opens. With no StackDesign job yet this cannot be sent from here:",
-      "now": "`stack_new_project` with the `title` only: it takes no job `id` (the server refuses an argument it does not list). It starts from the shop's own defaults. If CabDesign refuses,"
+      "now": "`stack_new_project` with the `title` only: it takes no project `id` (the server refuses an argument it does not list). It starts from the shop's own defaults. If CabDesign refuses,"
     },
     {
       "old": "manage-projects",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "job and opens the copy. The original is not touched.\n- **Have StackDesign show another job:** nothing needs opening to read or change a job from here, because every StackDesign tool names its job. Send `stack_open_project` only when the person wants StackDesign itself to show another job: `project_id` is the job to show, and `id` is any other of their StackDesign jobs, both from `list_projects`. Everything saved on the job open before stays saved.",
-      "now": "job. The original is not touched."
+      "now": "project. The original is not touched."
     },
     {
       "old": "manage-projects",
@@ -1589,7 +1589,7 @@
       "old": "onboard",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "no tool can create a project from outside CabDesign yet. Say to create and save one in CabDesign (the Designer for cabinets, StackDesign for a Systainer cabinet), then come back. Stop.",
-      "now": "offer to start one (the Designer for cabinets, StackDesign for a Systainer cabinet) as one yes-or-no question. A Designer project is made inside the design, and a workspace with no Designer document gets its first one; a StackDesign job also needs the connection's `projects:manage` permission. references/manage-projects.md has the steps; then go on to step 4 with the new project."
+      "now": "offer to start one (the Designer for cabinets, StackDesign for a Systainer cabinet) as one yes-or-no question. A Designer project is made inside the design, and a workspace with no Designer document gets its first one; a StackDesign project also needs the connection's `projects:manage` permission. references/manage-projects.md has the steps; then go on to step 4 with the new project."
     },
     {
       "old": "onboard",
@@ -1745,7 +1745,7 @@
       "old": "cabinet-hardware",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Requests that do not need each other's answers go out together in one reply. Say in one line what each one asks for (the part by its maker and part number, and which cabinets), say \"waiting for your Yes in CabDesign\" on the Designer, and end the turn.",
-      "now": "Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`, so they are made together and undone together. When the person gave every part and size and asked you to build it, make it without asking first: the read back is the check, and Undo is one call. Otherwise say in one line what each change does (the part by its maker and part number, and which cabinets) and ask once: \"Make these changes?\""
+      "now": "Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`, so they are made together and undone together. When the person gave every part and size and asked you to build it, make it without asking first: the read back is the check, and Undo is one call. Otherwise say in one line what each change does (the part by its manufacturer and part number, and which cabinets) and ask once: \"Make these changes?\""
     },
     {
       "old": "cabinet-hardware",
@@ -1805,7 +1805,7 @@
       "old": "countertop-and-hardware",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "value, send without asking first: their Yes in CabDesign is the check. Requests that do not need each other's answers go out together in one reply.",
-      "now": "value and asked for the change, make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`, so they are made together and undone together."
+      "now": "value and asked for the change, make it without asking first: the read back is the check, and Undo is one call. Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`, so they are made together and undone together."
     },
     {
       "old": "countertop-and-hardware",
@@ -1823,7 +1823,7 @@
       "old": "countertop-and-hardware",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`declined`: nothing changed; ask what to change.\n- `failed`: say which step stopped and why.\n- An answer that the design changed after the request: read the design again and send that step again.",
-      "now": "`failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
+      "now": "`failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole call again with a new key.\n- `conflict`: nothing changed; send the same call again (same key)."
     },
     {
       "old": "gola-profiles",
@@ -1859,7 +1859,7 @@
       "old": "gola-profiles",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request for each cabinet that gets the channel, all sent together in one reply. Never one request",
-      "now": "step for each cabinet that gets the channel, all in one `cabdesign_run_steps` job with a new `idempotency_key`. Never one change"
+      "now": "step for each cabinet that gets the channel, all in one `cabdesign_run_steps` call with a new `idempotency_key`. Never one change"
     },
     {
       "old": "gola-profiles",
@@ -1901,7 +1901,7 @@
       "old": "gola-profiles",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "call `designer_get_design_state` and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.",
-      "now": "check the answer's `changes` (`result` when you sent `return` `full`; call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "check the answer's `changes` (`result` when you sent `return` `full`; call `designer_get_design_state` when it has none) and check that each cabinet asked for reads `handle_type` `gola` (or reads no `handle_type` after `inherit`). Then one sentence: which cabinets have the Gola channel now, and the new front heights of any drawer bank (`drawer_heights_mm`, top first) in the project's unit.\n- `failed`: nothing was written. Say the step and `error.message`, fix that step and send the whole call again with a new key."
     },
     {
       "old": "gola-profiles",
@@ -1955,7 +1955,7 @@
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "sent together in one reply.",
-      "now": "in one `cabdesign_run_steps` job with a new `idempotency_key`."
+      "now": "in one `cabdesign_run_steps` call with a new `idempotency_key`."
     },
     {
       "old": "hardware-library",
@@ -1967,13 +1967,13 @@
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request per part, naming the part with its maker and SKU in your reply.",
-      "now": "change per part. Send it, and name the part with its maker and SKU in the same reply."
+      "now": "change per part. Send it, and name the part with its manufacturer and SKU in the same reply."
     },
     {
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Requests that do not need each other's answers go out together in one reply. A change to a part you just asked to add needs that part's id: send the add alone and end the turn.",
-      "now": "Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`. A change to a part you just added needs that part's id, which the add's answer gives (its step's `ids`): make the add first, then the change."
+      "now": "Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`. A change to a part you just added needs that part's id, which the add's answer gives (its step's `ids`): make the add first, then the change."
     },
     {
       "old": "hardware-library",
@@ -1997,7 +1997,7 @@
       "old": "hardware-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "say which step stopped and why, in its own words (a built-in part, a part already hidden, an id the library does not hold).",
-      "now": "nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold, a maker and SKU the library already holds with its `existing_hardware_id`), fix that step and send the whole job again with a new key."
+      "now": "nothing was written. Say the step and `error.message` in its own words (a built-in part, a part already hidden, an id the library does not hold, a manufacturer and SKU the library already holds with its `existing_hardware_id`), fix that step and send the whole call again with a new key."
     },
     {
       "old": "hardware-library",
@@ -2069,7 +2069,7 @@
       "old": "import-supplier-pricing",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`materials_propose_batch` per maker or per kind. Each gets a one-line `summary` naming the supplier and the quote,",
-      "now": "`materials_add_batch` per maker or per kind. Each gets a one-line `summary` naming the supplier and the quote, a new `idempotency_key`,"
+      "now": "`materials_add_batch` per manufacturer or per kind. Each gets a one-line `summary` naming the supplier and the quote, a new `idempotency_key`,"
     },
     {
       "old": "import-supplier-pricing",
@@ -2177,7 +2177,7 @@
       "old": "manage-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "as a request the person approves on the Materials Library page: delete a material, copy one as the start of a new one like it, delete a maker's swatch picture (a 3D look), save the whole library to their computer",
-      "now": "change made at once: delete a material, copy one as the start of a new one like it, delete a maker's swatch picture (a 3D look), save the whole library"
+      "now": "change made at once: delete a material, copy one as the start of a new one like it, delete a manufacturer's swatch picture (a 3D look), save the whole library"
     },
     {
       "old": "manage-library",
@@ -2213,7 +2213,7 @@
       "old": "manage-library",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "own request.",
-      "now": "own step of one `cabdesign_run_steps` job, with a new `idempotency_key`."
+      "now": "own step of one `cabdesign_run_steps` call, with a new `idempotency_key`."
     },
     {
       "old": "manage-library",
@@ -2291,7 +2291,7 @@
       "old": "set-materials",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "job, answered on the Designer:",
-      "now": "job:"
+      "now": "project:"
     },
     {
       "old": "set-materials",
@@ -2333,13 +2333,13 @@
       "old": "set-materials",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "Send, say \"waiting for your Yes in CabDesign\" on the Designer, and end the turn.\n\n## Job: the grain",
-      "now": "Make the change and say what the answer says was set, in the person's unit.\n\n## Job: the grain"
+      "now": "Make the change and say what the answer says was set, in the person's unit.\n\n## Task: the grain"
     },
     {
       "old": "set-materials",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request per cabinet, with `cabinet_id` from the read, `group` (a name the room already has joins that group; a new name makes a new group; `\"\"` takes the cabinet out), and `left_side` or `right_side` true to cut a seen end panel from the same sheet. Send the requests for a whole run together in one reply. They take only when the project's Grain Matching is My own labels: when CabDesign answers that it is Automatic or Off, nothing changed, so tell the person to switch it on Project Setup, Grain Matching, then send",
-      "now": "step per cabinet, with `cabinet_id` from the read, `group` (a name the room already has joins that group; a new name makes a new group; `\"\"` takes the cabinet out), and `left_side` or `right_side` true to cut a seen end panel from the same sheet. Make the changes for a whole run together as one `cabdesign_run_steps` job. They take only when the project's Grain Matching is My own labels: when CabDesign answers that it is Automatic or Off, nothing changed, so tell the person to switch it on Project Setup, Grain Matching, then make them"
+      "now": "step per cabinet, with `cabinet_id` from the read, `group` (a name the room already has joins that group; a new name makes a new group; `\"\"` takes the cabinet out), and `left_side` or `right_side` true to cut a seen end panel from the same sheet. Make the changes for a whole run together as one `cabdesign_run_steps` call. They take only when the project's Grain Matching is My own labels: when CabDesign answers that it is Automatic or Off, nothing changed, so tell the person to switch it on Project Setup, Grain Matching, then make them"
     },
     {
       "old": "set-materials",
@@ -2477,7 +2477,7 @@
       "old": "shared-catalog",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**When they say they answered.** `cabdesign_proposal_status` once, and say the outcome by its `status` (the table above). Then offer their own price as the next request: on a board or edgebanding, the set-materials job; on a hardware part, `hardware_update_hardware` with the `library_id` from the outcome",
-      "now": "**Say what the answer says.** Say the outcome by its `status` (the table above). Then offer their own price as the next change: on a board or edgebanding, the set-materials job; on a hardware part, `hardware_update_hardware` with the `library_id` from the answer"
+      "now": "**Say what the answer says.** Say the outcome by its `status` (the table above). Then offer their own price as the next change: on a board or edgebanding, the set-materials task; on a hardware part, `hardware_update_hardware` with the `library_id` from the answer"
     },
     {
       "old": "shared-catalog",
@@ -2543,7 +2543,7 @@
       "old": "sheet-stock",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request is filed with the `id` of a saved cut list project (its `module` reads `cut-list-project`), never a Designer design or a StackDesign job. The Cut List page opens that project when the person answers.",
-      "now": "change is made with the `id` of a saved cut list project (its `module` reads `cut-list-project`), never a Designer design or a StackDesign job."
+      "now": "change is made with the `id` of a saved cut list project (its `module` reads `cut-list-project`), never a Designer design or a StackDesign project."
     },
     {
       "old": "sheet-stock",
@@ -2555,13 +2555,13 @@
       "old": "sheet-stock",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "One request per material; send several together in one reply.",
-      "now": "Make several together as one `cabdesign_run_steps` job, one step per material."
+      "now": "Make several together as one `cabdesign_run_steps` call, one step per material."
     },
     {
       "old": "sheet-stock",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "One request per size; send several together in one reply.",
-      "now": "Make several together as one `cabdesign_run_steps` job, one step per size."
+      "now": "Make several together as one `cabdesign_run_steps` call, one step per size."
     },
     {
       "old": "sheet-stock",
@@ -2681,13 +2681,13 @@
       "old": "check-approvals",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`failed` | They said yes, but CabDesign could not make all of it. | Say which step stopped and why, from `outcome`, and give one next action. Steps after it were not run.",
-      "now": "`replayed` | The same job was sent again with the same key: CabDesign answered the first result and made nothing new; its `change_id` is the change that key made, so Undo still takes it back. | Say it was made once. Nothing to send again. |\n| `failed` | Nothing was written: one step was refused, so no step of the job was made. | Say which step stopped and why, from `error.message`, and give one next action. Fix that step and send the whole job again with a new key. |\n| `undone` | It was put back as a new revision. | Read it back (below), then go on with the job."
+      "now": "`replayed` | The same call was sent again with the same key: CabDesign answered the first result and made nothing new; its `change_id` is the change that key made, so Undo still takes it back. | Say it was made once. Nothing to send again. |\n| `failed` | Nothing was written: one step was refused, so no step of the call was made. | Say which step stopped and why, from `error.message`, and give one next action. Fix that step and send the whole call again with a new key. |\n| `undone` | It was put back as a new revision. | Read it back (below), then go on with the task."
     },
     {
       "old": "check-approvals",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "change** once: a Designer change with `designer_get_design_state`, a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` in `outcome` and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.",
-      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `changes` or `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
+      "now": "or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `changes` or `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.\n5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign project's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so."
     },
     {
       "old": "feedback",
@@ -2741,7 +2741,7 @@
       "old": "company-standards",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "one request each, in one reply (the StackDesign fields are one request). Say how many are waiting.",
-      "now": "ONE `cabdesign_run_steps` job (`surface` `shop`), with a new `idempotency_key` (the StackDesign fields are one change). Say how many were made."
+      "now": "ONE `cabdesign_run_steps` call (`surface` `shop`), with a new `idempotency_key` (the StackDesign fields are one change). Say how many were made."
     },
     {
       "old": "company-standards",
@@ -2753,7 +2753,7 @@
       "old": "company-standards",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "is waiting, from what to what in the shop's unit: \"waiting for your Yes in CabDesign\" on Shop Details, with the `approve_url` the answer carries. Say what follows the change (\"The six sections\"): Cabinet Defaults and StackDesign Defaults reach new projects and new jobs only. End the turn.",
-      "now": "was made, from what to what in the shop's unit, from the answer's rows. Say what follows the change (\"The six sections\"): Cabinet Defaults and StackDesign Defaults reach new projects and new jobs only."
+      "now": "was made, from what to what in the shop's unit, from the answer's rows. Say what follows the change (\"The six sections\"): Cabinet Defaults and StackDesign Defaults reach new projects and new projects only."
     },
     {
       "old": "company-standards",
@@ -2801,7 +2801,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stackdesign`). A change is refused without it;",
-      "now": "`stackdesign`), and `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take an optional `wall_id` (its `id` in the read's `page.walls`); every other tool that works on a wall acts on the job's active wall. A change is refused without `id`;"
+      "now": "`stackdesign`), and `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take an optional `wall_id` (its `id` in the read's `page.walls`); every other tool that works on a wall acts on the project's active wall. A change is refused without `id`;"
     },
     {
       "old": "stack-cabinet",
@@ -2813,7 +2813,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "refuses while any suggestion is still waiting to be accepted; a cut list is never built from a guess. Pass its",
-      "now": "sends the job as it is saved to the cut list: read the job back first, and pass any refusal's"
+      "now": "sends the project as it is saved to the cut list: read the project back first, and pass any refusal's"
     },
     {
       "old": "stack-cabinet",
@@ -2831,13 +2831,13 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "One request per change. Every one waits for the person's Yes on the StackDesign planner (its `approve_url` opens it).",
-      "now": "Each change is made in the person's account in the same call, on the server, whether or not CabDesign is open. Two or more go as ONE `cabdesign_run_steps` job (a new cabinet and the boxes for it, for one), so they are made together and undone together."
+      "now": "Each change is made in the person's account in the same call, on the server, whether or not CabDesign is open. Two or more go as ONE `cabdesign_run_steps` call (a new cabinet and the boxes for it, for one), so they are made together and undone together."
     },
     {
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stack_propose_cabinet` with `band` (`lower` or `upper`), the `boxes` in the order the person gave them (each `code`, with `qty` for several), their `label` when they named it, and a one-line `summary`. On their Yes it lands as a suggestion under \"Waiting for you\" on the StackDesign planner, and it is built only when they press Accept there.",
-      "now": "work out the `band` (`lower` or `upper`), the boxes in the order they gave them and the label when they named it from what they said, and build it at once: `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one job: `{ \"$ref\": \"c1.cabinet_id\" }` carries the id of the cabinet the step with `ref` `c1` adds. Say in the same reply what was made (the cabinet, its boxes and its label) and that Undo puts it back. Ask only for what their words leave open (which boxes, or lower or upper), and never for permission to build."
+      "now": "work out the `band` (`lower` or `upper`), the boxes in the order they gave them and the label when they named it from what they said, and build it at once: `stack_add_cabinet` with `band` and `label` and `stack_add_boxes_to_cabinet` with the boxes (each `code`, with `qty` for several), as one project: `{ \"$ref\": \"c1.cabinet_id\" }` carries the id of the cabinet the step with `ref` `c1` adds. Say in the same reply what was made (the cabinet, its boxes and its label) and that Undo puts it back. Ask only for what their words leave open (which boxes, or lower or upper), and never for permission to build."
     },
     {
       "old": "stack-cabinet",
@@ -2873,13 +2873,13 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a StackDesign answer carries result, the job as it stands",
       "was": "\"waiting for your Yes in CabDesign\" and end the turn. When they say they answered, `cabdesign_proposal_status` once for each request, then `stack_get_stack_state` again. Pass on each step's `note` in the outcome (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` request names its reason in `error`: say it and give one next action.",
-      "now": "what was made, from the answer, then check its `result`, the job as it stands after the change; only when `result` is null, call `stack_get_stack_state` once to read the job back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole job again with a new key."
+      "now": "what was made, from the answer, then check its `result`, the project as it stands after the change; only when `result` is null, call `stack_get_stack_state` once to read the project back. Pass on each step's `note` and each line of `warnings` (a raised count, the boxes a copy ran short of, a stack that no longer fits). A `failed` answer wrote nothing: say the step and `error.message`, fix that step and send the whole call again with a new key."
     },
     {
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**A request still waiting**: nothing has changed yet. The person answers No on it in CabDesign; send no undo and no opposite request.\n- **Undo or redo** (\"undo that\", \"put it back\"): `stack_undo_change`, or `stack_redo_change`, once. The undo history is kept by the StackDesign tab the person has open, so from here it answers \"Nothing left to undo\" (or \"Nothing to redo\"). Pass that on and tell them to press Cmd+Z (Ctrl+Z on Windows) on the StackDesign planner, or Cmd+Shift+Z (Ctrl+Shift+Z) to redo. If it files a request instead, say \"waiting for your Yes in CabDesign\".",
-      "now": "**Undo** (\"undo that\", \"put it back\"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the job was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that the Versions button at the top of StackDesign restores that version (no tool restores a StackDesign job's version). There is no redo: make the change again."
+      "now": "**Undo** (\"undo that\", \"put it back\"): `cabdesign_undo_change` with the `change_id` of the change (`cabdesign_list_changes` lists what you changed). It puts that change back as a new revision. When the project was edited since, it answers `changed_since` and names the saved version from before the change: say the work was edited since, and that the Versions button at the top of StackDesign restores that version (no tool restores a StackDesign project's version). There is no redo: make the change again."
     },
     {
       "old": "stack-cabinet",
@@ -2903,7 +2903,7 @@
       "old": "stack-cabinet",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "**Suggestions waiting** (`unconfirmed_proposals` reads empty here). A suggested cabinet or inventory reading waits under \"Waiting for you\", below the chat on the StackDesign planner, with Accept and Throw away buttons, and the person presses one there. `stack_accept_proposal` and `stack_discard_proposal` take the suggestion's `proposal_id` (in the outcome of the request that made it, never that request's own id), and from here they answer that no such suggestion is waiting. Call one only when the person asks you to, once, and pass its words on.",
-      "now": "**The chat's own suggestions** (`unconfirmed_proposals` reads empty here). A cabinet or inventory reading that the chat on the StackDesign planner suggested waits under \"Waiting for you\", with Accept and Throw away buttons, and the person presses one there. It is not in the saved job, so a read never lists one, and nothing from here accepts or throws one away: never tell them nothing is waiting because of a read."
+      "now": "**The chat's own suggestions** (`unconfirmed_proposals` reads empty here). A cabinet or inventory reading that the chat on the StackDesign planner suggested waits under \"Waiting for you\", with Accept and Throw away buttons, and the person presses one there. It is not in the saved project, so a read never lists one, and nothing from here accepts or throws one away: never tell them nothing is waiting because of a read."
     },
     {
       "old": "stack-cabinet",
@@ -2963,13 +2963,13 @@
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`list_projects`.",
-      "now": "`list_projects`, and the drawing tools draw the job's active wall and take no wall."
+      "now": "`list_projects`, and the drawing tools draw the project's active wall and take no wall."
     },
     {
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "on screen.** Both tools draw the wall StackDesign shows when the person says Yes, one wall per request. The wall on screen is saved with the job.",
-      "now": "active.** Both tools draw the job's active wall (`active` true in the read's `page.walls`), one wall per call, and take no `wall_id`. No tool switches the wall."
+      "now": "active.** Both tools draw the project's active wall (`active` true in the read's `page.walls`), one wall per call, and take no `wall_id`. No tool switches the wall."
     },
     {
       "old": "stack-elevation",
@@ -3005,13 +3005,13 @@
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "go to step 3. Say it draws the wall on screen in StackDesign when they say Yes, so if that is not the wall they want, they pick it first in the Wall box at the top of StackDesign.",
-      "now": "read the job as below. When it has one wall, use it; when it has several, ask which, naming the job's walls."
+      "now": "read the project as below. When it has one wall, use it; when it has several, ask which, naming the project's walls."
     },
     {
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`name`) and the wall on screen (`active_wall_id`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is already the wall on screen, go to step 3. Otherwise send `stack_switch_wall` with `id` and that wall's `wall_id`, say \"waiting for your Yes in CabDesign\" (or they can pick it themselves in the Wall box), and end the turn. When they say they answered, `cabdesign_proposal_status` once; at `applied`, go to step 3.",
-      "now": "`name`; `stack_get_stack_state` marks the active wall `active` in `page.walls`). Match their words to a wall by its name; none or two that could fit: ask which, naming the job's walls. When it is the active wall, go to step 3. Otherwise do not call a drawing tool: say which wall is active, and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again."
+      "now": "`name`; `stack_get_stack_state` marks the active wall `active` in `page.walls`). Match their words to a wall by its name; none or two that could fit: ask which, naming the project's walls. When it is the active wall, go to step 3. Otherwise do not call a drawing tool: say which wall is active, and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again."
     },
     {
       "old": "stack-elevation",
@@ -3029,7 +3029,7 @@
       "old": "stack-elevation",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "send it without asking first: their Yes in CabDesign is the check.",
-      "now": "make the call without asking first: it changes nothing in the job."
+      "now": "make the call without asking first: it changes nothing in the project."
     },
     {
       "old": "stack-elevation",
@@ -3107,7 +3107,7 @@
       "old": "stack-inventory-report",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "job sends them).",
-      "now": "job sets them)."
+      "now": "task sets them)."
     },
     {
       "old": "stack-inventory-report",
@@ -3119,7 +3119,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "as a request the person approves on StackDesign: add, rename, switch to",
-      "now": "made in the job at once: add, rename"
+      "now": "made in the project at once: add, rename"
     },
     {
       "old": "stack-walls-setup",
@@ -3137,7 +3137,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`stackdesign`).",
-      "now": "`stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the job's active wall."
+      "now": "`stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the project's active wall."
     },
     {
       "old": "stack-walls-setup",
@@ -3149,13 +3149,13 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "`name`, `active` (true for the wall on screen)",
-      "now": "`name`, whether it is `active` (the wall the job is on now)"
+      "now": "`name`, whether it is `active` (the wall the project is on now)"
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "acts on the wall on screen: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. The wall on screen is saved with the job.",
-      "now": "acts on the job's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none."
+      "now": "acts on the project's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none."
     },
     {
       "old": "stack-walls-setup",
@@ -3197,7 +3197,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "request each.",
-      "now": "call each, or one `cabdesign_run_steps` job for several."
+      "now": "call each, or one `cabdesign_run_steps` call for several."
     },
     {
       "old": "stack-walls-setup",
@@ -3239,7 +3239,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When the wall the person means is not `active`, send `stack_switch_wall` with its `wall_id` and nothing else. Say \"waiting for your Yes in CabDesign, on StackDesign\", say the change to that wall follows their Yes (or they can pick the wall themselves in the Wall box at the top of StackDesign), and end the turn. After it reads `applied`, read the job again: the `wall` step now shows that wall.",
-      "now": "Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` job `{ \"$ref\": \"w1.wall_id\" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first."
+      "now": "Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` call `{ \"$ref\": \"w1.wall_id\" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the project has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first."
     },
     {
       "old": "stack-walls-setup",
@@ -3257,13 +3257,13 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "answers with a `proposal_id` and a `preview`, the line the person sees on the request. Pass the preview on, say \"waiting for your Yes in CabDesign, on StackDesign\", and end the turn.",
-      "now": "is made in the same call and answers `applied` with each step's `note`. Say what was made, in the job's unit, and pass on each line of `warnings`."
+      "now": "is made in the same call and answers `applied` with each step's `note`. Say what was made, in the project's unit, and pass on each line of `warnings`."
     },
     {
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back; and lane 10 of CabDesign card P4552, live 12/02: a job's id goes once at the top, never inside a step",
       "was": "Requests that do not need each other go out together in one reply: the place and several sizes of something already on the wall on screen, or several wall fields.\n- A request that needs another one's answer waits for it, and you say it follows their Yes:",
-      "now": "Changes that do not need each other go together as ONE `cabdesign_run_steps` job (`surface` `stack`, the job's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.\n- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:"
+      "now": "Changes that do not need each other go together as ONE `cabdesign_run_steps` call (`surface` `stack`, the project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.\n- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one call:"
     },
     {
       "old": "stack-walls-setup",
@@ -3305,7 +3305,7 @@
       "old": "stack-walls-setup",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "say why in the words of its `outcome` (for a setup guide request, the guide's own words) and offer one fix.",
-      "now": "nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole job again with a new key."
+      "now": "nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole call again with a new key."
     },
     {
       "old": "designer-show",
@@ -3335,7 +3335,7 @@
       "old": "hardware-library",
       "why": "CabDesign card P4530 lane p4530-library-tools put materials_build_laminated_panel, hardware_set_hardware_specs, hardware_attach_hardware_picture, hardware_duplicate_hardware and hardware_add_hardware_from_csv on the connector (merge 743a60accc, 12/02/2026)",
       "was": "- **A part's spec numbers** (a hinge's cup and boring distance, a slide's lengths, clearances and depth, a pull's hole centers), **its markup** or **its picture**: open the part on the Hardware Library page and type them in its drawer. Never fill in a number the maker did not print.\n- **Copy a part, or change a built-in part's price or name**: open the part on the Hardware Library page and press Duplicate As Mine, then change the copy with this job.\n",
-      "now": "- **A part's markup**: open the part on the Hardware Library page and type it in its drawer. Never fill in a number the maker did not print.\n"
+      "now": "- **A part's markup**: open the part on the Hardware Library page and type it in its drawer. Never fill in a number the manufacturer did not print.\n"
     },
     {
       "old": "hardware-library",
@@ -3353,7 +3353,7 @@
       "old": "styles-and-sets",
       "why": "CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "- **A material assignment** names which material each part is made from. No tool puts a job on one from here yet.",
-      "now": "- **A material assignment** names which material each part is made from. `shop_save_material_set` makes or changes one; no tool puts a job on one from here yet (Follow an assignment, on the page)."
+      "now": "- **A material assignment** names which material each part is made from. `shop_save_material_set` makes or changes one; no tool puts a project on one from here yet (Follow an assignment, on the page)."
     },
     {
       "old": "styles-and-sets",
@@ -3365,7 +3365,7 @@
       "old": "styles-and-sets",
       "why": "CabDesign card P4530 lane p4530-shop-sets put the shop saves (shop_save_construction_method, shop_save_front_style, shop_save_material_set, shop_save_hardware_set, shop_save_connection, shop_save_joinery_type, shop_save_finish_collection) and shop_get_joinery_library on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "### 5. Saving or changing a saved set: done in CabDesign\n\nNo tool saves, copies or changes a construction method, front style, material assignment, hardware set or saved connection from outside CabDesign yet, and none puts a job on a material assignment. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. \n\n| They want to | Where in CabDesign, on the Designer |\n| --- | --- |\n| Save this job's construction as a method, start a new one, or copy or change one | Project Setup, Saved Construction Methods: Save this project as a method, New method, or the method's own row |\n| Add or change a front style | Project Setup, Front Styles: New front style, or the style's own row |\n| Save which part gets which material as a set, change one, or put the job on one | Project Setup, Material Assignments: + New assignment, the set's own row, or Follow an assignment |\n |\n| Add or change a saved connection | Project Setup, Saved Connections: New connection, or the connection's own row |\n\nConstruction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this job's parts now, without a saved set, use `set-materials`.\n\n",
-      "now": "### 5. Saving or changing a saved set\n\nStep 3 saves or changes a construction method, front style, material assignment, hardware set or saved connection. What it does not do stays on the page: put a job on a material assignment, delete or hide a saved set, and rename or reorder the rows of one. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this job at it once it is saved. Send no other change in its place.\n\n| They want to | Where in CabDesign, on the Designer |\n| --- | --- |\n| Put the job on a material assignment | Project Setup, Material Assignments: Follow an assignment |\n| Delete or hide a construction method, a front style, a material assignment, a hardware set or a saved connection | The set's own row in Project Setup (Saved Construction Methods, Front Styles, Material Assignments, Hardware Sets, Saved Connections) |\n\nConstruction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this job's parts now, without a saved set, use `set-materials`.\n\n"
+      "now": "### 5. Saving or changing a saved set\n\nStep 3 saves or changes a construction method, front style, material assignment, hardware set or saved connection. What it does not do stays on the page: put a project on a material assignment, delete or hide a saved set, and rename or reorder the rows of one. Say so in one sentence and name the place below. For a method, a front style or a hardware set, offer to point this project at it once it is saved. Send no other change in its place.\n\n| They want to | Where in CabDesign, on the Designer |\n| --- | --- |\n| Put the project on a material assignment | Project Setup, Material Assignments: Follow an assignment |\n| Delete or hide a construction method, a front style, a material assignment, a hardware set or a saved connection | The set's own row in Project Setup (Saved Construction Methods, Front Styles, Material Assignments, Hardware Sets, Saved Connections) |\n\nConstruction methods and fronts, material assignments and hardware sets are also under Styles and Sets in the Designer's left menu. To put boards on this project's parts now, without a saved set, use `set-materials`.\n\n"
     },
     {
       "old": "joinery-library",
@@ -3377,7 +3377,7 @@
       "old": "joinery-library",
       "why": "CabDesign card P4530 lane p4530-shop-sets put shop_get_joinery_library and shop_save_joinery_type on the connector (merge 2a398db8e8, 12/02/2026)",
       "was": "- **Every job at once:** the Used By card on the Joinery Library page lists every project that uses the type. No tool reads it from here, and reading every design one by one does not stand in for it.",
-      "now": "- **Every job at once:** `shop_get_joinery_library` says which projects and how many cabinets use each type, where the designs are read. It is the Used By card of the Joinery Library page; never read every design one by one to stand in for it."
+      "now": "- **Every project at once:** `shop_get_joinery_library` says which projects and how many cabinets use each type, where the designs are read. It is the Used By card of the Joinery Library page; never read every design one by one to stand in for it."
     },
     {
       "old": "joinery-library",
@@ -3395,19 +3395,19 @@
       "old": "quote",
       "why": "CabDesign card P4530 lane p4530-shop-sets made shop_get_shop_state answer the four pricing defaults (merge 2a398db8e8, 12/02/2026)",
       "was": "**What they are now.** They cannot be read from outside CabDesign yet. `shop_get_shop_state` answers the shop's name, contact and other standards, but its `pricing` comes back empty (null), and its `not_read` note says so. Empty there never means not set: never say a rate is blank, zero or not set, never guess one, and never read again to wait for it. When the person asks what a rate is now, say: \"I can't read your pricing defaults from here yet. They're in Pricing Defaults on the Shop Details page in CabDesign.\"",
-      "now": "**What they are now.** `shop_get_shop_state` answers them in its `pricing`: the labor rate, the material markup, the overhead and the job minimum, as What It Costs You in Pricing shows them. A number that is null there is not set (a blank labor rate means they do not bill by the hour), and 0 is a real number: say each as the read gives it, in dollars or percent, and never guess one. When `pricing` is empty (null) with a note that it was not read, say: \"I can't read your pricing defaults from here. They're in Pricing in CabDesign, Your Pricing, What It Costs You.\" and never call a rate blank, zero or not set then."
+      "now": "**What they are now.** `shop_get_shop_state` answers them in its `pricing`: the labor rate, the material markup, the overhead and the project minimum, as What It Costs You in Pricing shows them. A number that is null there is not set (a blank labor rate means they do not bill by the hour), and 0 is a real number: say each as the read gives it, in dollars or percent, and never guess one. When `pricing` is empty (null) with a note that it was not read, say: \"I can't read your pricing defaults from here. They're in Pricing in CabDesign, Your Pricing, What It Costs You.\" and never call a rate blank, zero or not set then."
     },
     {
       "old": "quote",
       "why": "CabDesign card P4530 lane p4530-shop-sets made shop_get_shop_state answer the four pricing defaults (merge 2a398db8e8, 12/02/2026)",
       "was": "A change by an amount (\"raise my labor rate $5\", \"markup up 2 points\") needs today's number, which cannot be read from here: ask once for the new number itself, and never work it out. A rate named without saying this job or every job is asked about once (step 3 is this job only).",
-      "now": "A change by an amount (\"raise my labor rate $5\", \"markup up 2 points\") needs today's number: read it with `shop_get_shop_state`, say it, and ask once for the new number itself (never work it out yourself). A rate named without saying this job or every job is asked about once (step 3 is this job only)."
+      "now": "A change by an amount (\"raise my labor rate $5\", \"markup up 2 points\") needs today's number: read it with `shop_get_shop_state`, say it, and ask once for the new number itself (never work it out yourself). A rate named without saying this project or every project is asked about once (step 3 is this project only)."
     },
     {
       "old": "cabinet-hardware",
       "why": "CabDesign card P4530 phase 2b (lane p4530-shop-sets, merge 2a398db8e8): shop_save_hardware_set makes, copies and changes a saved hardware set at once, so the line sending the person to Project Setup, Hardware Sets is corrected",
       "was": " To point the whole job at a saved set, use `countertop-and-hardware`. |",
-      "now": "| Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole job at a saved set, use `countertop-and-hardware`. |"
+      "now": "| Make or copy a saved hardware set, add a row to one, or change a row of one | `shop_save_hardware_set` makes it at once (`edit-cabinets` has the steps). To point the whole project at a saved set, use `countertop-and-hardware`. |"
     },
     {
       "old": "quote",
@@ -3431,7 +3431,7 @@
       "old": "designer-show",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "### 5. Make it, then read the answer",
-      "now": "### 4b. The plan's colors, the grid and the dimension lines\n\nEach of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.\n\n- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `\"\"` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.\n- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.\n- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `\"\"` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.\n- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6\").\n\n### 4c. A line to lay out against\n\n`designer_add_line` adds a line with no thickness, as the Designer's guide and island lines do. It cuts nothing and changes no size, part or price.\n\n- **`kind`** is `guide` (no side takes cabinets: a line to lay out against) or `island` (cabinets sit on it).\n- **From a wall:** `wall_id` and `distance_mm` (how far into the room, in millimeters). The line runs parallel to that wall and as long as it, as that wall's Add Guide Line does; an `island` line turns the island's Front on.\n- **In the room:** with no `wall_id`, the line is the Build menu's island line across the middle of the room, or, with `x_mm`, `y_mm`, `heading_deg` and `length_mm`, the Island line tool's line from that point, that long, at that heading. Give these only as the person gave them or as a size the read gives.\n- A distance said in inches is converted exactly (inches times 25.4). Say what was made in the project's unit: which wall the line is parallel to and how far into the room.\n\n### 5. Make it, then read the answer"
+      "now": "### 4b. The plan's colors, the grid and the dimension lines\n\nEach of these is saved with the project and changes only how the drawing looks: no size, part, cut list or price. Send only what the person named.\n\n- **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `\"\"` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.\n- **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.\n- **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `\"\"` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.\n- Two or more of these go as one `cabdesign_run_steps` call. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6\").\n\n### 4c. A line to lay out against\n\n`designer_add_line` adds a line with no thickness, as the Designer's guide and island lines do. It cuts nothing and changes no size, part or price.\n\n- **`kind`** is `guide` (no side takes cabinets: a line to lay out against) or `island` (cabinets sit on it).\n- **From a wall:** `wall_id` and `distance_mm` (how far into the room, in millimeters). The line runs parallel to that wall and as long as it, as that wall's Add Guide Line does; an `island` line turns the island's Front on.\n- **In the room:** with no `wall_id`, the line is the Build menu's island line across the middle of the room, or, with `x_mm`, `y_mm`, `heading_deg` and `length_mm`, the Island line tool's line from that point, that long, at that heading. Give these only as the person gave them or as a size the read gives.\n- A distance said in inches is converted exactly (inches times 25.4). Say what was made in the project's unit: which wall the line is parallel to and how far into the room.\n\n### 5. Make it, then read the answer"
     },
     {
       "old": "designer-show",
@@ -3485,7 +3485,7 @@
       "old": "spec-photo",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.",
-      "now": "In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`."
+      "now": "In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next task: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`."
     },
     {
       "old": "stack-cabinet",
@@ -3497,7 +3497,7 @@
       "old": "set-materials",
       "why": "the connector now serves designer_set_cabinet_colors, designer_set_plan_grid, designer_set_dimension_style and designer_delete_room_object (card P4530, lane p4530-designer-setup), and the replies are said in the same turn that makes the change",
       "was": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\").",
-      "now": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\"). A board the person says is 18 mm thick is `thickness_mm` 18; `thickness_printed` is for the sizes a maker prints on one board (3/4 and 19), never a replacement for the real thickness the person gave."
+      "now": "`thickness_nominal` only when it is called another size (an 18 mm board called 3/4\"). A board the person says is 18 mm thick is `thickness_mm` 18; `thickness_printed` is for the sizes a manufacturer prints on one board (3/4 and 19), never a replacement for the real thickness the person gave."
     },
     {
       "old": "room-items",
@@ -3623,19 +3623,19 @@
       "old": "hardware-library",
       "why": "CabDesign card P4665 (lane p4665-hardware-duplicates, merge cb84d8bfa9, plugin 0.4.5): hardware_set_hardware_hidden hides a built-in part for the shop, so the line sending the person to the page's Hide For This Shop is corrected; what stays on the page after a connector merge (moving a job's picks to the kept row) takes its place",
       "was": "- **Hide a built-in part**: open it on the Hardware Library page and press Hide For This Shop. Show Hidden brings a hidden part back into view, and Unhide (Unhide For This Shop on a built-in part) shows it again.",
-      "now": "- **Move a job's own hardware lines to the kept row after a merge**: the Merge Duplicates button on the Hardware Library page. A merge from here moves every pick, but leaves a job's hardware line naming the copy it had."
+      "now": "- **Move a project's own hardware lines to the kept row after a merge**: the Merge Duplicates button on the Hardware Library page. A merge from here moves every pick, but leaves a project's hardware line naming the copy it had."
     },
     {
       "old": "shared-catalog",
       "why": "catalog_submit_catalog_product takes a hardware spec in facts.spec, by the hardware spec's keys (P4680 and P4681 added the runner and plate keys); plugin 0.4.32 (CabDesign card P4915, Stage 1 step 6 P1, the fact of card P4866): a stock count, never a stock length, is refused, a spec carries its own sources entry, and a rod's stock lengths go in the spec",
       "was": "A hardware part's spec numbers cannot be sent either; they stay in the person's own library.",
-      "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), with a `sources` entry of its own whose `fact_path` is `spec` (a spec with no such entry is left out), and only what the maker's page prints; a fact the page does not state is left out. A closet rod's `stock_length_mm` and `stock_end_trim_mm` are lengths, not stock, and go there too."
+      "now": "A hardware part's spec goes in `facts.spec`, by that type's own spec keys only (a runner's `min_inside_depth_mm`, its rear socket figures and `box_length_rule`, a hinge's `compatible_plates`, and the rest), with a `sources` entry of its own whose `fact_path` is `spec` (a spec with no such entry is left out), and only what the manufacturer's page prints; a fact the page does not state is left out. A closet rod's `stock_length_mm` and `stock_end_trim_mm` are lengths, not stock, and go there too."
     },
     {
       "old": "hardware-library",
       "why": "a new slide starts blank, with Mount and every maker figure Not Set (P4647 round 2)",
       "was": "- **A new slide** starts with the page's usual slide specs, not the maker's.",
-      "now": "- **A new slide** starts blank: its Mount and every maker figure read Not Set until the person or the maker's sheet gives them. The page's usual slide specs are no longer filled in."
+      "now": "- **A new slide** starts blank: its Mount and every manufacturer figure read Not Set until the person or the manufacturer's sheet gives them. The page's usual slide specs are no longer filled in."
     },
     {
       "old": "hardware-library",
@@ -3647,13 +3647,13 @@
       "old": "edit-cabinet",
       "why": "no door or box size limit is stated and nothing needs a box ticked: a door can be any size, and a door note comes only from the shop's own Door Max number or the hinge maker's chart (P4682, founder 12/05/2026)",
       "was": "follows the Designer's own count for the width. A hinged door is at most 610 mm wide and 2134 mm tall (say it in the project's unit); the answer notes a door past that, and you pass the note on. One door on a box wider than 610 mm needs the person's yes in writing: then send `door_count` 1 with `wide_door_accepted` true.",
-      "now": "is the Designer's starting count for the width, and the answer says it. An opening takes one door or a pair, so `door_count` is 1 or 2 (his FD1381 A); three or more doors come from splitting the box into openings (a vertical partition, or sections), never from a higher `door_count`. One door is built as asked on any width, and a door can be any size. Nothing is refused for a door's size and nothing needs the person's yes or a box ticked. A door note comes from only two places, each a Worth Knowing note that changes nothing: a Door Max Width or Door Max Height the shop typed on Shop Details or in Project Defaults, Size Checks (with none typed, no note), and the hinge count notes (`design-room` skill, check-design: the picked hinge maker's own chart, or Salice's stand-in where the maker prints none). Pass on a note as given, and never say a door is too tall or too wide."
+      "now": "is the Designer's starting count for the width, and the answer says it. An opening takes one door or a pair, so `door_count` is 1 or 2 (his FD1381 A); three or more doors come from splitting the box into openings (a vertical partition, or sections), never from a higher `door_count`. One door is built as asked on any width, and a door can be any size. Nothing is refused for a door's size and nothing needs the person's yes or a box ticked. A door note comes from only two places, each a Worth Knowing note that changes nothing: a Door Max Width or Door Max Height the shop typed on Shop Details or in Project Defaults, Size Checks (with none typed, no note), and the hinge count notes (`design-room` skill, check-design: the picked hinge manufacturer's own chart, or Salice's stand-in where the manufacturer prints none). Pass on a note as given, and never say a door is too tall or too wide."
     },
     {
       "old": "edit-cabinet",
       "why": "the warnings line names the door notes that exist now (P4682)",
       "was": "a door past the hinged door size, an Out Of Spec lift",
-      "now": "a door note from the shop's own Door Max number or the hinge maker's chart, an Out Of Spec lift"
+      "now": "a door note from the shop's own Door Max number or the hinge manufacturer's chart, an Out Of Spec lift"
     },
     {
       "old": "design-room",
@@ -3791,7 +3791,7 @@
       "old": "room-items",
       "why": "CabDesign cards P4834, P4836 and P4839 (plugin 0.4.32): an over-the-range microwave, an appliance's style and finish, panel-ready fronts and building an old wall oven stack into an oven tower, taught here",
       "was": "range hood or a custom one) and the sink and faucet",
-      "now": "range hood, over-the-range microwave or a custom one), an appliance's style and finish, a panel-ready dishwasher or refrigerator wearing the job's door fronts, an old wall oven stack built into an oven tower and the sink and faucet"
+      "now": "range hood, over-the-range microwave or a custom one), an appliance's style and finish, a panel-ready dishwasher or refrigerator wearing the project's door fronts, an old wall oven stack built into an oven tower and the sink and faucet"
     },
     {
       "old": "shared-catalog",

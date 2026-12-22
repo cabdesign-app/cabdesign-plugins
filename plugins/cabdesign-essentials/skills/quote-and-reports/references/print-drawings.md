@@ -1,6 +1,6 @@
 # Print the drawings (reference of the `quote-and-reports` skill)
 
-When to read this file: Draw a CabDesign Designer project's print packet: the floor plan sheet, then one elevation sheet for each wall that has cabinets or wall parts (a lining, a panel, a top filler), then one for each island side that has cabinets, each an SVG with its title band inside it. `designer_print_drawings` draws them from the project, as the Designer's own plan and elevation drawings, and changes nothing. The 3D view is not in it. A StackDesign wall's drawing and the cut list's prints already have their own jobs. Use when the person asks to print the drawing, the elevations or the floor plan, or the print packet, of a Designer project, or for a PDF of the drawings.
+When to read this file: Draw a CabDesign Designer project's print packet: the floor plan sheet, then one elevation sheet for each wall that has cabinets or wall parts (a lining, a panel, a top filler), then one for each island side that has cabinets, each an SVG with its title band inside it. `designer_print_drawings` draws them from the project, as the Designer's own plan and elevation drawings, and changes nothing. The 3D view is not in it. A StackDesign wall's drawing and the cut list's prints already have their own tasks. Use when the person asks to print the drawing, the elevations or the floor plan, or the print packet, of a Designer project, or for a PDF of the drawings.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -25,7 +25,7 @@ The house rules in SKILL.md apply.
 
 ## What it gives
 
-- Each sheet is the print packet's own drawing as SVG text, numbered `Sheet N of M` in the packet's order: the floor plan first, then one elevation for each wall that holds cabinets or wall parts, in order, then one for each island side with cabinets. A wall with nothing on it has no elevation. Each sheet's SVG carries its title band inside the drawing, along its bottom edge: the drawing ("Elevation: Wall 2" or "Floor plan"), the room in a job of more than one room, the project, the job's details (Customer, Job #, PO and the rest that are set), the shop's name and "Sheet N of M", the same as the sheet's label, so an SVG opened on its own says what it is. Every length on it is already in the person's unit, as the Designer prints it: never re-measure a sheet or quote a length the sheet does not print.
+- Each sheet is the print packet's own drawing as SVG text, numbered `Sheet N of M` in the packet's order: the floor plan first, then one elevation for each wall that holds cabinets or wall parts, in order, then one for each island side with cabinets. A wall with nothing on it has no elevation. Each sheet's SVG carries its title band inside the drawing, along its bottom edge: the drawing ("Elevation: Wall 2" or "Floor plan"), the room in a project of more than one room, the project, the project's details (Customer, Project #, PO and the rest that are set), the shop's name and "Sheet N of M", the same as the sheet's label, so an SVG opened on its own says what it is. Every length on it is already in the person's unit, as the Designer prints it: never re-measure a sheet or quote a length the sheet does not print.
 - The quote's pictures and the printed elevations draw a cabinet in sections section by section: each divider, each open section with its shelves, and the shelves behind doors as dashed lines.
 - `Sheet N of M` is the sheet's place in the room's whole set. A sheet asked alone keeps its number: Wall 2 of a three-sheet room asked by `wall_id` reads "Sheet 3 of 3", as it does in the whole set.
 - On every elevation each wall part prints its own height, its height off the floor, and its place along the wall: a Wall parts row under the cabinets' rows, over the wall start, each part's two ends and the wall end, each span with its length. The cabinets' heights print as before.
@@ -52,4 +52,4 @@ Never send a report, the cut list or an estimate in place of the drawing.
 
 ## Done
 
-One sentence: the sheets drawn, by number, and that the 3D page is printed from the Designer. Offer one next job.
+One sentence: the sheets drawn, by number, and that the 3D page is printed from the Designer. Offer one next task.

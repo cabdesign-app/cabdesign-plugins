@@ -2,7 +2,7 @@
 
 Formerly the `spec-photo` skill; its command /cabdesign:spec-photo is now /cabdesign:cut-list. When to read this file: Turn photos or sketches of cabinet door and drawer fronts, with their sizes written on them, into parts on a saved CabDesign cut list, added as one change in CabDesign, the way Tools, Spec Photo to Cut List does. Use when the person invokes /spec-photo, or sends a photo, a sketch or an order sheet of doors and drawer fronts (or types out what one says) and asks to put the fronts on a cut list, turn them into parts or read the sizes off it. To type parts in by hand, change or delete a part, or put parts on a board use cut-list-parts; to lay out the sheets use cut-list; a photo or drawing of a room goes to design-room.
 
-Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `cut-list-parts` is `cut-list`, references/cut-list-parts.md; `design-room` is `design-room`, references/design-room.md.
+Other tasks this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `cut-list-parts` is `cut-list`, references/cut-list-parts.md; `design-room` is `design-room`, references/design-room.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -64,7 +64,7 @@ Count the photos and sketches the person gave (pictures attached here, or image 
 
 - **No photo came through** and nothing is typed out: ask the person to attach it again, and stop. Nothing is sent.
 - **A photo will not open** (an iPhone's .heic picture often will not): ask for it again as a JPEG or a PNG.
-- **A photo of a room**, not of fronts with sizes: that is a design job. Offer `design-room`.
+- **A photo of a room**, not of fronts with sizes: that is a design task. Offer `design-room`.
 
 ### 2. Find the cut list project
 
@@ -100,7 +100,7 @@ In the reply, put each front on one line (its name, its width by its length as w
 
 Say from the answer how many fronts were added to which cut list. A change that failed wrote nothing and says why: pass that on.
 
-The new fronts have no board and no edgebanding yet, and the sheets are not laid out again on their own. In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next job: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.
+The new fronts have no board and no edgebanding yet, and the sheets are not laid out again on their own. In the same reply say the fronts are now on the cut list in CabDesign and that the board and the edgebanding are picked next, on the Cut List page's Parts tab or with `cut-list-parts`. Offer one next task: put the fronts on a board with `cut-list-parts`, or lay out the sheets with `cut-list`.
 
 ## Not done from here yet
 
@@ -117,4 +117,4 @@ No tool does these yet. Say so in one sentence and name the place in CabDesign w
 
 ## Done
 
-One sentence: how many fronts were added to which cut list. Offer one next job, usually putting the fronts on a board (`cut-list-parts`).
+One sentence: how many fronts were added to which cut list. Offer one next task, usually putting the fronts on a board (`cut-list-parts`).

@@ -1,6 +1,6 @@
 # Account settings (reference of the `get-started` skill)
 
-When to read this file: Explain what the person's CabDesign Account Settings shows: their name and email, their workspace, their plan (which plan, its status, when it renews or ends, how many seats), whether they chose email updates, and which AI assistants are connected to their account and what each may do. This job reads and explains. It never changes a plan, a card, an email choice or a connection: the person does that with their own click on the Account Settings page, and you give them the link. Use when the person asks which account or email they are on, what their workspace is called, what plan they are on, when it renews or ends, whether they get email updates, which assistants are connected, or how to change or cancel any of it.
+When to read this file: Explain what the person's CabDesign Account Settings shows: their name and email, their workspace, their plan (which plan, its status, when it renews or ends, how many seats), whether they chose email updates, and which AI assistants are connected to their account and what each may do. This task reads and explains. It never changes a plan, a card, an email choice or a connection: the person does that with their own click on the Account Settings page, and you give them the link. Use when the person asks which account or email they are on, what their workspace is called, what plan they are on, when it renews or ends, whether they get email updates, which assistants are connected, or how to change or cancel any of it.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -48,4 +48,4 @@ No tool edits the account, changes a plan, updates a card, cancels, deletes the 
 
 ## Done
 
-One sentence: what the account shows, as the answer gave it, and the link when they want to change something. Offer one next job, usually opening a project.
+One sentence: what the account shows, as the answer gave it, and the link when they want to change something. Offer one next task, usually opening a project.

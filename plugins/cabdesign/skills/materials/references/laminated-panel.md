@@ -1,8 +1,8 @@
 # Laminated panels (reference of the `materials` skill)
 
-Formerly the `laminated-panel` skill; its command /cabdesign:laminated-panel is now /cabdesign:materials. When to read this file: Laminated panels in CabDesign: a face (an HPL, laminate or wood veneer sheet), a core and a back made into one sheet the shop presses itself or buys pressed. From here: add the face sheets and the core boards the Laminated Panel Builder picks from, save a panel whose finished thickness and price the person already has, and glue two to four boards into a thicker finished end, top or bottom on one cabinet, each made in CabDesign at once. Building the panel from its layers, with its thickness and price worked out, is done on the Laminated Panel Builder page, and this skill says exactly how. Use when the person invokes /laminated-panel, asks to build, make, price or save a laminated panel, asks what HPL or veneer on a core costs a sheet, asks to add an HPL, laminate or veneer sheet to use as a face, asks to recalculate or change a saved panel, or asks for a thick end panel glued up from two or more boards. To put a panel on a job's parts use set-materials; for a whole HPL price list use import-supplier-pricing.
+Formerly the `laminated-panel` skill; its command /cabdesign:laminated-panel is now /cabdesign:materials. When to read this file: Laminated panels in CabDesign: a face (an HPL, laminate or wood veneer sheet), a core and a back made into one sheet the shop presses itself or buys pressed. From here: add the face sheets and the core boards the Laminated Panel Builder picks from, save a panel whose finished thickness and price the person already has, and glue two to four boards into a thicker finished end, top or bottom on one cabinet, each made in CabDesign at once. Building the panel from its layers, with its thickness and price worked out, is done on the Laminated Panel Builder page, and this skill says exactly how. Use when the person invokes /laminated-panel, asks to build, make, price or save a laminated panel, asks what HPL or veneer on a core costs a sheet, asks to add an HPL, laminate or veneer sheet to use as a face, asks to recalculate or change a saved panel, or asks for a thick end panel glued up from two or more boards. To put a panel on a project's parts use set-materials; for a whole HPL price list use import-supplier-pricing.
 
-Other jobs this file names, and where each one is now: `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md; `set-materials` is `materials`, references/set-materials.md.
+Other tasks this file names, and where each one is now: `import-supplier-pricing` is `materials`, references/import-supplier-pricing.md; `set-materials` is `materials`, references/set-materials.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -50,7 +50,7 @@ The house rules in SKILL.md apply.
 
 ## Steps
 
-### 1. Pick the job
+### 1. Pick the task
 
 | The person asks to | Do it with |
 | --- | --- |
@@ -60,7 +60,7 @@ The house rules in SKILL.md apply.
 | Save a panel they buy already pressed, or whose finished thickness and price they already have | Step 4, `materials_add_material` with `type` `sheet` |
 | A thicker finished end, top or bottom on a cabinet, glued up from two or more boards | Step 6, `designer_set_applied_panels` |
 | Recalculate a saved panel, change its layers, its pieces, its glue, labor or added costs, or its Override | No tool yet: "Not done from here yet" below says where |
-| Put a panel on a job's doors, end panels or boxes | Use `set-materials`. |
+| Put a panel on a project's doors, end panels or boxes | Use `set-materials`. |
 | Correct the price, thickness, size or name of a row already in the library | Use `set-materials`. |
 | Add a whole HPL or veneer price list | Use `import-supplier-pricing`. |
 
@@ -74,9 +74,9 @@ Call `materials_get_materials_state`. Keep its `unit`, its `naming` (how this pe
 
 ### 3. Add a layer the builder needs
 
-Call `materials_add_material`, named the way the person names their rows of that kind (`naming`). The maker's decor code goes in `decor_code` and the supplier's item number in `sku`, never in the name.
+Call `materials_add_material`, named the way the person names their rows of that kind (`naming`). The manufacturer's decor code goes in `decor_code` and the supplier's item number in `sku`, never in the name.
 
-- **A face**: `type` `laminate`, `thickness_mm` the sheet's own thickness, and its sheet size in `sheet_w_mm` and `sheet_l_mm`. Add `cost_per_sheet`, `manufacturer`, `supplier` and `color` only when the person gave them, and a maker's swatch in `swatch_url` only when you have the picture file itself, with `source_page`. `finish_sides`, `core_type`, `thickness_nominal` and `back_face` are for sheet goods only: leave them out of a face.
+- **A face**: `type` `laminate`, `thickness_mm` the sheet's own thickness, and its sheet size in `sheet_w_mm` and `sheet_l_mm`. Add `cost_per_sheet`, `manufacturer`, `supplier` and `color` only when the person gave them, and a manufacturer's swatch in `swatch_url` only when you have the picture file itself, with `source_page`. `finish_sides`, `core_type`, `thickness_nominal` and `back_face` are for sheet goods only: leave them out of a face.
 - **A core**: `type` `sheet`, `thickness_mm` the board's real thickness (`thickness_nominal` only when it is called another size), `core_type`, the sheet size, and a price only when the person gave it.
 - When nobody gave the thickness or the sheet size, ask once before you send: the builder cannot use a layer without them. When nobody gave a price, send it without one and say the panel will read Not priced until the price is filled in on the Materials Library page.
 - Several missing layers: add them together as one `materials_add_batch`, with a new `idempotency_key`.
@@ -102,15 +102,15 @@ Call `materials_build_laminated_panel` with `face_material_id` (a laminate or ve
 4. Type **Glue**, **Labor** and any **Added Costs**. When someone else presses it, type what they charge in **Labor** and tick **Someone else presses it**. Type the supplier's thickness in **Override** only when they have one.
 5. Read **How the Price Adds Up** and the **Result**, check the **Name**, then press **Save to Materials**.
 
-The builder is in CabDesign, not StackDesign. After they save, offer to put the new panel on the job's parts (`set-materials`).
+The builder is in CabDesign, not StackDesign. After they save, offer to put the new panel on the project's parts (`set-materials`).
 
 ### 6. A finished end glued up from layers on one cabinet
 
 1. Call `list_projects` for the design's `id`, then `designer_get_design_state`. Find the cabinet by its `displayName` or tag, and keep its `id`, its `applied_panels` and the `materials` ids (a library board's id comes from `designer_find_material`).
 2. "Subside panel" means two things in CabDesign: a finished panel on the outside of the box, or the Subside Panel, the hidden inner side under one. When the person's words could mean either, ask which before you send anything.
 3. Call `designer_set_applied_panels` with `faces`, each side the person named (`left`, `right`, `top`, `bottom`) with `on` true and `layers` 2 or more.
-   - The first layer is the face, cut from the job's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `designer_find_material`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the job's applied panel material first (`set-materials`).
-   - `joined` true bands the stack with one strip, so that edgebanding must be wider than the stack: say so in the same reply. `joined` false bands each layer on its own. Give it only as the person said it. `edgebanding_material_id` only when they named an edgebanding; left out, the cabinet's or the job's applied panel edgebanding is used.
+   - The first layer is the face, cut from the project's applied panel material. The others are cut from `core_material_id` (a sheet good or a hardwood id from the read's `materials` or `designer_find_material`); left out, they are cut from the face material. To make the face a laminated panel from the library, make it the project's applied panel material first (`set-materials`).
+   - `joined` true bands the stack with one strip, so that edgebanding must be wider than the stack: say so in the same reply. `joined` false bands each layer on its own. Give it only as the person said it. `edgebanding_material_id` only when they named an edgebanding; left out, the cabinet's or the project's applied panel edgebanding is used.
    - A top takes `joint` over or between; a bottom takes between or under. Leave it out to use the project's joint.
    - Each panel you give is set whole: carry over every field it already has in `applied_panels` that the person did not ask to change.
 4. In the same reply, say once that a thicker side panel makes the box between them narrower, unless the project keeps the box size.
@@ -139,4 +139,4 @@ No tool does these yet. Say so in one sentence and name the place in CabDesign:
 
 ## Done
 
-One sentence: which layer or panel was added, or which cabinet's end is glued up, by its name as CabDesign reads it. For a built panel say its thickness and its sheet price exactly as the answer gives them, and never show how the price adds up. Offer one next job: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the job (`set-materials`).
+One sentence: which layer or panel was added, or which cabinet's end is glued up, by its name as CabDesign reads it. For a built panel say its thickness and its sheet price exactly as the answer gives them, and never show how the price adds up. Offer one next task: after a layer, build the panel on the Laminated Panel Builder; after a panel, put it on the project (`set-materials`).

@@ -12,11 +12,14 @@
 //      "| Tool | How to call it |" table names each tool its file names, with the right route: directly for a tool the default address lists, otherwise
 //      find_tools and then the run tool of the tool's own tier; and the saved lists scripts/build.mjs checks against match the source;
 //   4. every one of the 37 skills of the base commit survives as references/<old>.md: its description word for word, and every word of its body as often
-//      as the body had it (the house rules, which every SKILL.md carries, aside), so no content is lost; an old claim a served tool has since made wrong
+//      as the body had it (the house rules, which every SKILL.md carries, and the words of rule 7 aside), so no content is lost; an old claim a served tool has since made wrong
 //      ("No tool reads that list yet") is corrected only through tests/corrections.json, each correction proved real and applied before the count;
 //   5. a skill whose description names a job names the tool that does it (the A/B of 12/01: the cut-list skill promised the buy list and sent it round
 //      outputs_get_buy_list);
-//   6. each smaller edition of scripts/editions.json (card P4530, FD1504 B) is at its size limit or under, and every line it keeps is the full edition's.
+//   6. each smaller edition of scripts/editions.json (card P4530, FD1504 B) is at its size limit or under, and every line it keeps is the full edition's;
+//   7. the product's words (0.4.47): the screens say Project, never Job, and Manufacturer, never Maker, so no file a person or an app reads says the retired
+//      word, but for a name the server or this repository owns (in backticks, a link or a file's name) and the few phrases SAID lists with their reason.
+//      Rule 4 counts neither retired word, and reads an old description with today's words.
 // The CabDesign source is the cabinet-designer checkout beside this repository, read by its absolute path, or CABDESIGN_SOURCE.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -156,10 +159,28 @@ check(unknown.length === 0, 'every tool the ' + files.length + ' files name is s
 check(notDefined.length === 0, 'every tool named is a tool of shared/ai-tool-definitions.json or one of the connection\'s own ' + OWN.size + ' ([' + [...OWN].join(', ') + '])', notDefined);
 check(routeProblems.length === 0, 'every file\'s tool table names each tool it names, with the right route (directly when listed by default, else find_tools and the run tool of its tier)', routeProblems);
 
+// ---- the product's words (0.4.47): Project, never Job; Manufacturer, never Maker ----
+const RETIRED = { job: 'project', jobs: 'projects', maker: 'manufacturer', makers: 'manufacturers' };
+const RETIRED_WORD = /(?<![\w-])(?:jobs?|makers?)(?![\w-])/gi;
+const today = (s) => s.replace(RETIRED_WORD, (w) => { const n = RETIRED[w.toLowerCase()]; return /^[A-Z]/.test(w) ? n[0].toUpperCase() + n.slice(1) : n; });
+// what may still say one: the names the words rule itself names, and what a person says about their own work
+const SAID = ['Project, never Job, and Project Location, never Job Site', '"My last job"', '("like my last job"', '"set it up like my last job"', '("set it up like my last job")', '"we cut the job, update my rack"'];
+// a name in backticks, a link's target, an address, a command or a file's name is the server's or this repository's own
+const OWN_NAME = /`[^`\n]*`|\]\([^)\n]*\)|https?:\/\/\S+|\/[a-z-]*job[a-z-]*|\bjob-rooms\b/g;
+const readBy = files.concat(['README.md', 'GEMINI.md', 'plugins/cabdesign/README.md', 'plugins/cabdesign/SETUP.md', 'plugins/cabdesign/COVERAGE.md', 'scripts/house-rules.md', 'scripts/front-door-rule.md',
+  '.claude-plugin/marketplace.json', 'plugins/cabdesign/.claude-plugin/plugin.json', 'plugins/cabdesign/.codex-plugin/plugin.json', 'gemini-extension.json', 'scripts/editions.json']
+  .map((f) => ({ file: f, text: readFileSync(join(ROOT, f), 'utf8') })));
+const oldWord = [];
+readBy.forEach((f) => {
+  const said = SAID.reduce((s, x) => s.split(x).join(' '), f.text).replace(OWN_NAME, ' ');
+  for (const m of said.matchAll(RETIRED_WORD)) oldWord.push(f.file + ': ...' + said.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ') + '...');
+});
+check(oldWord.length === 0, 'the ' + readBy.length + ' files a person or an app reads say Project and Manufacturer, never Job or Maker (' + SAID.length + ' phrases aside)', oldWord);
+
 // ---- no content lost: the 37 old skills ----
 function words(text) {
   const bag = new Map();
-  for (const w of text.toLowerCase().split(/[^a-z0-9]+/)) if (w) bag.set(w, (bag.get(w) || 0) + 1);
+  for (const w of text.toLowerCase().split(/[^a-z0-9]+/)) if (w && !Object.hasOwn(RETIRED, w)) bag.set(w, (bag.get(w) || 0) + 1);
   return bag;
 }
 function count(bag) { let n = 0; bag.forEach((v) => { n += v; }); return n; }
@@ -193,7 +214,7 @@ for (const of of oldFiles) {
   }
   const fm = frontmatter(oldText);
   if (!fm) { lost.push(old + ': the old frontmatter does not parse'); continue; }
-  if (!ref.text.includes(fm.meta.description)) lost.push(old + ': ' + ref.file + ' does not hold the old description word for word');
+  if (!today(ref.text).includes(today(fm.meta.description))) lost.push(old + ': ' + ref.file + ' does not hold the old description word for word (in today\'s words)');
   const before = words(fm.body.replace(HOUSE, ''));
   const after = words(ref.text);
   const short = [];

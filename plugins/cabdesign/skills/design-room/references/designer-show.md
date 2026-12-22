@@ -2,7 +2,7 @@
 
 Formerly the `designer-show` skill; its command /cabdesign:designer-show is now /cabdesign:design-room. When to read this file: Change what the CabDesign Designer shows: point the person to the view they ask for (Floor Plan, Elevation, 3D), set the room's look in 3D (the floor and its direction, the room's door, door frame and window frame colors, the ceiling and solid walls), and add, move or remove measurements on a wall's elevation, each made in CabDesign by its own call. Use when the person invokes /designer-show, asks to see a view, to change the floor or door colors in 3D, to add a dimension or measurement to an elevation, to move a dimension row or to take one off. Cabinet Colors, the grid size and the dimension line style are each set by their own call; the other switches of the Show menu stay on the person's screen.
 
-Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
+Other tasks this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -45,7 +45,7 @@ The house rules in SKILL.md apply.
 
 ### 1. Read the design first
 
-Call `list_projects` for the design's `id` if you do not have it, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, `length_display` and `height_display`, each wall's `openings` (a door's or window's `x0_mm`, `width_mm`, `height_mm` and `sill_mm`), the cabinets' sizes, and `room_look` (the 3D look set now; `all` is every room in the job, each color with its menu name).
+Call `list_projects` for the design's `id` if you do not have it, then `designer_get_design_state`. Keep the `unit`, each wall's id, name, `length_display` and `height_display`, each wall's `openings` (a door's or window's `x0_mm`, `width_mm`, `height_mm` and `sill_mm`), the cabinets' sizes, and `room_look` (the 3D look set now; `all` is every room in the project, each color with its menu name).
 
 On a project of more than one room, read again with the `room_id` the person means (references/design-room.md, step 1) and give it with every change here (references/job-rooms.md).
 
@@ -88,7 +88,7 @@ Each of these is saved with the project and changes only how the drawing looks: 
 - **Cabinet colors on the plan:** `designer_set_cabinet_colors` with `colors`: any of `upper`, `base`, `tall`, `island`, `appliance` and `accessory`, each a `#rrggbb` code in lower case (the one the person gave, or a named color of step 3 when they named it), or `""` to put one kind back to the theme color. `reset` `true`, sent alone, puts all six back. A color named with no code and none of the named colors (blue): ask once, offering the nearest named colors as lettered choices.
 - **The grid:** `designer_set_plan_grid` with `grid_mm`, the size of one square in millimeters, 10 to 10000 (6 inches is 152.4). The project keeps one size for metric units and one for inch units, and this sets the one for the person's units. It never snaps or moves anything. Whether the grid shows is the person's own screen, in the Show menu.
 - **The dimension lines:** `designer_set_dimension_style` with any of `marks` (`slash`, `arrow` or `dot`), `weight` (0.5 to 2.5 times the usual line, so 1 is the usual and 2 is twice as heavy) and `color` (`#rrggbb`, or `""` for the theme's inks). A weight said only in words (thick): ask once for the number, offering 1.5 and 2.
-- Two or more of these go as one `cabdesign_run_steps` job. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6").
+- Two or more of these go as one `cabdesign_run_steps` call. Say what the answer says was set, with the grid in the person's unit (a square of 152.4 mm in a project in inches is 6").
 
 ### 4c. A line to lay out against
 
@@ -101,7 +101,7 @@ Each of these is saved with the project and changes only how the drawing looks: 
 
 ### 5. Make it, then read the answer
 
-Make the change. Two or more changes go as one `cabdesign_run_steps` job with a new `idempotency_key`.
+Make the change. Two or more changes go as one `cabdesign_run_steps` call with a new `idempotency_key`.
 
 The answer says `applied` (say what the step's note says in one sentence; for a measurement, its number and what it reads) or `failed` (nothing was written: say the step and `error.message`, and fix that step). `conflict`: nothing changed; send the same call again with the same key.
 
@@ -117,4 +117,4 @@ The first three below are set by their own tool (step 4b). For the others no too
 
 ## Done
 
-One sentence: what the drawing shows now. Offer one next job, usually the next room change (`design-room`) or the job's materials (`set-materials`).
+One sentence: what the drawing shows now. Offer one next task, usually the next room change (`design-room`) or the project's materials (`set-materials`).

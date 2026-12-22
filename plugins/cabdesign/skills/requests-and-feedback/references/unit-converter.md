@@ -2,7 +2,7 @@
 
 Formerly the `unit-converter` skill; its command /cabdesign:unit-converter is now /cabdesign:requests-and-feedback. When to read this file: Work out lengths exactly through CabDesign: add, take away, multiply or split lengths, see how much is left or how much is over, and turn a length into the person's own unit and millimeters (inches, fractions, feet, millimeters, centimeters). It only reads and changes nothing. For a unit it does not answer in, it sends the person to the Unit Converter in CabDesign. Use when the person invokes /unit-converter, asks a quick sum of lengths they give (what is left, the total, does it go in, how much over, split it evenly, two of these and one of those), or asks what a length is in inches, millimeters, centimeters, meters, feet or decimals. For the room left on a wall of the design itself, use design-room; to put a size on a cabinet or a wall, use design-room or edit-cabinet.
 
-Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md.
+Other tasks this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `edit-cabinet` is `edit-cabinets`, references/edit-cabinet.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -20,7 +20,7 @@ Call only these CabDesign tools:
 - Reading: `list_projects`
 - The sums: `designer_calc`
 
-`designer_calc` takes `id`, the id of one of the person's saved CabDesign projects from `list_projects` (never a StackDesign job).
+`designer_calc` takes `id`, the id of one of the person's saved CabDesign projects from `list_projects` (never a StackDesign project).
 
 ## House rules
 
@@ -48,7 +48,7 @@ The house rules in SKILL.md apply.
 
 ## Steps
 
-### 1. Pick the job
+### 1. Pick the task
 
 | The person asks | Do it with |
 | --- | --- |
@@ -83,4 +83,4 @@ Tell the person to do this part in CabDesign, on the **Unit Converter**: it is t
 
 ## Done
 
-One sentence: the answer in their unit, or how much over, as `designer_calc` gave it, plus the Unit Converter when step 4 applies. Offer one next job, such as putting the size on a cabinet with `design-room`.
+One sentence: the answer in their unit, or how much over, as `designer_calc` gave it, plus the Unit Converter when step 4 applies. Offer one next task, such as putting the size on a cabinet with `design-room`.

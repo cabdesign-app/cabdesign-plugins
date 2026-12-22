@@ -43,4 +43,4 @@ Call `materials_cost_calculator` with `material_id` and that usage. Say the `cos
 
 ## Done
 
-One sentence: the quantity of the material and its cost as the calculator gave it, or the reason there is none. Offer one next job, such as adding the board to a job.
+One sentence: the quantity of the material and its cost as the calculator gave it, or the reason there is none. Offer one next task, such as adding the board to a project.

@@ -1,8 +1,8 @@
 # StackDesign walls and setup (reference of the `stackdesign` skill)
 
-Formerly the `stack-walls-setup` skill; its command /cabdesign:stack-walls-setup is now /cabdesign:stackdesign. When to read this file: Set up the walls of a StackDesign Systainer job in CabDesign, each change made in the job at once: add, rename or delete a wall; the lower and upper cabinets width, the tallest a cabinet may get, where the uppers start, the worktop and what the wall is made of; and what the cabinets work around (a door, window, outlet, bench, electrical panel, wheel well, or a keep-clear area for anything else such as a water heater or a post): add it, place it, size it, rename it or take it off; and any other field or button of StackDesign's setup guide. Use when the person invokes /stack-walls-setup, or asks about a wall of a StackDesign job, its width or height, something on that wall, or the setup guide. For the cabinets and the Systainers in them use stack-cabinet.
+Formerly the `stack-walls-setup` skill; its command /cabdesign:stack-walls-setup is now /cabdesign:stackdesign. When to read this file: Set up the walls of a StackDesign Systainer project in CabDesign, each change made in the project at once: add, rename or delete a wall; the lower and upper cabinets width, the tallest a cabinet may get, where the uppers start, the worktop and what the wall is made of; and what the cabinets work around (a door, window, outlet, bench, electrical panel, wheel well, or a keep-clear area for anything else such as a water heater or a post): add it, place it, size it, rename it or take it off; and any other field or button of StackDesign's setup guide. Use when the person invokes /stack-walls-setup, or asks about a wall of a StackDesign project, its width or height, something on that wall, or the setup guide. For the cabinets and the Systainers in them use stack-cabinet.
 
-Other jobs this file names, and where each one is now: `set-materials` is `materials`, references/set-materials.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md; `stack-elevation` is `stackdesign`, references/stack-elevation.md.
+Other tasks this file names, and where each one is now: `set-materials` is `materials`, references/set-materials.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md; `stack-elevation` is `stackdesign`, references/stack-elevation.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -32,7 +32,7 @@ Call only these CabDesign tools:
 - What is on the wall: `stack_add_obstruction`, `stack_move_obstruction`, `stack_remove_obstruction`
 - The setup guide: `stack_set_setup_guide_field`, `stack_run_setup_guide_action`
 
-Every StackDesign tool takes `id`, the job's id from `list_projects` (a row whose `tool` is `stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the job's active wall.
+Every StackDesign tool takes `id`, the project's id from `list_projects` (a row whose `tool` is `stackdesign`), and three tools take an optional `wall_id` (`stack_add_obstruction`, `stack_move_obstruction`, `stack_set_setup_guide_field`); the others that work on a wall act on the project's active wall.
 
 ## House rules
 
@@ -42,8 +42,8 @@ The house rules in SKILL.md apply.
 
 ### Which wall
 
-- A job has one wall or more. The read's `page.walls` lists each one: its `id`, its `name`, whether it is `active` (the wall the job is on now) and the `id`, `kind` and `label` of each thing on it.
-- Every change here acts on the job's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none.
+- A project has one wall or more. The read's `page.walls` lists each one: its `id`, its `name`, whether it is `active` (the wall the project is on now) and the `id`, `kind` and `label` of each thing on it.
+- Every change here acts on the project's active wall, the row of `page.walls` with `active` true: renaming or deleting a wall, adding, moving or removing something on it, and the setup guide's wall fields. Only `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` take a `wall_id` (the wall's `id` in `page.walls`) to act on another wall; `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` take none.
 - So a change to another wall with `stack_add_obstruction`, `stack_move_obstruction` or `stack_set_setup_guide_field` just names that wall's `wall_id`; nothing is switched first. A change to something that is not on the wall it acts on is refused with its reason.
 - No tool switches the active wall. A rename, a delete or a removal on a wall that is not the active one is not sent: say it acts on the active wall (name it), and that the person picks the wall they mean in the Wall box at the top of StackDesign first, then asks again.
 
@@ -51,20 +51,20 @@ The house rules in SKILL.md apply.
 
 - A StackDesign tool takes a length as text, the way the person types it: "12 ft", "144 in", `11' 6"`, "3658 mm". Send the person's own words. Never send a number you worked out, and never turn it into millimeters: StackDesign reads it in the wall's unit, and refuses what it cannot read.
 - A place the person gives another way (centered, 2 feet in from the right end): work it out from the read, show the sum in their unit, and send it only after they say that number.
-- A read shows lengths the way StackDesign does, as `display` text (`12' 0"`, `2' 8"`). Some show no unit mark (`47.24`). Tallest a cabinet may get, Worktop thickness, Where upper cabinets start and the three allowances are in the job's `unit`; the wall's widths and every field of something on the wall are in the wall's width unit (the guide's `wall-unit`). Say each one with its unit.
+- A read shows lengths the way StackDesign does, as `display` text (`12' 0"`, `2' 8"`). Some show no unit mark (`47.24`). Tallest a cabinet may get, Worktop thickness, Where upper cabinets start and the three allowances are in the project's `unit`; the wall's widths and every field of something on the wall are in the wall's width unit (the guide's `wall-unit`). Say each one with its unit.
 
 ### Walls
 
 - `stack_add_wall` adds an empty wall with the `name` given; its `wall_id` is in the answer's `steps`. It has no width until one is set: set its Lower cabinets width (`wall`) next, with that `wall_id`. The new wall is the active wall from then on.
 - `stack_rename_wall` renames the active wall. A name moves and resizes nothing.
-- `stack_delete_wall` deletes the wall that is active (`active` true in `page.walls`) and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note`, which names what went. It is refused on the job's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
+- `stack_delete_wall` deletes the wall that is active (`active` true in `page.walls`) and every cabinet and upper on it the moment you call it, with no Yes step: send it, and in the same reply name the wall and say its cabinets and uppers went with it; `cabdesign_undo_change` puts it back. The other walls keep theirs. The read does not say which wall a cabinet stands on, so pass on the answer's `note`, which names what went. It is refused on the project's last wall (add another first) and while a cabinet on that wall is locked (a cabinet with `locked_height_mm` in the read): the person unlocks it on StackDesign first.
 
 ### What is on the wall
 
 - `page.obstruction_kinds` lists the kinds by `id`. Each is in the table below. Anything else that blocks part of a wall is a keep-clear area.
-- `stack_add_obstruction` with `kind` puts one at the left end of the wall named by `wall_id`, at its kind's usual sizes. Its `id` is in the next read (and in the answer's `steps` when it gives one); then place it and set its sizes. Send the add alone, as its own call, before the job that places and sizes it: the new `id` comes back in its answer.
+- `stack_add_obstruction` with `kind` puts one at the left end of the wall named by `wall_id`, at its kind's usual sizes. Its `id` is in the next read (and in the answer's `steps` when it gives one); then place it and set its sizes. Send the add alone, as its own call, before the call that places and sizes it: the new `id` comes back in its answer.
 - Its place is its left edge, measured from the left end of the wall: `stack_move_obstruction` with `obstruction_id` and `from_left`. A distance past the end of the wall is pulled back to the end, and the answer's `warnings` say so. A wall made narrower pulls back anything past its new end.
-- Its sizes, its type and its label are setup guide fields (below), one call each, or one `cabdesign_run_steps` job for several.
+- Its sizes, its type and its label are setup guide fields (below), one call each, or one `cabdesign_run_steps` call for several.
 - `stack_remove_obstruction` takes it off the wall that is active (`active` true in `page.walls`).
 
 | Kind (`kind`) | Its fields on the setup guide | What the cabinets do |
@@ -94,25 +94,25 @@ The house rules in SKILL.md apply.
 | `worktop-thickness` | Worktop thickness | a length; 0 for a bare cabinet top |
 | `upper-bottom` | Where upper cabinets start | a length, from the floor to the bottom of the uppers |
 | `span-fit-allowance`, `span-closed-end-allowance`, `span-filler-warn` | Fit allowance per open span, Clearance at a closed end, Warn about leftover past | a length each: the shop's own allowances for the open stretches between the things on the wall |
-| `wall-material` | What the wall is made of | studs, masonry, metal_studs or unsure; one answer for the whole job |
+| `wall-material` | What the wall is made of | studs, masonry, metal_studs or unsure; one answer for the whole project |
 | `obs-<obstruction id>-label`, `obs-<obstruction id>-fromLeft`, and one field per size or type | each thing on the wall: its label, its place, and the fields in the table above | text, a length or a choice. Take each `id` exactly as the guide lists it |
 
 - The other steps (Name your project, Say what you are building with, Stock your project, Place on the wall, Fill the upper run, Send it to the cut list) take their fields and buttons the same way.
 
 ## Steps
 
-### 1. Read the job
+### 1. Read the project
 
-Call `list_projects` and find the StackDesign job; with several, confirm which by its title. Call `stack_get_stack_state` with its `id`. Keep the `unit`, `page.walls`, `page.obstruction_kinds`, the guide's `wall` step (read again with the wall's `wall_id` when it is for another wall), and each cabinet's `label` and `locked_height_mm`.
+Call `list_projects` and find the StackDesign project; with several, confirm which by its title. Call `stack_get_stack_state` with its `id`. Keep the `unit`, `page.walls`, `page.obstruction_kinds`, the guide's `wall` step (read again with the wall's `wall_id` when it is for another wall), and each cabinet's `label` and `locked_height_mm`.
 
 ### 2. Match the words to what is there
 
-- A wall by its name in `page.walls`. None or two that could fit: ask which, naming the job's walls.
+- A wall by its name in `page.walls`. None or two that could fit: ask which, naming the project's walls.
 - Something on a wall by its kind and label in `page.walls`. Its place and sizes are in the `wall` step, for the one wall you give `wall_id` for. Two that could fit: ask which, by place ("the outlet 8' 0" from the left end"). Something the wall does not have: say what it has, and offer to add it. Never guess an id.
 
 ### 3. Name the wall
 
-Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` job `{ "$ref": "w1.wall_id" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the job has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first.
+Give `stack_add_obstruction`, `stack_move_obstruction` and `stack_set_setup_guide_field` the `wall_id` of the wall the person means, from `page.walls`; nothing is switched first. A new wall's `wall_id` is in the answer to `stack_add_wall`, and the new wall is the active wall now. Inside one `cabdesign_run_steps` call `{ "$ref": "w1.wall_id" }` carries the id of the wall the step with `ref` `w1` adds. When the person did not say which wall and the project has several, ask which. `stack_rename_wall`, `stack_delete_wall` and `stack_remove_obstruction` act on the active wall: when the wall the person means is not `active` in `page.walls`, do not send them; say which wall is active and that the person picks the wall they mean in the Wall box at the top of StackDesign first.
 
 ### 4. Ask once for what is missing
 
@@ -126,10 +126,10 @@ When the person gave every value and asked you to build it, skip this and build:
 
 ### 5. Make the changes
 
-Each is made in the same call and answers `applied` with each step's `note`. Say what was made, in the job's unit, and pass on each line of `warnings`.
+Each is made in the same call and answers `applied` with each step's `note`. Say what was made, in the project's unit, and pass on each line of `warnings`.
 
-- Changes that do not need each other go together as ONE `cabdesign_run_steps` job (`surface` `stack`, the job's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
-- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one job:
+- Changes that do not need each other go together as ONE `cabdesign_run_steps` call (`surface` `stack`, the project's `id` once at the top, never inside a step) with a new `idempotency_key`, so they are made and undone together: the place and several sizes of something already on the wall, or several wall fields.
+- A change that needs an id another change makes takes it from that change's answer, or from a `$ref` inside one call:
   - a new wall's width needs the new wall's `wall_id`;
   - a new thing's place, sizes and type need its `id`, which the next read gives once it is added;
 - Deleting a wall: only the wall the person named; send it, and in the same reply say what went with it (every cabinet and upper on it). Removing something from a wall: name it by its kind and place in the same reply.
@@ -139,8 +139,8 @@ Each is made in the same call and answers `applied` with each step's `note`. Say
 
 Right after each change: check the answer.
 
-- `applied`: read the answer's `result`, the job as it stands now (when it is null, `stack_get_stack_state` once), and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
-- `failed`: nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole job again with a new key.
+- `applied`: read the answer's `result`, the project as it stands now (when it is null, `stack_get_stack_state` once), and compare with what was asked: the wall's name and width, each thing's place and sizes as the guide shows them. A place pulled back to the end of the wall: say where it ended. Then make the change that needed this one.
+- `failed`: nothing was written; say the step and `error.message` (for a setup guide change, the guide's own words), fix that step and send the whole call again with a new key.
 
 ## Not done from here yet
 
@@ -148,13 +148,13 @@ No tool does these yet. Say so in one sentence and name the place in StackDesign
 
 - **Uppers of their own width.** While the uppers are linked to the lowers, a change to the Lower cabinets width sets them back to it. On StackDesign the person clicks the chain button between Lower cabinets width and Upper cabinets width to unlink them. After that, `stack_set_setup_guide_field` with `wall-upper` sets the uppers alone. The uppers start linked and the read does not show the chain: when the person asks for an upper width of its own and has not said they unlinked them, do not send `wall-upper` yet. Tell them to unlink first, say the upper width can be set from here after that (or they type it there), and send nothing.
 - **The boards and the slide model on the setup guide** (Cabinet boxes, Lower back board, Upper back board, Pull-out trays, Edgebanding, Slide model): the guide lists no choices for them here, so the person picks them on StackDesign, in the setup guide's step Say what you are building with.
-- **A board the library does not have**: a short form, not one value. The person fills it in on the setup guide (Add it to my library), or the `set-materials` job adds it to the Materials library.
+- **A board the library does not have**: a short form, not one value. The person fills it in on the setup guide (Add it to my library), or the `set-materials` task adds it to the Materials library.
 - **Unlocking a cabinet** so its wall can be deleted: on StackDesign, on that cabinet.
 - **Dragging something along the wall** on the elevation: StackDesign's own; from here it moves by a typed distance (`stack_move_obstruction`).
-- **Sending the job to the cut list**: never the guide's Send to Cut List button. The `stack-cabinet` job sends it.
+- **Sending the project to the cut list**: never the guide's Send to Cut List button. The `stack-cabinet` task sends it.
 
 The cabinets and the Systainers in them: `stack-cabinet`. Printing the wall's elevation: `stack-elevation`.
 
 ## Done
 
-One sentence: the wall, its width, and what is on it with each place, as the read shows them now. Offer one next job, usually filling the cabinets (`stack-cabinet`).
+One sentence: the wall, its width, and what is on it with each place, as the read shows them now. Offer one next task, usually filling the cabinets (`stack-cabinet`).

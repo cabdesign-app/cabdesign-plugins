@@ -1,8 +1,8 @@
 # Joinery (reference of the `edit-cabinets` skill)
 
-Formerly the `set-joinery` skill; its command /cabdesign:set-joinery is now /cabdesign:edit-cabinets. When to read this file: Read the joinery of a CabDesign job and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each made at once. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then makes the change or names that page. Use when the person invokes /set-joinery, asks what joinery a job, a group or a cabinet uses, asks to use a joinery type (Butt Joint, Domino, Dowel, Confirmat, Tongue And Groove or one of the shop's own) for the project, a group or a cabinet, asks how many connectors or dowels a cabinet's drawer boxes take, or asks to change a drawer box joint or where its connectors go. For the job's materials use set-materials; for the cut list use cut-list.
+Formerly the `set-joinery` skill; its command /cabdesign:set-joinery is now /cabdesign:edit-cabinets. When to read this file: Read the joinery of a CabDesign project and change it: the shop's joinery types, the type the project, each cabinet group and each cabinet uses and where that comes from, and one cabinet's drawer box joints with where the connectors go, how many and the buy lines. Tools give the project, a cabinet group or a cabinet a joinery type and set a drawer box joint with where its connectors go, each made at once. A new joinery type of the shop's own is made on the Joinery Library page, so this skill reads first, then makes the change or names that page. Use when the person invokes /set-joinery, asks what joinery a project, a group or a cabinet uses, asks to use a joinery type (Butt Joint, Domino, Dowel, Confirmat, Tongue And Groove or one of the shop's own) for the project, a group or a cabinet, asks how many connectors or dowels a cabinet's drawer boxes take, or asks to change a drawer box joint or where its connectors go. For the project's materials use set-materials; for the cut list use cut-list.
 
-Other jobs this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `set-materials` is `materials`, references/set-materials.md.
+Other tasks this file names, and where each one is now: `cut-list` is `cut-list`, references/cut-list.md; `set-materials` is `materials`, references/set-materials.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -28,7 +28,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_cabinet_construction` | `find_tools` with `designer_set_cabinet_construction`, then `run_add` |
 | `designer_set_cabinet_field` | directly (on your list) |
 
-A joinery type is the set of joints a job is built with: one joint at each place where two parts meet. Read what the job uses here, in plain words. A change to the type a job, a group or a cabinet uses, or to a drawer box joint, is made with a tool below. Making a new joinery type is done in CabDesign: say exactly where.
+A joinery type is the set of joints a project is built with: one joint at each place where two parts meet. Read what the project uses here, in plain words. A change to the type a project, a group or a cabinet uses, or to a drawer box joint, is made with a tool below. Making a new joinery type is done in CabDesign: say exactly where.
 
 ## Tools
 
@@ -39,7 +39,7 @@ Call only these CabDesign tools:
 - The type one cabinet group uses: `designer_set_room_joinery_type`
 - The type one cabinet uses: `designer_set_cabinet_joinery_type`
 - One cabinet's drawer box joint and where its connectors go: `designer_set_cabinet_joint`
-- Several changes as one job, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
+- Several changes as one call, and putting one back: `cabdesign_run_steps`, `cabdesign_undo_change`
 
 Every Designer tool takes `id`, the saved design's id from `list_projects`, and `project_id`. A read or a change also takes `room_id` on a project of more than one room.
 
@@ -55,7 +55,7 @@ The house rules in SKILL.md apply.
 
 - `library`: the shop's joinery types by name, hidden ones left out. The shop's own come first, then the five starters (`starter` true): Butt Joint, Domino, Tongue And Groove, Dowel and Confirmat. Each type lists its `joints` (each joint by name, with the `places` it is used at) and its `note`.
 - `project`: the type the whole project uses and its `level`. Type `Shop Standard` at level `shop` means the project has no joinery type of its own: it follows the joints of its construction method.
-- `rooms`: one row per cabinet group of the project (`cabinetGroups` lists the groups). A room here is a cabinet group, not a room of a job of several rooms. Level `room` is the group's own type; level `project` means it follows the project.
+- `rooms`: one row per cabinet group of the project (`cabinetGroups` lists the groups). A room here is a cabinet group, not a room of a project of several rooms. Level `room` is the group's own type; level `project` means it follows the project.
 - `cabinets`: one row per cabinet by `cabinet_id`, with the type it ends up on and the level it comes from: `cabinet` (its own), `room` (its group's), `project` or `shop`.
 - `hidden` true: that type is hidden in the shop's library. `missing` true (type `Not In The Shop Library`): the type it points at is gone from the library.
 
@@ -85,7 +85,7 @@ Project Defaults' Domino Wall (`designer_set_project_defaults` with `dominoWallM
 Each of these makes the change at once. Name a type exactly as `joinery.library` gives it (a hidden type is not offered). `joinery_type` `""` hands the level back to the one above it.
 
 - **The whole project's type:** `designer_set_project_joinery_type` with `joinery_type`. A group or a cabinet with its own type keeps it. `""` hands the project back to Shop Standard, the joints of its construction method.
-- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a job of several rooms), and `joinery_type`. `""` hands the group back to the project's type.
+- **One cabinet group's type:** `designer_set_room_joinery_type` with `room`, the group's name or id from `cabinetGroups` (a group, not a room of a project of several rooms), and `joinery_type`. `""` hands the group back to the project's type.
 - **One cabinet's type:** `designer_set_cabinet_joinery_type` with `cabinet_id` and `joinery_type`. It goes over the group's and the project's. `""` hands the cabinet back. A joint already set at one place of that cabinet stays as it is.
 - **A joint at one drawer box place, or where its connectors go and how many:** `designer_set_cabinet_joint` with `cabinet_id`, `place` (`drawer-side-front`, `drawer-side-back`, `drawer-bottom-side`, `drawer-bottom-front` or `drawer-bottom-back`: match the person's words to a place by its `label` in the joints read; or `side-fixed-shelf`, Side To Fixed Shelf, on a cabinet with a fixed shelf) and only what they asked for:
   - `joint_name`: a library joint by name, as `library` in the joints read gives it (at `side-fixed-shelf`, on a cabinet with a fixed shelf only, also a starter joint or a Lamello row, by the name `shop_get_joinery_library` lists; a family other than a Lamello row is kept and places nothing until the project's Fixed Shelves Held By Their Joint reads Served, and the answer says so; the answer's note says where the connectors go and how many, as the Joints dialog does, and a cabinet with no fixed shelf is refused with nothing changed). `""` hands the place back to the level above.
@@ -125,13 +125,13 @@ Find the cabinet's `id` by its tag or `displayName`, then call `designer_get_cab
 
 1. Read first (step 1), so you can say what it is now and what it would become ("from Shop Standard to Dowel").
 2. Match the type they named to `joinery.library` by name. Not there: say the shop has no type of that name, list the real ones, and offer a new type on the Joinery Library page. Hidden: say it is hidden in the library and is shown again on the Joinery Library page.
-3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level ("use Dowel in the kitchen"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` job, with a new `idempotency_key`.
+3. Pick the level from their words: the whole project, a group by its name in `cabinetGroups`, one cabinet by its tag or `displayName`, or a drawer box place of one cabinet. Words that could mean more than one level ("use Dowel in the kitchen"): ask which, once, naming the real ones. Then make the change that level takes (**What each change takes**). Two or more changes go as ONE `cabdesign_run_steps` call, with a new `idempotency_key`.
 4. The call answers at once with what it made.
    - `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and confirm the new type and its level, or call `designer_get_cabinet_joints` once for a joint and its counts. The read is of the saved design.
-   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole job again with a new key.
+   - `failed`: nothing was written; say the step and `error.message`, fix that step and send the whole call again with a new key.
    - To put a change back, call `cabdesign_undo_change` with its `change_id`.
-5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the job with a change.
+5. A new type of the shop's own: make it with `shop_save_joinery_type`, then give it to the project with a change.
 
 ## Done
 
-One sentence: what the job, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next job, usually the cut list (`cut-list`).
+One sentence: what the project, the group or the cabinet uses now, or what was just made, or where to make a new type. Offer one next task, usually the cut list (`cut-list`).

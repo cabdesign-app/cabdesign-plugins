@@ -10,7 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `feedback_submit_feedback` | `find_tools` with `feedback_submit_feedback`, then `run_change` |
 | `feedback_list_my_submissions` | `find_tools` with `feedback_list_my_submissions`, then `run_read` |
 
-Three jobs: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it to the CabDesign team in the same call, so you show the person exactly what will be sent and ask once first, because a sent one cannot be taken back; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.
+Three tasks: write a bug report, write feedback, and tell the person where they see what they sent and where each one stands. You write it from the conversation; `feedback_submit_bug_report` or `feedback_submit_feedback` sends it to the CabDesign team in the same call, so you show the person exactly what will be sent and ask once first, because a sent one cannot be taken back; `feedback_list_my_submissions` reads what they sent. Nothing in their designs, library or shop changes.
 
 ## Tools
 
@@ -33,7 +33,7 @@ The house rules in SKILL.md apply.
 
 The person picks how they hear back in those boxes. Never pick it for them.
 
-## Job: a bug report
+## Task: a bug report
 
 Something in CabDesign, or in this AI connection, that does not work as it should.
 
@@ -49,7 +49,7 @@ Something in CabDesign, or in this AI connection, that does not work as it shoul
 
 A free month for a bug that leads to a fix is the team's to mark, and it shows on the Feedback page when it is earned. Never promise one.
 
-## Job: feedback
+## Task: feedback
 
 An idea, a wish, something confusing, or what worked well: anything that is not a fault. A fault is a bug report (above).
 
@@ -59,7 +59,7 @@ An idea, a wish, something confusing, or what worked well: anything that is not 
 4. When they cannot sign in or would rather email, give `mailto:support@cabdesign.app?subject=CabDesign%20feedback` and ask them to paste the note into the email.
 5. When they want changes, revise and show it again. Then stop.
 
-## Job: where each one stands
+## Task: where each one stands
 
 Read them with `feedback_list_my_submissions` (`kind` `bug` or `feedback` to narrow it). Never say or guess a status it does not give.
 

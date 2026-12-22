@@ -58,8 +58,8 @@ The house rules in SKILL.md apply.
 2. **Match the words.** The shelf by its name in the list, the wall by its name in the read. Two that could fit, or none: ask which, naming the real ones. No saved shelf yet: say so, and offer to design one from a starter (`designer_shelf_catalog_save`).
 3. **Make it.** `designer_shelf_catalog_save` to save one, `designer_shelf_place` with the row's id and the `wall_id` to hang one, or `designer_shelf_update_version` with the `shelf_id`. A person who only asks what a shelf size takes gets `designer_shelf_design_preview` and no change.
 4. **Read it back.** `applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) holds the shelf on that wall, or at the newest version. `failed`: nothing was written; say `error.message` in plain words (a shelf that cannot be built says what stops it). `conflict`: nothing changed; send the same call again with the same key.
-5. When what they want is a cabinet on the wall, a window or an appliance, that is a different job: read `references/design-room.md` or `references/room-items.md`.
+5. When what they want is a cabinet on the wall, a window or an appliance, that is a different task: read `references/design-room.md` or `references/room-items.md`.
 
 ## Done
 
-One sentence: the shelf now saved, or on its wall, or at its newest version, in the project's unit. Offer one next job.
+One sentence: the shelf now saved, or on its wall, or at its newest version, in the project's unit. Offer one next task.

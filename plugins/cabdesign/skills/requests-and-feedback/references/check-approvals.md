@@ -2,7 +2,7 @@
 
 Formerly the `check-approvals` skill; its command /cabdesign:check-approvals is now /cabdesign:requests-and-feedback. When to read this file: Read what you changed in CabDesign: the changes this connection made, newest first, each applied, failed or undone, and whether Undo is still possible; read one change; put one back. Reads each change once and never waits on a timer. Use when the person invokes /check-approvals, asks what was changed or whether a change went through, is done, or worked, or wants a change undone.
 
-Other jobs this file names, and where each one is now: `cnc-pack` is `cut-list`, references/cnc-pack.md; `cut-list` is `cut-list`, references/cut-list.md; `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md.
+Other tasks this file names, and where each one is now: `cnc-pack` is `cut-list`, references/cnc-pack.md; `cut-list` is `cut-list`, references/cut-list.md; `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md; `stack-cabinet` is `stackdesign`, references/stack-cabinet.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -39,12 +39,12 @@ The house rules in SKILL.md apply.
 
 | `status` | What to say | Next |
 | --- | --- | --- |
-| `applied` | Made. | Read it back (below), then go on with the job. |
-| `replayed` | The same job was sent again with the same key: CabDesign answered the first result and made nothing new; its `change_id` is the change that key made, so Undo still takes it back. | Say it was made once. Nothing to send again. |
-| `failed` | Nothing was written: one step was refused, so no step of the job was made. | Say which step stopped and why, from `error.message`, and give one next action. Fix that step and send the whole job again with a new key. |
-| `undone` | It was put back as a new revision. | Read it back (below), then go on with the job. |
+| `applied` | Made. | Read it back (below), then go on with the task. |
+| `replayed` | The same call was sent again with the same key: CabDesign answered the first result and made nothing new; its `change_id` is the change that key made, so Undo still takes it back. | Say it was made once. Nothing to send again. |
+| `failed` | Nothing was written: one step was refused, so no step of the call was made. | Say which step stopped and why, from `error.message`, and give one next action. Fix that step and send the whole call again with a new key. |
+| `undone` | It was put back as a new revision. | Read it back (below), then go on with the task. |
 
 4. **Read back an applied or undone change** once: a Designer change with `designer_get_design_state` (or the change's own `changes` or `result`), a materials change with `materials_get_materials_state`. For new materials, compare the names with the `nearest_rows` the answer gives and say if one does not read like the person's own rows. Then one sentence on what changed, in the project's unit.
-5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign job's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so.
+5. **Put a change back** when the person wants it undone: `cabdesign_undo_change` with that change's `change_id`. It puts the change back as a new revision. When it answers `changed_since`, the work was edited since: say so, name the saved version from before the change that the answer gives, and say `designer_restore_version` brings it back for a Designer project (the project as it is now is kept first as a safety copy, and one Undo puts it back); a StackDesign project's version comes back on its Versions button. There is no redo: to bring a change back, make it again. A bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead) and a download cannot be undone: say so.
 
-When this skill was loaded by another job (design-room, set-materials, cut-list, cnc-pack, quote or stack-cabinet), go back to that job's next step after the read-back.
+When this skill was loaded by another task (design-room, set-materials, cut-list, cnc-pack, quote or stack-cabinet), go back to that task's next step after the read-back.

@@ -10,12 +10,12 @@ That address lists a small front door: 13 everyday tools, `find_tools` to search
 
 | Plugin | What it does |
 | --- | --- |
-| [**cabdesign**](plugins/cabdesign) | Ten skills over the CabDesign connector, one per job a shop does: get-started, design-room, edit-cabinets, materials, hardware, cut-list, quote-and-reports, stackdesign, shop-standards and requests-and-feedback. [COVERAGE.md](plugins/cabdesign/COVERAGE.md) lists every page of both sites with its tools and its skill |
+| [**cabdesign**](plugins/cabdesign) | Ten skills over the CabDesign connector, one per task a shop does: get-started, design-room, edit-cabinets, materials, hardware, cut-list, quote-and-reports, stackdesign, shop-standards and requests-and-feedback. [COVERAGE.md](plugins/cabdesign/COVERAGE.md) lists every page of both sites with its tools and its skill |
 | [**cabdesign-essentials**](plugins/cabdesign-essentials) | CabDesign Essentials, the smaller edition, under 500 KiB: the four skills a shop uses most (design-room, edit-cabinets, cut-list and quote-and-reports), over the same connector. Its [README](plugins/cabdesign-essentials/README.md) lists what only the full plugin holds |
 
 Install one of the two: each carries the CabDesign connection, so with both turned on an app connects to CabDesign twice.
 
-See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the jobs and [plugins/cabdesign/SETUP.md](plugins/cabdesign/SETUP.md) for setup in each app.
+See [plugins/cabdesign/README.md](plugins/cabdesign/README.md) for the tasks and [plugins/cabdesign/SETUP.md](plugins/cabdesign/SETUP.md) for setup in each app.
 
 ## Install
 
@@ -45,7 +45,7 @@ plugins/cabdesign/
   .claude-plugin/plugin.json        Claude manifest
   .codex-plugin/plugin.json         Codex manifest
   .mcp.json                         the CabDesign connector, https://studio.cabdesign.app/v1
-  skills/<skill>/SKILL.md           one folder per skill; its jobs' steps in skills/<skill>/references/*.md, read only when needed
+  skills/<skill>/SKILL.md           one folder per skill; its tasks' steps in skills/<skill>/references/*.md, read only when needed
 plugins/cabdesign-essentials/       CabDesign Essentials, the smaller edition, written by scripts/build.mjs (never edited by hand)
 scripts/editions.json               what each smaller edition keeps, leaves out and cuts, and its size limit
 evals/cabdesign/                    claude plugin eval cases and mocks (outside the plugin folder, so the submitted plugin stays small); run with scripts/run-evals.sh

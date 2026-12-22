@@ -1,8 +1,8 @@
 # Set a project up like earlier projects (reference of the `get-started` skill)
 
-Formerly the `setup-from-earlier` skill; its command /cabdesign:setup-from-earlier is now /cabdesign:get-started. When to read this file: Set a CabDesign project up the way the person's earlier projects were set up: read what their own saved projects agree on (the box board, box joinery, toe kick and the other Project Setup choices), or what one project they name was set up with, show it row by row, and make the rows in CabDesign in one call. Use when the person invokes /setup-from-earlier, says set it up like my last job, like the Smith kitchen, the way I usually do, the same as before, or asks how they usually set up a project. For one board use set-materials; for walls and cabinets use design-room.
+Formerly the `setup-from-earlier` skill; its command /cabdesign:setup-from-earlier is now /cabdesign:get-started. When to read this file: Set a CabDesign project up the way the person's earlier projects were set up: read what their own saved projects agree on (the box board, box joinery, toe kick and the other Project Setup choices), or what one project they name was set up with, show it row by row, and make the rows in CabDesign in one call. Use when the person invokes /setup-from-earlier, says set it up like my last project, like the Smith kitchen, the way I usually do, the same as before, or asks how they usually set up a project. For one board use set-materials; for walls and cabinets use design-room.
 
-Other jobs this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
+Other tasks this file names, and where each one is now: `design-room` is `design-room`, references/design-room.md; `set-materials` is `materials`, references/set-materials.md.
 
 How to call each tool this file names (the rule is in SKILL.md, under Tools):
 
@@ -35,7 +35,7 @@ The house rules in SKILL.md apply.
 
 - **With `id` only:** what their earlier projects agree on. A setting counts only when two or more projects chose the same value; `rule` gives the exact bar. `projects` names the earlier projects it read, newest first, each with its `design_id`, title, last saved day and cabinets. `left_out` names projects it skipped and why. The project being set up is never one of its own examples.
 - **With `from_design_id`:** what ONE project was set up with that this project does not hold yet. `source` names that project. The `design_id` comes from the `projects` list of the read with `id` only; the `id` that `list_projects` gives is a different id.
-- **Each row of `offers`:** `id` (what the call takes), `what` and `value` (in the person's words and unit), `from` and `agree` (the projects behind it), `ready`, `pre_checked`, and when they apply: `why_not`, `this_project_now` (the value this project holds now, which the row would replace), `needs_kind` (depends on the kind of job), `set_by_hand`, `other_projects`, shop_standard_says.
+- **Each row of `offers`:** `id` (what the call takes), `what` and `value` (in the person's words and unit), `from` and `agree` (the projects behind it), `ready`, `pre_checked`, and when they apply: `why_not`, `this_project_now` (the value this project holds now, which the row would replace), `needs_kind` (depends on the kind of project), `set_by_hand`, `other_projects`, shop_standard_says.
 - **`note`** says when there is nothing to learn from: no other projects, none with cabinets yet, or a named project left as it started.
 
 ## What can be made from here
@@ -53,7 +53,7 @@ Say these plainly, naming the page:
 
 - **A named project's row that cannot be sent from here:** CabDesign's own AI Designer sets a project up like one named project, on one card that names it. Tell the person: open this project on the Designer page in CabDesign, ask the AI Designer "set this project up like <title>", and answer its card. A named project's construction standards (its project defaults, and on cabinets of the same kind its slide and foot picks, top fillers, filler face and glued ends' band) are copied from here with `designer_copy_standards`, `dry_run` first: offer that for those rows.
 - **A `set_by_hand` row** (its `why_not` says no chat tool sets it yet): the person sets that setting by hand in Project Setup on the Designer page.
-- **A board row the library does not hold for certain** (its `why_not` starts "the board is not certain in your library"): name the board and the library boards the row names, and offer `set-materials` as the next job.
+- **A board row the library does not hold for certain** (its `why_not` starts "the board is not certain in your library"): name the board and the library boards the row names, and offer `set-materials` as the next task.
 - **A project of several rooms** (the read asks for `room_id`): setting up a project of several rooms from outside CabDesign is not ready yet. The AI Designer on the Designer page does it. Stop.
 - **An earlier project the read does not list** (`projects` holds only projects with cabinets, from the last 10 projects or the last 12 months): say which projects you can see. The AI Designer on the Designer page can read the older ones.
 
@@ -68,7 +68,7 @@ Call `list_projects`. The person's Designer projects are in a row whose `tool` i
 Call `designer_get_account_setup` with `id` only. Make this read first even when the person names one project: it lists the projects with their `design_id`, and it is the read a call from here is worked out with. Do not pass `job_kind` or `job_kinds`: a call from here is worked out without them, so rows read with them may not match it.
 
 - The project the person wants set up is named in `projects` or `left_out`: the read was made on another project. Ask them to open the project they mean in CabDesign, then say again. End the turn.
-- `note` says there is nothing to learn from: say so in one sentence. Offer `set-materials` for the job's boards; the rest is set in Project Setup on the Designer page. Stop.
+- `note` says there is nothing to learn from: say so in one sentence. Offer `set-materials` for the project's boards; the rest is set in Project Setup on the Designer page. Stop.
 - `offers` is empty and `projects` names one project or more: no setting is chosen the same way in two projects yet. Say so, and offer to set it up like one of the projects listed (step 3).
 
 ### 3. One named project ("like my last job", "like the Smith kitchen")
@@ -84,7 +84,7 @@ Skip this step when the person asked for the way they usually set up.
 
 One short line per row, in the person's unit: `what`: `value`, and where it came from (`agree`, or the projects in `from`). Then:
 
-- **The way they usually set up:** the rows to send are the ready rows marked `pre_checked`. A ready row that is not pre-checked is listed with its reason in a few words (`needs_kind`: depends on the kind of job; shop_standard_says: the shop standard says something else) and sent only when the person asks for it, or for a `needs_kind` row, when the projects in `from` are the same kind of job as this one.
+- **The way they usually set up:** the rows to send are the ready rows marked `pre_checked`. A ready row that is not pre-checked is listed with its reason in a few words (`needs_kind`: depends on the kind of project; shop_standard_says: the shop standard says something else) and sent only when the person asks for it, or for a `needs_kind` row, when the projects in `from` are the same kind of project as this one.
 - **One named project:** the rows that can be sent from here, then the rest with where to do them. When none can be sent from here, send nothing: give the AI Designer steps (above) and end the turn.
 - **Rows that are not ready:** `what` and `why_not`, and where to do them (above).
 - A row with `this_project_now` replaces a value this project already has: say both values.
@@ -104,4 +104,4 @@ Check the answer against what the person asked.
 - `applied`: one sentence on what this project is now set up with.
 - `failed`: nothing was written; say the step and its `error.message`, and give one next action.
 
-Offer one next job, usually the walls and cabinets (`design-room`) or the job's boards (`set-materials`).
+Offer one next task, usually the walls and cabinets (`design-room`) or the project's boards (`set-materials`).
