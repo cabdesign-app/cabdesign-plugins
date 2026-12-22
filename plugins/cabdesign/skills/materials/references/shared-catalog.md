@@ -104,7 +104,7 @@ The house rules in SKILL.md apply.
 
 No tool does these yet. Say so in one sentence, and name the place in CabDesign when there is one:
 
-- **An appliance, sink, faucet, hood or other room object into their catalog**: in CabDesign, open the Designer, press AI Designer and ask it there (the designer-catalog task).
+- **An appliance, sink, faucet, hood or other room object into their catalog**: in CabDesign, open the Designer, press Dex and ask there (the designer-catalog task).
 - **Offering an appliance's or another room object's facts to the catalog**: not available from any chat yet.
 - **A list of their past offers, or a withdrawal with no submission id**: no tool and no CabDesign page lists offers yet. The id is in the answer of the call that sent the offer. Without it, say the offer cannot be taken back from here.
 - **Bringing a library copy up to a newer catalog version**: nothing applies a newer version to a copy yet, so the copy stays as it is. Its facts are changed like any library row: a board's with set-materials, or in the row's drawer on the Materials Library or Hardware Library page.

@@ -44,7 +44,7 @@ Call `list_projects` with `limit: 20`.
 
 ### 2. Say how changes work, once
 
-One sentence, once per conversation: "I can read your CabDesign designs, and anything I change is made at once in CabDesign, shows on any page you have open, and each change can be undone with one call." The call is `cabdesign_undo_change`.
+One sentence, once per conversation: "I can read your CabDesign designs, and anything I change is made at once in CabDesign, shows on any page you have open, and nearly every change can be undone with one call." The call is `cabdesign_undo_change`.
 
 ### 3. Pick a project
 

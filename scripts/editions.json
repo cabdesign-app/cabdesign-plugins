@@ -7,10 +7,10 @@
       "folder": "plugins/cabdesign-essentials",
       "maxBytes": 512000,
       "warnHeadroomBytes": 25600,
-      "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and any change can be undone.",
+      "description": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Changes are made at once, and almost every one can be undone.",
       "codex": {
         "shortDescription": "Cabinet design, cut lists and quotes",
-        "longDescription": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets and how the project is built, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Your AI makes each change at once, and any change can be undone.",
+        "longDescription": "The smaller edition of the CabDesign plugin: design a room from pictures and words, change its cabinets and how the project is built, build the cut list and the CNC shop pack, and read the estimate and work the quote in CabDesign. Your AI makes each change at once, and almost every one can be undone.",
         "defaultPrompt": [
           "List my CabDesign projects.",
           "Read my kitchen in CabDesign and tell me the wall lengths.",

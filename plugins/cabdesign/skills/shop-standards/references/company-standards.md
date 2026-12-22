@@ -52,7 +52,7 @@ The house rules in SKILL.md apply.
 - `glueUp`: `jointLoss`, `isShopOverride` and `usualDefault`.
 - `labelTemplates`: each label's `id`, `name`, `hidden`, `isDefault`, `width`, `height`, `margin`, `clearance`, `layout` (`sheet` or `roll`), its `blocks` (each row's `kind`, and the words of a text row) and `smallTemplateId`.
 - `drilling`: how the shop drills, each setting with its value, whether it is the shop's own and its choices (the section "How the shop drills" below).
-- `identity` and `pricing` (the shop's name and contact, and its pricing defaults, which are kept in Pricing, never on Shop Details) belong to the `quote` task. From here `pricing` comes back empty, and the answer's `not_read` says why: empty does not mean not set.
+- `identity` and `pricing` (the shop's name and contact, and its pricing defaults, which are kept in Pricing, never on Shop Details) belong to the `quote` task. `pricing` gives the four pricing defaults as Pricing shows them, and one the shop never set reads as not set: CabDesign never fills one in.
 - `says`, when the answer has it: the shop has never saved standards of its own, so every design follows the factory settings. Pass it on in its own words.
 - `loaded` false: the standards were not read. Say so once and send the person to Shop Details. A section that comes back empty (null) was not available in this read: say so once and name where it is on Shop Details; never guess it.
 

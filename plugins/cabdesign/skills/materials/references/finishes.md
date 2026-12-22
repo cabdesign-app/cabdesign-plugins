@@ -10,6 +10,7 @@ How to call each tool this file names (the rule is in SKILL.md, under Tools):
 | `designer_set_finishes` | `find_tools` with `designer_set_finishes`, then `run_add` |
 | `cabdesign_undo_change` | `find_tools` with `cabdesign_undo_change`, then `run_change` |
 | `list_projects` | directly (on your list) |
+| `intake_find_finishes` | `find_tools` with `intake_find_finishes`, then `run_read` |
 | `materials_attach_material_look` | `find_tools` with `materials_attach_material_look`, then `run_change` |
 | `designer_set_project_surfaces` | `find_tools` with `designer_set_project_surfaces`, then `run_add` |
 
@@ -37,9 +38,9 @@ The house rules in SKILL.md apply.
 
 ## Pick the finishes of a project
 
-`designer_set_finishes` sets the three finish slots of Materials, the colors the 3D view shows, and changes no board, cut or price. It takes `id` (the saved design's id from `list_projects`), `project_id`, and on a project of more than one room the `room_id`, then any of `boxes`, `fronts` (the doors and drawer fronts) and `interiors`. Each is a finish id from the shop's finish collections or paints, or `""` to put that slot back to the theme color. Send only the slots the person named, in one call.
+`designer_set_finishes` sets the three finish slots of Materials, the colors the 3D view shows, and changes no board, cut or price. It takes `id` (the saved design's id from `list_projects`), `project_id`, and on a project of more than one room the `room_id`, then any of `boxes`, `fronts` (the doors and drawer fronts) and `interiors`. Each is a Shop Details finish (its id), a finish of the Finish Collections (`collection_id/finish_id`), a paint (its code, such as SW 7008, or its id), or `""` to put that slot back to the theme color. Send only the slots the person named, in one call.
 
-- **Where a finish id comes from:** the answer of `shop_save_finish_collection` lists each finish it saved with its `finish_id`, and the person may have copied one from CabDesign. Never guess an id and never pass a finish's name. A finish the shop has not saved yet: make it first as above (the person's own name and #rrggbb color), then pick it with the id the answer gave.
+- **Where a finish id comes from:** `intake_find_finishes` finds a finish by the words of its name and gives its id and its collection's id; the answer of `shop_save_finish_collection` lists each finish it saved with its `finish_id`, and the person may have copied one from CabDesign. Never guess an id and never pass a finish's name. A finish the shop has not saved yet: make it first as above (the person's own name and #rrggbb color), then pick it with the id the answer gave.
 - Say what the answer says was set, slot by slot, and that `cabdesign_undo_change` puts it back.
 
 ## What no tool does

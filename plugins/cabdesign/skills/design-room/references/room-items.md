@@ -112,7 +112,7 @@ On a project of more than one room, a read without `room_id` names the rooms: re
 ### 3. Get every size, then ask once
 
 - **A window**: its place, width, height and sill. **A door**: its place, width and height, its kind, and for a hinged door its hinge side.
-- **An appliance**: its kind, its wall, and its width, since it holds that width in the run. Offer the kind's starting size as a choice when they have no width yet. Height and depth only when the person or the manufacturer's sheet gives them.
+- **An appliance**: its kind, its wall, and its width, since it holds that width in the run. Every size comes from the person or the manufacturer's page: when they have no width yet, ask for the model, and never offer a size of your own. A size left out starts at the kind's usual size: say so, and that it changes once they know the model.
 - **A sink**: which base cabinet, and whether it gets the sink, the faucet or both.
 - **A column, a post or a decorative item**: its wall, its kind, its size (a column or a post: width and depth, held floor to ceiling) and its place along the wall.
 - A place given another way is worked out, with the sum said: "centered on the 120 in wall: 120 less 36, halved, is 42 in from the left end".

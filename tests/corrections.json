@@ -23,13 +23,13 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List; CabDesign card P4530 phase 2c (lane p4530-quotes-tools): outputs_print_report prints the Cut List report",
       "was": "No tool reads that list yet; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. No tool reads the report as the page lays it out, or prints it, yet.",
-      "now": "`outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables its Export writes), and `outputs_print_report` with `report` `cut-list` prints it as an HTML file to download (the Cut List Optimizer's own print is `cnc-pack`)."
+      "now": "`outputs_get_buy_list` reads that list as the page shows it; the Cut List page's own Buy this card is read with `cutlist_get_cost_report`. The Buy List is step 2 on the bar across the top of the Designer (Designer, Buy List, Cut List Optimizer).\n- **The person reads and prints, on the Reports page:** the Cut List report (Reports in the left menu, then Cut List under Shop): every part to cut, grouped by grain, with its cut size, material and quantity, the kinds of parts it shows, its edgebanding totals, and its Print and Export buttons. `outputs_get_report` with `report` `cut-list` reads the report as the page lays it out (the tables Export What I See writes), and `outputs_print_report` with `report` `cut-list` prints it as an HTML file to download (the Cut List Optimizer's own print is `cnc-pack`)."
     },
     {
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "Call `designer_get_cut_list_summary` with that `id`. Go straight to it: its own answer says when there is nothing to buy.",
-      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line is priced from the Hardware Library part as it is now (a price changed after the pick counts, with no re-pick); a line priced at a quantity break carries `price_break` (the break it used, in words), and a part with a stock note carries `stock_note`. Repeat both as given. A line with no price says Cost Not Known: the part has no price in the library yet (`hardware` skill). `outputs_get_buy_list` reads the same live prices as the page. A line priced from the price the cabinet stored when the part was picked (the part was removed or archived from the library) carries `price_from` saying so; repeat it to the person. Each priced hardware line also carries `each_price`, the price of one in the line's own unit as the page's Each column shows it (`$4.82`, or `$18.00 / Pair` for a slide); a line priced at a quantity break shows the break's price there. Use it when the person asks what one part costs; a line with no price has no `each_price`. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the manufacturer's table gives, by its real US part number. A hinge plate row's setback is where its side is drilled: the plate row and the side's marks name one plate and one number. A side whose plate row gives no hole layout says so on its label and asks for the manufacturer's figure. Repeat each figure as given and never add up. the answer's hardware notes are the notes the Buy List page shows beside its Hardware group (a part out of spec, a short slide, the tools a hand build needs, the words of a refused Domino joint); say them as given, as the page does. (P5382, P5383) For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.\n\n**Lamello connectors on the Buy List.** A Lamello connector line (for example \"Lamello Clamex P-14\", 6) is followed by one line per half, kind `connectorHalf`: the half's words, its count (one per connector), its own Lamello article and the packs in one sentence, for example \"Clamex P-14 Half With The Lever\", 6, 145338, \"Sold as 145338 in boxes of 2,000; or as pairs: 145334 (80), 145346 (300), 145356 (1,000).\" (Lamello catalogue PDF 18, printed page 34). Tenso P-14 With Preload Clip has three half lines: the half with spring (145440), the half without spring (145441) and the preload clip (145426 in boxes of 300 or 145436 in boxes of 1,000; pairs with clip 145415S (80) and 145425S (300); catalogue PDF 25, printed page 48). Bisco has one half line, Divario two (145520 for the P-System groove, 145540 for the drill holes, one each a connector). A half line carries no money: it reads In The Connector Price, the money is on the connector line, and a half line is never a Cost Not Known line and never counted twice (the totals, the priced and unpriced line counts and the Hardware To Buy count are the connector line's). The Buy List page, the vendor order and the Shopping List show the half lines right under their connector line, under manufacturer Lamello, and the Buy List's Lamello band counts a half line as a line: one priced Clamex P-14 line and its two halves read 3 Lines; with the connector line unpriced, 3 Lines · 1 Cost Not Known. `designer_get_hardware_options`'s `buy_list` carries each half line right after its connector line (kind `connectorHalf`, with `part`, `qty`, a note and its price as \"in the connector line above\"), and the connector line's `price_source` says where its price comes from: \"the shop's own connector row 145346 in the Hardware Library, the price of one connector\", or with no row that no price is set yet and which row would price it. Repeat these as given."
+      "now": "Call `outputs_get_buy_list` with that `id` (`find_tools` with `outputs_get_buy_list`, then `run_read`). Go straight to it: it gives the sheets to buy of each board (from the last nest, else estimated from area, and it says which), the lumber, the edgebanding rolls and every hardware line with its count and its cost where priced. A hardware line is priced from the Hardware Library part as it is now (a price changed after the pick counts, with no re-pick); a line priced at a quantity break carries `price_break` (the break it used, in words), and a part with a stock note carries `stock_note`. Repeat both as given. A line with no price says Cost Not Known: the part has no price in the library yet (`hardware` skill). `outputs_get_buy_list` reads the same live prices as the page. A line priced from the price the cabinet stored when the part was picked (the part was removed or archived from the library) carries `price_from` saying so; repeat it to the person. Each priced hardware line also carries `each_price`, the price of one in the line's own unit as the page's Each column shows it (`$4.82`, or `$18.00 / Pair` for a slide); a line priced at a quantity break shows the break's price there. Use it when the person asks what one part costs; a line with no price has no `each_price`. A hardware line names the part the cabinet takes (its own pick first, such as the picked runner's length), and a hinge plate's part number is the same one the cut list's hardware row names. The drawer side length, the runner's buy line, the 3D rail and the cut list's note all come from one runner answer, so they always name the same runner (a 590 mm deep frameless base, 564 mm inside, with Salice G7U6S533XXF6: 533 everywhere). A plate line names the Default Plate the shop set for that hinge when there is one, else the plate the manufacturer's table gives, by its real US part number. A hinge plate row's setback is where its side is drilled: the plate row and the side's marks name one plate and one number. A side whose plate row gives no hole layout says so on its label and asks for the manufacturer's figure. Repeat each figure as given and never add up. The answer's hardware notes are the notes the Buy List page shows beside its Hardware group (a part out of spec, a short slide, the tools a hand build needs, the words of a refused Domino joint); say them as given, as the page does. (P5382, P5383) For the parts and areas before nesting, `designer_get_cut_list_summary` gives the totals.\n\n**Lamello connectors on the Buy List.** A Lamello connector line (for example \"Lamello Clamex P-14\", 6) is followed by one line per half, kind `connectorHalf`: the half's words, its count (one per connector), its own Lamello article and the packs in one sentence, for example \"Clamex P-14 Half With The Lever\", 6, 145338, \"Sold as 145338 in boxes of 2,000; or as pairs: 145334 (80), 145346 (300), 145356 (1,000).\" (Lamello catalogue PDF 18, printed page 34). Tenso P-14 With Preload Clip has three half lines: the half with spring (145440), the half without spring (145441) and the preload clip (145426 in boxes of 300 or 145436 in boxes of 1,000; pairs with clip 145415S (80) and 145425S (300); catalogue PDF 25, printed page 48). Bisco has one half line, Divario two (145520 for the P-System groove, 145540 for the drill holes, one each a connector). A half line carries no money: it reads In The Connector Price, the money is on the connector line, and a half line is never a Cost Not Known line and never counted twice (the totals, the priced and unpriced line counts and the Hardware To Buy count are the connector line's). The Buy List page, the vendor order and the Shopping List show the half lines right under their connector line, under manufacturer Lamello, and the Buy List's Lamello band counts a half line as a line: one priced Clamex P-14 line and its two halves read 3 Lines; with the connector line unpriced, 3 Lines · 1 Cost Not Known. `designer_get_hardware_options`'s `buy_list` carries each half line right after its connector line (kind `connectorHalf`, with `part`, `qty`, a note and its price as \"in the connector line above\"), and the connector line's `price_source` says where its price comes from: \"the shop's own connector row 145346 in the Hardware Library, the price of one connector\", or with no row that no price is set yet and which row would price it. Repeat these as given."
     },
     {
       "old": "cut-list",
@@ -47,7 +47,7 @@
       "old": "cut-list",
       "why": "outputs_get_buy_list reads the Buy List (the A/B of 12/01, job J15: the old words sent the buy list round it), and outputs_get_report reads the Reports page's Cut List",
       "was": "No tool reads the report as the Reports page lays it out, or prints it, yet. Say so in one sentence, never say it printed or that a print was sent, send no other request in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` job. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The job's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). No read gives edgebanding lengths.",
-      "now": "No tool prints the report or changes how it is laid out yet. Say so in one sentence, never say it printed or that a print was sent, make no other change in its place, and name the place in CabDesign:\n\n- **Print the Cut List report:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` task. Page Setup beside Choose columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Choose columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The project's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use."
+      "now": "`outputs_print_report` with `report` `cut-list` gives the report as a file that prints the same sheets. No tool changes its columns, options or page setup, and none sends it to a printer: say so in one sentence, never say it printed, make no other change in its place, and name the place in CabDesign:\n\n- **Print the Cut List report on paper:** Reports, Cut List, then the Print button above the report. Printing from the Cut List Optimizer (its Cut List tab, labels or sheet diagrams) is the `cnc-pack` task. Page Setup beside Columns sets the paper size, the direction (tall or wide), the margins, and the report name and page numbers at the bottom of each page.\n- **Show only some kinds of parts:** Reports, Cut List, Columns, How to lay it out: Show Case Parts (the box, shelves, back, toe kick, stretchers and drawer box parts), Show Face Frame Parts, and Show Door And Drawer Front Parts. All three start ticked.\n- **The project's edgebanding totals:** tick Show Edgebanding Totals in the same place (it starts unticked). `outputs_get_buy_list` gives the edgebanding rolls to buy, and `cutlist_get_cost_report` the length the laid-out sheets use."
     },
     {
       "old": "spec-photo",
@@ -359,13 +359,13 @@
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "**Not from here.** No tool sets these yet, so send the person to the Shop Details page in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Labor Hours Per Cabinet, in Pricing Defaults.\n- Making or changing a pricing table: Pricing Tables.",
-      "now": "**Not from here.** No tool sets this yet, so send the person to Pricing in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Your Pricing, What It Costs You, the hours for each cabinet type.\n\nMaking or changing a pricing table is the `shop-standards` task: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each make the change at once."
+      "now": "**Not from here.** No tool sets this yet, so send the person to Pricing in CabDesign:\n\n- The hours one cabinet of each type takes (base, wall, tall and the rest), charged at the labor rate: Your Pricing, What It Costs You, Hours For One Cabinet.\n\nMaking or changing a price list is the `shop-standards` task: `shop_get_pricing_tables` reads them, and `shop_add_pricing_table`, `shop_change_pricing_table` and `shop_remove_pricing_table` each make the change at once."
     },
     {
       "old": "quote",
       "why": "shop_add_pricing_table, shop_change_pricing_table, shop_remove_pricing_table and designer_set_project_pricing_method are served",
       "was": "Which table prices a job is picked in the Pricing method row of Project Setup in CabDesign; no tool picks it from here.",
-      "now": "Which price list prices a project is picked in CabDesign in Pricing, Current Project, Change This Project's Prices (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the project's own table off so the project follows the shop's way of pricing: the shop's chosen pricing table when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the project already follows the shop's way, names what prices the project; say it as given."
+      "now": "Which price list prices a project is picked in CabDesign in Pricing, Current Project, Change This Project's Prices (the Pricing Method row in the Designer's Project Setup only shows it and links there), and from here with `designer_set_project_pricing_method`: the design's `id` and `table_id` from `shop_get_pricing_tables`, or `\"\"` to take the project's own table off so the project follows the shop's way of pricing: the shop's chosen price list when the shop prices by one, else its own labor, overhead and markup numbers. It is made at once. The answer, and a refusal when the project already follows the shop's way, names what prices the project; say it as given."
     },
     {
       "old": "feedback",
@@ -815,7 +815,7 @@
       "old": "check-design",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "When they say they answered, `cabdesign_proposal_status` once. `applied`: read `designer_get_design_state` and say in one sentence what is back the way it was. `failed` because there was nothing to undo or redo: say so, and offer to change it back with its own request instead.",
-      "now": "`applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.\n6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), and a download."
+      "now": "`applied`: check the answer's `changes` (`result` when you sent `return` `full`; one `designer_get_design_state` read when it has none) and say in one sentence what is back the way it was. `failed` because there was nothing left to undo: say so, and offer to change it back with its own change instead.\n6. What Undo cannot take back, and so is said before it is sent: a bug report or feedback sent to the CabDesign team, a shared catalog submission once a curator has published it (withdraw it instead), a quote's mark or a quote email, and a download."
     },
     {
       "old": "check-design",
@@ -1583,7 +1583,7 @@
       "old": "onboard",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "goes to CabDesign as a request with Yes and No, so nothing changes until you say yes there.\"",
-      "now": "is made at once in CabDesign, shows on any page you have open, and each change can be undone with one call.\" The call is `cabdesign_undo_change`."
+      "now": "is made at once in CabDesign, shows on any page you have open, and nearly every change can be undone with one call.\" The call is `cabdesign_undo_change`."
     },
     {
       "old": "onboard",
@@ -1637,7 +1637,7 @@
       "old": "setup-from-earlier",
       "why": "CabDesign card P4552 (his FD1305 C): an outside AI builds directly, with no Yes in CabDesign; a change answers what it made, and cabdesign_undo_change puts it back",
       "was": "The card in CabDesign reads \"Set this project up like your earlier projects?\" and lists each row with its value and the projects it came from. The answer's `preview` is that card's words.",
-      "now": "CabDesign's own AI Designer asks \"Set this project up like your earlier projects?\" and lists each row with its value and the projects it came from. From here the rows go in one call, with the values you showed the person."
+      "now": "CabDesign's own assistant, asks \"Set this project up like your earlier projects?\" and lists each row with its value and the projects it came from. From here the rows go in one call, with the values you showed the person."
     },
     {
       "old": "setup-from-earlier",
@@ -3834,6 +3834,108 @@
       "why": "CabDesign card P4949 (session Q09, plugin 0.4.33): a Designer change with no project_id is refused and changes nothing, so project_id is named on every change and is no longer called optional",
       "was": "and an optional `project_id`.",
       "now": "and `project_id`."
+    },
+    {
+      "old": "designer-catalog",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant's button on the Designer reads Dex",
+      "was": "press AI Designer at the top, and ask it to add",
+      "now": "press Dex at the top, and ask him to add"
+    },
+    {
+      "old": "shared-catalog",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant's button on the Designer reads Dex",
+      "was": "press AI Designer and ask it there",
+      "now": "press Dex and ask there"
+    },
+    {
+      "old": "manage-projects",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): a StackDesign job is a project too, so one word says both",
+      "was": "asks for a new project or job, asks",
+      "now": "asks for a new project, asks"
+    },
+    {
+      "old": "onboard",
+      "why": "plugin 0.4.47: the product says Project, never Job, so a job that is a task reads task",
+      "was": "offer one next job (design a room",
+      "now": "offer one next task (design a room"
+    },
+    {
+      "old": "onboard",
+      "why": "plugin 0.4.47: the product says Project, never Job, so a job that is a task reads task",
+      "was": "For one job the person already named, use that job's skill instead",
+      "now": "For one task the person already named, use that task's skill instead"
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant is named Dex",
+      "was": "CabDesign's own AI Designer sets a project up",
+      "now": "Dex, CabDesign's own assistant, sets a project up"
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant is named Dex",
+      "was": "ask the AI Designer \"set",
+      "now": "ask Dex \"set"
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant is named Dex",
+      "was": "The AI Designer on the Designer page does it.",
+      "now": "Dex on the Designer page does it."
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant is named Dex",
+      "was": "The AI Designer on the Designer page can read the older ones.",
+      "now": "Dex on the Designer page can read the older ones."
+    },
+    {
+      "old": "setup-from-earlier",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the assistant is named Dex",
+      "was": "give the AI Designer steps (above)",
+      "now": "give the steps with Dex (above)"
+    },
+    {
+      "old": "manage-library",
+      "why": "CabDesign card P5746: the button that opens those looks is being renamed, so the sentence names the catalog and not the button",
+      "was": "A look from the shared catalog (the page's Browse Maker Looks) is kept for everybody",
+      "now": "A look from the shared catalog is kept for everybody"
+    },
+    {
+      "old": "room-items",
+      "why": "CabDesign card P5746: an appliance size comes only from the person or its manufacturer page",
+      "was": "Offer the kind's starting size as a choice when they have no width yet.",
+      "now": "Every size comes from the person or the manufacturer's page: when they have no width yet, ask for the model, and never offer a size of your own."
+    },
+    {
+      "old": "cut-list",
+      "why": "CabDesign screens on 12/22/2026 (plugin 0.4.47): the report toolbar has Columns, and Saved Settings beside it",
+      "was": "Saved settings in Choose columns names the setup to pick again",
+      "now": "Saved Settings beside Columns names the setup to pick again"
+    },
+    {
+      "old": "quote",
+      "why": "CabDesign card P4586: designer_get_estimate reads the shop pricing rows, so its estimate is the cost chip number",
+      "was": "The estimate read from here does not see the shop's pricing defaults yet (step 2), so if they say their shop rates are set, the estimate with them is on the Designer's cost chip in CabDesign.",
+      "now": "The estimate read from here uses the shop's pricing defaults (step 2), as the Designer's cost chip does."
+    },
+    {
+      "old": "quote",
+      "why": "CabDesign card P4530: shop_get_shop_state answers the four pricing defaults",
+      "was": "call `shop_get_shop_state` once (an empty `pricing` is expected: go on, do not read it again), then",
+      "now": "call `shop_get_shop_state` once, then"
+    },
+    {
+      "old": "quote",
+      "why": "CabDesign card P4586: designer_get_estimate reads the shop pricing rows, so its estimate is the cost chip number",
+      "was": "The estimate read from here does not use the shop's pricing defaults yet, so `designer_get_estimate` will not show the change: the new estimate is on the Designer's cost chip in CabDesign.",
+      "now": "`designer_get_estimate` then gives the new estimate, the same number as the Designer's cost chip in CabDesign."
+    },
+    {
+      "old": "company-standards",
+      "why": "CabDesign card P4530: shop_get_shop_state answers the four pricing defaults",
+      "was": "From here `pricing` comes back empty, and the answer's `not_read` says why: empty does not mean not set.",
+      "now": "`pricing` gives the four pricing defaults as Pricing shows them, and one the shop never set reads as not set: CabDesign never fills one in."
     }
   ]
 }

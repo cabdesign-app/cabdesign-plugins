@@ -44,18 +44,18 @@ The house rules in SKILL.md apply.
 - **A row of the read with `id` only** can be sent when it is `ready`.
 - **A row of one named project** can be sent only when the read with `id` only holds a `ready` row with the same `id` and the same `value`. Any other row of that project would be refused ("no row called ...") or would set the value the other projects agree on instead. Never send it from here.
 - **A row that is not `ready`** is never sent: its `why_not` says why.
-- CabDesign's own AI Designer asks "Set this project up like your earlier projects?" and lists each row with its value and the projects it came from. From here the rows go in one call, with the values you showed the person.
+- Dex, CabDesign's own assistant, asks "Set this project up like your earlier projects?" and lists each row with its value and the projects it came from. From here the rows go in one call, with the values you showed the person.
 - The call changes exactly the rows you send, as one change with one Undo. It never changes the shop's saved standards or any other project. A row the project already holds is skipped. A board row moves only the parts it names, and the answer says which parts that followed it were set back.
 
 ## What is not done from here yet
 
 Say these plainly, naming the page:
 
-- **A named project's row that cannot be sent from here:** CabDesign's own AI Designer sets a project up like one named project, on one card that names it. Tell the person: open this project on the Designer page in CabDesign, ask the AI Designer "set this project up like <title>", and answer its card. A named project's construction standards (its project defaults, and on cabinets of the same kind its slide and foot picks, top fillers, filler face and glued ends' band) are copied from here with `designer_copy_standards`, `dry_run` first: offer that for those rows.
+- **A named project's row that cannot be sent from here:** Dex, CabDesign's own assistant, sets a project up like one named project, on one card that names it. Tell the person: open this project on the Designer page in CabDesign, ask Dex "set this project up like <title>", and answer its card. A named project's construction standards (its project defaults, and on cabinets of the same kind its slide and foot picks, top fillers, filler face and glued ends' band) are copied from here with `designer_copy_standards`, `dry_run` first: offer that for those rows.
 - **A `set_by_hand` row** (its `why_not` says no chat tool sets it yet): the person sets that setting by hand in Project Setup on the Designer page.
 - **A board row the library does not hold for certain** (its `why_not` starts "the board is not certain in your library"): name the board and the library boards the row names, and offer `set-materials` as the next task.
-- **A project of several rooms** (the read asks for `room_id`): setting up a project of several rooms from outside CabDesign is not ready yet. The AI Designer on the Designer page does it. Stop.
-- **An earlier project the read does not list** (`projects` holds only projects with cabinets, from the last 10 projects or the last 12 months): say which projects you can see. The AI Designer on the Designer page can read the older ones.
+- **A project of several rooms** (the read asks for `room_id`): setting up a project of several rooms from outside CabDesign is not ready yet. Dex on the Designer page does it. Stop.
+- **An earlier project the read does not list** (`projects` holds only projects with cabinets, from the last 10 projects or the last 12 months): say which projects you can see. Dex on the Designer page can read the older ones.
 
 ## Steps
 
@@ -85,7 +85,7 @@ Skip this step when the person asked for the way they usually set up.
 One short line per row, in the person's unit: `what`: `value`, and where it came from (`agree`, or the projects in `from`). Then:
 
 - **The way they usually set up:** the rows to send are the ready rows marked `pre_checked`. A ready row that is not pre-checked is listed with its reason in a few words (`needs_kind`: depends on the kind of project; shop_standard_says: the shop standard says something else) and sent only when the person asks for it, or for a `needs_kind` row, when the projects in `from` are the same kind of project as this one.
-- **One named project:** the rows that can be sent from here, then the rest with where to do them. When none can be sent from here, send nothing: give the AI Designer steps (above) and end the turn.
+- **One named project:** the rows that can be sent from here, then the rest with where to do them. When none can be sent from here, send nothing: give the steps with Dex (above) and end the turn.
 - **Rows that are not ready:** `what` and `why_not`, and where to do them (above).
 - A row with `this_project_now` replaces a value this project already has: say both values.
 

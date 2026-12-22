@@ -2,7 +2,7 @@
 
 Cabinet design workflows for your own AI app, powered by your CabDesign account through the hosted CabDesign connector at `https://studio.cabdesign.app/v1`.
 
-The connector gives an AI app CabDesign's tools: 333 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the tasks: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo any change with one call.
+The connector gives an AI app CabDesign's tools: 336 of them, the same ones CabDesign's own assistant uses. Its address lists 13 everyday tools and a small front door: `find_tools` finds any other tool by plain words or its exact name, and `run_read`, `run_add` and `run_change` run it, so a session starts cheap and every tool stays reachable. `https://studio.cabdesign.app/v1?tools=all` lists every tool instead, for an app that searches tools itself or wants a permission rule per tool; the skills work at either address. This plugin adds the tasks: which tools to call, in what order, when to ask the person, and when to stop. Your AI makes each change in CabDesign at once, reads back what it built, and can undo almost any change with one call.
 
 ## What you get
 
@@ -18,8 +18,22 @@ Ten skills, one per task a shop does. A skill's description is all an app loads 
 | `cut-list` | Send the design to the cut list, lay out the sheets, the parts, totals, yield, cost and buy list; cut list parts by hand or from a photo of fronts; the CNC shop pack, prints and exports | cut-list, cut-list-parts, cnc-pack, spec-photo |
 | `quote-and-reports` | The Designer's estimate, a project's own rates and charges, extra items and spare parts, the shop rates and company details; saved quotes and new versions; every report on the Reports page, read or printed; the plan and elevation drawing sheets | quote, extra-items, print-drawings, reports |
 | `stackdesign` | A StackDesign project's walls and setup, its cabinets and Systainers, the inventory and the inventory report, a wall's elevation | stack-walls-setup, stack-cabinet, stack-elevation, stack-inventory-report |
-| `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's pricing tables | company-standards |
+| `shop-standards` | The Company Standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's price lists | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
+
+## What is new in 0.4.47
+
+The skills say what the screens say now. The saved tool list holds 336 tools (`intake_set_client_quote_defaults` is new), 13 everyday, none renamed.
+
+- **Project, and Manufacturer** (every skill): the screens say Project and Manufacturer, so the skills do too. A tool's own names keep theirs (`maker`, `job_minimum`, `detail` `job`). A piece of work for the AI is a task, and one `cabdesign_run_steps` is one call.
+- **Labels as the pages show them now**: I Cut This Project: Update My Rack, What This Project Needs, Every Room In This Project, This project's assignments, Project Minimum, By The Linear Foot, Price List, Review And Save, Print Or Save As PDF, Copy To Edit, Deleted Built-In Parts, Columns and Saved Settings on a report, and Dex.
+- **Sending a design to the cut list again** (cut-list): a change made on the Cut List to one of the design's parts is kept, and the answer names each part the design changed too.
+- **Quote links** (quote-and-reports): a new send turns no other link off, and a link turned off also takes its quote out of the customer's space.
+- **One client's own quote defaults** (quote-and-reports): `intake_set_client_quote_defaults`, read back with `intake_get_client`.
+- **A long report comes a page of rows at a time** (quote-and-reports): `next_cursor`, with `sort` and `saved_setting`; a priced customer quote prints as a file too.
+- **Blum runners** (design-room, cut-list): a drawer box on a Blum runner is cut to Blum's printed length, and the rear bracket is on the buy list.
+- **An appliance's size** (design-room) comes only from the person or the manufacturer's page.
+- **What Undo cannot take back** is said: a quote's mark, a quote email, the rack update after a cut.
 
 ## What is new in 0.4.46
 
@@ -271,17 +285,18 @@ The notes of 0.4.0 to 0.4.20 are in this repository's history: each release comm
 1. Install the plugin. In Claude Code:
 
    ```
-   /plugin install cabdesign --marketplace cabdesign-app/cabdesign-plugins
+   /plugin marketplace add cabdesign-app/cabdesign-plugins
+   /plugin install cabdesign@cabdesign
    ```
 
    [SETUP.md](SETUP.md) has the steps for Claude, Claude Code, Codex and the Gemini CLI.
 2. Start a new chat and run `/cabdesign:get-started`.
 3. Sign in to CabDesign when your AI app asks, and allow the permissions you want. To let your AI make changes, allow the permission to change your designs.
-4. Ask for the work. Your AI makes it in CabDesign, says what it built, and undoes any change you want back.
+4. Ask for the work. Your AI makes it in CabDesign, says what it built, and undoes a change you want back.
 
 ## Design principles
 
-- **Build, then check.** Your AI makes each change at once and reads back what CabDesign answered before the next one. It names what a removal takes out and asks you first, and any change can be undone.
+- **Build, then check.** Your AI makes each change at once and reads back what CabDesign answered before the next one. It names what a removal took out, and almost every change can be undone.
 - **Only real values.** Sizes, prices, ids and catalog codes come from CabDesign or from you, never from a guess. A size seen only in a picture is asked for.
 - **Your unit, your settings.** Sizes are said in your project's unit, and your own project defaults, shop rates and material names come first.
 - **Short and one step at a time.** Replies are a sentence or two, with one next task.
