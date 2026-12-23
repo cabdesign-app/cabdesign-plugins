@@ -21,6 +21,12 @@ Ten skills, one per task a shop does. A skill's description is all an app loads 
 | `shop-standards` | The shop's standards on Shop Details (units, defaults, rounding, glue-ups, labels), and the shop's price lists | company-standards |
 | `requests-and-feedback` | What your AI changed, and undoing a change; a bug report or feedback for the CabDesign team; exact length math and units | check-approvals, feedback, unit-converter |
 
+## What is new in 0.4.48
+
+Words only; the saved tool list is unchanged at 336 tools, 13 everyday.
+
+- **The customer's design view** (quote-and-reports): View Your Design In 3D is made on the shop's own computer from a saved quote version, with Make It In The Designer on Review And Save. No tool can make it, and the skill says so.
+
 ## What is new in 0.4.47
 
 The skills say what the screens say now. The saved tool list holds 336 tools (`intake_set_client_quote_defaults` is new), 13 everyday, none renamed.
