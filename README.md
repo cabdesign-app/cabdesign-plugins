@@ -1,6 +1,6 @@
-# CabDesign: Free Cabinet Design Software With A Cut List, Until March 31, 2027
+# CabDesign: Free Cabinet Design Software With A Cut List
 
-CabDesign is cabinet design software that runs in your browser, free until March 31, 2027, with no card. Draw your room and put in the cabinets, frameless or face frame. CabDesign makes the cut list from your drawing: every part, with its size, material and quantity. Then it lays the parts out on the sheets you use and shows how many to buy.
+CabDesign is cabinet design software that runs in your browser, free, with no card. Draw your room and put in the cabinets, frameless or face frame. CabDesign makes the cut list from your drawing: every part, with its size, material and quantity. Then it lays the parts out on the sheets you use and shows how many to buy.
 
 **[Start at cabdesign.app](https://cabdesign.app/).** You sign up with Google or your email. It runs on a Mac or a PC, with nothing to install.
 
@@ -16,7 +16,7 @@ CabDesign is cabinet design software that runs in your browser, free until March
 
 **No account?** If you already have a parts list, the [free cut list calculator](https://cabdesign.app/cabinet-cut-list-calculator) lays it out on sheets without one.
 
-**After March 31, 2027,** the design part stays free, and cut lists come with a paid plan. The [pricing page](https://cabdesign.app/pricing) has the details.
+There is always a free version. The [pricing page](https://cabdesign.app/pricing) has the details.
 
 **What is on this page:** the CabDesign plugin for AI apps, free to use under the MIT license. CabDesign itself is not open source.
 
